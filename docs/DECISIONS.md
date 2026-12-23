@@ -158,6 +158,48 @@ Record important decisions here. Add new entries rather than silently changing p
 - Second review on 2026-12-23: **still Proposed.** On 34 pages of new papers the column step helped clearly, but 3 of 5 conditions were missed. The column cut and the merged paragraphs were fixed afterwards, and that needs new pages to judge. See section 8 there.
 - Date: 2026-12-23
 
+## ADR-015: Structural chunks, own BM25 and an SQLite index
+
+- Status: **Proposed**
+- Decision:
+  1. Chunks follow sections, paragraphs, tables and sentences. Sizes are in characters, so one index serves every tokenizer.
+  2. BM25 with a Porter stemmer is written in the core and is the default method.
+  3. The index is one SQLite file. Its key covers the PDF content, parser, rules and index settings. The PDF is parsed once.
+- Alternatives:
+  - Fixed token windows: simpler, but they cut sentences and tables and tie the index to a tokenizer.
+  - SQLite FTS5: has BM25, but less control over compounds, scores and phrases, and it is not in every SQLite build.
+  - A search library or vector database: a large dependency for one document at a time.
+- Consequences: The index holds the text of the PDF and needs the same protection. English only for now.
+- Evidence: `RETRIEVAL_EVALUATION.md`. BM25 kept 91 % of the evidence in 2,000 tokens.
+- Date: 2026-12-23
+
+## ADR-016: Optional local embeddings, run with numpy
+
+- Status: **Proposed**
+- Decision:
+  1. Semantic and hybrid search are optional (`tokenless-core[semantic]`). Without them nothing changes.
+  2. Models are used through `EmbeddingProvider`. Two are reviewed, pinned by revision and SHA-256, and fetched only by an explicit script: bge-small-en-v1.5 (MIT) and all-MiniLM-L6-v2 (Apache-2.0).
+  3. A small encoder in numpy runs them. Rankings are joined by reciprocal rank.
+- Alternatives:
+  - ONNX Runtime: faster, but no wheel for Python 3.15 on 2026-12-23.
+  - PyTorch with sentence-transformers: the reference, but hundreds of megabytes.
+  - Embedding APIs: would send document text away.
+- Consequences: Vectors take about 20 s for a 40-page document, once. numpy needs a different pin for Python 3.11.
+- Evidence: on the test split, hybrid with bge-small kept 97.8 % of the evidence against 91.3 % for BM25. Semantic search alone was not better than BM25, and MiniLM did not help at 2,000 tokens. Recommended: hybrid with bge-small where it is installed, else BM25.
+- Date: 2026-12-23
+
+## ADR-017: The budget covers the whole prompt, and nothing is cut silently
+
+- Status: **Proposed**
+- Decision:
+  1. The finished prompt is counted: instructions, question, page marks and text, with the tokenizer of the target model.
+  2. A passage is included whole or left out and listed. If not even the best one fits, no context is returned, only the budget that is needed.
+  3. Only exact repeats are removed. Similar passages stay.
+  4. An estimate is used only if the caller asks for it. It is labelled and keeps a margin of 15 %. This extends ADR-011.
+- Alternatives: cutting the last passage to fit uses the budget fully, but can remove an exception or a unit.
+- Consequences: Selection prefers recall, so prompts fill the budget and most results are `partial`.
+- Date: 2026-12-23
+
 ## Open questions
 
 Question 4 is answered for Phase 1 by ADR-011. A threshold for question 9 is proposed in `TOKEN_BENCHMARKING.md`, section 9.

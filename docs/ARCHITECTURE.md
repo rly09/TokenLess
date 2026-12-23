@@ -189,7 +189,9 @@ Query retrieval results should additionally include query and index version meta
 - Parser failure: preserve original and provide no optimized replacement.
 - Worker failure (crash, time, memory, invalid answer): stop the worker, delete its files and return a structured error. There is no automatic retry and no fallback to parsing in the application.
 - Low-confidence cleanup: retain original block.
-- Retrieval confidence low: expand context or return full extracted text if budget permits.
+- Retrieval confidence low: warn, and return the full extracted text if the budget permits.
+- Budget too small for the best passage: return no context, and the budget that is needed. Text is never cut.
+- Index damaged: return a structured error. Deleting the index is safe, because the PDF contains everything.
 - Host integration failure: leave original upload workflow intact.
 - Local service unavailable: explain how to start/reconnect; do not silently upload elsewhere.
 

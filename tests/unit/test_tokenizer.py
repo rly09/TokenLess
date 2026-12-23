@@ -8,7 +8,7 @@ import pytest
 
 from helpers import TOKENIZER_DIR
 from tokenless_core import ErrorCode, TokenlessError
-from tokenless_core.tokenizers import TiktokenCounter
+from tokenless_core.tokenizers import EXACT, EstimatedCounter, TiktokenCounter
 from tokenless_core.tokenizers.tiktoken_adapter import VOCABULARIES
 
 VOCABULARY = VOCABULARIES["o200k_base"]
@@ -54,8 +54,28 @@ def test_missing_or_tampered_vocabulary_is_an_error(tmp_path: Path, content: byt
     assert caught.value.code is ErrorCode.TOKENIZER_UNAVAILABLE
 
 
-@pytest.mark.parametrize("model", ["claude-opus-5-6", "gemini-3-pro", "gpt-4"])
+@pytest.mark.parametrize("model", ["claude-opus-5-6", "gemini-3-pro", "davinci-002x", "gpt2"])
 def test_unsupported_models_never_get_a_substitute(model: str) -> None:
     with pytest.raises(TokenlessError) as caught:
         TiktokenCounter(model, TOKENIZER_DIR)
     assert caught.value.code is ErrorCode.TOKENIZER_UNAVAILABLE
+
+
+@pytest.mark.skipif(
+    not (TOKENIZER_DIR / VOCABULARIES["cl100k_base"].cache_name).is_file(),
+    reason="run scripts/fetch_tokenizer.py --encoding cl100k_base",
+)
+def test_each_model_gets_its_own_encoding() -> None:
+    older, newer = (TiktokenCounter(model, TOKENIZER_DIR) for model in ("gpt-4", "gpt-5"))
+    assert "cl100k_base" in older.tokenizer_id
+    text = "Der Mieter zahlt die Kaution. 押金"
+    assert older.count(text) != newer.count(text)
+
+
+def test_an_estimate_is_labelled_and_rounds_up() -> None:
+    counter = EstimatedCounter()
+    assert counter.count_type != EXACT
+    assert "estimate" in counter.tokenizer_id
+    assert [counter.count(text) for text in ("", "a", "abcd")] == [0, 1, 2]
+    with pytest.raises(TokenlessError):
+        EstimatedCounter(0)

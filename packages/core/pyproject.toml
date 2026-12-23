@@ -19,7 +19,16 @@ dependencies = [
     "tiktoken==0.14.0",
 ]
 
+[project.scripts]
+tokenless = "tokenless_core.cli:main"
+
 [project.optional-dependencies]
+# Local embedding models for semantic and hybrid retrieval. BM25 needs nothing extra.
+semantic = [
+    # 2.4.6 is the last release with wheels for Python 3.11; Python 3.15 needs a later one.
+    "numpy==2.4.6; python_version < '3.12'",
+    "numpy==2.5.5; python_version >= '3.12'",
+]
 dev = [
     "hypothesis==6.177.3",
     "mypy==2.5.0",

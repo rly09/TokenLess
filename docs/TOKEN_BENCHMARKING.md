@@ -110,7 +110,7 @@ Declare before running Phase 2 experiments:
 - Overall answer score within 2 percentage points of the full-text baseline.
 - At least 100 questions across at least 5 document categories.
 
-These numbers are starting proposals, not results.
+These numbers are starting proposals, not results. Results against them: `RETRIEVAL_EVALUATION.md`, section 7.
 
 ## 10. Provider measurement protocol (not yet run)
 

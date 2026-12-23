@@ -68,7 +68,7 @@ Do not:
 
 ## 5. Query-aware retrieval algorithm
 
-Initial baseline:
+Implemented in `CONTEXT_ENGINE.md`, except definitions in step 5. Steps:
 1. Normalize query.
 2. Retrieve candidate chunks with BM25 or another lexical method.
 3. Optionally retrieve semantic candidates with local embeddings.

@@ -19,10 +19,11 @@ Adopted in Phase 0: Python 3.11+, pypdfium2 5.16.0, tiktoken 0.14.0, pytest, Hyp
 | Chunking | Custom deterministic logic | Preserve page/block boundaries |
 | Exact deduplication | Hashing | Safe for identical blocks |
 | Near-duplicate detection | MinHash/SimHash optional | Candidate detection, not automatic deletion |
-| Embeddings | Optional local ONNX model | Do not require for first MVP |
-| Vector search | FAISS or SQLite-based alternative | Add only when justified |
+| Lexical search | Own BM25 and Porter stemmer | No dependency (ADR-015) |
+| Embeddings | Optional: bge-small-en-v1.5 (MIT) or all-MiniLM-L6-v2 (Apache-2.0), run with numpy | ONNX Runtime has no wheel for Python 3.15 (ADR-016) |
+| Vector search | Exact comparison in memory | One document has at most some thousand vectors |
 | Metadata storage | SQLite | Local-first |
-| Token counting | tiktoken `o200k_base` first | No offline tokenizer is documented for Claude; see ADR-011 |
+| Token counting | tiktoken `o200k_base` and `cl100k_base` | No offline tokenizer is documented for Claude; see ADR-011 |
 | Browser extension | TypeScript + WebExtensions | Chromium first; prefer native messaging over a loopback HTTP port |
 | Desktop app | Tauri candidate | Decide after core API stabilizes |
 | MCP server | Python MCP SDK | Verify current SDK and protocol version |

@@ -55,6 +55,8 @@ Separate from this list: OCR, including bitmap maths letters (`issues/0001-bitma
 
 ## Phase 2 — Query-aware retrieval
 
+**Status:** working prototype (`CONTEXT_ENGINE.md`), called "Phase 3" in the task that ordered it. On 92 test questions hybrid search kept 97.8 % of the evidence with 92 % fewer tokens than the extracted text (`RETRIEVAL_EVALUATION.md`). Open: ADR-015 to ADR-017 are proposed, the threshold is not approved, and **answers have not been evaluated**. That is the next step, before Phase 3.
+
 Start here for savings: Phase 0 measured only single-digit reductions from cleanup on real documents, and the layout work changed token counts by less than 1 %. Keep notes and captions with the text they are linked to. Include prompt-caching costs in the comparison.
 
 Deliverables:

@@ -67,18 +67,15 @@ horizontal rules). They are positions only, without image data.
 
 ## 4. Chunk
 
-Fields:
-- `id`
-- `document_id`
-- `text`
-- `block_ids`
-- `page_start`
-- `page_end`
-- `heading_path`
-- `token_count`
-- `tokenizer_id`
-- optional embedding reference
-- retrieval metadata
+Implemented in `tokenless_core.chunking`. Fields:
+- `order`: position in the document. `id` is derived from it and is valid for one index only
+- `heading_path`: section titles, outermost first
+- `spans`: parts of blocks, each with `block_id`, `page_number`, `kind`, `start`, `end`, `text` and `repeated`
+  (a caption or table header that another chunk also has)
+- `notes`: footnotes that the text refers to, as spans
+- derived: `text`, `pages`, `search_text`
+
+A chunk has no token count, because one index serves every tokenizer.
 
 ## 5. Transformation
 
@@ -96,17 +93,17 @@ Fields:
 
 ## 6. Retrieval result
 
-Fields:
-- `document_id`
-- `query_hash` or optional query
-- `selected_chunk_ids`
-- `context`
-- `token_count`
-- `tokenizer_id`
-- `count_type`
-- `confidence`
-- `source_pages`
-- `omitted_content_notice`
+Implemented as `ContextResult`. `to_dict()` gives:
+- `status`: `ok`, `partial`, `budget_insufficient` or `no_match`
+- `method`, `context`, `pages`
+- `sources`: page, block and character range of every part of the context
+- `omitted`: relevant chunks that are not in the context, with pages, relevance and reason
+- `duplicates`: repeated text that was left out, and the page where it was kept
+- `tokens`: `tokenizer`, `count_type`, `document`, `context`, `prompt`, `budget`, `budget_needed`,
+  `reduction_percent`
+- `term_coverage`, `whole_document`, `warnings`
+
+The question is not stored or logged.
 
 ## 7. Token report
 

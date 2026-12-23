@@ -77,6 +77,11 @@ Provide clear controls to delete:
 - Processing reports.
 - Temporary OCR images.
 
+The document index (`CONTEXT_ENGINE.md`, section 2) contains the complete text of a PDF, without encryption. On Linux
+and macOS only the owner can read it. On Windows it has the permissions of its folder. `delete` removes the text,
+chunks, vectors and counts of one document and overwrites them in the file. Copies in backups, snapshots or freed
+disk blocks are outside its control.
+
 Deleting TokenLess data must not delete the user's original PDF unless explicitly requested.
 
 ## 9. Security release checklist
@@ -97,6 +102,9 @@ Deleting TokenLess data must not delete the user's original PDF unless explicitl
 |---|---|
 | Originals opened read-only and never changed | Implemented, tested |
 | Parsing in a separate process | Implemented, tested. The application process does not load the PDF libraries |
+| Index readable by its owner only; deletion overwrites | Implemented, tested (permissions: not on Windows) |
+| Document text marked as quoted data in prompts | Implemented. Reduces prompt injection, does not prevent it |
+| Embedding models pinned by revision and SHA-256, never downloaded by the core | Implemented, tested |
 | File-size, page-count and text-size limits | Implemented, tested |
 | Processing-time limit | Implemented, tested. The worker is killed, also inside a hanging library call |
 | Memory limit | Implemented by the operating system, see below |

@@ -6,6 +6,7 @@ import importlib.util
 import re
 import subprocess
 import sys
+import tempfile
 import tomllib
 from types import ModuleType
 
@@ -43,6 +44,26 @@ def test_dependencies_are_the_reviewed_ones() -> None:
     lock = (REPO_ROOT / "requirements-dev.lock").read_text(encoding="utf-8").splitlines()
     assert set(project["dependencies"]) <= set(lock)
     assert "pymupdf" not in _names(lock)
+    semantic = project["optional-dependencies"]["semantic"]
+    assert _names(semantic) == {"numpy"}
+    assert set(semantic) <= set(lock)
+
+
+def test_bm25_works_without_numpy() -> None:
+    code = (
+        "import sys; sys.modules['numpy'] = None\n"
+        "from tokenless_core import ContextEngine, TokenlessError\n"
+        "from tokenless_core.cli import main\n"
+        "sys.exit(main(sys.argv[1:]))"
+    )
+    fixture = REPO_ROOT / "tests" / "fixtures" / "phase0" / "clean_report.pdf"
+    with tempfile.TemporaryDirectory() as folder:
+        arguments = ["ask", str(fixture), "report", "--estimate", "--data-dir", folder]
+        done = subprocess.run(  # noqa: S603 - fixed arguments
+            [sys.executable, "-c", code, *arguments], capture_output=True, text=True, check=False
+        )
+    assert done.returncode == 0, done.stderr
+    assert "[p. " in done.stdout
 
 
 @pytest.mark.parametrize("package", ["pypdfium2", "pypdf", "fonttools"])

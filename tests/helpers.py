@@ -5,7 +5,7 @@ from __future__ import annotations
 import importlib
 import importlib.util
 import io
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -15,6 +15,7 @@ from reportlab.pdfgen.canvas import Canvas
 from tokenless_core import ingest
 from tokenless_core.models import BBox, Document, Line, Page, Run, Script, SourceBlock
 from tokenless_core.parsers import IsolatedParser, Parser, PdfiumParser
+from tokenless_core.retrieval.embeddings import Vector
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = REPO_ROOT / "tests" / "fixtures" / "phase0"
@@ -120,3 +121,22 @@ def pdf_from_objects(path: Path, *objects: bytes) -> Path:
 
 def stream(data: bytes, entries: bytes = b"") -> bytes:
     return b"<</Length %d%s>>stream\n%s\nendstream" % (len(data), entries, data)
+
+
+class FakeEmbedder:
+    """One dimension for each known word."""
+
+    model_id = "fake/1"
+    words = ("cat", "dog", "tax")
+    dimensions = 3
+
+    def _vector(self, text: str) -> Vector:
+        found = [float(word in text.lower()) for word in self.words]
+        size = sum(x * x for x in found) ** 0.5 or 1.0
+        return [x / size for x in found]
+
+    def embed_passages(self, texts: Sequence[str]) -> list[list[Vector]]:
+        return [[self._vector(text)] for text in texts]
+
+    def embed_query(self, text: str) -> Vector:
+        return self._vector(text)

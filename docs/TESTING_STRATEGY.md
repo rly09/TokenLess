@@ -54,6 +54,10 @@ Maintain fixtures with expected extracted blocks and page references:
 - Network calls in offline mode.
 - No document-content logging.
 
+### Retrieval benchmark
+Not a test that passes or fails. It runs by hand on real documents: `RETRIEVAL_EVALUATION.md`. Its scoring and the
+rules for its questions have unit tests.
+
 ## 3. Regression policy
 
 Every discovered extraction or optimization bug should become a fixture or regression test when legally possible.

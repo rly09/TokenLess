@@ -3,7 +3,8 @@
 Local-first document optimization engine. It prepares PDFs for AI tools with less noise, keeps
 page references, and reports measured token counts.
 
-**Status:** Phase 0 (feasibility) complete. There is no CLI, API, MCP server or extension yet.
+**Status:** working local prototype: it indexes a PDF and selects the passages for a question within a
+token budget. There is no API, MCP server or extension yet.
 Product overview: [docs/README.md](docs/README.md). Findings:
 [docs/PHASE0_REPORT.md](docs/PHASE0_REPORT.md).
 
@@ -82,6 +83,25 @@ To compare the page layout with an older version on real pages, see section 9 of
 
 To measure what the separate parser process costs, run `python -m isolation.run_benchmark` from
 `research/`. Results: [isolation.md](research/isolation/results/isolation.md).
+
+## Ask a question about a PDF
+
+```bash
+.venv/bin/python -m tokenless_core ask paper.pdf "What was the sample size?" --budget 2000 --data-dir .cache
+```
+
+It prints the selected passages with page marks, the token counts of the document and the prompt, and what
+was left out. The PDF is parsed only once. The index in `--data-dir` contains its text; `tokenless delete`
+removes it. No question or document leaves the computer, and no AI model is called.
+
+`--method hybrid` also searches by meaning. It needs numpy and a model of about 130 MB:
+
+```bash
+.venv/bin/python scripts/fetch_embedding_model.py
+```
+
+How it works: [docs/CONTEXT_ENGINE.md](docs/CONTEXT_ENGINE.md). How well:
+[docs/RETRIEVAL_EVALUATION.md](docs/RETRIEVAL_EVALUATION.md).
 
 ## Using the engine
 

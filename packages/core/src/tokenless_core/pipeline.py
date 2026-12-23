@@ -8,7 +8,7 @@ from collections.abc import Iterable
 from pathlib import Path
 
 from tokenless_core.config import EngineConfig, Limits
-from tokenless_core.intake import read_source
+from tokenless_core.intake import SourceFile, read_source
 from tokenless_core.log import log_event
 from tokenless_core.models import (
     BBox,
@@ -36,9 +36,14 @@ def ingest(path: Path, limits: Limits | None = None, parser: Parser | None = Non
     runs as it is: pass `PdfiumParser()` only for files you trust, because it runs in this process.
     """
     active_limits = limits or Limits()
+    return ingest_source(read_source(path, active_limits), active_limits, parser)
+
+
+def ingest_source(source: SourceFile, limits: Limits, parser: Parser | None = None) -> Document:
+    """Extract a file that was already read, so that its hash and content cannot differ."""
     active_parser = parser or IsolatedParser()
     started = time.monotonic()
-    document = active_parser.parse(read_source(path, active_limits), active_limits)
+    document = active_parser.parse(source, limits)
     log_event(
         "document_ingested",
         page_count=len(document.pages),
