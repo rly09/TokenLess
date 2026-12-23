@@ -44,7 +44,7 @@ Phase 0 already provides the package, extraction, blocks, normalization, header/
 
 1. Done: pypdfium2 is the default parser (ADR-008, `MIGRATION_REPORT.md`).
 2. Done: a corpus of 54 real PDFs with recorded licenses, and a comparison of both parsers. Still to add: company 10-K filings, manuals and poor scans.
-3. **Next:** get the CI workflow to pass on Linux, Windows and macOS. It is written but has never run (`PLATFORM_SUPPORT.md`).
+3. **Next:** get the CI workflow to pass on Linux, Windows and macOS. Status: `PLATFORM_SUPPORT.md`.
 4. Parse in a worker process with hard time and memory limits.
 5. Fix what the real corpus shows, likely three-column pages, footnotes and captions.
 6. Add the CLI: `tokenless optimize FILE --out FILE.md --report FILE.json`, refusing to overwrite the source.

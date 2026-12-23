@@ -80,6 +80,8 @@ Record important decisions here. Add new entries rather than silently changing p
   | 3 | NBS J. Res. 45, 255 (1950) | 3.62 | PyMuPDF splits OCR words ("t he"), so joined words count as lost | No | At least 18 of 29 lines read by eye must match (PyMuPDF: 15) |
   | 4 | NBS J. Res. 49, 409 (1952) | 5.25 | Same | No | At least 20 of 20 lines must match (PyMuPDF: 18) |
 
+  These are the values at approval. Exceptions 3 and 4 have since dropped to 3.44 and 5.14 (`PARSER_VALIDATION.md`, section 8).
+
   Each has a test on a generated PDF, which always runs, and a test on the real document, which runs where the corpus has been downloaded. The acceptance covers these documents and causes only. A new document over the limit needs a new decision.
 - Not covered by the evidence: **company 10-K filings** (SEC refuses automated downloads), Linux and Windows, languages other than English, and poor scans.
 - Alternatives: release under an AGPL-compatible license; buy a commercial license; ship both parsers, which would not remove PyMuPDF's license question.

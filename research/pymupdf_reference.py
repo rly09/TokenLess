@@ -36,7 +36,7 @@ class PyMuPDFParser:
         # MuPDF writes diagnostics, which can quote file content, straight to stderr.
         pymupdf.TOOLS.mupdf_display_errors(False)
         pymupdf.TOOLS.mupdf_display_warnings(False)
-        deadline = time.monotonic() + limits.max_seconds
+        deadline = time.perf_counter() + limits.max_seconds
         with _open(source.data) as pdf:
             if pdf.page_count > limits.max_pages:
                 raise TokenlessError(
@@ -46,7 +46,7 @@ class PyMuPDFParser:
                 )
             pages = []
             for index in range(pdf.page_count):
-                if time.monotonic() > deadline:
+                if time.perf_counter() > deadline:
                     raise TokenlessError(
                         ErrorCode.TIME_LIMIT_EXCEEDED,
                         "Extraction exceeded the configured time limit.",

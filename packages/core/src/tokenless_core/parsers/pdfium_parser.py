@@ -6,6 +6,7 @@ PDFium is not thread-safe: do not run this parser from several threads at once.
 from __future__ import annotations
 
 import ctypes
+import math
 import re
 import time
 import unicodedata
@@ -48,6 +49,8 @@ _CHECK_FIELDS = {raw.FPDF_FORMFIELD_CHECKBOX, raw.FPDF_FORMFIELD_RADIOBUTTON}
 _CHOICE_FIELDS = {raw.FPDF_FORMFIELD_COMBOBOX, raw.FPDF_FORMFIELD_LISTBOX}
 _NOT_SHOWN = raw.FPDF_ANNOT_FLAG_HIDDEN | raw.FPDF_ANNOT_FLAG_NOVIEW
 _MIN_UNIQUE_VALUE = 8  # shorter form values can occur elsewhere on the page by chance
+_NO_WIDTH = 0.01  # points: PDFium skips text objects narrower than this
+_MIN_TEXT_SIZE = 0.5  # points: smaller text is hidden data, such as the source of a formula
 _SCAN_COVERAGE = 0.8  # share of the page covered by images
 _SPARSE_TEXT = 200  # visible characters; fewer over a full-page image is a stamp or a cover
 _MIN_SPACE_SHARE = 0.08  # English prose has about one space per six characters
@@ -95,7 +98,7 @@ class PdfiumParser:
         return f"pypdfium2-{version('pypdfium2')}"
 
     def parse(self, source: SourceFile, limits: Limits) -> Document:
-        deadline = time.monotonic() + limits.max_seconds
+        deadline = time.perf_counter() + limits.max_seconds
         pdf = _open(source.data)
         names = GlyphNames(source.data)
         try:
@@ -108,7 +111,7 @@ class PdfiumParser:
                 )
             pages = []
             for index in range(count):
-                if time.monotonic() > deadline:
+                if time.perf_counter() > deadline:
                     raise TokenlessError(
                         ErrorCode.TIME_LIMIT_EXCEEDED,
                         "Extraction exceeded the configured time limit.",
@@ -227,7 +230,7 @@ def _parse_page(pdf: Any, index: int, names: GlyphNames) -> Page:  # noqa: ANN40
         page, merged, fields = _open_page(pdf, index)
         try:
             objects = list(_objects(page))
-            textpage = page.get_textpage()
+            textpage = _load_text(page, objects)
             try:
                 rotation = _reading_rotation(objects, page.get_rotation())
                 to_page, width, height = _page_transform(page, rotation)
@@ -280,6 +283,78 @@ def _parse_page(pdf: Any, index: int, names: GlyphNames) -> Page:  # noqa: ANN40
         has_images=drawings.has_images,
         warnings=tuple(warnings),
     )
+
+
+def _load_text(page: Any, objects: list[_Object]) -> Any:  # noqa: ANN401
+    """The page's characters, including single ones that PDFium would skip without a trace.
+
+    PDFium ignores a text object without width. A lone space has none, but neither has a lone
+    symbol of a font that is not embedded, if the computer has no such glyph: then `x ≤ y` would
+    lose its sign on some computers only. Drawing an outline gives the object a width.
+    """
+    flat = [(item, mode) for item, _ in objects for mode in _flat_text_mode(item)]
+    if not flat:
+        return page.get_textpage()
+    symbols = _find_symbols(page, flat)
+    _set_outlines([(item, mode) for item, mode in flat if _address(item) not in symbols], False)
+    drawn = [(item, mode) for item, mode in flat if _address(item) in symbols]
+    textpage = page.get_textpage()
+    for item, mode in drawn:
+        raw.FPDFTextObj_SetTextRenderMode(item, mode)  # later stages need the real mode
+    return textpage
+
+
+def _flat_text_mode(item: Any) -> Iterator[int]:  # noqa: ANN401
+    """The render mode, if this is a text object that PDFium skips although it may have content.
+
+    An embedded font without a shape for a character shows the reader nothing, so visible text
+    in such fonts is left out. In the text layer of a scan it is the normal case.
+
+    Text of size zero is left out too: some tools hide the source of a formula in it.
+    """
+    if raw.FPDFPageObj_GetType(item) != raw.FPDF_PAGEOBJ_TEXT:
+        return
+    left, bottom, right, top = (ctypes.c_float() for _ in range(4))
+    raw.FPDFPageObj_GetBounds(item, left, bottom, right, top)
+    if right.value - left.value >= _NO_WIDTH:
+        return
+    size, matrix = ctypes.c_float(), raw.FS_MATRIX()
+    raw.FPDFTextObj_GetFontSize(item, size)
+    raw.FPDFPageObj_GetMatrix(item, matrix)
+    scale = math.sqrt(abs(matrix.a * matrix.d - matrix.b * matrix.c))
+    if abs(size.value) * scale < _MIN_TEXT_SIZE:
+        return
+    mode = raw.FPDFTextObj_GetTextRenderMode(item)
+    embedded = raw.FPDFFont_GetIsEmbedded(raw.FPDFTextObj_GetFont(item)) == 1
+    if not embedded or mode == raw.FPDF_TEXTRENDERMODE_INVISIBLE:
+        yield mode
+
+
+def _find_symbols(page: Any, flat: list[tuple[Any, int]]) -> set[int | None]:  # noqa: ANN401
+    """Outline all flat objects and return those that hold more than a space."""
+    _set_outlines(flat, True)
+    wanted = {_address(item) for item, _ in flat}
+    textpage = page.get_textpage()
+    try:
+        return {
+            owner
+            for index in range(textpage.count_chars())
+            if chr(raw.FPDFText_GetUnicode(textpage, index)).strip()
+            and (owner := _address(raw.FPDFText_GetTextObject(textpage, index))) in wanted
+        }
+    finally:
+        textpage.close()
+
+
+def _set_outlines(items: list[tuple[Any, int]], drawn: bool) -> None:
+    matrix = raw.FS_MATRIX()
+    for item, mode in items:
+        raw.FPDFPageObj_SetStrokeWidth(item, 1.0 if drawn else 0.0)
+        raw.FPDFTextObj_SetTextRenderMode(
+            item, raw.FPDF_TEXTRENDERMODE_FILL_STROKE if drawn else mode
+        )
+        raw.FPDFPageObj_GetMatrix(item, matrix)
+        raw.FPDFPageObj_SetMatrix(item, matrix)  # makes PDFium measure the object again
 
 
 def _is_mostly_graphics(drawings: _Drawings, text: _Text, page_area: float) -> bool:

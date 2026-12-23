@@ -188,6 +188,16 @@ The migration changed the adapter in three ways. The full validation was run aga
 
 Text, blocks and tables are otherwise identical on every page, and no page fell back to raw text.
 
+The first CI run then found a fourth problem, which macOS had hidden:
+
+| Change | Effect on the 2,099 pages |
+|---|---|
+| **Lone symbols dropped without a warning.** PDFium skips a text object without width. A single symbol has none if its font is not embedded and the computer has no such glyph, so `x ≤ y` lost its sign on Linux and Windows. Such symbols are now read, or marked U+FFFD | 215 characters recovered from the text layers of two scans (42 pages of NBS J. Res. 45-255 and 49-409), none lost |
+
+This lowers two accepted exceptions: NBS 1950 from 3.62 to 3.44, and NBS 1952 from 5.25 to 5.14. The other two are unchanged.
+
+Text of size zero is still skipped. Two arXiv papers hide about 45,000 characters of formula source in it, which no reader sees. `tests/unit/test_missing_fonts.py` runs PDFium without any installed fonts, so every platform now tests this case.
+
 Still true after the migration:
 
 - **No company 10-K filing has been tested.** The financial documents come from the Federal Reserve, BEA, OCC, IRS and the US budget. Filings use other layouts, such as inline XBRL exports, long notes and nested tables, so do not claim that they work. To close the gap, a person must download at least five filings from different companies, because SEC refuses automated downloads. Record them in `corpus.json`, transcribe table rows by eye, and run the same checks.
