@@ -49,7 +49,7 @@ Phase 0 already provides the package, extraction, blocks, normalization, header/
 5. **Next:** fix what the real corpus shows, likely three-column pages, footnotes and captions.
 6. Add the CLI: `tokenless optimize FILE --out FILE.md --report FILE.json`, refusing to overwrite the source.
 
-Before PDFs from untrusted senders are processed automatically, at the latest with the local service in Phase 3: sandbox the worker, so that it can neither read other files nor use the network.
+Before PDFs from untrusted senders are processed automatically, at the latest with the local service in Phase 3: sandbox the worker, so that it can neither read other files nor use the network. By then also limit simultaneous workers and their total memory (`issues/0002-concurrency-and-memory-budget.md`).
 
 Separate from this list: OCR, including bitmap maths letters (`issues/0001-bitmap-glyph-recovery.md`).
 

@@ -121,8 +121,8 @@ Deleting TokenLess data must not delete the user's original PDF unless explicitl
 | Application is killed | Worker notices, deletes the files, ends | Same | Windows ends the worker; **files can stay** |
 | Tested | In CI, x64 and arm64 | macOS 26 in CI, and macOS 27; arm64 only | In CI, x64 |
 
-Tests cover memory, time, answer size and further processes. The backstops `RLIMIT_CPU` and `RLIMIT_CORE` have no test of
-their own.
+Tests cover memory, time, answer size and further processes. On Linux and macOS they also check that all five limits are
+in force inside the worker, and that `RLIMIT_CPU` ends a process without help from the application.
 
 If a limit cannot be set, the worker does not read the PDF and the result is `WORKER_START_FAILED`.
 
@@ -139,11 +139,17 @@ Also not covered:
 
 - The application itself decodes the answer. With the default limits it can be up to 321 MiB of JSON, and decoding
   needs several times that. Lower `max_text_chars` where memory is short.
-- The number of simultaneous jobs is not limited. The future local service needs a queue.
+- **The number of simultaneous workers is not limited, and neither is their total memory.** The memory limit holds for
+  each worker alone: 20 documents at once may use 20 GiB with the default settings. A caller that uses threads must
+  bound them, so that jobs × `max_memory_bytes` stays well below the free memory. Follow-up:
+  `issues/0002-concurrency-and-memory-budget.md`. No service may accept several documents at once before it is done.
 - A copy of the PDF and the extracted text are on the disk for a short time, in the user's temporary folder. They are
-  deleted, not overwritten. If the computer stops at that moment, they stay.
+  deleted, not overwritten. If the computer stops at that moment, or the application is killed just after the worker has
+  ended, they stay.
 - The operating system may keep its own crash report of a worker.
 - If a system library hangs instead of failing when memory is short, the time limit ends the worker. This was seen on
   macOS below 96 MiB, so smaller limits are rejected.
 
-Until the worker is sandboxed, do not process PDFs from untrusted senders automatically.
+**Until the worker is sandboxed, do not process PDFs from untrusted senders automatically.** Nothing in TokenLess does so
+today: there is no service, folder watcher, scheduler, command or integration. A PDF is read only when a program calls
+`ingest` with its path.

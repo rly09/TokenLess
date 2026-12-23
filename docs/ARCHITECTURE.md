@@ -131,7 +131,8 @@ application                                  worker (one per document)
 - The result is JSON, never pickle. Every value is checked (`parsers/_wire.py`). File hash, size, parser name
   and all error texts come from the application, not from the worker.
 - Each job has its own process and folder. `ingest` can be called from several threads. The caller decides
-  how many jobs run at once; each may use up to `max_memory_bytes`.
+  how many jobs run at once; each may use up to `max_memory_bytes`, and there is no common limit yet
+  (`issues/0002-concurrency-and-memory-budget.md`).
 - `ingest(path, parser=PdfiumParser())` still parses in the calling process. Use it only for trusted files,
   tests and measurements.
 

@@ -146,6 +146,9 @@ Limits, set in `Limits` or in the `[limits]` section of the configuration file:
 | `max_seconds` | 300 | Application kills the worker. Wall-clock time, including its start |
 | `max_memory_bytes` | 1 GiB (at least 128 MiB) | Operating system |
 
+These limits hold for one document. The number of documents parsed at once is not limited
+(`issues/0002-concurrency-and-memory-budget.md`).
+
 The 54 real documents needed at most 293 MiB, 881,000 characters and 12 seconds.
 
 Full planned set:
