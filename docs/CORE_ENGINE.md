@@ -55,7 +55,7 @@ result = optimizer.retrieve(
 
 These are conceptual interfaces. Final names and types must be agreed in code before integration.
 
-Implemented in Phase 0 (`tokenless_core`):
+Implemented (`tokenless_core`):
 
 ```python
 document = ingest(path, limits=Limits())  # raises TokenlessError
@@ -63,6 +63,8 @@ result = optimize(document, EngineConfig())  # OptimizedDocument with audit trai
 markdown = to_markdown(result)
 report = build_token_report(result, counter)  # counter: TokenCounter
 ```
+
+Each page of the result has `footnotes` and `captions`, which link blocks (`DATA_MODELS.md`, section 3).
 
 `retrieve`, profiles and chunking are not implemented. The current behavior is the `safe` profile.
 
@@ -86,7 +88,9 @@ report = build_token_report(result, counter)  # counter: TokenCounter
 - Whitespace normalization.
 - Line-wrap repair.
 - Header/footer candidate detection.
-- Reading-order reconstruction.
+- Reading-order reconstruction, also for pages whose columns change.
+- Footnotes and their references; captions and their figures or tables.
+- Paragraphs interrupted by a column break, float or note.
 - Table/list/heading normalization.
 
 ### optimizer

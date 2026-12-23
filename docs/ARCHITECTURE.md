@@ -93,14 +93,15 @@ ChatGPT / Claude / Gemini / Codex / Claude Code / Antigravity / SDK client
 - MCP is an interface, not the business logic.
 - Skills are instructions, not the optimization engine.
 
-### Implemented core modules (Phase 0)
+### Implemented core modules
 
 ```text
 intake         read once, size limit, type check, SHA-256
   -> parsers        IsolatedParser: one worker process per document (ADR-013)
                       worker: pypdfium2 adapter (ADR-008)
-                    -> Document / Page / SourceBlock / Line
-  -> normalization  furniture detection, reading order, line joining, block typing
+                    -> Document / Page / SourceBlock / Line / Drawing
+  -> normalization  furniture detection, reading order, page structure (notes, captions,
+                      interrupted paragraphs), block typing
   -> pipeline       per-page integrity check, audit trail, raw-text fallback
   -> serialization  plain text, Markdown
   -> reporting      token report, through the tokenizers interface
@@ -108,6 +109,21 @@ intake         read once, size limit, type check, SHA-256
 
 Dependencies point one way. Tests enforce that each PDF library is imported by its own adapter only, only
 the tokenizer adapter imports tiktoken, and no core module imports a network library.
+
+### Layout stages
+
+`normalization` works on positions and fonts that the parser reports. It never opens the PDF.
+
+| Module | Task |
+|---|---|
+| `reading_order.py` | Finds gutters, divides the page recursively, orders the parts |
+| `footnotes.py` | Finds notes and their references, moves notes to the end of their page |
+| `captions.py` | Finds captions and gives each figure or table to one caption at most |
+| `paragraphs.py` | Joins paragraphs that a column break, float or note interrupts |
+| `structure.py` | Runs the last three in this order and maps their links to output blocks |
+
+The stages divide, order and join blocks. They cannot add or remove text, and the integrity check in `pipeline`
+runs after them. Without clear evidence they leave a page as the PDF orders it. Results: `LAYOUT_REPORT.md`.
 
 ### Worker process
 
@@ -128,7 +144,8 @@ application                                  worker (one per document)
 
 - The PDF and the result go through files, not pipes. The application reads only after the worker has ended,
   so a hanging worker cannot block it.
-- The result is JSON, never pickle. Every value is checked (`parsers/_wire.py`). File hash, size, parser name
+- The result is JSON, never pickle. Every value is checked (`parsers/_wire.py`, format version 2), and
+  a page may report at most 500 drawings and 500 rules. File hash, size, parser name
   and all error texts come from the application, not from the worker.
 - Each job has its own process and folder. `ingest` can be called from several threads. The caller decides
   how many jobs run at once; each may use up to `max_memory_bytes`, and there is no common limit yet

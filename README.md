@@ -77,6 +77,9 @@ To repeat the comparison on 54 real documents, run `scripts/fetch_corpus.py` (do
 200 MB), then `python -m validation.run_validation` from `research/`. See
 [docs/PARSER_VALIDATION.md](docs/PARSER_VALIDATION.md).
 
+To compare the page layout with an older version on real pages, see section 9 of
+[LAYOUT_REPORT.md](docs/LAYOUT_REPORT.md).
+
 To measure what the separate parser process costs, run `python -m isolation.run_benchmark` from
 `research/`. Results: [isolation.md](research/isolation/results/isolation.md).
 

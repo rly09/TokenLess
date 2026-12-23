@@ -101,7 +101,7 @@ Deleting TokenLess data must not delete the user's original PDF unless explicitl
 | Processing-time limit | Implemented, tested. The worker is killed, also inside a hanging library call |
 | Memory limit | Implemented by the operating system, see below |
 | Encrypted, corrupt and truncated files; crashed workers | Structured errors, tested. No path, content or worker message appears in them |
-| Answers of the worker | JSON with a size limit and strict checks, never pickle. Tested with forged answers |
+| Answers of the worker | JSON with a size limit and strict checks, never pickle. At most 500 drawings and 500 rules per page. Tested with forged answers |
 | Temporary files | Private folder per job with fixed names, deleted after success and failure. Tested |
 | Scripts and actions in a PDF | Not executed: the PDFium build has no JavaScript engine. Tested |
 | Core has no network code | Enforced by an import test. Tokenizer loading is also tested with sockets blocked |

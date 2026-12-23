@@ -28,7 +28,8 @@ Each step declares its class; see ADR-010. Header/footer removal and hyphen join
 ### Tier 2: Structured serialization
 - Preserve headings and hierarchy.
 - Serialize tables with explicit headers and row relationships.
-- Preserve units, footnotes and captions.
+- Preserve units, footnotes and captions. Footnotes move to the end of their page and stay linked. This changes the
+  order only, so it is lossless.
 - Keep equations in faithful text/LaTeX representation where possible.
 - Use concise syntax only if meaning remains unambiguous.
 

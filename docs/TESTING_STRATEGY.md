@@ -82,7 +82,7 @@ No release if:
 - Browser adapter claims success when host replacement did not occur.
 - Token report conflates estimates with provider-reported usage.
 
-## 6. Current suite (Phase 0)
+## 6. Current suite
 
 Commands are in the root `README.md`.
 
@@ -91,11 +91,14 @@ Commands are in the root `README.md`.
 - Fixture fidelity, provenance and error tests also run against PyMuPDF where `requirements-comparison.lock` is installed, and are skipped otherwise. Golden files cover the default parser only.
 - `tests/unit/test_accepted_exceptions.py` and `tests/corpus`: the four exceptions of ADR-008, on generated and on real documents.
 - `tests/unit/test_forms.py`: filled forms. A stored value is extracted or reported.
+- `tests/integration/test_layout_fixtures.py`: six generated documents with columns, notes, captions and rotation, against known truth and goldens. Create them with `python -m layout.fixtures` from `research/`.
+- `tests/unit/test_layout.py` and `test_drawings.py`: layout rules, counterexamples, hostile input.
 - `tests/unit/test_isolation.py`: worker limits, crashes, forged answers, clean-up, simultaneous jobs and hostile PDFs. The misbehaving parsers are in `tests/worker_fakes.py`. Jobs meet at a barrier instead of sleeping. Only the test that kills an application polls, because its worker is not a child of the test.
 - `research/isolation/run_benchmark.py`: cost of isolation, about 80 seconds. Run it on an idle computer.
 - `tests/unit/test_packaging.py`: reviewed dependencies, license notices, and a run without PyMuPDF.
 - `research/phase0/compare_parsers.py` and `parser_probes.py`: head-to-head parser comparison (`PARSER_EVALUATION.md`).
 - `research/validation`: both parsers on 54 real documents, plus table rows, reading order and OCR lines checked by eye (`PARSER_VALIDATION.md`). Rerun it after every parser change or upgrade.
+- `research/layout`: layout of 52 real pages read by eye, compared with an older version, with tokens, time and memory (`LAYOUT_REPORT.md`). Rerun it after every change to `normalization`. The held-out pages are no longer unseen, so add new ones before the next layout change.
 - `research/phase0/reference_check.py`: compares a PDF with an independent text version. It found one normalization defect and one PyMuPDF extraction defect that the other checks missed, so keep using it for parser changes.
 
-Not covered yet: footnote linking, non-English text, OCR of scanned pages, sustained fuzzing (short runs on damaged files found no crash), company 10-K filings, and the real documents on Linux or Windows (CI runs the generated tests there, see `PLATFORM_SUPPORT.md`).
+Not covered yet: real three-column papers, non-English text, OCR of scanned pages, sustained fuzzing (short runs on damaged files found no crash), company 10-K filings, and the real documents on Linux or Windows (CI runs the generated tests there, see `PLATFORM_SUPPORT.md`).

@@ -45,6 +45,26 @@ Fields:
 - `provenance`
 - `transformations`
 
+Implemented block types are heading, paragraph, list, table, rows (aligned text without rules), code, caption and footnote (`BlockType` in `models.py`).
+
+### Links between blocks (implemented)
+
+`OptimizedPage.footnotes`, one per note:
+- `marker`: as printed, for example `12` or `*`
+- `block_id`: the note
+- `reference_ids`: blocks that refer to it. Empty if no reference was found
+- `reference_line_ids`: source lines of the references
+
+`OptimizedPage.captions`, one per caption:
+- `label`: as printed, for example `Fig. 3`
+- `kind`: `figure` or `table`
+- `block_id`: the caption
+- `target_bbox`: region of the figure or table, or nothing if none was found. Approximate for figures
+- `target_ids`: blocks inside the region, such as the table or axis labels
+
+Links stay on one page. Source pages also carry `drawings` (regions of images and shapes) and `separators` (short
+horizontal rules). They are positions only, without image data.
+
 ## 4. Chunk
 
 Fields:

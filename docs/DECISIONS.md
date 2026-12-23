@@ -140,6 +140,22 @@ Record important decisions here. Add new entries rather than silently changing p
 - Evidence: the tests pass on Linux, Windows and macOS (`PLATFORM_SUPPORT.md`). Not covered: the speed on Linux and Windows, macOS before version 26, and frozen programs.
 - Date: 2026-12-23
 
+## ADR-014: Layout from positions and rules, without a model
+
+- Status: **Proposed**
+- Context: Real documents showed mixed columns, footnotes in the middle of paragraphs, and captions without a relation to their figure.
+- Decision:
+  1. Columns, footnotes and captions are found by fixed rules on positions, fonts and drawing order. The result is the same every time.
+  2. A rule acts only on clear evidence. Otherwise the order of the PDF is kept and nothing is linked. Unresolved links are reported as empty.
+  3. Footnotes move to the end of their page. Captions and notes appear once in the text. Links are data next to the blocks.
+  4. The parser also reports regions of drawings and short rules. The `Parser` interface is unchanged. The worker format is now version 2.
+- Alternatives:
+  - Layout models, such as Docling or PyMuPDF 2.x: likely better on unusual pages, but large, slower and harder to explain. They can still be added behind the `Parser` interface.
+  - Notes directly behind their reference: closer to the text, but it interrupts sentences.
+- Consequences: Parsing and optimizing take 13 to 28 % longer. On held-out pages, paragraphs, notes and captions improved, and reading order stayed the same after one regression was fixed. Limitations are in `LAYOUT_REPORT.md`, section 7.
+- Evidence: 309 tests on macOS arm64 and 52 real pages read by eye. Not yet run in CI.
+- Date: 2026-12-23
+
 ## Open questions
 
 Question 4 is answered for Phase 1 by ADR-011. A threshold for question 9 is proposed in `TOKEN_BENCHMARKING.md`, section 9.
