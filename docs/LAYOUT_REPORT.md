@@ -129,7 +129,7 @@ The optimizer runs outside the worker, so the worker's time limit does not cover
 
 309 tests pass on macOS arm64 with Python 3.15; there were 232. Ruff and strict mypy are clean.
 
-- `tests/fixtures/layout`: six generated PDFs with known truth (a seventh was added later, for columns beside a figure or table): a three-column paper with footnotes and a full-width
+- `tests/fixtures/layout`: six generated PDFs with known truth (two were added later: columns beside a figure or table, and small indents): a three-column paper with footnotes and a full-width
   table, pages with changing columns, several figures, captioned tables, pages rotated both ways, and uncertain columns.
 - `tests/unit/test_layout.py`, `test_drawings.py`: rules, counterexamples and hostile input. A property test places
   random lines on a page and checks that each one is kept exactly once.

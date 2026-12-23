@@ -119,7 +119,7 @@ the tokenizer adapter imports tiktoken, and no core module imports a network lib
 | `reading_order.py` | Finds gutters, divides the page recursively, orders the parts |
 | `footnotes.py` | Finds notes and their references, moves notes to the end of their page |
 | `captions.py` | Finds captions and gives each figure or table to one caption at most |
-| `paragraphs.py` | Joins paragraphs that a column break, float or note interrupts |
+| `paragraphs.py` | Divides paragraphs at small indents; joins those that a column break, float or note interrupts |
 | `structure.py` | Runs the last three in this order and maps their links to output blocks |
 
 The stages divide, order and join blocks. They cannot add or remove text, and the integrity check in `pipeline`

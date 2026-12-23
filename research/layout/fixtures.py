@@ -295,10 +295,41 @@ def column_beside_float(path: Path) -> list[dict[str, Any]]:
     return layout.save(path)
 
 
+def small_indents(path: Path) -> list[dict[str, Any]]:
+    """Paragraphs marked only by an indent below one em, a heading close above, and references."""
+    layout, prose = _Layout(), Prose(38)
+    for number, x in enumerate(_TWO):
+        top = 60.0
+        for index in range(5):
+            text, indent = prose.paragraph(4), 0.9 * _SIZE
+            if index == 0:  # the first paragraph below a heading is not indented
+                title = ("Methods", "Results")[number]
+                layout.heading(x, top, title, 1.1 * _SIZE)
+                top, indent = top + 13, 0.0
+            first = wrap(text, _TWO_WIDTH - indent, BODY, _SIZE)[0]
+            layout.line(x + indent, top, first)
+            for line in wrap(text.removeprefix(first).strip(), _TWO_WIDTH, BODY, _SIZE):
+                top += _LEADING
+                layout.line(x, top, line)
+            top += _LEADING
+            layout.page["text"].append(text)
+    top = 640.0
+    entries = []
+    for _ in range(4):
+        entry = wrap(prose.paragraph(1) + " " + prose.paragraph(1), 240, BODY, 8)
+        for index, line in enumerate(entry):
+            layout.line(_TWO[1] + (7.2 if index else 0), top, line, 8)
+            top += 9.6
+        entries.append(" ".join(entry))
+    layout.page["text"].append(" ".join(entries))
+    return layout.save(path)
+
+
 FIXTURES: dict[str, Callable[[Path], list[dict[str, Any]]]] = {
     "three_column_paper": three_column_paper,
     "mixed_columns": mixed_columns,
     "column_beside_float": column_beside_float,
+    "small_indents": small_indents,
     "several_figures": several_figures,
     "captioned_tables": captioned_tables,
     "rotated_columns": rotated_columns,

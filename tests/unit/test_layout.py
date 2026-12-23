@@ -22,6 +22,7 @@ from tokenless_core.models import (
     Script,
     SourceBlock,
 )
+from tokenless_core.normalization.paragraphs import split_paragraphs
 from tokenless_core.normalization.reading_order import order_blocks
 from tokenless_core.pipeline import is_accounted_for
 
@@ -367,3 +368,77 @@ def test_body_text_in_a_second_size_is_no_heading() -> None:
     last = [line("One line in the larger size", x=40, y=600, size=10)]
     result = only_page(page(1, small, larger, last))
     assert texts(result, BlockType.HEADING) == []
+
+
+# Paragraphs with small indents
+
+
+def parts(rows: list[tuple[str, float, float]], *, size: float = 10) -> list[int]:
+    """Number of lines in each paragraph; a row is a text, its indent in em and its width."""
+    lines = [
+        line(text, x=40 + indent * size, y=100 + n * 12, width=width, size=size, name=f"n{n}")
+        for n, (text, indent, width) in enumerate(rows)
+    ]
+    return [len(piece.lines) for piece in split_paragraphs(page(1, lines).blocks)]
+
+
+OPEN = (f"and {FULL}", 0.0, 200.0)
+END = ("which ends the sentence here.", 0.0, 120.0)
+
+
+def start(indent: float, text: str = f"The {FULL}", width: float = 200) -> tuple[str, float, float]:
+    return text, indent, width - indent * 10
+
+
+@pytest.mark.parametrize("indent", [0.6, 0.75, 0.9, 1.0])
+def test_a_small_indent_after_a_sentence_starts_a_paragraph(indent: float) -> None:
+    assert parts([OPEN, OPEN, END, start(indent), OPEN, END]) == [3, 3]
+
+
+def test_a_paragraph_may_start_on_the_last_line_of_a_column() -> None:
+    assert parts([OPEN, OPEN, END, start(1)]) == [3, 1]
+
+
+def test_a_ragged_line_counts_as_full_if_the_next_word_did_not_fit() -> None:
+    long_word = ("internationalization of " + FULL, 0.0, 200.0)
+    assert parts([OPEN, OPEN, END, start(1, width=170), long_word, END]) == [3, 3]
+    assert parts([OPEN, OPEN, END, start(1, width=120), OPEN, END]) == [6]
+
+
+@pytest.mark.parametrize(
+    "rows",
+    [
+        [OPEN, OPEN, OPEN, start(1), OPEN, END],  # in mid-sentence
+        [OPEN, OPEN, END, start(1, f"the {FULL}"), OPEN, END],  # lower case
+        [OPEN, OPEN, END, start(0.3), OPEN, END],  # an inaccurate position
+        [OPEN, OPEN, END, start(1), start(1), start(1), OPEN, OPEN],  # an indented passage
+    ],
+)
+def test_weak_evidence_does_not_divide_a_paragraph(rows: list[tuple[str, float, float]]) -> None:
+    assert parts(rows) == [len(rows)]
+
+
+def test_references_with_hanging_indents_stay_whole() -> None:
+    entry = (f"Author A. {FULL}.", 0.0, 200.0)
+    rest = (f"Journal of {FULL}.", 1.0, 190.0)
+    assert parts([entry, rest] * 6) == [12]
+
+
+def test_a_larger_bold_heading_leaves_the_text_below_it() -> None:
+    def pieces(text: str, following: str) -> list[str]:
+        heading = line(text, x=40, y=84, size=11, bold=True, width=60)
+        body = [line(f"{following} {FULL}", x=40, y=100 + n * 12, width=200) for n in range(5)]
+        blocks = split_paragraphs(page(1, [heading, *body]).blocks)
+        return [piece.lines[0].text.split()[0] for piece in blocks]
+
+    assert pieces("Bias", "First") == ["Bias", "First"]
+    assert pieces("95%", "percentage") == ["95%"], "a large number belongs to its label"
+
+
+def test_a_table_is_not_divided() -> None:
+    rows = []
+    for n in range(9):
+        indent = 8 if n % 3 == 2 else 0
+        rows.append(line("The total of all regions", x=40 + indent, y=100 + n * 12, width=100))
+        rows += [line("n.a.", x=x, y=100 + n * 12, width=20) for x in (180, 260)]
+    assert len(split_paragraphs(page(1, rows).blocks)) == 1

@@ -1,4 +1,4 @@
-"""Combine the layout steps on one page: notes, captions, then interrupted paragraphs.
+"""Combine the layout steps on one page: paragraphs, notes, captions, then interrupted text.
 
 Each step divides or joins groups of source lines. None of them changes, adds or drops a line, so
 every result still names the lines that it came from.
@@ -14,7 +14,7 @@ from tokenless_core.normalization.blocks import DocumentStyle, classify
 from tokenless_core.normalization.captions import Caption, find_captions
 from tokenless_core.normalization.footnotes import Note, find_footnotes
 from tokenless_core.normalization.geometry import visual_rows
-from tokenless_core.normalization.paragraphs import join_interrupted
+from tokenless_core.normalization.paragraphs import join_interrupted, split_paragraphs
 
 
 @dataclass(frozen=True, slots=True)
@@ -63,6 +63,7 @@ def analyse_structure(
     page: Page, ordered: Sequence[SourceBlock], skip: frozenset[str], style: DocumentStyle
 ) -> PageStructure:
     pieces = [piece for piece in ordered if piece.table is not None or not _skipped(piece, skip)]
+    pieces = split_paragraphs(pieces)
     pieces, notes = find_footnotes(page, pieces, style.body_size)
     note_ids = {note.piece_id for note in notes}
     text = [piece for piece in pieces if piece.id not in note_ids]

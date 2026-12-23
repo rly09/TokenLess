@@ -10,7 +10,7 @@ The engine was not changed during this validation. `LAYOUT_REPORT.md` describes 
 - **Reading order improved clearly on three-column pages**: 92.7 % to 99.1 % of pairs. Pages with one or two columns did not change.
 - **Two three-column pages got worse.** There, parts of different sentences were joined into one. **Fixed afterwards**, but the fix is
   not validated yet, because it was made with these pages (end of section 8).
-- **Paragraphs did not improve** (98 to 96 of 130). Notes and captions are linked well: 72 links, none wrong.
+- **Paragraphs did not improve** (98 to 96 of 130). **Fixed afterwards**, and also not validated yet. Notes and captions are linked well: 72 links, none wrong.
 - Tests pass on Linux x64, Linux arm64, Windows x64 and macOS arm64 (section 2).
 
 Sections 4 to 7 describe the earlier round on 18 pages of the old corpus. They are kept as they were written before the new result.
@@ -378,7 +378,7 @@ Health Perspectives* and 2 from *PLoS Medicine*.
 
 1. Keep the column step, and do not accept ADR-014 yet.
 2. Fix problem 1 first: a float may only divide the columns that it covers. **Done, see below.**
-3. Then improve paragraphs with small indents.
+3. Then improve paragraphs with small indents. **Done, see below.**
 4. **These 34 pages have now been seen.** They can guide the fixes, but not judge them. That needs new pages again, and new papers would be
    better. The condition for letters should then leave out running headers, fixed before the pages are drawn.
 
@@ -405,7 +405,33 @@ What changed in `reading_order.py`:
   the page image, and the order of the text is better on each.
 - `optimize` takes about 7 % longer on the 17 papers.
 - One sentence that was joined before is not joined now (paper 1, p. 4): three tables stand between its halves. The order is right.
-- Problems 2 to 5 remain. On 4 pages, fewer sentences are joined than with the old engine.
+- Problems 3 to 5 remain. On 4 pages, fewer sentences are joined than with the old engine.
+
+### After the result: paragraphs (optimizer 0.0.4)
+
+This fix too was developed with pages that had been seen. **It does not validate the engine.**
+
+Cause: the parser starts a paragraph only at an indent of more than 1 em. Many journals indent by 0.7 to 1 em. In *PLoS Medicine*, bold
+headings were also joined to the text below them.
+
+`split_paragraphs` in `paragraphs.py` now divides a block before a small indent if **all** of this holds: the line before ends a sentence,
+the line does not begin in lower case, it is full, the next line returns to the margin, and most lines of the block stand at the margin. The last
+condition keeps lists with hanging indents whole. A larger bold heading of up to three lines is separated from its text.
+
+| Paragraphs in exactly one block | First result | Now |
+|---|--:|--:|
+| New papers (34 pages) | 96 of 130 (old engine: 98) | 125 of 130 |
+| Evaluation pages | 48 | 55 of 64 |
+| Held-out pages | 44 | 48 of 50 |
+| Development pages | 14 | 16 of 20 |
+
+- No other score changed on any of the four sets.
+- On all 2330 pages, 155 pages changed and more than 350 paragraph breaks were added. About 140 of them were read, not all. One is
+  doubtful: in the index of IRS Publication 527, an entry is separated from its heading. On 6 pages text also moved: a paragraph after a
+  figure now follows the figure, and notes stay together.
+- `optimize` is not slower than before this change.
+- Of the 5 paragraphs still missed on the new papers, one is cut by a column, one ends at a bullet, one at an equation, one follows an e-mail address
+  without a full stop, and one has a gap that is not recognised.
 
 ## 9. Not tested
 
