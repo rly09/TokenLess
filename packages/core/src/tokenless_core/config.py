@@ -11,18 +11,30 @@ from typing import Any
 
 from tokenless_core.errors import ErrorCode, TokenlessError
 
+_MAX_SECONDS = 24 * 60 * 60
+_MIN_MEMORY = 128 * 1024 * 1024  # macOS hangs while loading a system font with less than 96
+_MAX_MEMORY = 1024**4
+
 
 @dataclass(frozen=True, slots=True)
 class Limits:
     max_file_bytes: int = 100 * 1024 * 1024
     max_pages: int = 2000
-    # Checked between pages. A hard limit needs a worker process (planned for Phase 1).
+    # Wall-clock time of one document, including the start of its worker process.
     max_seconds: float = 300.0
+    # Memory that the worker process may use for one document.
+    max_memory_bytes: int = 1024 * 1024 * 1024
+    max_text_chars: int = 10_000_000
 
     def __post_init__(self) -> None:
         _require(self.max_file_bytes > 0, "limits.max_file_bytes must be positive")
         _require(self.max_pages > 0, "limits.max_pages must be positive")
-        _require(self.max_seconds > 0, "limits.max_seconds must be positive")
+        _require(0 < self.max_seconds <= _MAX_SECONDS, "limits.max_seconds must be in (0, 86400]")
+        _require(
+            _MIN_MEMORY <= self.max_memory_bytes <= _MAX_MEMORY,
+            "limits.max_memory_bytes must be between 128 MiB and 1 TiB",
+        )
+        _require(self.max_text_chars > 0, "limits.max_text_chars must be positive")
 
 
 @dataclass(frozen=True, slots=True)

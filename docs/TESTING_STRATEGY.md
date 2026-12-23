@@ -91,6 +91,8 @@ Commands are in the root `README.md`.
 - Fixture fidelity, provenance and error tests also run against PyMuPDF where `requirements-comparison.lock` is installed, and are skipped otherwise. Golden files cover the default parser only.
 - `tests/unit/test_accepted_exceptions.py` and `tests/corpus`: the four exceptions of ADR-008, on generated and on real documents.
 - `tests/unit/test_forms.py`: filled forms. A stored value is extracted or reported.
+- `tests/unit/test_isolation.py`: worker limits, crashes, forged answers, clean-up, simultaneous jobs and hostile PDFs. The misbehaving parsers are in `tests/worker_fakes.py`. Jobs meet at a barrier instead of sleeping. Only the test that kills an application polls, because its worker is not a child of the test.
+- `research/isolation/run_benchmark.py`: cost of isolation, about 80 seconds. Run it on an idle computer.
 - `tests/unit/test_packaging.py`: reviewed dependencies, license notices, and a run without PyMuPDF.
 - `research/phase0/compare_parsers.py` and `parser_probes.py`: head-to-head parser comparison (`PARSER_EVALUATION.md`).
 - `research/validation`: both parsers on 54 real documents, plus table rows, reading order and OCR lines checked by eye (`PARSER_VALIDATION.md`). Rerun it after every parser change or upgrade.

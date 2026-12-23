@@ -64,7 +64,8 @@ def test_default_parser_works_without_pymupdf() -> None:
         "import sys; sys.modules['pymupdf'] = None\n"
         "from pathlib import Path\n"
         "from tokenless_core import ingest\n"
-        "document = ingest(Path(sys.argv[1]))\n"
+        "from tokenless_core.parsers import PdfiumParser\n"
+        "document = ingest(Path(sys.argv[1]), parser=PdfiumParser())\n"
         "print(document.parser, len(document.pages))"
     )
     fixture = REPO_ROOT / "tests" / "fixtures" / "phase0" / "clean_report.pdf"

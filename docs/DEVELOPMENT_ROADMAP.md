@@ -45,9 +45,11 @@ Phase 0 already provides the package, extraction, blocks, normalization, header/
 1. Done: pypdfium2 is the default parser (ADR-008, `MIGRATION_REPORT.md`).
 2. Done: a corpus of 54 real PDFs with recorded licenses, and a comparison of both parsers. Still to add: company 10-K filings, manuals and poor scans.
 3. Done: the CI workflow passes on Linux, Windows and macOS (`PLATFORM_SUPPORT.md`).
-4. **Next:** parse in a worker process with hard time and memory limits.
-5. Fix what the real corpus shows, likely three-column pages, footnotes and captions.
+4. Done: parsing in a worker process with hard time and memory limits (ADR-013), tested on Linux, Windows and macOS.
+5. **Next:** fix what the real corpus shows, likely three-column pages, footnotes and captions.
 6. Add the CLI: `tokenless optimize FILE --out FILE.md --report FILE.json`, refusing to overwrite the source.
+
+Before PDFs from untrusted senders are processed automatically, at the latest with the local service in Phase 3: sandbox the worker, so that it can neither read other files nor use the network. By then also limit simultaneous workers and their total memory (`issues/0002-concurrency-and-memory-budget.md`).
 
 Separate from this list: OCR, including bitmap maths letters (`issues/0001-bitmap-glyph-recovery.md`).
 

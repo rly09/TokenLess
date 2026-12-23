@@ -13,6 +13,21 @@ A platform is supported only after the full test suite has passed on it. Wheels 
 
 The CI suite is 152 tests; 22 more are skipped there (see below). The first run failed on Linux and Windows, because symbols of fonts that are not installed were lost (`PARSER_VALIDATION.md`, section 8). The 54 real documents have been checked on macOS arm64 only, so passing CI is not a claim of production readiness on Linux or Windows.
 
+## Worker isolation (ADR-013)
+
+The table above lists the CI run before this feature. On 2026-12-23 the suite passed again with it, on all eight
+combinations of Linux x64, Linux arm64, Windows x64 and macOS arm64 with Python 3.11 and 3.15 ([CI run](https://github.com/rly09/TokenLess/actions/runs/51295147767)).
+It now has 232 tests:
+
+| | Passed | Skipped | Skipped because |
+|---|--:|--:|---|
+| macOS arm64, developer computer | 232 | 0 | |
+| Linux and macOS in CI | 210 | 22 | 18 need PyMuPDF, 4 need the real documents |
+| Windows in CI | 206 | 26 | Also four for what Windows does not offer: limits on file size and processor time, the check of the Unix resource limits, and clean-up after the application is killed |
+
+The macOS memory limit was tested on macOS 26 and 27. Older versions were not tested. Section 11 of
+`SECURITY_PRIVACY.md` lists what each platform enforces. The cost of isolation was measured on macOS only.
+
 ## Windows details
 
 - `.gitattributes` keeps line endings as LF and PDFs binary, because goldens and hashes are compared exactly.

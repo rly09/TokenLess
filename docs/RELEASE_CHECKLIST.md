@@ -14,7 +14,7 @@
 - [ ] No document content in logs.
 - [ ] Local API authentication enabled.
 - [ ] Allowed-path policy tested.
-- [ ] Parser limits configured.
+- [ ] Parser limits configured, and `tests/unit/test_isolation.py` passed on every supported platform.
 - [ ] Deletion behavior verified.
 - [ ] Dependencies reviewed.
 

@@ -23,15 +23,19 @@ from tokenless_core.models import (
 from tokenless_core.normalization.blocks import DocumentStyle, analyse_style, normalize_page
 from tokenless_core.normalization.furniture import detect_furniture
 from tokenless_core.normalization.reading_order import order_blocks
-from tokenless_core.parsers import Parser, PdfiumParser
+from tokenless_core.parsers import IsolatedParser, Parser
 
 OPTIMIZER_VERSION = "0.0.1"
 
 
 def ingest(path: Path, limits: Limits | None = None, parser: Parser | None = None) -> Document:
-    """Validate and extract a PDF. The file is opened read-only and never modified."""
+    """Validate and extract a PDF. The file is opened read-only and never modified.
+
+    By default the PDF is parsed in a separate process with enforced limits. A `parser` given here
+    runs as it is: pass `PdfiumParser()` only for files you trust, because it runs in this process.
+    """
     active_limits = limits or Limits()
-    active_parser = parser or PdfiumParser()
+    active_parser = parser or IsolatedParser()
     started = time.monotonic()
     document = active_parser.parse(read_source(path, active_limits), active_limits)
     log_event(

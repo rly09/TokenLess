@@ -80,6 +80,7 @@ report = build_token_report(result, counter)  # counter: TokenCounter
 - OCR adapter.
 - Table extraction.
 - Parser capability reporting.
+- `IsolatedParser` (default): runs any `Parser` in a worker process with enforced limits. See `ARCHITECTURE.md`, section 4.
 
 ### normalization
 - Whitespace normalization.
@@ -128,8 +129,27 @@ Never silently summarize or discard source content during ingestion.
 Errors should have stable codes, a human-readable message, stage, retryability and optional page reference.
 
 Implemented: `FILE_NOT_FOUND`, `UNSUPPORTED_FILE_TYPE`, `PDF_ENCRYPTED`, `PDF_CORRUPT`,
-`FILE_TOO_LARGE`, `PAGE_LIMIT_EXCEEDED`, `TIME_LIMIT_EXCEEDED`, `TOKENIZER_UNAVAILABLE`,
-`INVALID_CONFIG`. Page conditions such as `OCR_REQUIRED` are warnings, not errors.
+`FILE_TOO_LARGE`, `PAGE_LIMIT_EXCEEDED`, `TIME_LIMIT_EXCEEDED`, `MEMORY_LIMIT_EXCEEDED`,
+`TEXT_LIMIT_EXCEEDED`, `WORKER_START_FAILED`, `WORKER_CRASHED`, `WORKER_INVALID_RESPONSE`,
+`TOKENIZER_UNAVAILABLE`, `INVALID_CONFIG`. Page conditions such as `OCR_REQUIRED` are warnings, not errors.
+
+`WORKER_CRASHED` can also mean that memory ran out: PDFium ends its process when it gets none, and the
+reason is then unknown. Only `WORKER_START_FAILED` is marked retryable.
+
+Limits, set in `Limits` or in the `[limits]` section of the configuration file:
+
+| Setting | Default | Enforced by |
+|---|--:|---|
+| `max_file_bytes` | 100 MiB | Application, before the worker starts |
+| `max_pages` | 2,000 | Worker; checked again by the application |
+| `max_text_chars` | 10,000,000 | Worker, after each page; checked again by the application |
+| `max_seconds` | 300 | Application kills the worker. Wall-clock time, including its start |
+| `max_memory_bytes` | 1 GiB (at least 128 MiB) | Operating system |
+
+These limits hold for one document. The number of documents parsed at once is not limited
+(`issues/0002-concurrency-and-memory-budget.md`).
+
+The 54 real documents needed at most 293 MiB, 881,000 characters and 12 seconds.
 
 Full planned set:
 - `UNSUPPORTED_FILE_TYPE`

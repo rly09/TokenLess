@@ -112,6 +112,8 @@ class GlyphNames:
                 logging.getLogger("pypdf").setLevel(logging.CRITICAL)  # may quote content
                 self._reader = PdfReader(io.BytesIO(self._data))
             self._collect(self._reader.pages[page_index].get("/Resources"), fonts, 0)
+        except MemoryError:
+            raise  # a limit was reached; not a damaged font
         except Exception:
             return {}
         return fonts
@@ -145,6 +147,8 @@ def _encoding(font: Any) -> dict[int, str]:  # noqa: ANN401
     """Character code to glyph name: the font program first, then the PDF's own changes."""
     try:
         names = _program_encoding(_resolve(font.get("/FontDescriptor")) or {})
+    except MemoryError:
+        raise
     except Exception:
         names = {}
     encoding = _resolve(font.get("/Encoding"))
