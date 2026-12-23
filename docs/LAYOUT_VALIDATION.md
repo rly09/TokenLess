@@ -8,7 +8,8 @@ The engine was not changed during this validation. `LAYOUT_REPORT.md` describes 
 - **The frozen engine was scored once on 34 new pages of 17 papers. It misses 3 of the 5 conditions for ADR-014, so the decision
   stays Proposed** (section 8).
 - **Reading order improved clearly on three-column pages**: 92.7 % to 99.1 % of pairs. Pages with one or two columns did not change.
-- **Two three-column pages got worse.** There, parts of different sentences were joined into one. This is the most important problem to fix.
+- **Two three-column pages got worse.** There, parts of different sentences were joined into one. **Fixed afterwards**, but the fix is
+  not validated yet, because it was made with these pages (end of section 8).
 - **Paragraphs did not improve** (98 to 96 of 130). Notes and captions are linked well: 72 links, none wrong.
 - Tests pass on Linux x64, Linux arm64, Windows x64 and macOS arm64 (section 2).
 
@@ -376,10 +377,35 @@ Health Perspectives* and 2 from *PLoS Medicine*.
 ### Recommendation
 
 1. Keep the column step, and do not accept ADR-014 yet.
-2. Fix problem 1 first: a float may only divide the columns that it covers. Never join text across such a cut.
+2. Fix problem 1 first: a float may only divide the columns that it covers. **Done, see below.**
 3. Then improve paragraphs with small indents.
 4. **These 34 pages have now been seen.** They can guide the fixes, but not judge them. That needs new pages again, and new papers would be
    better. The condition for letters should then leave out running headers, fixed before the pages are drawn.
+
+### After the result: the column cut (optimizer 0.0.3)
+
+The fix was developed with these 34 pages, so **these numbers show that the known errors are gone. They do not validate the engine**, and they do
+not change the table of conditions above. `results_papers.md` still holds the first result.
+
+What changed in `reading_order.py`:
+
+- Text that runs on beside a figure or table stays in one piece. One single row does not count, because it can be a page footer.
+- Gutters are searched a second time without wide captions and table cells, which had hidden the gutter next to them.
+
+| Check, same 34 pages | First result | After the fix |
+|---|--:|--:|
+| Reading order, all pairs | 2549 | 2564 of 2564 |
+| Reading order, neighbours | 386 | 388 of 388 |
+| Continued across a column or float | 29 | 30 of 35 |
+| Paragraphs in exactly one block | 96 | 98 of 130 |
+| Pages with worse order than the old engine | 2 | 0 |
+
+- Notes and captions did not change, and neither did any score of the three older page sets.
+- All 2330 pages of both corpora were compared. The text of 8 pages changed, all in three-column papers. Those 8 were compared with
+  the page image, and the order of the text is better on each.
+- `optimize` takes about 7 % longer on the 17 papers.
+- One sentence that was joined before is not joined now (paper 1, p. 4): three tables stand between its halves. The order is right.
+- Problems 2 to 5 remain. On 4 pages, fewer sentences are joined than with the old engine.
 
 ## 9. Not tested
 

@@ -21,7 +21,13 @@ from tokenless_core.models import BlockType, OptimizedPage
 LAYOUT = REPO_ROOT / "tests" / "fixtures" / "layout"
 NAMES = sorted(GENERATORS)
 WITH_NOTES = ["rotated_columns", "three_column_paper"]
-WITH_CAPTIONS = ["captioned_tables", "mixed_columns", "several_figures", "three_column_paper"]
+WITH_CAPTIONS = [
+    "captioned_tables",
+    "column_beside_float",
+    "mixed_columns",
+    "several_figures",
+    "three_column_paper",
+]
 
 
 @pytest.fixture(scope="module")

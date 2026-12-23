@@ -271,9 +271,34 @@ def uncertain_columns(path: Path) -> list[dict[str, Any]]:
     return layout.save(path)
 
 
+def column_beside_float(path: Path) -> list[dict[str, Any]]:
+    """Three columns with figures and tables over two of them. The other column runs on."""
+    layout, prose = _Layout(), Prose(37)
+    first, second, third = _THREE
+    right = second + _THREE_WIDTH
+    for column in (first, second):
+        layout.flow([prose.paragraph(4) for _ in range(3)], [column], 60, 520, _THREE_WIDTH)
+    layout.flow([prose.paragraph(4) for _ in range(4)], [third], 60, 760, _THREE_WIDTH)
+    layout.chart(first, 530, right, 650, ["low", "medium", "high"])
+    title = "Output of both stages over one year. " + prose.paragraph(3)
+    layout.caption(first, 666, right - first, "Figure 1:", title, box=(first, 530, right, 650))
+    layout.next_page()
+    rows = [["Site", "2021", "2022"], ["Harbour", "31.4", "35.9"], ["Hill", "12.7", "11.8"]]
+    layout.caption(first, 60, right - first, "Table 1:", "Output by site and year.", cell="Hill")
+    layout.table(first, 80, [160, 90, 90], rows, ruled=True)
+    layout.flow([prose.paragraph(4) for _ in range(4)], [first], 160, 760, _THREE_WIDTH)
+    layout.flow([prose.paragraph(4) for _ in range(3)], [second], 160, 620, _THREE_WIDTH)
+    layout.flow([prose.paragraph(4) for _ in range(4)], [third], 60, 640, _THREE_WIDTH)
+    rows = [["Site", "Staff", "Area"], ["Harbour", "41", "3.6"], ["Hill", "17", "9.2"]]
+    layout.caption(second, 655, right - first, "Table 2:", "Staff and area by site.", cell="9.2")
+    layout.table(second, 675, [160, 90, 90], rows, ruled=True)
+    return layout.save(path)
+
+
 FIXTURES: dict[str, Callable[[Path], list[dict[str, Any]]]] = {
     "three_column_paper": three_column_paper,
     "mixed_columns": mixed_columns,
+    "column_beside_float": column_beside_float,
     "several_figures": several_figures,
     "captioned_tables": captioned_tables,
     "rotated_columns": rotated_columns,

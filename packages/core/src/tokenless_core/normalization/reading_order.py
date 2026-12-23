@@ -6,7 +6,8 @@ sides, in which the lines to its right start flush. The page is then divided ste
 parts above, beside and below the longest gutter, and each part again. This handles any number of
 columns, layouts that change on a page, and double-page spreads.
 
-Tables, figures and lines that cross a gutter end it. If no gutter is certain, nothing is moved.
+Tables, figures and lines that cross a gutter end it. They divide only the columns that they
+cover: text that runs on beside them stays in one piece. If no gutter is certain, nothing is moved.
 """
 
 from __future__ import annotations
@@ -31,6 +32,8 @@ _MAX_SWITCHES = 0.1  # share of lines at which the drawing order changes sides
 _MIN_SWITCHES = 0.5  # the same, if the PDF draws columns row by row; in between, it is a table
 _FULL = 0.8
 _FLUSH = 2.0  # points: tolerance for a common left edge
+_RUN_ON_GAP = 1.0  # em: closer lines are one text
+_COLUMN_GAP = 3.0  # em: a wider gap ends a column that runs on beside a table or figure
 _OVERHANG = 16.0  # points: how far text may begin before the edge of its column
 _SAME_GUTTER = 20.0  # points: indents in a column do not make a second one
 _MIN_SPREAD = 1.2  # width by height of two pages side by side
@@ -124,9 +127,30 @@ def is_table(block: SourceBlock) -> bool:
 def _gutters(page: Page, lines: Sequence[Line], obstacles: Sequence[BBox]) -> list[float]:
     """Positions of white strips that have enough prose on both sides."""
     starts = Counter(round(line.bbox.x0) for line in lines)
-    boxes = [line.bbox for line in lines]
+    boxes = [*(line.bbox for line in lines), *obstacles]
+    found = _search_gutters(lines, boxes, starts, page.height, [])
+    # A caption over two columns starts where a column starts, and the cells of a table can stand
+    # below a column. Both make that column look ragged, and can hide the gutter beside it.
+    narrow = [
+        line
+        for line in lines
+        if not any(line.bbox.x0 < x - 1.0 and line.bbox.x1 > x + 1.0 for x in found)
+        and not any(_contains(box, line.bbox) for box in obstacles)
+    ]
+    if found and len(narrow) < len(lines):
+        found = _search_gutters(narrow, boxes, starts, page.height, found)
+    return sorted(found)
+
+
+def _search_gutters(
+    lines: Sequence[Line],
+    boxes: Sequence[BBox],
+    starts: Counter[int],
+    height: float,
+    known: Sequence[float],
+) -> list[float]:
     prose = [line for line in lines if is_prose(line)]
-    found: list[float] = []
+    found = list(known)
     for start, _ in starts.most_common(_MAX_EDGES):
         near = [line.bbox.x0 for line in lines if abs(line.bbox.x0 - start) <= _FLUSH]
         if len(near) < _MIN_LINES // 2:
@@ -134,12 +158,12 @@ def _gutters(page: Page, lines: Sequence[Line], obstacles: Sequence[BBox]) -> li
         edge = min(near)
         if not _has_prose_beside(edge, prose):
             continue
-        left = _prose_left_of(edge, lines, [*boxes, *obstacles], page.height)
+        left = _prose_left_of(edge, lines, boxes, height)
         if left:
-            x = _widest_place(edge, left, [*boxes, *obstacles])
+            x = _widest_place(edge, left, boxes)
             if all(abs(x - other) > _SAME_GUTTER for other in found):
                 found.append(x)
-    return sorted(found)
+    return found
 
 
 def _is_spread(page: Page, lines: Sequence[Line], obstacles: Sequence[BBox]) -> bool:
@@ -280,8 +304,11 @@ def _arrange(
     gutter = _longest_gutter(pieces, edges, obstacles) if depth < _MAX_DEPTH else None
     if gutter is None:
         return pieces if depth == 0 else _top_to_bottom(pieces)
+    beside = _running_on(pieces, gutter, obstacles)
 
-    def part(box: BBox) -> int:
+    def part(name: str, box: BBox) -> int:
+        if name in beside:
+            return 1 if _center_x(box) < gutter.x else 2
         middle = _middle(box)
         if middle < gutter.top:
             return 0
@@ -292,13 +319,86 @@ def _arrange(
     parts: list[list[SourceBlock]] = [[], [], [], []]
     for block in pieces:
         if block.table is not None:
-            parts[part(block.bbox)].append(block)
+            parts[part(block.id, block.bbox)].append(block)
             continue
-        for piece in _split(block, lambda line: part(line.bbox)):
-            parts[part(piece.lines[0].bbox)].append(piece)
+        for piece in _split(block, lambda line: part(line.id, line.bbox)):
+            parts[part(piece.lines[0].id, piece.lines[0].bbox)].append(piece)
     return [
         piece for group in parts if group for piece in _arrange(group, edges, obstacles, depth + 1)
     ]
+
+
+def _running_on(
+    pieces: Sequence[SourceBlock], gutter: _Gutter, obstacles: Sequence[BBox]
+) -> set[str]:
+    """Lines and tables above or below the gutter, in a column that runs on past its end.
+
+    A table or figure over two columns ends the gutter between them, but the third column goes on
+    beside it. A cut through that column would put its parts in different places.
+    """
+    lines = [x for b in pieces if b.table is None for x in b.lines if x.horizontal]
+    items = [(line.id, line.bbox) for line in lines]
+    items += [(piece.id, piece.bbox) for piece in pieces if piece.table is not None]
+    items += [("", box) for box in obstacles]
+    prose = [
+        line
+        for line in lines
+        if is_prose(line) and not line.bbox.x0 < gutter.x - 1.0 < gutter.x + 1.0 < line.bbox.x1
+    ]
+    inside = [line for line in prose if gutter.top <= _middle(line.bbox) <= gutter.bottom]
+    result: set[str] = set()
+    for cut, sign in ((gutter.top, -1), (gutter.bottom, 1)):
+        for line in prose:
+            if sign * (_middle(line.bbox) - cut) <= 0 or line.id in result:
+                continue
+            if not any(_is_one_text(line, other) for other in inside):
+                continue
+            column = _column_beyond(items, _extent(line, inside), cut, sign, line.font_size)
+            # One row can be a page footer, or the end of a paragraph as wide as the page.
+            if len(visual_rows([x for x in lines if x.id in column])) >= _MIN_LINES_AGAIN:
+                result |= column
+    return result
+
+
+def _is_one_text(first: Line, second: Line) -> bool:
+    gap = max(first.bbox.y0, second.bbox.y0) - min(first.bbox.y1, second.bbox.y1)
+    return gap <= _RUN_ON_GAP * first.font_size and _is_in_line(first, second)
+
+
+def _is_in_line(first: Line, second: Line) -> bool:
+    is_near = abs(first.bbox.x0 - second.bbox.x0) <= _INDENT * first.font_size
+    return is_near and _same_size(first, second)
+
+
+def _extent(line: Line, inside: Sequence[Line]) -> tuple[float, float]:
+    """Left and right edge of the column that a line belongs to."""
+    column = [line.bbox, *(other.bbox for other in inside if _is_in_line(line, other))]
+    return min(box.x0 for box in column), max(box.x1 for box in column)
+
+
+def _column_beyond(
+    items: Sequence[tuple[str, BBox]],
+    extent: tuple[float, float],
+    cut: float,
+    sign: int,
+    size: float,
+) -> set[str]:
+    """What stands in one column beyond the cut, up to a wide gap or something wider."""
+    left, right = extent
+    beyond = [
+        (min(sign * (box.y0 - cut), sign * (box.y1 - cut)), box, name)
+        for name, box in items
+        if sign * (_middle(box) - cut) > 0 and box.x1 > left and box.x0 < right
+    ]
+    column: set[str] = set()
+    end = 0.0
+    for start, box, name in sorted(beyond, key=lambda item: (item[0], item[1].x0)):
+        is_wider = box.x0 < left - size or box.x1 > right + size
+        if is_wider or start - end > _COLUMN_GAP * size:
+            break
+        end = max(end, sign * (box.y0 - cut), sign * (box.y1 - cut))
+        column.add(name)
+    return column - {""}
 
 
 def _top_to_bottom(pieces: list[SourceBlock]) -> list[SourceBlock]:

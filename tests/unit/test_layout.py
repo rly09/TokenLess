@@ -125,6 +125,33 @@ def test_a_wide_line_divides_the_columns() -> None:
     assert first_words(source) == "a" * 10 + "b" * 10 + "W" + "c" * 10 + "d" * 10
 
 
+def test_a_figure_over_two_columns_does_not_cut_the_third() -> None:
+    columns = [
+        column(40, 36, top=130, word="a"),
+        column(220, 20, top=130, word="b"),
+        column(400, 26, top=58, word="c"),
+    ]
+    # The upper figure is beside the third column, and the lower one beside the first.
+    figures = (BBox(40, 58, 380, 120), BBox(220, 380, 560, 560))
+    drawings = tuple(Drawing(box, ruled=False) for box in figures)
+    source = replace(merged(*columns), drawings=drawings)
+    assert first_words(source) == "a" * 36 + "b" * 20 + "c" * 26
+
+
+def test_a_footer_close_to_the_text_stays_below_all_columns() -> None:
+    columns = [column(40, 12, word="a"), column(220, 12, word="b")]
+    cells = [(40, 80, "F Publication of 2025"), (125, 40, "F Chapter"), (170, 120, "F Expenses")]
+    footer = page(1, [line(text, x=x, y=246, width=width) for x, width, text in cells])
+    assert first_words(merged(*columns, footer)) == "a" * 12 + "b" * 12 + "FFF"
+
+
+def test_a_wide_caption_does_not_hide_the_columns_above_it() -> None:
+    columns = [column(40, 30, word="a"), column(220, 14, word="b"), column(400, 14, word="c")]
+    caption = [line("D " + FULL * 2, x=220, y=300 + n * 12, width=340) for n in range(6)]
+    order = first_words(merged(*columns, page(1, caption)))
+    assert order == "a" * 30 + "b" * 14 + "c" * 14 + "D" * 6
+
+
 def test_a_short_heading_below_both_columns_does_not_join_the_left_one() -> None:
     top = [column(40, 10, word="a", width=250), column(310, 10, word="b", width=250)]
     heading = page(1, [line("Heading", x=40, y=240, bold=True)])
