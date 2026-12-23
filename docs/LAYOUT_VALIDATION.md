@@ -430,8 +430,8 @@ condition keeps lists with hanging indents whole. A larger bold heading of up to
   doubtful: in the index of IRS Publication 527, an entry is separated from its heading. On 6 pages text also moved: a paragraph after a
   figure now follows the figure, and notes stay together.
 - `optimize` is not slower than before this change.
-- Of the 5 paragraphs still missed on the new papers, one is cut by a column, one ends at a bullet, one at an equation, one follows an e-mail address
-  without a full stop, and one has a gap that is not recognised.
+- 5 paragraphs are still missed on the new papers. One is divided at lines with raised and lowered characters, one ends at a bullet, one at an
+  equation, one follows an e-mail address without a full stop, and one begins with a line that is too short to count as full.
 
 ## 9. Not tested
 
