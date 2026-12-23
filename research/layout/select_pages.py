@@ -17,7 +17,7 @@ _EMPTY = {("tseg-1081", 22)}
 
 def main() -> None:
     documents = json.loads((HERE / "evaluation_corpus.json").read_text("utf-8"))["documents"]
-    generator = random.Random(_SEED)
+    generator = random.Random(_SEED)  # noqa: S311 - repeatable, not secret
     for document in documents:
         if "excluded" in document:
             continue

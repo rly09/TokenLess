@@ -155,9 +155,9 @@ def _grams(text: str) -> Counter[tuple[str, ...]]:
 
 
 def load_checks() -> list[dict[str, Any]]:
-    """All sets. The evaluation set has its own file, so that nobody tunes on it by accident."""
+    """All sets. Each evaluation set has its own file, so that nobody tunes on it by accident."""
     pages: list[dict[str, Any]] = []
-    for name in ("layout_checks.json", "evaluation_checks.json"):
+    for name in ("layout_checks.json", "evaluation_checks.json", "papers_checks.json"):
         pages += json.loads((HERE / name).read_text("utf-8"))["pages"]
     return pages
 
@@ -310,7 +310,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--before", type=Path, help="source folder of the version to compare with")
     parser.add_argument(
-        "--set", choices=("development", "held-out", "evaluation"), default="held-out"
+        "--set", choices=("development", "held-out", "evaluation", "papers"), default="held-out"
     )
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--repeats", type=int, default=3, help="0 leaves out time and memory")
@@ -324,12 +324,13 @@ def main() -> None:
     if args.before is None:
         parser.error("--before is required")
     sources = {"before": args.before.resolve(), "after": AFTER}
+    corpus = CORPUS / "evaluation" if args.set == "papers" else CORPUS
     checks = [check for check in load_checks() if check["set"] == args.set]
     names = sorted({check["name"] for check in checks})
     jobs = [(name, version) for name in names for version in sources]
     with ThreadPoolExecutor(args.jobs) as pool:
         results = list(
-            pool.map(lambda j: run(sources[j[1]], CORPUS / f"{j[0]}.pdf", score=True), jobs)
+            pool.map(lambda j: run(sources[j[1]], corpus / f"{j[0]}.pdf", score=True), jobs)
         )
     documents: dict[str, dict[str, Any]] = defaultdict(dict)
     for (name, version), result in zip(jobs, results, strict=True):
