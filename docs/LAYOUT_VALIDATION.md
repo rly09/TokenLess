@@ -5,13 +5,14 @@ The engine was not changed during this validation. `LAYOUT_REPORT.md` describes 
 
 ## 1. Result
 
-- **CI passes** on Linux x64, Linux arm64, Windows x64 and macOS arm64, with Python 3.11 and 3.15. No platform needed a fix.
-- **Links and paragraphs improved** on 18 new pages. Every caption was found, and 9 of 12 were linked to the right figure or table.
-- **Reading order got worse** on 2 of the 18 pages and better on none.
-- **Recommendation: do not accept ADR-014 as written.** Its column step has not shown a benefit for reading order on
-  held-out or evaluation pages. Section 7 proposes how to decide.
-- **New papers are ready, but not scored.** 17 of 20 passed the licence check, 9 of them have three columns, and the truth for 34 pages is
-  committed. The frozen engine has not seen them (section 3).
+- **The frozen engine was scored once on 34 new pages of 17 papers. It misses 3 of the 5 conditions for ADR-014, so the decision
+  stays Proposed** (section 8).
+- **Reading order improved clearly on three-column pages**: 92.7 % to 99.1 % of pairs. Pages with one or two columns did not change.
+- **Two three-column pages got worse.** There, parts of different sentences were joined into one. This is the most important problem to fix.
+- **Paragraphs did not improve** (98 to 96 of 130). Notes and captions are linked well: 72 links, none wrong.
+- Tests pass on Linux x64, Linux arm64, Windows x64 and macOS arm64 (section 2).
+
+Sections 4 to 7 describe the earlier round on 18 pages of the old corpus. They are kept as they were written before the new result.
 
 ## 2. CI
 
@@ -36,7 +37,7 @@ So the real documents have not been processed on Linux or Windows.
 
 ## 3. Evaluation papers
 
-**Status: downloaded and checked. 17 of 20 papers accepted, 3 excluded. The acceptance gate passes, so no reserve was needed.**
+**Status: downloaded and checked. 17 of 20 papers accepted, 3 excluded. The acceptance gate passes, so no reserve was needed.** Results are in section 8.
 
 All 20 PDFs came from the approved official addresses, without a failure. The official XML (9 papers) and arXiv HTML (4 accepted
 papers) came with them. PLOS refuses scripts for its XML, and NOAA offers none. The XML of TSEG turned out to be a Word file, so it is
@@ -126,7 +127,8 @@ display equations. The figures of paper 16 stay inside the columns.
   130 paragraphs, 61 notes (4 of them under tables) and 15 captions.
 - **Typing errors:** each phrase was looked up in the text that PyMuPDF reads. All were found. Phrases that also occur earlier on their page
   were replaced. The TokenLess engine was not used for this.
-- **Frozen engine:** commit `980d920`, code hash `174643f120794f87`. **It has not been run on any of these papers.** The truth was committed first.
+- **Frozen engine:** commit `980d920`, code hash `174643f120794f87`. The truth was committed (`d4a320c`) before the engine was run on any
+  of these papers.
 - **Separate from development:** none of the papers is in the old corpus. The benchmark reads them only with `--set papers`.
 
 Weakness of the draw: it has only 15 captions, so results for captions will be less certain than those for reading order.
@@ -183,7 +185,7 @@ again and checks every hash.
 
 ## 4. Method
 
-This section is about the 18 evaluation pages from the old corpus. The new papers of section 3 are a fourth set, not scored yet.
+This section is about the 18 evaluation pages from the old corpus. The new papers of section 3 are a fourth set, with results in section 8.
 The first three sets are kept apart, each with its own result file in `research/layout`:
 
 | Set | Pages | Use | File |
@@ -306,16 +308,89 @@ Conditions for accepting, set before any paper is opened:
 At least 30 pages from at least 10 papers, at least 8 of them with three columns. Pages are drawn at random, and the truth
 is committed before scoring. The first result is kept whatever it is.
 
-## 8. Not tested
+## 8. Result on the new papers
 
-The new papers of section 3, and so real three-column papers. Also real documents on Linux or Windows, languages other than English, and time or memory in this round
+Run once on 2026-12-23, engine code `174643f120794f87`, against the old engine `66f912fa90e3a34f`. Full output: `results_papers.md`.
+
+| Check | Old | New |
+|---|--:|--:|
+| Reading order, all pairs | 2441 of 2564 (95.2 %) | **2549** of 2564 (99.4 %) |
+| Reading order, neighbours | 375 of 388 | 386 of 388 |
+| Continued across a column or float | 19 of 35 | 29 of 35 |
+| Paragraphs in exactly one block | **98** of 130 | 96 of 130 |
+| Footnotes in their own block | 34 of 61 | 61 of 61 |
+| Footnotes linked correctly | 0 of 61 | 58 of 61 |
+| Captions linked correctly | 0 of 15 | 14 of 15 |
+| Sentences taken for captions | 0 of 4 | 0 of 4 |
+| Letters and digits | 99.08 % | 99.08 % |
+| Tokens, 17 whole papers | 245,132 | 244,895 (-0.10 %) |
+
+By number of columns, reading order of all pairs:
+
+| Columns | Pages | Old | New |
+|--:|--:|--:|--:|
+| 1 | 12 | 553 of 553 | 553 of 553 |
+| 2 | 4 | 319 of 319 | 319 of 319 |
+| 3 | 18 | 1569 of 1692 | 1677 of 1692 |
+
+### The conditions of section 7
+
+| Condition | Result | |
+|---|---|---|
+| Order at least 98 %, and not lower than without the column step | 99.4 %. Without the step: 2339 of 2564 (91.2 %) | **met** |
+| At most 1 in 20 pages with worse order than the old engine | 2 of 34, which is 1 in 17. 12 pages are better | **missed** |
+| Paragraphs better than the old engine | 96 against 98 of 130 | **missed** |
+| At most 5 % of reported links wrong | 0 of 72. Two more notes were found, but have no link | **met** |
+| Letters at least 99.5 %, every loss explained | 99.08 % | **missed** |
+
+**Three conditions are missed, so ADR-014 is not accepted.** The conditions were not changed after the result.
+
+- **Letters:** 1272 of the 1343 missing letters are in running headers and footers, which both versions remove on purpose. Without them
+  the value would be 99.95 %. The other 71 are mostly symbols in formulas. The condition did not allow for headers, which
+  was a mistake when it was written. It still counts as missed.
+- **Pages:** one worse page fewer would have met the condition. The kind of error on these pages matters more than the count.
+
+### What went wrong
+
+1. **A float beside a column cuts that column** (paper 4, p. 3, and paper 7, p. 2). A figure or table covers two columns, and the third column
+   runs past its edge. The engine cuts all columns at that height. The rest of the third column is then read in the wrong place, and
+   **its text is joined to the end of an unrelated sentence**. No words are lost, but the text reads as if it were continuous. The
+   old engine had the order of paper 7, p. 2 right.
+2. **Paragraphs are merged** when only a small indent separates them. This explains most of the 34 misses, in papers 7, 8, 10, 12, 13 and 16.
+3. **Sentences broken by a box, a pull quote or a note** (papers 7 and 8, p. 1) are no longer joined, although the order is right.
+4. **Notes:** a marker directly after a year (paper 15, p. 14), and two notes under one table (paper 1, p. 4), are not linked.
+5. **A caption without a label** ("Figure 1" and so on) is not found (paper 8, p. 1).
+
+### The column step
+
+| Check | With the step | Without |
+|---|--:|--:|
+| Reading order, all pairs | **2549** | 2339 of 2564 |
+| Continued across a column or float | 29 | **35** of 35 |
+| Paragraphs in exactly one block | 96 | **97** of 130 |
+
+The step changed the order score on 8 pages: 6 better, 2 worse. **This corrects the earlier finding of no benefit.** The order in the PDF can be
+badly wrong on the first page of three-column papers. The evidence is narrow, though: all 6 pages are first pages, 4 from *Environmental
+Health Perspectives* and 2 from *PLoS Medicine*.
+
+### Recommendation
+
+1. Keep the column step, and do not accept ADR-014 yet.
+2. Fix problem 1 first: a float may only divide the columns that it covers. Never join text across such a cut.
+3. Then improve paragraphs with small indents.
+4. **These 34 pages have now been seen.** They can guide the fixes, but not judge them. That needs new pages again, and new papers would be
+   better. The condition for letters should then leave out running headers, fixed before the pages are drawn.
+
+## 9. Not tested
+
+Three-column papers of publishers other than the three here, real documents on Linux or Windows, languages other than English, and time or memory in this round
 (`LAYOUT_REPORT.md` has the last measurements).
 
-## 9. Repeat it
+## 10. Repeat it
 
 ```bash
 python -m layout.run_benchmark --before /path/to/old/packages/core/src --set evaluation --repeats 0
 ```
 
 Run it from `research/`. The evaluation pages have now been seen, so the next change to the rules needs new ones.
-For the new papers, use `--set papers`, once.
+`--set papers` repeats section 8.
