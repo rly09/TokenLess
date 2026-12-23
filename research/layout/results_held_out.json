@@ -1,0 +1,4520 @@
+{
+ "created_at": "2026-12-23T10:20:24+00:00",
+ "machine": "macOS-27.2.1-arm64-arm-64bit-Mach-O, Python 3.15.3",
+ "set": "held-out",
+ "checked_pages": 41,
+ "code": {
+  "before": "66f912fa90e3a34f",
+  "after": "174643f120794f87"
+ },
+ "scores": {
+  "before": {
+   "order": [
+    289,
+    297
+   ],
+   "order_all_pairs": [
+    1483,
+    1509
+   ],
+   "joins": [
+    8,
+    11
+   ],
+   "paragraphs": [
+    39,
+    50
+   ],
+   "footnotes_separate": [
+    10,
+    13
+   ],
+   "footnotes_linked": [
+    0,
+    13
+   ],
+   "captions_separate": [
+    34,
+    38
+   ],
+   "captions_linked": [
+    0,
+    37
+   ],
+   "false_captions": [
+    0,
+    7
+   ],
+   "footnotes_found": 0,
+   "captions_found": 0
+  },
+  "after": {
+   "order": [
+    289,
+    297
+   ],
+   "order_all_pairs": [
+    1483,
+    1509
+   ],
+   "joins": [
+    10,
+    11
+   ],
+   "paragraphs": [
+    44,
+    50
+   ],
+   "footnotes_separate": [
+    11,
+    13
+   ],
+   "footnotes_linked": [
+    10,
+    13
+   ],
+   "captions_separate": [
+    36,
+    38
+   ],
+   "captions_linked": [
+    36,
+    37
+   ],
+   "false_captions": [
+    0,
+    7
+   ],
+   "footnotes_found": 18,
+   "captions_found": 38
+  }
+ },
+ "documents": {
+  "arxiv-2209.11995v4": {
+   "before": {
+    "pages": 20,
+    "tokens": 25429,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": 85.24,
+    "checks": [
+     {
+      "name": "arxiv-2209.11995v4",
+      "page": 9,
+      "set": "held-out",
+      "order": [
+       6,
+       7
+      ],
+      "order_all_pairs": [
+       25,
+       28
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       1,
+       1
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       1,
+       1
+      ],
+      "captions_linked": [
+       0,
+       1
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "arxiv-2209.11995v4",
+      "page": 14,
+      "set": "held-out",
+      "order": [
+       5,
+       5
+      ],
+      "order_all_pairs": [
+       15,
+       15
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       1
+      ],
+      "paragraphs": [
+       0,
+       1
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       2,
+       2
+      ],
+      "captions_linked": [
+       0,
+       2
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   },
+   "after": {
+    "pages": 20,
+    "tokens": 25451,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 10,
+    "original_unchanged": true,
+    "html_recall": 85.47,
+    "checks": [
+     {
+      "name": "arxiv-2209.11995v4",
+      "page": 9,
+      "set": "held-out",
+      "order": [
+       6,
+       7
+      ],
+      "order_all_pairs": [
+       25,
+       28
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       1,
+       1
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       1,
+       1
+      ],
+      "captions_linked": [
+       1,
+       1
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 1
+     },
+     {
+      "name": "arxiv-2209.11995v4",
+      "page": 14,
+      "set": "held-out",
+      "order": [
+       5,
+       5
+      ],
+      "order_all_pairs": [
+       15,
+       15
+      ],
+      "not_found": 0,
+      "joins": [
+       1,
+       1
+      ],
+      "paragraphs": [
+       0,
+       1
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       2,
+       2
+      ],
+      "captions_linked": [
+       2,
+       2
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 2
+     }
+    ]
+   }
+  },
+  "arxiv-2211.03535v2": {
+   "before": {
+    "pages": 6,
+    "tokens": 10566,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": 88.34,
+    "checks": [
+     {
+      "name": "arxiv-2211.03535v2",
+      "page": 4,
+      "set": "held-out",
+      "order": [
+       7,
+       8
+      ],
+      "order_all_pairs": [
+       35,
+       36
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       1
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       1,
+       1
+      ],
+      "captions_linked": [
+       0,
+       1
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   },
+   "after": {
+    "pages": 6,
+    "tokens": 10519,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 3,
+    "original_unchanged": true,
+    "html_recall": 88.63,
+    "checks": [
+     {
+      "name": "arxiv-2211.03535v2",
+      "page": 4,
+      "set": "held-out",
+      "order": [
+       7,
+       8
+      ],
+      "order_all_pairs": [
+       35,
+       36
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       1
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       1,
+       1
+      ],
+      "captions_linked": [
+       1,
+       1
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 1
+     }
+    ]
+   }
+  },
+  "arxiv-2310.04568v3": {
+   "before": {
+    "pages": 30,
+    "tokens": 17821,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": 89.82,
+    "checks": [
+     {
+      "name": "arxiv-2310.04568v3",
+      "page": 18,
+      "set": "held-out",
+      "order": [
+       1,
+       1
+      ],
+      "order_all_pairs": [
+       1,
+       1
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       0
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       1,
+       2
+      ],
+      "captions_linked": [
+       0,
+       2
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   },
+   "after": {
+    "pages": 30,
+    "tokens": 17635,
+    "fallback_pages": 0,
+    "footnotes": 2,
+    "captions": 15,
+    "original_unchanged": true,
+    "html_recall": 90.43,
+    "checks": [
+     {
+      "name": "arxiv-2310.04568v3",
+      "page": 18,
+      "set": "held-out",
+      "order": [
+       1,
+       1
+      ],
+      "order_all_pairs": [
+       1,
+       1
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       0
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       1,
+       2
+      ],
+      "captions_linked": [
+       2,
+       2
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 2
+     }
+    ]
+   }
+  },
+  "arxiv-2312.02543v2": {
+   "before": {
+    "pages": 6,
+    "tokens": 11152,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": 92.73,
+    "checks": [
+     {
+      "name": "arxiv-2312.02543v2",
+      "page": 4,
+      "set": "held-out",
+      "order": [
+       9,
+       9
+      ],
+      "order_all_pairs": [
+       45,
+       45
+      ],
+      "not_found": 0,
+      "joins": [
+       1,
+       1
+      ],
+      "paragraphs": [
+       2,
+       2
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   },
+   "after": {
+    "pages": 6,
+    "tokens": 11118,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 1,
+    "original_unchanged": true,
+    "html_recall": 92.73,
+    "checks": [
+     {
+      "name": "arxiv-2312.02543v2",
+      "page": 4,
+      "set": "held-out",
+      "order": [
+       9,
+       9
+      ],
+      "order_all_pairs": [
+       45,
+       45
+      ],
+      "not_found": 0,
+      "joins": [
+       1,
+       1
+      ],
+      "paragraphs": [
+       2,
+       2
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   }
+  },
+  "arxiv-2312.13574v3": {
+   "before": {
+    "pages": 20,
+    "tokens": 15243,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": 87.22,
+    "checks": [
+     {
+      "name": "arxiv-2312.13574v3",
+      "page": 3,
+      "set": "held-out",
+      "order": [
+       5,
+       5
+      ],
+      "order_all_pairs": [
+       15,
+       15
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       1,
+       1
+      ],
+      "footnotes_separate": [
+       0,
+       1
+      ],
+      "footnotes_linked": [
+       0,
+       1
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   },
+   "after": {
+    "pages": 20,
+    "tokens": 15243,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": 87.22,
+    "checks": [
+     {
+      "name": "arxiv-2312.13574v3",
+      "page": 3,
+      "set": "held-out",
+      "order": [
+       5,
+       5
+      ],
+      "order_all_pairs": [
+       15,
+       15
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       1,
+       1
+      ],
+      "footnotes_separate": [
+       0,
+       1
+      ],
+      "footnotes_linked": [
+       0,
+       1
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   }
+  },
+  "arxiv-2403.05602v1": {
+   "before": {
+    "pages": 10,
+    "tokens": 11517,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": 90.43,
+    "checks": [
+     {
+      "name": "arxiv-2403.05602v1",
+      "page": 6,
+      "set": "held-out",
+      "order": [
+       7,
+       7
+      ],
+      "order_all_pairs": [
+       28,
+       28
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       1
+      ],
+      "paragraphs": [
+       1,
+       1
+      ],
+      "footnotes_separate": [
+       1,
+       1
+      ],
+      "footnotes_linked": [
+       0,
+       1
+      ],
+      "captions_separate": [
+       3,
+       4
+      ],
+      "captions_linked": [
+       0,
+       4
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "arxiv-2403.05602v1",
+      "page": 10,
+      "set": "held-out",
+      "order": [
+       6,
+       6
+      ],
+      "order_all_pairs": [
+       21,
+       21
+      ],
+      "not_found": 0,
+      "joins": [
+       1,
+       1
+      ],
+      "paragraphs": [
+       1,
+       1
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       1,
+       2
+      ],
+      "captions_linked": [
+       0,
+       2
+      ],
+      "false_captions": [
+       0,
+       1
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   },
+   "after": {
+    "pages": 10,
+    "tokens": 11486,
+    "fallback_pages": 0,
+    "footnotes": 8,
+    "captions": 10,
+    "original_unchanged": true,
+    "html_recall": 90.55,
+    "checks": [
+     {
+      "name": "arxiv-2403.05602v1",
+      "page": 6,
+      "set": "held-out",
+      "order": [
+       7,
+       7
+      ],
+      "order_all_pairs": [
+       28,
+       28
+      ],
+      "not_found": 0,
+      "joins": [
+       1,
+       1
+      ],
+      "paragraphs": [
+       1,
+       1
+      ],
+      "footnotes_separate": [
+       1,
+       1
+      ],
+      "footnotes_linked": [
+       1,
+       1
+      ],
+      "captions_separate": [
+       4,
+       4
+      ],
+      "captions_linked": [
+       4,
+       4
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 1,
+      "captions_found": 4
+     },
+     {
+      "name": "arxiv-2403.05602v1",
+      "page": 10,
+      "set": "held-out",
+      "order": [
+       6,
+       6
+      ],
+      "order_all_pairs": [
+       21,
+       21
+      ],
+      "not_found": 0,
+      "joins": [
+       1,
+       1
+      ],
+      "paragraphs": [
+       1,
+       1
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       2,
+       2
+      ],
+      "captions_linked": [
+       2,
+       2
+      ],
+      "false_captions": [
+       0,
+       1
+      ],
+      "footnotes_found": 0,
+      "captions_found": 2
+     }
+    ]
+   }
+  },
+  "arxiv-2403.06255v1": {
+   "before": {
+    "pages": 17,
+    "tokens": 14829,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": 91.78,
+    "checks": [
+     {
+      "name": "arxiv-2403.06255v1",
+      "page": 9,
+      "set": "held-out",
+      "order": [
+       4,
+       4
+      ],
+      "order_all_pairs": [
+       10,
+       10
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       1,
+       1
+      ],
+      "footnotes_separate": [
+       1,
+       1
+      ],
+      "footnotes_linked": [
+       0,
+       1
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       1
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "arxiv-2403.06255v1",
+      "page": 14,
+      "set": "held-out",
+      "order": [
+       2,
+       2
+      ],
+      "order_all_pairs": [
+       3,
+       3
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       0
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       2,
+       2
+      ],
+      "captions_linked": [
+       0,
+       2
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   },
+   "after": {
+    "pages": 17,
+    "tokens": 14826,
+    "fallback_pages": 0,
+    "footnotes": 3,
+    "captions": 13,
+    "original_unchanged": true,
+    "html_recall": 91.79,
+    "checks": [
+     {
+      "name": "arxiv-2403.06255v1",
+      "page": 9,
+      "set": "held-out",
+      "order": [
+       4,
+       4
+      ],
+      "order_all_pairs": [
+       10,
+       10
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       1,
+       1
+      ],
+      "footnotes_separate": [
+       1,
+       1
+      ],
+      "footnotes_linked": [
+       1,
+       1
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       1
+      ],
+      "footnotes_found": 1,
+      "captions_found": 0
+     },
+     {
+      "name": "arxiv-2403.06255v1",
+      "page": 14,
+      "set": "held-out",
+      "order": [
+       2,
+       2
+      ],
+      "order_all_pairs": [
+       3,
+       3
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       0
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       2,
+       2
+      ],
+      "captions_linked": [
+       2,
+       2
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 2
+     }
+    ]
+   }
+  },
+  "arxiv-2405.01087v2": {
+   "before": {
+    "pages": 57,
+    "tokens": 43447,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": 94.16,
+    "checks": [
+     {
+      "name": "arxiv-2405.01087v2",
+      "page": 8,
+      "set": "held-out",
+      "order": [
+       5,
+       5
+      ],
+      "order_all_pairs": [
+       15,
+       15
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       1
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "arxiv-2405.01087v2",
+      "page": 16,
+      "set": "held-out",
+      "order": [
+       4,
+       4
+      ],
+      "order_all_pairs": [
+       10,
+       10
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       0
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       1,
+       1
+      ],
+      "captions_linked": [
+       0,
+       1
+      ],
+      "false_captions": [
+       0,
+       2
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   },
+   "after": {
+    "pages": 57,
+    "tokens": 43137,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 18,
+    "original_unchanged": true,
+    "html_recall": 94.46,
+    "checks": [
+     {
+      "name": "arxiv-2405.01087v2",
+      "page": 8,
+      "set": "held-out",
+      "order": [
+       5,
+       5
+      ],
+      "order_all_pairs": [
+       15,
+       15
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       1,
+       1
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "arxiv-2405.01087v2",
+      "page": 16,
+      "set": "held-out",
+      "order": [
+       4,
+       4
+      ],
+      "order_all_pairs": [
+       10,
+       10
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       0
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       1,
+       1
+      ],
+      "captions_linked": [
+       1,
+       1
+      ],
+      "false_captions": [
+       0,
+       2
+      ],
+      "footnotes_found": 0,
+      "captions_found": 1
+     }
+    ]
+   }
+  },
+  "arxiv-2405.01582v3": {
+   "before": {
+    "pages": 9,
+    "tokens": 6274,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": 84.12,
+    "checks": [
+     {
+      "name": "arxiv-2405.01582v3",
+      "page": 3,
+      "set": "held-out",
+      "order": [
+       8,
+       8
+      ],
+      "order_all_pairs": [
+       36,
+       36
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       2,
+       2
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "arxiv-2405.01582v3",
+      "page": 4,
+      "set": "held-out",
+      "order": [
+       4,
+       4
+      ],
+      "order_all_pairs": [
+       10,
+       10
+      ],
+      "not_found": 0,
+      "joins": [
+       1,
+       1
+      ],
+      "paragraphs": [
+       1,
+       1
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       2,
+       2
+      ],
+      "captions_linked": [
+       0,
+       2
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   },
+   "after": {
+    "pages": 9,
+    "tokens": 6262,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 6,
+    "original_unchanged": true,
+    "html_recall": 84.24,
+    "checks": [
+     {
+      "name": "arxiv-2405.01582v3",
+      "page": 3,
+      "set": "held-out",
+      "order": [
+       8,
+       8
+      ],
+      "order_all_pairs": [
+       36,
+       36
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       2,
+       2
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "arxiv-2405.01582v3",
+      "page": 4,
+      "set": "held-out",
+      "order": [
+       4,
+       4
+      ],
+      "order_all_pairs": [
+       10,
+       10
+      ],
+      "not_found": 0,
+      "joins": [
+       1,
+       1
+      ],
+      "paragraphs": [
+       1,
+       1
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       2,
+       2
+      ],
+      "captions_linked": [
+       2,
+       2
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 2
+     }
+    ]
+   }
+  },
+  "arxiv-2405.06641v2": {
+   "before": {
+    "pages": 10,
+    "tokens": 10647,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": 82.09,
+    "checks": [
+     {
+      "name": "arxiv-2405.06641v2",
+      "page": 2,
+      "set": "held-out",
+      "order": [
+       5,
+       5
+      ],
+      "order_all_pairs": [
+       15,
+       15
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       2,
+       2
+      ],
+      "footnotes_separate": [
+       2,
+       2
+      ],
+      "footnotes_linked": [
+       0,
+       2
+      ],
+      "captions_separate": [
+       2,
+       2
+      ],
+      "captions_linked": [
+       0,
+       2
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   },
+   "after": {
+    "pages": 10,
+    "tokens": 10643,
+    "fallback_pages": 0,
+    "footnotes": 9,
+    "captions": 8,
+    "original_unchanged": true,
+    "html_recall": 82.09,
+    "checks": [
+     {
+      "name": "arxiv-2405.06641v2",
+      "page": 2,
+      "set": "held-out",
+      "order": [
+       5,
+       5
+      ],
+      "order_all_pairs": [
+       15,
+       15
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       2,
+       2
+      ],
+      "footnotes_separate": [
+       2,
+       2
+      ],
+      "footnotes_linked": [
+       2,
+       2
+      ],
+      "captions_separate": [
+       2,
+       2
+      ],
+      "captions_linked": [
+       2,
+       2
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 2,
+      "captions_found": 2
+     }
+    ]
+   }
+  },
+  "arxiv-2405.06796v1": {
+   "before": {
+    "pages": 100,
+    "tokens": 71078,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": 93.5,
+    "checks": [
+     {
+      "name": "arxiv-2405.06796v1",
+      "page": 52,
+      "set": "held-out",
+      "order": [
+       0,
+       0
+      ],
+      "order_all_pairs": [
+       0,
+       0
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       0
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       1,
+       1
+      ],
+      "captions_linked": [
+       0,
+       1
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   },
+   "after": {
+    "pages": 100,
+    "tokens": 71079,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 28,
+    "original_unchanged": true,
+    "html_recall": 93.5,
+    "checks": [
+     {
+      "name": "arxiv-2405.06796v1",
+      "page": 52,
+      "set": "held-out",
+      "order": [
+       0,
+       0
+      ],
+      "order_all_pairs": [
+       0,
+       0
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       0
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       1,
+       1
+      ],
+      "captions_linked": [
+       1,
+       1
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 1
+     }
+    ]
+   }
+  },
+  "arxiv-2405.07071v1": {
+   "before": {
+    "pages": 49,
+    "tokens": 30807,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": 82.61,
+    "checks": [
+     {
+      "name": "arxiv-2405.07071v1",
+      "page": 18,
+      "set": "held-out",
+      "order": [
+       3,
+       3
+      ],
+      "order_all_pairs": [
+       6,
+       6
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       1
+      ],
+      "footnotes_separate": [
+       1,
+       1
+      ],
+      "footnotes_linked": [
+       0,
+       1
+      ],
+      "captions_separate": [
+       1,
+       1
+      ],
+      "captions_linked": [
+       0,
+       1
+      ],
+      "false_captions": [
+       0,
+       1
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "arxiv-2405.07071v1",
+      "page": 37,
+      "set": "held-out",
+      "order": [
+       3,
+       3
+      ],
+      "order_all_pairs": [
+       6,
+       6
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       1,
+       1
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       2,
+       2
+      ],
+      "captions_linked": [
+       0,
+       2
+      ],
+      "false_captions": [
+       0,
+       1
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   },
+   "after": {
+    "pages": 49,
+    "tokens": 30346,
+    "fallback_pages": 0,
+    "footnotes": 8,
+    "captions": 46,
+    "original_unchanged": true,
+    "html_recall": 83.71,
+    "checks": [
+     {
+      "name": "arxiv-2405.07071v1",
+      "page": 18,
+      "set": "held-out",
+      "order": [
+       3,
+       3
+      ],
+      "order_all_pairs": [
+       6,
+       6
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       1,
+       1
+      ],
+      "footnotes_separate": [
+       1,
+       1
+      ],
+      "footnotes_linked": [
+       0,
+       1
+      ],
+      "captions_separate": [
+       1,
+       1
+      ],
+      "captions_linked": [
+       1,
+       1
+      ],
+      "false_captions": [
+       0,
+       1
+      ],
+      "footnotes_found": 1,
+      "captions_found": 1
+     },
+     {
+      "name": "arxiv-2405.07071v1",
+      "page": 37,
+      "set": "held-out",
+      "order": [
+       3,
+       3
+      ],
+      "order_all_pairs": [
+       6,
+       6
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       1,
+       1
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       2,
+       2
+      ],
+      "captions_linked": [
+       2,
+       2
+      ],
+      "false_captions": [
+       0,
+       1
+      ],
+      "footnotes_found": 0,
+      "captions_found": 2
+     }
+    ]
+   }
+  },
+  "arxiv-2405.07084v1": {
+   "before": {
+    "pages": 23,
+    "tokens": 20795,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": 91.83,
+    "checks": [
+     {
+      "name": "arxiv-2405.07084v1",
+      "page": 3,
+      "set": "held-out",
+      "order": [
+       4,
+       4
+      ],
+      "order_all_pairs": [
+       10,
+       10
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       2
+      ],
+      "footnotes_separate": [
+       1,
+       2
+      ],
+      "footnotes_linked": [
+       0,
+       2
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   },
+   "after": {
+    "pages": 23,
+    "tokens": 20775,
+    "fallback_pages": 0,
+    "footnotes": 11,
+    "captions": 5,
+    "original_unchanged": true,
+    "html_recall": 91.88,
+    "checks": [
+     {
+      "name": "arxiv-2405.07084v1",
+      "page": 3,
+      "set": "held-out",
+      "order": [
+       4,
+       4
+      ],
+      "order_all_pairs": [
+       10,
+       10
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       2
+      ],
+      "footnotes_separate": [
+       2,
+       2
+      ],
+      "footnotes_linked": [
+       2,
+       2
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 2,
+      "captions_found": 0
+     }
+    ]
+   }
+  },
+  "arxiv-2405.07525v1": {
+   "before": {
+    "pages": 15,
+    "tokens": 15962,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": 93.22,
+    "checks": [
+     {
+      "name": "arxiv-2405.07525v1",
+      "page": 8,
+      "set": "held-out",
+      "order": [
+       5,
+       5
+      ],
+      "order_all_pairs": [
+       15,
+       15
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       0
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "arxiv-2405.07525v1",
+      "page": 6,
+      "set": "held-out",
+      "order": [
+       4,
+       4
+      ],
+      "order_all_pairs": [
+       10,
+       10
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       1,
+       1
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       1,
+       2
+      ],
+      "captions_linked": [
+       0,
+       2
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   },
+   "after": {
+    "pages": 15,
+    "tokens": 15951,
+    "fallback_pages": 0,
+    "footnotes": 1,
+    "captions": 12,
+    "original_unchanged": true,
+    "html_recall": 93.22,
+    "checks": [
+     {
+      "name": "arxiv-2405.07525v1",
+      "page": 8,
+      "set": "held-out",
+      "order": [
+       5,
+       5
+      ],
+      "order_all_pairs": [
+       15,
+       15
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       0
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "arxiv-2405.07525v1",
+      "page": 6,
+      "set": "held-out",
+      "order": [
+       4,
+       4
+      ],
+      "order_all_pairs": [
+       10,
+       10
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       1,
+       1
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       1,
+       2
+      ],
+      "captions_linked": [
+       1,
+       2
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 2
+     }
+    ]
+   }
+  },
+  "budget-fy2025": {
+   "before": {
+    "pages": 188,
+    "tokens": 133941,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": null,
+    "checks": [
+     {
+      "name": "budget-fy2025",
+      "page": 183,
+      "set": "held-out",
+      "order": [
+       12,
+       12
+      ],
+      "order_all_pairs": [
+       78,
+       78
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       0
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "budget-fy2025",
+      "page": 59,
+      "set": "held-out",
+      "order": [
+       3,
+       4
+      ],
+      "order_all_pairs": [
+       6,
+       10
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       1,
+       1
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   },
+   "after": {
+    "pages": 188,
+    "tokens": 133933,
+    "fallback_pages": 0,
+    "footnotes": 11,
+    "captions": 39,
+    "original_unchanged": true,
+    "html_recall": null,
+    "checks": [
+     {
+      "name": "budget-fy2025",
+      "page": 183,
+      "set": "held-out",
+      "order": [
+       12,
+       12
+      ],
+      "order_all_pairs": [
+       78,
+       78
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       0
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "budget-fy2025",
+      "page": 59,
+      "set": "held-out",
+      "order": [
+       3,
+       4
+      ],
+      "order_all_pairs": [
+       6,
+       10
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       1,
+       1
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   }
+  },
+  "fed-financial-statements-2022": {
+   "before": {
+    "pages": 70,
+    "tokens": 39758,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": null,
+    "checks": [
+     {
+      "name": "fed-financial-statements-2022",
+      "page": 49,
+      "set": "held-out",
+      "order": [
+       6,
+       6
+      ],
+      "order_all_pairs": [
+       21,
+       21
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       3
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   },
+   "after": {
+    "pages": 70,
+    "tokens": 38789,
+    "fallback_pages": 0,
+    "footnotes": 37,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": null,
+    "checks": [
+     {
+      "name": "fed-financial-statements-2022",
+      "page": 49,
+      "set": "held-out",
+      "order": [
+       6,
+       6
+      ],
+      "order_all_pairs": [
+       21,
+       21
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       3,
+       3
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 2,
+      "captions_found": 0
+     }
+    ]
+   }
+  },
+  "federal-register-2024-05191": {
+   "before": {
+    "pages": 5,
+    "tokens": 8690,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": null,
+    "checks": [
+     {
+      "name": "federal-register-2024-05191",
+      "page": 1,
+      "set": "development",
+      "order": [
+       10,
+       10
+      ],
+      "order_all_pairs": [
+       55,
+       55
+      ],
+      "not_found": 0,
+      "joins": [
+       1,
+       1
+      ],
+      "paragraphs": [
+       3,
+       3
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "federal-register-2024-05191",
+      "page": 3,
+      "set": "development",
+      "order": [
+       13,
+       13
+      ],
+      "order_all_pairs": [
+       91,
+       91
+      ],
+      "not_found": 0,
+      "joins": [
+       2,
+       2
+      ],
+      "paragraphs": [
+       1,
+       3
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "federal-register-2024-05191",
+      "page": 2,
+      "set": "held-out",
+      "order": [
+       10,
+       11
+      ],
+      "order_all_pairs": [
+       55,
+       66
+      ],
+      "not_found": 1,
+      "joins": [
+       2,
+       2
+      ],
+      "paragraphs": [
+       1,
+       3
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "federal-register-2024-05191",
+      "page": 4,
+      "set": "held-out",
+      "order": [
+       8,
+       9
+      ],
+      "order_all_pairs": [
+       44,
+       45
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       3,
+       3
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "federal-register-2024-05191",
+      "page": 5,
+      "set": "held-out",
+      "order": [
+       10,
+       10
+      ],
+      "order_all_pairs": [
+       55,
+       55
+      ],
+      "not_found": 0,
+      "joins": [
+       2,
+       2
+      ],
+      "paragraphs": [
+       2,
+       2
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   },
+   "after": {
+    "pages": 5,
+    "tokens": 8625,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": null,
+    "checks": [
+     {
+      "name": "federal-register-2024-05191",
+      "page": 1,
+      "set": "development",
+      "order": [
+       10,
+       10
+      ],
+      "order_all_pairs": [
+       55,
+       55
+      ],
+      "not_found": 0,
+      "joins": [
+       1,
+       1
+      ],
+      "paragraphs": [
+       3,
+       3
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "federal-register-2024-05191",
+      "page": 3,
+      "set": "development",
+      "order": [
+       13,
+       13
+      ],
+      "order_all_pairs": [
+       91,
+       91
+      ],
+      "not_found": 0,
+      "joins": [
+       2,
+       2
+      ],
+      "paragraphs": [
+       1,
+       3
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "federal-register-2024-05191",
+      "page": 2,
+      "set": "held-out",
+      "order": [
+       10,
+       11
+      ],
+      "order_all_pairs": [
+       55,
+       66
+      ],
+      "not_found": 1,
+      "joins": [
+       2,
+       2
+      ],
+      "paragraphs": [
+       1,
+       3
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "federal-register-2024-05191",
+      "page": 4,
+      "set": "held-out",
+      "order": [
+       8,
+       9
+      ],
+      "order_all_pairs": [
+       44,
+       45
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       3,
+       3
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "federal-register-2024-05191",
+      "page": 5,
+      "set": "held-out",
+      "order": [
+       10,
+       10
+      ],
+      "order_all_pairs": [
+       55,
+       55
+      ],
+      "not_found": 0,
+      "joins": [
+       2,
+       2
+      ],
+      "paragraphs": [
+       2,
+       2
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   }
+  },
+  "irs-p15b": {
+   "before": {
+    "pages": 36,
+    "tokens": 40272,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": null,
+    "checks": [
+     {
+      "name": "irs-p15b",
+      "page": 36,
+      "set": "held-out",
+      "order": [
+       13,
+       13
+      ],
+      "order_all_pairs": [
+       91,
+       91
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       0
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   },
+   "after": {
+    "pages": 36,
+    "tokens": 40272,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 3,
+    "original_unchanged": true,
+    "html_recall": null,
+    "checks": [
+     {
+      "name": "irs-p15b",
+      "page": 36,
+      "set": "held-out",
+      "order": [
+       13,
+       13
+      ],
+      "order_all_pairs": [
+       91,
+       91
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       0
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   }
+  },
+  "irs-p527": {
+   "before": {
+    "pages": 37,
+    "tokens": 41875,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": null,
+    "checks": [
+     {
+      "name": "irs-p527",
+      "page": 36,
+      "set": "held-out",
+      "order": [
+       15,
+       15
+      ],
+      "order_all_pairs": [
+       120,
+       120
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       0
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "irs-p527",
+      "page": 17,
+      "set": "held-out",
+      "order": [
+       9,
+       9
+      ],
+      "order_all_pairs": [
+       45,
+       45
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       2,
+       2
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       1
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   },
+   "after": {
+    "pages": 37,
+    "tokens": 41877,
+    "fallback_pages": 0,
+    "footnotes": 1,
+    "captions": 3,
+    "original_unchanged": true,
+    "html_recall": null,
+    "checks": [
+     {
+      "name": "irs-p527",
+      "page": 36,
+      "set": "held-out",
+      "order": [
+       15,
+       15
+      ],
+      "order_all_pairs": [
+       120,
+       120
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       0
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "irs-p527",
+      "page": 17,
+      "set": "held-out",
+      "order": [
+       9,
+       9
+      ],
+      "order_all_pairs": [
+       45,
+       45
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       2,
+       2
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       1
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   }
+  },
+  "irs-p550": {
+   "before": {
+    "pages": 117,
+    "tokens": 133286,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": null,
+    "checks": [
+     {
+      "name": "irs-p550",
+      "page": 113,
+      "set": "held-out",
+      "order": [
+       14,
+       14
+      ],
+      "order_all_pairs": [
+       105,
+       105
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       0
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   },
+   "after": {
+    "pages": 117,
+    "tokens": 133296,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 7,
+    "original_unchanged": true,
+    "html_recall": null,
+    "checks": [
+     {
+      "name": "irs-p550",
+      "page": 113,
+      "set": "held-out",
+      "order": [
+       14,
+       14
+      ],
+      "order_all_pairs": [
+       105,
+       105
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       0
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   }
+  },
+  "irs-p946": {
+   "before": {
+    "pages": 113,
+    "tokens": 133711,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": null,
+    "checks": [
+     {
+      "name": "irs-p946",
+      "page": 109,
+      "set": "development",
+      "order": [
+       11,
+       12
+      ],
+      "order_all_pairs": [
+       67,
+       78
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       2
+      ],
+      "paragraphs": [
+       3,
+       3
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "irs-p946",
+      "page": 111,
+      "set": "held-out",
+      "order": [
+       15,
+       15
+      ],
+      "order_all_pairs": [
+       120,
+       120
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       0
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "irs-p946",
+      "page": 60,
+      "set": "held-out",
+      "order": [
+       12,
+       12
+      ],
+      "order_all_pairs": [
+       78,
+       78
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       2,
+       2
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   },
+   "after": {
+    "pages": 113,
+    "tokens": 133704,
+    "fallback_pages": 0,
+    "footnotes": 8,
+    "captions": 61,
+    "original_unchanged": true,
+    "html_recall": null,
+    "checks": [
+     {
+      "name": "irs-p946",
+      "page": 109,
+      "set": "development",
+      "order": [
+       12,
+       12
+      ],
+      "order_all_pairs": [
+       78,
+       78
+      ],
+      "not_found": 0,
+      "joins": [
+       1,
+       2
+      ],
+      "paragraphs": [
+       3,
+       3
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "irs-p946",
+      "page": 111,
+      "set": "held-out",
+      "order": [
+       15,
+       15
+      ],
+      "order_all_pairs": [
+       120,
+       120
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       0
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "irs-p946",
+      "page": 60,
+      "set": "held-out",
+      "order": [
+       12,
+       12
+      ],
+      "order_all_pairs": [
+       78,
+       78
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       2,
+       2
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 3,
+      "captions_found": 0
+     }
+    ]
+   }
+  },
+  "nbs-jres-49-409-1952": {
+   "before": {
+    "pages": 28,
+    "tokens": 32967,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": null,
+    "checks": [
+     {
+      "name": "nbs-jres-49-409-1952",
+      "page": 18,
+      "set": "held-out",
+      "order": [
+       9,
+       9
+      ],
+      "order_all_pairs": [
+       45,
+       45
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       0
+      ],
+      "footnotes_separate": [
+       0,
+       1
+      ],
+      "footnotes_linked": [
+       0,
+       1
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "nbs-jres-49-409-1952",
+      "page": 26,
+      "set": "held-out",
+      "order": [
+       3,
+       5
+      ],
+      "order_all_pairs": [
+       10,
+       15
+      ],
+      "not_found": 1,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       0
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       2,
+       2
+      ],
+      "captions_linked": [
+       0,
+       1
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   },
+   "after": {
+    "pages": 28,
+    "tokens": 32939,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 4,
+    "original_unchanged": true,
+    "html_recall": null,
+    "checks": [
+     {
+      "name": "nbs-jres-49-409-1952",
+      "page": 18,
+      "set": "held-out",
+      "order": [
+       9,
+       9
+      ],
+      "order_all_pairs": [
+       45,
+       45
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       0
+      ],
+      "footnotes_separate": [
+       0,
+       1
+      ],
+      "footnotes_linked": [
+       0,
+       1
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "nbs-jres-49-409-1952",
+      "page": 26,
+      "set": "held-out",
+      "order": [
+       3,
+       5
+      ],
+      "order_all_pairs": [
+       10,
+       15
+      ],
+      "not_found": 1,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       0,
+       0
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       2,
+       2
+      ],
+      "captions_linked": [
+       1,
+       1
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 2
+     }
+    ]
+   }
+  },
+  "occ-annual-report-2022": {
+   "before": {
+    "pages": 41,
+    "tokens": 38278,
+    "fallback_pages": 0,
+    "footnotes": 0,
+    "captions": 0,
+    "original_unchanged": true,
+    "html_recall": null,
+    "checks": [
+     {
+      "name": "occ-annual-report-2022",
+      "page": 5,
+      "set": "held-out",
+      "order": [
+       11,
+       11
+      ],
+      "order_all_pairs": [
+       66,
+       66
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       1
+      ],
+      "paragraphs": [
+       3,
+       3
+      ],
+      "footnotes_separate": [
+       4,
+       4
+      ],
+      "footnotes_linked": [
+       0,
+       4
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "occ-annual-report-2022",
+      "page": 10,
+      "set": "held-out",
+      "order": [
+       10,
+       10
+      ],
+      "order_all_pairs": [
+       55,
+       55
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       3,
+       3
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "occ-annual-report-2022",
+      "page": 13,
+      "set": "held-out",
+      "order": [
+       11,
+       11
+      ],
+      "order_all_pairs": [
+       66,
+       66
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       3,
+       3
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "occ-annual-report-2022",
+      "page": 18,
+      "set": "held-out",
+      "order": [
+       8,
+       8
+      ],
+      "order_all_pairs": [
+       36,
+       36
+      ],
+      "not_found": 0,
+      "joins": [
+       1,
+       1
+      ],
+      "paragraphs": [
+       2,
+       2
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       1,
+       1
+      ],
+      "captions_linked": [
+       0,
+       1
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "occ-annual-report-2022",
+      "page": 28,
+      "set": "held-out",
+      "order": [
+       8,
+       8
+      ],
+      "order_all_pairs": [
+       36,
+       36
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       2,
+       2
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       6,
+       6
+      ],
+      "captions_linked": [
+       0,
+       6
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "occ-annual-report-2022",
+      "page": 17,
+      "set": "held-out",
+      "order": [
+       5,
+       6
+      ],
+      "order_all_pairs": [
+       20,
+       21
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       1,
+       1
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       4,
+       4
+      ],
+      "captions_linked": [
+       0,
+       4
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     }
+    ]
+   },
+   "after": {
+    "pages": 41,
+    "tokens": 38160,
+    "fallback_pages": 0,
+    "footnotes": 44,
+    "captions": 36,
+    "original_unchanged": true,
+    "html_recall": null,
+    "checks": [
+     {
+      "name": "occ-annual-report-2022",
+      "page": 5,
+      "set": "held-out",
+      "order": [
+       11,
+       11
+      ],
+      "order_all_pairs": [
+       66,
+       66
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       1
+      ],
+      "paragraphs": [
+       3,
+       3
+      ],
+      "footnotes_separate": [
+       4,
+       4
+      ],
+      "footnotes_linked": [
+       4,
+       4
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 4,
+      "captions_found": 0
+     },
+     {
+      "name": "occ-annual-report-2022",
+      "page": 10,
+      "set": "held-out",
+      "order": [
+       10,
+       10
+      ],
+      "order_all_pairs": [
+       55,
+       55
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       3,
+       3
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "occ-annual-report-2022",
+      "page": 13,
+      "set": "held-out",
+      "order": [
+       11,
+       11
+      ],
+      "order_all_pairs": [
+       66,
+       66
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       3,
+       3
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       0,
+       0
+      ],
+      "captions_linked": [
+       0,
+       0
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 0
+     },
+     {
+      "name": "occ-annual-report-2022",
+      "page": 18,
+      "set": "held-out",
+      "order": [
+       8,
+       8
+      ],
+      "order_all_pairs": [
+       36,
+       36
+      ],
+      "not_found": 0,
+      "joins": [
+       1,
+       1
+      ],
+      "paragraphs": [
+       2,
+       2
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       1,
+       1
+      ],
+      "captions_linked": [
+       1,
+       1
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 1,
+      "captions_found": 1
+     },
+     {
+      "name": "occ-annual-report-2022",
+      "page": 28,
+      "set": "held-out",
+      "order": [
+       8,
+       8
+      ],
+      "order_all_pairs": [
+       36,
+       36
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       2,
+       2
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       6,
+       6
+      ],
+      "captions_linked": [
+       6,
+       6
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 0,
+      "captions_found": 6
+     },
+     {
+      "name": "occ-annual-report-2022",
+      "page": 17,
+      "set": "held-out",
+      "order": [
+       5,
+       6
+      ],
+      "order_all_pairs": [
+       20,
+       21
+      ],
+      "not_found": 0,
+      "joins": [
+       0,
+       0
+      ],
+      "paragraphs": [
+       1,
+       1
+      ],
+      "footnotes_separate": [
+       0,
+       0
+      ],
+      "footnotes_linked": [
+       0,
+       0
+      ],
+      "captions_separate": [
+       4,
+       4
+      ],
+      "captions_linked": [
+       4,
+       4
+      ],
+      "false_captions": [
+       0,
+       0
+      ],
+      "footnotes_found": 1,
+      "captions_found": 4
+     }
+    ]
+   }
+  }
+ },
+ "repeats": 0,
+ "time": {}
+}
