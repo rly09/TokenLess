@@ -96,4 +96,4 @@ Commands are in the root `README.md`.
 - `research/validation`: both parsers on 54 real documents, plus table rows, reading order and OCR lines checked by eye (`PARSER_VALIDATION.md`). Rerun it after every parser change or upgrade.
 - `research/phase0/reference_check.py`: compares a PDF with an independent text version. It found one normalization defect and one PyMuPDF extraction defect that the other checks missed, so keep using it for parser changes.
 
-Not covered yet: footnote linking, non-English text, OCR of scanned pages, sustained fuzzing (short runs on damaged files found no crash), company 10-K filings, and Linux or Windows (the CI workflow has not run yet).
+Not covered yet: footnote linking, non-English text, OCR of scanned pages, sustained fuzzing (short runs on damaged files found no crash), company 10-K filings, and the real documents on Linux or Windows (CI runs the generated tests there, see `PLATFORM_SUPPORT.md`).
