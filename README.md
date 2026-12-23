@@ -77,17 +77,25 @@ To repeat the comparison on 54 real documents, run `scripts/fetch_corpus.py` (do
 200 MB), then `python -m validation.run_validation` from `research/`. See
 [docs/PARSER_VALIDATION.md](docs/PARSER_VALIDATION.md).
 
+To measure what the separate parser process costs, run `python -m isolation.run_benchmark` from
+`research/`. Results: [isolation.md](research/isolation/results/isolation.md).
+
 ## Using the engine
 
 ```python
 from pathlib import Path
 from tokenless_core import ingest, optimize, to_markdown
 
-document = ingest(Path("paper.pdf"))  # read-only
-result = optimize(document)
-print(to_markdown(result))
-print(result.transformations)  # audit trail; contains document text
+if __name__ == "__main__":  # required: the PDF is parsed in a new process
+    document = ingest(Path("paper.pdf"))  # read-only
+    result = optimize(document)
+    print(to_markdown(result))
+    print(result.transformations)  # audit trail; contains document text
 ```
+
+The PDF is parsed in a separate process with limits on time, memory, pages and text
+([docs/CORE_ENGINE.md](docs/CORE_ENGINE.md), section 7). That process is not a sandbox:
+[docs/SECURITY_PRIVACY.md](docs/SECURITY_PRIVACY.md), section 12.
 
 ## License
 

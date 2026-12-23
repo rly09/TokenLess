@@ -13,7 +13,17 @@ LOGGER = logging.getLogger("tokenless")
 LOGGER.addHandler(logging.NullHandler())
 
 ALLOWED_FIELDS = frozenset(
-    {"stage", "code", "page", "page_count", "size_bytes", "duration_ms", "count", "parser"}
+    {
+        "stage",
+        "code",
+        "exit_code",
+        "page",
+        "page_count",
+        "size_bytes",
+        "duration_ms",
+        "count",
+        "parser",
+    }
 )
 _IDENTIFIER = re.compile(r"[A-Za-z0-9_.\-]{1,64}\Z")
 

@@ -22,6 +22,7 @@ import ctypes, json, sys
 from pathlib import Path
 import pypdfium2.raw as raw
 from tokenless_core import ingest, optimize
+from tokenless_core.parsers import PdfiumParser
 
 raw.FPDF_DestroyLibrary()
 folders = (ctypes.c_char_p * 2)(sys.argv[2].encode(), None)
@@ -29,7 +30,7 @@ config = raw.FPDF_LIBRARY_CONFIG()
 config.version = 2
 config.m_pUserFontPaths = ctypes.cast(folders, type(config.m_pUserFontPaths))
 raw.FPDF_InitLibraryWithConfig(config)
-document = ingest(Path(sys.argv[1]))
+document = ingest(Path(sys.argv[1]), parser=PdfiumParser())  # here, not in a new process
 page = document.pages[0]
 fell_back = optimize(document).pages[0].fell_back
 print(json.dumps([page.raw_text, list(page.warnings), fell_back]))

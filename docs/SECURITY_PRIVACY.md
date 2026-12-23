@@ -26,7 +26,7 @@ Protect against:
 - Apply file-size, page-count, image-pixel and processing-time limits.
 - Do not execute embedded JavaScript or launch links.
 - Do not automatically open attachments embedded in PDFs.
-- Consider process isolation for parser/OCR components.
+- Parse only in a worker process with limits (ADR-013). An OCR component must do the same.
 - Handle encrypted files without attempting password bypass.
 
 ## 4. Local API security
@@ -91,18 +91,59 @@ Deleting TokenLess data must not delete the user's original PDF unless explicitl
 - Offline-mode verification.
 - Data deletion verification.
 
-## 10. Implementation status (Phase 0)
+## 10. Implementation status
 
 | Control | Status |
 |---|---|
 | Originals opened read-only and never changed | Implemented, tested |
-| File-size and page-count limits | Implemented, tested |
-| Processing-time limit | Partial: checked between pages, so one hanging page is not interrupted |
-| Encrypted, corrupt and truncated files | Structured errors, tested |
+| Parsing in a separate process | Implemented, tested. The application process does not load the PDF libraries |
+| File-size, page-count and text-size limits | Implemented, tested |
+| Processing-time limit | Implemented, tested. The worker is killed, also inside a hanging library call |
+| Memory limit | Implemented by the operating system, see below |
+| Encrypted, corrupt and truncated files; crashed workers | Structured errors, tested. No path, content or worker message appears in them |
+| Answers of the worker | JSON with a size limit and strict checks, never pickle. Tested with forged answers |
+| Temporary files | Private folder per job with fixed names, deleted after success and failure. Tested |
+| Scripts and actions in a PDF | Not executed: the PDFium build has no JavaScript engine. Tested |
 | Core has no network code | Enforced by an import test. Tokenizer loading is also tested with sockets blocked |
-| No content in logs | Allow-listed log fields, tested |
-| Parser process isolation and memory limit | **Not implemented**; first task of Phase 1 |
+| No content in logs | Allow-listed log fields, tested. The worker's own output is discarded |
 | Image-pixel limit | Not needed yet: images are not decoded during ingestion |
 | Fuzzing | Short runs only: 1,276 damaged files, no crash (`PARSER_EVALUATION.md`, `PARSER_VALIDATION.md`) |
 
-Until isolation exists, do not process PDFs from untrusted senders automatically.
+## 11. Worker limits by platform
+
+| | Linux | macOS | Windows |
+|---|---|---|---|
+| Memory | `RLIMIT_AS` | `RLIMIT_AS` | Job object, committed memory |
+| Time | Kill by the application, plus `RLIMIT_CPU` | Same | Kill by the application |
+| Size of the answer on disk | `RLIMIT_FSIZE` | Same | Checked by the application after writing |
+| No further processes | `RLIMIT_NPROC`; no effect for root | `RLIMIT_NPROC` | Job object |
+| No memory dump with content | `RLIMIT_CORE` | `RLIMIT_CORE` | Not prevented |
+| Application is killed | Worker notices, deletes the files, ends | Same | Windows ends the worker; **files can stay** |
+| Tested | **Not yet** | Yes, macOS 27 on arm64 | **Not yet** |
+
+Tests cover memory, time, answer size and further processes. The backstops `RLIMIT_CPU` and `RLIMIT_CORE` have no test of
+their own.
+
+If a limit cannot be set, the worker does not read the PDF and the result is `WORKER_START_FAILED`.
+
+On Linux and macOS the memory limit counts reserved addresses beyond the size of the worker at its start. It can
+therefore stop a document slightly before that much memory is really in use.
+
+## 12. What isolation does not do
+
+**The worker is a separate process, not a sandbox.** It runs with the user's rights. A PDF that exploits an unknown
+PDFium flaw could still read the user's files or use the network from inside the worker. Limits, forged-answer checks
+and the separate process contain crashes, hangs and resource exhaustion, not a successful exploit.
+
+Also not covered:
+
+- The application itself decodes the answer. With the default limits it can be up to 321 MiB of JSON, and decoding
+  needs several times that. Lower `max_text_chars` where memory is short.
+- The number of simultaneous jobs is not limited. The future local service needs a queue.
+- A copy of the PDF and the extracted text are on the disk for a short time, in the user's temporary folder. They are
+  deleted, not overwritten. If the computer stops at that moment, they stay.
+- The operating system may keep its own crash report of a worker.
+- If a system library hangs instead of failing when memory is short, the time limit ends the worker. This was seen on
+  macOS below 96 MiB, so smaller limits are rejected.
+
+Until the worker is sandboxed, do not process PDFs from untrusted senders automatically.

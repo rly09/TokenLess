@@ -14,7 +14,7 @@ from reportlab.pdfgen.canvas import Canvas
 
 from tokenless_core import ingest
 from tokenless_core.models import BBox, Document, Line, Page, Run, Script, SourceBlock
-from tokenless_core.parsers import Parser, PdfiumParser
+from tokenless_core.parsers import IsolatedParser, Parser, PdfiumParser
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = REPO_ROOT / "tests" / "fixtures" / "phase0"
@@ -44,7 +44,7 @@ PARSER_CLASSES = [
 
 def installed_parsers() -> list[Parser]:
     reference = _reference_parser()
-    return [PdfiumParser(), *([reference()] if reference else [])]
+    return [IsolatedParser(), PdfiumParser(), *([reference()] if reference else [])]
 
 
 def line(

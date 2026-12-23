@@ -1,5 +1,6 @@
 """pypdfium2 adapter. The only module allowed to import `pypdfium2` (ADR-008).
 
+It runs in the calling process. Untrusted files must go through `IsolatedParser` (ADR-013).
 PDFium is not thread-safe: do not run this parser from several threads at once.
 """
 
@@ -109,7 +110,8 @@ class PdfiumParser:
                     f"The PDF has {count} pages; the limit is {limits.max_pages}.",
                     stage=_STAGE,
                 )
-            pages = []
+            pages: list[Page] = []
+            characters = 0
             for index in range(count):
                 if time.perf_counter() > deadline:
                     raise TokenlessError(
@@ -119,6 +121,15 @@ class PdfiumParser:
                         page=index + 1,
                     )
                 pages.append(_parse_page(pdf, index, names))
+                characters += len(pages[-1].raw_text)
+                if characters > limits.max_text_chars:
+                    raise TokenlessError(
+                        ErrorCode.TEXT_LIMIT_EXCEEDED,
+                        f"The PDF has more text than the limit of {limits.max_text_chars} "
+                        "characters.",
+                        stage=_STAGE,
+                        page=index + 1,
+                    )
         finally:
             pdf.close()
         return Document(

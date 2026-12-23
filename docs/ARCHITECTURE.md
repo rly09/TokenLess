@@ -85,7 +85,7 @@ ChatGPT / Claude / Gemini / Codex / Claude Code / Antigravity / SDK client
 
 ## 4. Process boundaries
 
-- Parsing is a library boundary.
+- Parsing is a library boundary and an operating-system process boundary (ADR-013).
 - Optimization is a deterministic core boundary.
 - Retrieval is a query-time boundary.
 - Tokenizer is a provider-specific adapter boundary.
@@ -97,7 +97,8 @@ ChatGPT / Claude / Gemini / Codex / Claude Code / Antigravity / SDK client
 
 ```text
 intake         read once, size limit, type check, SHA-256
-  -> parsers        pypdfium2 adapter (ADR-008)
+  -> parsers        IsolatedParser: one worker process per document (ADR-013)
+                      worker: pypdfium2 adapter (ADR-008)
                     -> Document / Page / SourceBlock / Line
   -> normalization  furniture detection, reading order, line joining, block typing
   -> pipeline       per-page integrity check, audit trail, raw-text fallback
@@ -108,7 +109,38 @@ intake         read once, size limit, type check, SHA-256
 Dependencies point one way. Tests enforce that each PDF library is imported by its own adapter only, only
 the tokenizer adapter imports tiktoken, and no core module imports a network library.
 
-Everything currently runs in the caller's process. Phase 1 moves parsing into a worker process.
+### Worker process
+
+Only parsing touches the PDF libraries, and only a worker process does that. The application process checks
+the size and the `%PDF-` marker, and never loads the libraries. All other stages run in the application.
+
+```text
+application                                  worker (one per document)
+  create private folder, write input.pdf
+  start worker (spawn)            ---->      wait
+  Windows: put it in a job object
+  open the gate                   ---->      Linux, macOS: lower its own hard limits
+  wait for its end, or the time limit        read and delete input.pdf, parse
+                                             write result.json, end
+  check and decode result.json    <----
+  delete the folder
+```
+
+- The PDF and the result go through files, not pipes. The application reads only after the worker has ended,
+  so a hanging worker cannot block it.
+- The result is JSON, never pickle. Every value is checked (`parsers/_wire.py`). File hash, size, parser name
+  and all error texts come from the application, not from the worker.
+- Each job has its own process and folder. `ingest` can be called from several threads. The caller decides
+  how many jobs run at once; each may use up to `max_memory_bytes`.
+- `ingest(path, parser=PdfiumParser())` still parses in the calling process. Use it only for trusted files,
+  tests and measurements.
+
+Rules for applications:
+
+- A script must call TokenLess under `if __name__ == "__main__":`. Python imports the main module again in
+  every worker, so a main module that loads much makes each worker start later.
+- Do not call it from a `multiprocessing.Pool`, whose processes may not have children. Use threads.
+- A frozen Windows program (desktop packaging) must call `multiprocessing.freeze_support()` first. Not tested.
 
 ## 5. Local service model
 
@@ -137,6 +169,7 @@ Query retrieval results should additionally include query and index version meta
 - Unsupported PDF: return actionable error.
 - OCR unavailable: process text pages and mark image-only pages unavailable (`OCR_REQUIRED`), and pages that are mostly graphics (`OCR_RECOMMENDED`).
 - Parser failure: preserve original and provide no optimized replacement.
+- Worker failure (crash, time, memory, invalid answer): stop the worker, delete its files and return a structured error. There is no automatic retry and no fallback to parsing in the application.
 - Low-confidence cleanup: retain original block.
 - Retrieval confidence low: expand context or return full extracted text if budget permits.
 - Host integration failure: leave original upload workflow intact.

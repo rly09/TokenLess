@@ -13,6 +13,12 @@ A platform is supported only after the full test suite has passed on it. Wheels 
 
 The CI suite is 152 tests; 22 more are skipped there (see below). The first run failed on Linux and Windows, because symbols of fonts that are not installed were lost (`PARSER_VALIDATION.md`, section 8). The 54 real documents have been checked on macOS arm64 only, so passing CI is not a claim of production readiness on Linux or Windows.
 
+## Worker isolation (ADR-013)
+
+**Tested on macOS arm64 with Python 3.15 only**, on 2026-12-23. The CI runs in the table above are older than this
+feature. The Linux and Windows code has been type-checked, but never run. Section 11 of `SECURITY_PRIVACY.md` lists
+what each platform enforces.
+
 ## Windows details
 
 - `.gitattributes` keeps line endings as LF and PDFs binary, because goldens and hashes are compared exactly.

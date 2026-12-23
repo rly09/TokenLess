@@ -116,6 +116,24 @@ Record important decisions here. Add new entries rather than silently changing p
 - Consequences: Validation libraries such as Pydantic arrive with the API in Phase 3. Tested platforms are listed in `PLATFORM_SUPPORT.md`.
 - Date: 2026-12-22
 
+## ADR-013: One spawned worker process per document
+
+- Status: Implemented as requested by the project owner; the design choices below await acceptance
+- Context: PDFium is a large native library that reads untrusted files. In the application process, a crash ends the application, a hang cannot be interrupted, and memory is unlimited.
+- Decision:
+  1. `IsolatedParser` implements the unchanged `Parser` interface and is the default of `ingest`. It starts one process per document with `multiprocessing` and the `spawn` method on every platform.
+  2. The operating system enforces memory: resource limits on Linux and macOS, a job object on Windows. The application kills the worker at the time limit.
+  3. The PDF goes to the worker, and the answer comes back, as files in a private temporary folder. The answer is JSON and fully checked.
+  4. `PdfiumParser` can still be passed explicitly for trusted files, tests and measurements.
+- Alternatives:
+  - `fork`: faster, but unsafe in applications with threads, and not available on Windows. `forkserver`: not on Windows either.
+  - A pool of reused workers: saves the start, but one document could affect the next, and memory limits would add up over time.
+  - Pipes or pickle: a hijacked worker could block the application or run code in it.
+  - Shared memory: avoids the temporary file, but needs manual clean-up after crashes.
+- Consequences: Each document takes about 0.2 s longer (measured on an M1 Pro, `research/isolation/results/isolation.md`), but several documents can now be parsed at once. Scripts need a main guard. The worker is not a sandbox (`SECURITY_PRIVACY.md`, section 12).
+- Not covered by the evidence: Linux and Windows. The code for them has been type-checked, not run.
+- Date: 2026-12-23
+
 ## Open questions
 
 Question 4 is answered for Phase 1 by ADR-011. A threshold for question 9 is proposed in `TOKEN_BENCHMARKING.md`, section 9.
