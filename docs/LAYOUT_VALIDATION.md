@@ -10,7 +10,8 @@ The engine was not changed during this validation. `LAYOUT_REPORT.md` describes 
 - **Reading order got worse** on 2 of the 18 pages and better on none.
 - **Recommendation: do not accept ADR-014 as written.** Its column step has not shown a benefit for reading order on
   held-out or evaluation pages. Section 7 proposes how to decide.
-- Real three-column papers are still untested. The download list in section 3 needs approval.
+- **New papers are ready, but not scored.** 17 of 20 passed the licence check, 9 of them have three columns, and the truth for 34 pages is
+  committed. The frozen engine has not seen them (section 3).
 
 ## 2. CI
 
@@ -33,124 +34,157 @@ Platform-specific failures: **none**. Skipped tests:
 
 So the real documents have not been processed on Linux or Windows.
 
-## 3. Proposed research papers
+## 3. Evaluation papers
 
-**Status: waiting for approval. No paper was downloaded or opened.** Only catalogue records, landing pages, journal rules and file
-sizes were read, on 2026-12-23. The list has 20 papers. None of them is in the present corpus.
+**Status: downloaded and checked. 17 of 20 papers accepted, 3 excluded. The acceptance gate passes, so no reserve was needed.**
 
-**Layouts are expectations.** No source was found that states the number of columns of these journals, so "three columns" comes from
-general knowledge of them. It is confirmed or rejected on the first page image, before a paper counts (step 4 of the plan).
+All 20 PDFs came from the approved official addresses, without a failure. The official XML (9 papers) and arXiv HTML (4 accepted
+papers) came with them. PLOS refuses scripts for its XML, and NOAA offers none. The XML of TSEG turned out to be a Word file, so it is
+not used. Everything is in the git-ignored `.cache/corpus/evaluation`. **No paper is in the repository.**
 
-### Expected three columns (10)
+### Excluded
 
-| # | Title and source | Licence | Expected layout | Why included | PDF |
-|--:|---|---|---|---|--:|
-| 1 | [Evaluation of Exposure to Arsenic in Residential Soil](https://pmc.ncbi.nlm.nih.gov/articles/PMC1314914/) | CC0 | three columns, tables | plain case, small tables | 0.3 MB |
-| 2 | [Hypertension and Exposure to Noise near Airports (HYENA): Study Design and Noise Exposure Assessment](https://pmc.ncbi.nlm.nih.gov/articles/PMC1310905/) | CC0 | three columns, figures | captions beside columns | 0.8 MB |
-| 3 | [Model Development and Validation of Personal Exposure to Volatile Organic Compound Concentrations](https://pmc.ncbi.nlm.nih.gov/articles/PMC2790512/) | CC0 | three columns, wide tables | tables that cross columns | 1.4 MB |
-| 4 | [Progression from Beryllium Exposure to Chronic Beryllium Disease: An Analytic Model](https://pmc.ncbi.nlm.nih.gov/articles/PMC2702415/) | CC0 | three columns, figures, equations | model and figures together | 0.6 MB |
-| 5 | [A Physiologically Based Pharmacokinetic Model for the Assessment of Infant Exposure to Persistent Organic Pollutants in Epidemiologic Studies](https://pmc.ncbi.nlm.nih.gov/articles/PMC2661921/) | CC0 | three columns, equations | equations in narrow columns | 0.5 MB |
-| 6 | [Direct Effects, Compensation, and Recovery in Female Fathead Minnows Exposed to a Model Aromatase Inhibitor](https://pmc.ncbi.nlm.nih.gov/articles/PMC2679608/) | CC0 | three columns, figures with panels | long captions | 1.2 MB |
-| 7 | [Why Most Published Research Findings Are False](https://doi.org/10.1371/journal.pmed.0020124) | CC BY 4.0 | three columns, boxes, tables, equations | boxes inside the text | 0.3 MB |
-| 8 | [Why We Need to Rethink the Diseases of Affluence](https://doi.org/10.1371/journal.pmed.0020104) | CC BY 4.0 | three columns, short essay | mixed widths on few pages | 0.1 MB |
-| 9 | [From Whaling to Tagging: The Evolution of North Atlantic Humpback Whale Research in the West Indies](https://spo.nmfs.noaa.gov/content/mfr/whaling-tagging-evolution-north-atlantic-humpback-whale-research-west-indies) | public domain (US government) | three columns, footnotes, maps | history; footnotes in columns | 2.6 MB |
-| 10 | [Landings Composition of the Northeast U.S. Skate, Rajidae, Wing Fishery and the Effectiveness of Prohibited Species Regulations](https://spo.nmfs.noaa.gov/content/landings-composition-northeast-us-skate-rajidae-wing-fishery-and-effectiveness-prohibited) | public domain (US government) | three columns, footnotes, tables | footnotes and tables in columns | 1.0 MB |
+| # | Title | Reason |
+|--:|---|---|
+| 9 | [From Whaling to Tagging: The Evolution of North Atlantic Humpback Whale Research in the West Indies](https://spo.nmfs.noaa.gov/content/mfr/whaling-tagging-evolution-north-atlantic-humpback-whale-research-west-indies) | **Unclear.** The first author is with a university, not a federal agency. Neither the PDF nor its page states a licence |
+| 14 | [Welcome to Hotel Helvetia! Friedrich Wüthrich's Illicit Mercenary Trade Network for the Dutch East Indies, 1858-1890](https://bmgn-lchr.nl/article/view/6978) | **Conflict.** The article page says CC BY 4.0, the PDF and the official XML say CC BY-NC 4.0 |
+| 19 | [Enhancing Image Authenticity Detection: Swin Transformers and Color Frame Analysis for CGI vs. Real Images](https://arxiv.org/abs/2409.04742v1) | **Conflict.** arXiv says CC BY 4.0, the PDF prints an Elsevier notice with CC BY-NC-ND 4.0 |
 
-1 to 6 are from *Environmental Health Perspectives*, 7 and 8 from *PLoS Medicine*, 9 and 10 from *Marine Fisheries Review* (NOAA).
+Their files were deleted from the cache. Their hashes stay in the manifest.
 
-### Footnote-heavy law and history (5)
-
-| # | Title and source | Licence | Expected layout | Why included | PDF |
-|--:|---|---|---|---|--:|
-| 11 | [Interpersonal influences on decision-making capacity: a content analysis of court judgments](https://pmc.ncbi.nlm.nih.gov/articles/PMC10681350/), *Medical Law Review* | CC BY | one column, many footnotes, tables | law with tables, 30 pages | 0.4 MB |
-| 12 | [Devolution after Empire](https://pmc.ncbi.nlm.nih.gov/articles/PMC13553206/), *Oxford Journal of Legal Studies* | CC BY | one column, long footnotes | legal citations, 29 pages | 0.3 MB |
-| 13 | [An Analysis of the United States and United Kingdom Smallpox Epidemics (1901–5) – The Special Relationship that Tested Public Health Strategies for Disease Control](https://pmc.ncbi.nlm.nih.gov/articles/PMC6945217/), *Medical History* | CC BY | one column, footnotes, tables, figures | notes, tables and captions together, 31 pages | 0.9 MB |
-| 14 | [Welcome to Hotel Helvetia! Friedrich Wüthrich's Illicit Mercenary Trade Network for the Dutch East Indies, 1858-1890](https://bmgn-lchr.nl/article/view/6978), *BMGN* | CC BY 4.0 | designed pages, footnotes, pictures | unusual design, 26 pages | not stated |
-| 15 | [The water supply of early modern Amsterdam: A drop in the bucket?](https://tseg.nl/article/view/8348), *TSEG* | CC BY 4.0 | one column, footnotes | social and economic history, 21 pages | not stated |
-
-The author rules of [TSEG](https://tseg.nl/author-guidelines) and
-[BMGN](https://platform.openjournals.nl/index.php/bmgn/libraryFiles/downloadPublic/8) require numbered footnotes. For 11 to 13,
-footnotes are expected from the field and journal, but not confirmed: they could also be printed as endnotes.
-
-### arXiv, kept for variety (5 of 8)
-
-| # | Title and source | Licence | Expected layout | Why included | PDF |
-|--:|---|---|---|---|--:|
-| 16 | [Medium-induced parton splitting in expanding QCD matter](https://arxiv.org/abs/2409.04806v1) | CC BY 4.0 | two columns, equations, 4 figures | equations across columns | 0.7 MB |
-| 17 | [Operator Learning with Gaussian Processes](https://arxiv.org/abs/2409.04538v1) | CC BY 4.0 | one column, dense maths, 10 figures, 3 tables | all kinds of floats in one paper | 8.4 MB |
-| 18 | [Wideband Glide-Symmetric Double-Corrugated Gap-Waveguide Traveling-Wave Tube for Millimeter Waves](https://arxiv.org/abs/2409.05238v1) | CC BY 4.0 | two columns, 12 figures | many captions on 7 pages | 6.6 MB |
-| 19 | [Enhancing Image Authenticity Detection: Swin Transformers and Color Frame Analysis for CGI vs. Real Images](https://arxiv.org/abs/2409.04742v1) | CC BY 4.0 | two columns, 5 figures, 3 tables | tables inside columns | 6.4 MB |
-| 20 | [Primes in Tuples of Linear Forms in Number Fields and Function Fields](https://arxiv.org/abs/2409.04705v1) | CC BY 4.0 | one column, theorems | pure mathematics | 0.2 MB |
-
-Left out: *Asymptotics of Symmetric Polynomials* (2409.04621v1) repeats 17 and 20, *Low-latency Secure Integrated Sensing and
-Communication* (2409.04619v1) repeats 16 and 18, and *Supersymmetry in the Seiberg-Witten Theory* (2409.04811v1) was there for its
-footnotes, which 11 to 15 now cover better.
-
-### Exact download addresses
-
-| Papers | Address of the PDF |
-|---|---|
-| 1 to 6, 11 to 13 | `https://pmc-oa-opendata.s3.amazonaws.com/<ID>.1/<ID>.1.pdf`, with the PMC number as `<ID>` and `.xml` for the XML |
-| 7, 8 | `https://journals.plos.org/plosmedicine/article/file?id=<DOI>&type=printable` |
-| 9 | `https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/mfr7922.pdf` |
-| 10 | `https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/mfr7741.pdf` |
-| 14 | `https://bmgn-lchr.nl/article/download/6978/7504` |
-| 15 | `https://tseg.nl/article/download/8348/8986` |
-| 16 to 20 | `https://arxiv.org/pdf/<number>` with the version, as in the links above |
-
-Each address answered a request for its headers. The PMC web pages linked above refuse scripts but open in a browser, so the files
-come only from the open-access collection.
-
-### Coverage
-
-All entries are expected, see above.
-
-| Feature | Papers |
-|---|---|
-| Three columns | 1 to 10 |
-| Two columns | 16, 18, 19 |
-| Footnotes | 9 to 15 |
-| Tables | 1, 3, 7, 10, 11, 13, 17, 19 |
-| Figures with captions | 2, 4, 6, 9, 13, 14, 16 to 19 |
-| Equations | 4, 5, 7, 16, 17, 20 |
-| Mixed widths on a page | 3, 7, 8, 10, 16, 18 |
-
-Reserves: PMC2721873, PMC2627869 and PMC2679597 (*Environmental Health Perspectives*, CC0),
-[Public Health in a Federation](https://pmc.ncbi.nlm.nih.gov/articles/PMC9383459/) (CC BY) and
-[Java on the Way Around the World](https://bmgn-lchr.nl/article/view/6980) (CC BY 4.0).
-
-### Licence and access check
+### Licences
 
 This is a reading of the published terms, not legal advice.
 
-| Source | Where the licence is stated | Scripted download |
+| # | Title and source | Licence | Evidence |
+|--:|---|---|---|
+| 1 | [Evaluation of Exposure to Arsenic in Residential Soil](https://pmc.ncbi.nlm.nih.gov/articles/PMC1314914/) | Public Domain Mark 1.0 | official XML: free of copyright. Nothing printed in the PDF |
+| 2 | [Hypertension and Exposure to Noise near Airports (HYENA): Study Design and Noise Exposure Assessment](https://pmc.ncbi.nlm.nih.gov/articles/PMC1310905/) | Public Domain Mark 1.0 | official XML: free of copyright. Nothing printed in the PDF |
+| 3 | [Model Development and Validation of Personal Exposure to Volatile Organic Compound Concentrations](https://pmc.ncbi.nlm.nih.gov/articles/PMC2790512/) | Public Domain Mark 1.0 | official XML: free of copyright. Nothing printed in the PDF |
+| 4 | [Progression from Beryllium Exposure to Chronic Beryllium Disease: An Analytic Model](https://pmc.ncbi.nlm.nih.gov/articles/PMC2702415/) | Public Domain Mark 1.0 | official XML: free of copyright. Nothing printed in the PDF |
+| 5 | [A Physiologically Based Pharmacokinetic Model for the Assessment of Infant Exposure to Persistent Organic Pollutants in Epidemiologic Studies](https://pmc.ncbi.nlm.nih.gov/articles/PMC2661921/) | Public Domain Mark 1.0 | official XML: free of copyright. Nothing printed in the PDF |
+| 6 | [Direct Effects, Compensation, and Recovery in Female Fathead Minnows Exposed to a Model Aromatase Inhibitor](https://pmc.ncbi.nlm.nih.gov/articles/PMC2679608/) | Public Domain Mark 1.0 | official XML: free of copyright. Nothing printed in the PDF |
+| 7 | [Why Most Published Research Findings Are False](https://doi.org/10.1371/journal.pmed.0020124) | CC BY 4.0 | printed in the PDF; version from Crossref |
+| 8 | [Why We Need to Rethink the Diseases of Affluence](https://doi.org/10.1371/journal.pmed.0020104) | CC BY 4.0 | printed in the PDF; version from Crossref |
+| 10 | [Landings Composition of the Northeast U.S. Skate, Rajidae, Wing Fishery and the Effectiveness of Prohibited Species Regulations](https://spo.nmfs.noaa.gov/content/landings-composition-northeast-us-skate-rajidae-wing-fishery-and-effectiveness-prohibited) | public domain (US government) | NOAA policy; both authors are NOAA staff. Nothing printed in the PDF |
+| 11 | [Interpersonal influences on decision-making capacity: a content analysis of court judgments](https://pmc.ncbi.nlm.nih.gov/articles/PMC10681350/) | CC BY 4.0 | printed in the PDF, and official XML |
+| 12 | [Devolution after Empire](https://pmc.ncbi.nlm.nih.gov/articles/PMC13553206/) | CC BY 4.0 | printed in the PDF, and official XML |
+| 13 | [An Analysis of the United States and United Kingdom Smallpox Epidemics (1901–5) – The Special Relationship that Tested Public Health Strategies for Disease Control](https://pmc.ncbi.nlm.nih.gov/articles/PMC6945217/) | CC BY 4.0 | printed in the PDF, and official XML |
+| 15 | [The water supply of early modern Amsterdam: A drop in the bucket?](https://tseg.nl/article/view/8348) | CC BY 4.0 | article page. Nothing printed in the PDF |
+| 16 | [Medium-induced parton splitting in expanding QCD matter](https://arxiv.org/abs/2409.04806v1) | CC BY 4.0 | arXiv page and HTML. Nothing printed in the PDF |
+| 17 | [Operator Learning with Gaussian Processes](https://arxiv.org/abs/2409.04538v1) | CC BY 4.0 | arXiv page and HTML. Nothing printed in the PDF |
+| 18 | [Wideband Glide-Symmetric Double-Corrugated Gap-Waveguide Traveling-Wave Tube for Millimeter Waves](https://arxiv.org/abs/2409.05238v1) | CC BY 4.0 | arXiv page and HTML. Nothing printed in the PDF |
+| 20 | [Primes in Tuples of Linear Forms in Number Fields and Function Fields](https://arxiv.org/abs/2409.04705v1) | CC BY 4.0 | arXiv page and HTML. Nothing printed in the PDF |
+
+- **Paper 10 has the weakest evidence**: a general policy and the authors' employer, but no statement on the paper itself. Without it,
+  8 three-column papers remain, which is still enough.
+- PubMed Central labels papers 1 to 6 as CC0, while their XML says public domain. Both allow the same use.
+- Paper 15 shows two pictures credited to the Amsterdam city archive. They stay on this computer like all files.
+
+### Layouts seen on the page images
+
+Every page of the accepted papers was looked at. **No page is a scan.** No paper uses endnotes for its notes.
+
+| # | Columns | Changes between pages | Notes | Tables and figures | Captions over several columns | Maths |
+|--:|--:|---|---|---|---|---|
+| 1 | 3 | page 1: title over the full width, abstract box over two columns; tables over two columns | table notes; author note at the foot of page 1; no numbered footnotes | 6 tables, 2 figures, inside or across two columns | yes | inline only |
+| 2 | 3 | page 1: title over the full width, abstract box over two columns | table notes; author note on page 1; no numbered footnotes | 2 tables, 1 map | yes | 1 display equation, inline symbols |
+| 3 | 3 | page 1: title over the full width, abstract box over two columns; page 4 is one table over the full width; pages 6 and 7 are part table | table notes; author note on page 1 | 2 large tables, one over two pages | yes | 9 display equations in columns |
+| 4 | 3 | page 1: title over the full width, abstract box over two columns; correction box on page 5 | table notes; author note on page 1 | 3 tables, 4 figures | yes | inline only |
+| 5 | 3 | page 1: title over the full width, abstract box over two columns; page 8 is a one-column erratum of 2013 | table notes; author note on page 1 | 2 tables, 5 figures, one repeated in the erratum | yes | 8 display equations, a table of equations |
+| 6 | 3 | page 1: title over the full width, abstract box over two columns | notes under figures; author note on page 1 | 6 figures with panels | yes | inline only |
+| 7 | 3 | page 1: title over the full width, summary box; page 4: box over two columns | no footnotes; numbered references at the end | 4 tables, 2 figures, 1 box | yes | inline formulas, tables of formulas |
+| 8 | 3 | page 1: title over the full width; page 2: three short columns above a notice | no footnotes; 1 reference at the end | 1 photo | no | none |
+| 10 | 3 | page 1: abstract over two columns at the foot; pages 2 to 5: figures and tables over two columns | a few numbered footnotes at the foot of columns | 2 tables, 4 figures | yes | inline only |
+| 11 | 1 | no; tables on pages 7 to 9 and 18 are on landscape pages | numbered footnotes on almost every page of text | 2 tables, one over three landscape pages | no | none |
+| 12 | 1 | no | numbered footnotes on every page | none | no | none |
+| 13 | 1 | no; the table on page 21 is turned by 90 degrees | numbered footnotes on almost every page of text; lettered table notes | 3 tables, 8 figures; table captions below the table | no | inline only |
+| 15 | 1 | no; page 22 is empty | numbered footnotes on most pages; some continue on the next page | 2 illustrations, 3 charts with the title above and the source below | no | none |
+| 16 | 2 | page 1: title and abstract over the full width | 1 author footnote | 4 figures inside columns | no | dense display equations |
+| 17 | 1 | no | a few numbered footnotes | 3 tables, 10 figures | no | dense display equations |
+| 18 | 2 | page 1: title over the full width | unnumbered author note on page 1 | 1 table, 12 figures inside columns | no | a few display equations |
+| 20 | 1 | no | 2 footnotes | none | no | dense display equations, theorems |
+
+Differences from the expected layouts: papers 1 to 8 have no numbered footnotes, only notes under tables or an author note. Paper 4 has no
+display equations. The figures of paper 16 stay inside the columns.
+
+### Acceptance gate
+
+| Condition | Found | Result |
 |---|---|---|
-| PubMed Central, 1 to 6 and 11 to 13 | per paper, in the record of the open-access collection | offered for this purpose |
-| PLOS, 7 and 8 | per paper, in Crossref | allowed by `robots.txt`, 30 seconds between requests |
-| NOAA, 9 and 10 | general [NOAA Fisheries policy](https://www.fisheries.noaa.gov/disclaimer): public unless noted otherwise. No statement on the papers' own pages | allowed by `robots.txt` |
-| BMGN and TSEG, 14 and 15 | per paper, on the landing page | allowed by `robots.txt` |
-| arXiv, 16 to 20 | per paper, in the arXiv metadata | allowed by `robots.txt`, 15 seconds between requests |
+| At least 8 papers with three columns | 9: papers 1 to 8 and 10 | passed |
+| At least 3 papers with many footnotes | 4: papers 11, 12, 13, 15 | passed |
+| Tables | 11 papers: 1 to 5, 7, 10, 11, 13, 17, 18 | passed |
+| Figures | 13 papers: 1, 2, 4 to 8, 10, 13, 15 to 18 | passed |
+| Display equations | 7 papers: 2, 3, 5, 16, 17, 18, 20 | passed |
 
-- These licences allow copying and local evaluation. CC BY asks for credit when a paper is shared, and nothing here is shared.
-- Single pictures can have other owners, mainly in 14 and in government papers. The files stay on this computer for that reason too.
-- 9 and 10 have the weakest evidence. If a file names another copyright holder, it is dropped.
-- *German Law Journal* and *Utrecht Law Review* have fitting CC BY papers, but their `robots.txt` did not allow our script to
-  fetch the PDFs. They were left out.
+### Evaluation pages
 
-### Download plan, after approval
+- **Selection:** `select_pages.py` draws two pages from every accepted paper with a fixed seed (20261224). Every page could be drawn, except
+  the one empty page of paper 15. No page was replaced. This gives **34 pages from 17 papers, 18 of them with three columns**.
+- **Truth:** written from the page images only, in `papers_checks.json`: 422 passages in reading order, 35 continuations across columns,
+  130 paragraphs, 61 notes (4 of them under tables) and 15 captions.
+- **Typing errors:** each phrase was looked up in the text that PyMuPDF reads. All were found. Phrases that also occur earlier on their page
+  were replaced. The TokenLess engine was not used for this.
+- **Frozen engine:** commit `980d920`, code hash `174643f120794f87`. **It has not been run on any of these papers.** The truth was committed first.
+- **Separate from development:** none of the papers is in the old corpus. The benchmark reads them only with `--set papers`.
 
-1. Download only the 20 papers above: about 33 MB, plus 14 and 15, whose servers do not state a size. For 1 to 6 and 11 to 13 also take
-   the XML (1.2 MB together), and for arXiv the official HTML where it exists. They help to check the text.
-2. Store everything in the git-ignored `.cache/corpus`. **No paper is committed.** `corpus.json` gets title, link, licence and SHA-256.
-3. Check the licence notice printed in each file. Drop the paper if it disagrees with this list.
-4. Look at page images only, and record the real number of columns and the kind of notes. **At least 8 papers must really have three
-   columns, and at least 3 must have many footnotes.** Otherwise stop and propose replacements. Reserves need no new search, but
-   using one is reported.
-5. Commit the page choice and the truth before the engine sees any of these files. The engine stays frozen, and nothing is tuned on them.
+Weakness of the draw: it has only 15 captions, so results for captions will be less certain than those for reading order.
+
+| # | Pages of the PDF |
+|--:|---|
+| 1 | 1, 4 |
+| 2 | 4, 5 |
+| 3 | 5, 9 |
+| 4 | 1, 3 |
+| 5 | 1, 3 |
+| 6 | 1, 2 |
+| 7 | 1, 2 |
+| 8 | 1, 2 |
+| 10 | 4, 7 |
+| 11 | 20, 21 |
+| 12 | 8, 18 |
+| 13 | 5, 24 |
+| 15 | 11, 14 |
+| 16 | 3, 6 |
+| 17 | 5, 15 |
+| 18 | 5, 7 |
+| 20 | 1, 10 |
+
+### SHA-256 manifest
+
+Of the PDFs. `evaluation_corpus.json` also has the addresses, and the hashes of the XML and HTML files.
+
+| # | SHA-256 |
+|--:|---|
+| 1 | `07c07425d295a9c28535b3808e848501639b4fb66f3e6e91c3f9382f6dda9989` |
+| 2 | `01203bc96cb5ca5b9ed125d38881ffc55cc978f1025676f795ad23309e27df74` |
+| 3 | `904b5d72c1242e49998981fd2625edb0e720f346c4e3af4e02023df1b88759e0` |
+| 4 | `73b8dfb4aecd0579bd4c7669703b94bb0d983efe6243d2c77e0fd315749f88bb` |
+| 5 | `dd83e2a556a0300f55c0bc518d998746423c2d8ddf515a4722626bc3e77e6b19` |
+| 6 | `bfef38a87e9056c9a5a0bfae28364e71494c9f330474ac205a85833810fbe9b4` |
+| 7 | `ffc1005680cb620eec4c913437dfabbf311b535cfe16cbaeb2faec1f92afc362` |
+| 8 | `d7cac6c79e6a7469d396260fee986a26d23f8ae594e5cc604f52ddfb2ae579cd` |
+| 9 (excluded) | `5a4b8a887f52e82345085bf9c3b9a64ba0a9b652b3450d4708575662e6289457` |
+| 10 | `9d0362d72b6ce9f0259ed4787ce7234554c4ffb9e8f0e8fbac74e3879db5e874` |
+| 11 | `266cd6add7f40d68cb348b5a55a8649b0004b60c1903dc9782a35ab060dc7e1d` |
+| 12 | `a41bf6fb453940ed27968c71b1eeefc7bf98ed447634cd8a51cf42b8d2ba4f80` |
+| 13 | `99a5fd322f7717461f92aabfff31fe11248e4fb7ed1ba821ddb9b8e2a9897739` |
+| 14 (excluded) | `cfba0151fbc2e55fd11615966467f74e2b67d6add28f1a436099a9994fecd4b6` |
+| 15 | `065e9bc3e7e632196734467cc224bd6b8211e5d77358d14f3a2f56014d58fcf1` |
+| 16 | `af4b8524147fa16aa7bca29e9b65f90e63d6687c48034d278166aa2781813d05` |
+| 17 | `2c0efbd0a157449f6a389030ef4aa069aacead07ae8ba4dfbfeff4ab5c693e56` |
+| 18 | `d0d41c04c26fe744235145356375d8717d0405f8cc91fe0be2fd8783fafd5245` |
+| 19 (excluded) | `71641f0cd99b8ef09f84ddfd03504642c9e00493fb47113263a33cba06e8aebd` |
+| 20 | `dd792cf7847fe83746976375680027577a7897ccdd1ad5a48ce15bb8cdba2012` |
+
+`python scripts/fetch_corpus.py --manifest research/layout/evaluation_corpus.json --dir .cache/corpus/evaluation` downloads the accepted papers
+again and checks every hash.
 
 ## 4. Method
 
-Three sets are kept apart, each with its own result file in `research/layout`:
+This section is about the 18 evaluation pages from the old corpus. The new papers of section 3 are a fourth set, not scored yet.
+The first three sets are kept apart, each with its own result file in `research/layout`:
 
 | Set | Pages | Use | File |
 |---|--:|---|---|
@@ -274,7 +308,7 @@ is committed before scoring. The first result is kept whatever it is.
 
 ## 8. Not tested
 
-Three-column papers, real documents on Linux or Windows, languages other than English, and time or memory in this round
+The new papers of section 3, and so real three-column papers. Also real documents on Linux or Windows, languages other than English, and time or memory in this round
 (`LAYOUT_REPORT.md` has the last measurements).
 
 ## 9. Repeat it
@@ -284,3 +318,4 @@ python -m layout.run_benchmark --before /path/to/old/packages/core/src --set eva
 ```
 
 Run it from `research/`. The evaluation pages have now been seen, so the next change to the rules needs new ones.
+For the new papers, use `--set papers`, once.
