@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import multiprocessing
+import multiprocessing.util
 import os
 import random
 import subprocess
@@ -32,6 +33,9 @@ GOOD_PAGE = [1, 10.0, 10.0, "text", [], True, False, []]
 @pytest.fixture(autouse=True)
 def temporary_folder(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
     """After every test, successful or not, no file and no process may be left."""
+    # The barrier of a test may need Python's own scratch folder, which stays until Python ends.
+    # Create it outside the checked folder, so that the check below allows no exception.
+    multiprocessing.util.get_temp_dir()
     folder = tmp_path / "system-temp"
     folder.mkdir()
     monkeypatch.setattr(tempfile, "tempdir", str(folder))
