@@ -119,7 +119,7 @@ Deleting TokenLess data must not delete the user's original PDF unless explicitl
 | No further processes | `RLIMIT_NPROC`; no effect for root | `RLIMIT_NPROC` | Job object |
 | No memory dump with content | `RLIMIT_CORE` | `RLIMIT_CORE` | Not prevented |
 | Application is killed | Worker notices, deletes the files, ends | Same | Windows ends the worker; **files can stay** |
-| Tested | **Not yet** | Yes, macOS 27 on arm64 | **Not yet** |
+| Tested | In CI, x64 and arm64 | macOS 26 in CI, and macOS 27; arm64 only | In CI, x64 |
 
 Tests cover memory, time, answer size and further processes. The backstops `RLIMIT_CPU` and `RLIMIT_CORE` have no test of
 their own.

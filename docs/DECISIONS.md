@@ -131,7 +131,7 @@ Record important decisions here. Add new entries rather than silently changing p
   - Pipes or pickle: a hijacked worker could block the application or run code in it.
   - Shared memory: avoids the temporary file, but needs manual clean-up after crashes.
 - Consequences: Each document takes about 0.2 s longer (measured on an M1 Pro, `research/isolation/results/isolation.md`), but several documents can now be parsed at once. Scripts need a main guard. The worker is not a sandbox (`SECURITY_PRIVACY.md`, section 12).
-- Not covered by the evidence: Linux and Windows. The code for them has been type-checked, not run.
+- Evidence: the tests pass on Linux, Windows and macOS (`PLATFORM_SUPPORT.md`). Not covered: the speed on Linux and Windows, macOS before version 26, and frozen programs.
 - Date: 2026-12-23
 
 ## Open questions

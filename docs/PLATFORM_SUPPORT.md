@@ -15,9 +15,18 @@ The CI suite is 152 tests; 22 more are skipped there (see below). The first run 
 
 ## Worker isolation (ADR-013)
 
-**Tested on macOS arm64 with Python 3.15 only**, on 2026-12-23. The CI runs in the table above are older than this
-feature. The Linux and Windows code has been type-checked, but never run. Section 11 of `SECURITY_PRIVACY.md` lists
-what each platform enforces.
+The table above lists the CI run before this feature. On 2026-12-23 the suite passed again with it, on all eight
+combinations of Linux x64, Linux arm64, Windows x64 and macOS arm64 with Python 3.11 and 3.15 ([CI run](https://github.com/rly09/TokenLess/actions/runs/51289667428)).
+It now has 228 tests:
+
+| | Passed | Skipped | Skipped because |
+|---|--:|--:|---|
+| macOS arm64, developer computer | 228 | 0 | |
+| Linux and macOS in CI | 206 | 22 | 18 need PyMuPDF, 4 need the real documents |
+| Windows in CI | 204 | 24 | Also two that test what Windows does not offer: a limit on file size, and clean-up after the application is killed |
+
+The macOS memory limit was tested on macOS 26 and 27. Older versions were not tested. Section 11 of
+`SECURITY_PRIVACY.md` lists what each platform enforces. The cost of isolation was measured on macOS only.
 
 ## Windows details
 
