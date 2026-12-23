@@ -20,6 +20,7 @@ import statistics
 import subprocess
 import sys
 import time
+import unicodedata
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
@@ -96,23 +97,43 @@ def work(source: Path, pdf: Path, *, score: bool) -> dict[str, Any]:
         "captions": sum(len(getattr(page, "captions", ())) for page in result.pages),
         "original_unchanged": hashlib.sha256(pdf.read_bytes()).hexdigest() == before,
         "html_recall": _recall(pdf.with_suffix(".html"), markdown),
-        "checks": _checks(pdf.stem, document, result),
+        "checks": _checks(pdf, document, result),
     }
     return report
 
 
-def _checks(name: str, document: Any, result: Any) -> list[dict[str, Any]]:  # noqa: ANN401
+def _checks(pdf: Path, document: Any, result: Any) -> list[dict[str, Any]]:  # noqa: ANN401
     from layout.checks import score_page
 
     scores = []
     for truth in load_checks():
-        if truth["name"] == name:
+        if truth["name"] == pdf.stem:
             source = document.pages[truth["page"] - 1]
             page = result.pages[truth["page"] - 1]
             score = score_page(truth, page, (source.width, source.height))
+            score["characters"] = _characters_kept(pdf, truth["page"], page)
             score["not_found"] = len(score["not_found"])  # a number: no text in the results
             scores.append(score)
     return scores
+
+
+def _characters_kept(pdf: Path, number: int, page: Any) -> list[int] | None:  # noqa: ANN401
+    """Letters and digits that another PDF library reads on the page, and how many we output.
+
+    Needs PyMuPDF, a development-only dependency (ADR-008).
+    """
+    try:
+        import pymupdf
+    except ImportError:
+        return None
+    with pymupdf.open(pdf) as document:
+        wanted = _letters(document[number - 1].get_text())
+    found = _letters("".join(block.text for block in page.blocks))
+    return [(wanted & found).total(), wanted.total()]
+
+
+def _letters(text: str) -> Counter[str]:
+    return Counter(char for char in unicodedata.normalize("NFKC", text) if char.isalnum())
 
 
 def _recall(reference: Path, markdown: str) -> float | None:
@@ -134,9 +155,10 @@ def _grams(text: str) -> Counter[tuple[str, ...]]:
 
 
 def load_checks() -> list[dict[str, Any]]:
-    pages: list[dict[str, Any]] = json.loads((HERE / "layout_checks.json").read_text("utf-8"))[
-        "pages"
-    ]
+    """All sets. The evaluation set has its own file, so that nobody tunes on it by accident."""
+    pages: list[dict[str, Any]] = []
+    for name in ("layout_checks.json", "evaluation_checks.json"):
+        pages += json.loads((HERE / name).read_text("utf-8"))["pages"]
     return pages
 
 
@@ -158,15 +180,19 @@ def run(source: Path, pdf: Path, *, score: bool) -> dict[str, Any]:
 def totals(items: dict[str, dict[str, Any]], chosen: str) -> dict[str, Any]:
     sums: dict[str, list[int]] = defaultdict(lambda: [0, 0])
     found = {"footnotes_found": 0, "captions_found": 0}
+    characters = [0, 0]
     for item in items.values():
         for check in item["checks"]:
             if check["set"] != chosen:
                 continue
+            if check["characters"]:
+                pair = zip(characters, check["characters"], strict=True)
+                characters = [a + b for a, b in pair]
             for key in SCORES:
                 sums[key] = [a + b for a, b in zip(sums[key], check[key], strict=True)]
             for key in found:
                 found[key] += check[key]
-    return {**sums, **found}
+    return {**sums, **found, "characters": characters}
 
 
 def time_versions(sources: dict[str, Path], repeats: int) -> dict[str, Any]:
@@ -226,6 +252,11 @@ def render(report: dict[str, Any]) -> str:
         lines.append(
             f"| {kind.capitalize()} reported ({true} exist) | - | {after[f'{kind}_found']} |"
         )
+    if after["characters"][1]:
+        kept = [100 * v["characters"][0] / v["characters"][1] for v in (before, after)]
+        lines.append(
+            f"| Letters and digits that PyMuPDF reads | {kept[0]:.2f} % | {kept[1]:.2f} % |"
+        )
     old, new = _sum(documents, "before", "tokens"), _sum(documents, "after", "tokens")
     lines += [
         "",
@@ -278,7 +309,9 @@ def _sum(documents: dict[str, Any], version: str, key: str) -> int:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--before", type=Path, help="source folder of the version to compare with")
-    parser.add_argument("--set", choices=("development", "held-out"), default="held-out")
+    parser.add_argument(
+        "--set", choices=("development", "held-out", "evaluation"), default="held-out"
+    )
     parser.add_argument("--jobs", type=int, default=4)
     parser.add_argument("--repeats", type=int, default=3, help="0 leaves out time and memory")
     parser.add_argument("--worker", nargs=2, metavar=("SOURCE", "PDF"), help=argparse.SUPPRESS)

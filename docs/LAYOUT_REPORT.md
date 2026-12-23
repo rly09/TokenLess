@@ -141,6 +141,8 @@ The optimizer runs outside the worker, so the worker's time limit does not cover
 
 ## 7. Remaining limitations
 
+A later check on new pages found more, including two pages with worse reading order: `LAYOUT_VALIDATION.md`.
+
 1. **No real three-column academic paper was tested.** The real three-column pages are government publications. The
    three-column paper is generated.
 2. Columns with short, ragged lines, such as an index, are not detected. They keep the order of the PDF if it draws one

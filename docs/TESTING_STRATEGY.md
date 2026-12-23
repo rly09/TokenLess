@@ -98,7 +98,7 @@ Commands are in the root `README.md`.
 - `tests/unit/test_packaging.py`: reviewed dependencies, license notices, and a run without PyMuPDF.
 - `research/phase0/compare_parsers.py` and `parser_probes.py`: head-to-head parser comparison (`PARSER_EVALUATION.md`).
 - `research/validation`: both parsers on 54 real documents, plus table rows, reading order and OCR lines checked by eye (`PARSER_VALIDATION.md`). Rerun it after every parser change or upgrade.
-- `research/layout`: layout of 52 real pages read by eye, compared with an older version, with tokens, time and memory (`LAYOUT_REPORT.md`). Rerun it after every change to `normalization`. The held-out pages are no longer unseen, so add new ones before the next layout change.
+- `research/layout`: layout of 52 real pages read by eye, compared with an older version, with tokens, time and memory (`LAYOUT_REPORT.md`). Rerun it after every change to `normalization`. The held-out and evaluation pages (`LAYOUT_VALIDATION.md`) are no longer unseen, so add new ones before the next layout change.
 - `research/phase0/reference_check.py`: compares a PDF with an independent text version. It found one normalization defect and one PyMuPDF extraction defect that the other checks missed, so keep using it for parser changes.
 
 Not covered yet: real three-column papers, non-English text, OCR of scanned pages, sustained fuzzing (short runs on damaged files found no crash), company 10-K filings, and the real documents on Linux or Windows (CI runs the generated tests there, see `PLATFORM_SUPPORT.md`).

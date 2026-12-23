@@ -153,7 +153,8 @@ Record important decisions here. Add new entries rather than silently changing p
   - Layout models, such as Docling or PyMuPDF 2.x: likely better on unusual pages, but large, slower and harder to explain. They can still be added behind the `Parser` interface.
   - Notes directly behind their reference: closer to the text, but it interrupts sentences.
 - Consequences: Parsing and optimizing take 13 to 28 % longer. On held-out pages, paragraphs, notes and captions improved, and reading order stayed the same after one regression was fixed. Limitations are in `LAYOUT_REPORT.md`, section 7.
-- Evidence: 309 tests on macOS arm64 and 52 real pages read by eye. Not yet run in CI.
+- Evidence: 309 tests, CI on Linux, Windows and macOS, and 70 real pages read by eye.
+- Review on 2026-12-23: **not recommended for acceptance as written.** On 18 new pages, links and paragraphs improved, but the column step made the order of two pages worse and none better. See `LAYOUT_VALIDATION.md`, section 7.
 - Date: 2026-12-23
 
 ## Open questions

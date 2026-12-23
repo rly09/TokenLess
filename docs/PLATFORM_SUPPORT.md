@@ -25,8 +25,8 @@ It had 232 tests then:
 | Linux and macOS in CI | 210 | 22 | 18 need PyMuPDF, 4 need the real documents |
 | Windows in CI | 206 | 26 | Also four for what Windows does not offer: limits on file size and processor time, the check of the Unix resource limits, and clean-up after the application is killed |
 
-The layout work (`LAYOUT_REPORT.md`) raised the suite to 309 tests. They pass on macOS arm64 with Python 3.15.
-**They have not run in CI yet.**
+The layout work (`LAYOUT_REPORT.md`) raised the suite to 309 tests. All pass locally on macOS arm64 with Python 3.15.
+In CI they pass on all eight combinations above, except for 22 to 26 tests that are skipped there ([CI run](https://github.com/rly09/TokenLess/actions/runs/51313060316), `LAYOUT_VALIDATION.md`).
 
 The macOS memory limit was tested on macOS 26 and 27. Older versions were not tested. Section 11 of
 `SECURITY_PRIVACY.md` lists what each platform enforces. The cost of isolation was measured on macOS only.
