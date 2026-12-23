@@ -21,6 +21,8 @@ class BlockType(StrEnum):
     TABLE = "table"  # ruled table with verified cell content
     ROWS = "rows"  # aligned text without rules; column meaning is not asserted
     CODE = "code"
+    CAPTION = "caption"
+    FOOTNOTE = "footnote"  # also a note below a table
 
 
 class LossClass(StrEnum):
@@ -68,6 +70,13 @@ class SourceBlock:
     table: tuple[tuple[str, ...], ...] | None = None
 
 
+class Drawing(NamedTuple):
+    """A connected group of images and drawn shapes."""
+
+    bbox: BBox
+    ruled: bool  # only straight lines and boxes: a table, a frame, or a simple chart
+
+
 @dataclass(frozen=True, slots=True)
 class Page:
     number: int  # 1-indexed position in the file, not the printed page label
@@ -78,6 +87,8 @@ class Page:
     has_text: bool
     has_images: bool
     warnings: tuple[str, ...] = ()
+    drawings: tuple[Drawing, ...] = ()
+    separators: tuple[BBox, ...] = ()  # horizontal rules, such as the one above footnotes
 
     @property
     def requires_ocr(self) -> bool:
@@ -129,10 +140,33 @@ class Block:
 
 
 @dataclass(frozen=True, slots=True)
+class FootnoteLink:
+    """Connects a note to the blocks that refer to it on the same page."""
+
+    marker: str  # empty for the rest of a note that began on an earlier page
+    block_id: str
+    reference_ids: tuple[str, ...]  # blocks; empty if no reference was found
+    reference_line_ids: tuple[str, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class CaptionLink:
+    """Connects a caption to the figure or table that it describes on the same page."""
+
+    label: str  # as printed, for example "Fig. 3" or "TABLE II"
+    kind: str  # "figure" or "table"
+    block_id: str
+    target_bbox: BBox | None  # None if no figure or table was found nearby
+    target_ids: tuple[str, ...]  # blocks: the table, or the text inside the figure
+
+
+@dataclass(frozen=True, slots=True)
 class OptimizedPage:
     number: int
     blocks: tuple[Block, ...]
     warnings: tuple[str, ...]
+    footnotes: tuple[FootnoteLink, ...] = ()
+    captions: tuple[CaptionLink, ...] = ()
     # True when the integrity check failed and the raw parser text was kept instead.
     fell_back: bool = False
 

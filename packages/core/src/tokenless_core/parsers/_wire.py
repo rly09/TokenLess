@@ -14,9 +14,10 @@ from typing import Any
 
 from tokenless_core.config import Limits
 from tokenless_core.errors import ErrorCode
-from tokenless_core.models import BBox, Line, Page, Run, Script, SourceBlock
+from tokenless_core.models import BBox, Drawing, Line, Page, Run, Script, SourceBlock
+from tokenless_core.parsers._drawings import MAX_DRAWINGS
 
-_VERSION = 1
+_VERSION = 2
 _WARNING = re.compile(r"[A-Z_]{1,64}\Z")
 _ID = re.compile(r"[A-Za-z0-9_.\-]{1,64}\Z")
 _MIN_RESULT = 16 * 1024 * 1024
@@ -86,6 +87,8 @@ def _page(page: Page) -> list[object]:
         page.has_text,
         page.has_images,
         page.warnings,
+        page.drawings,
+        page.separators,
     ]
 
 
@@ -125,7 +128,8 @@ def _read_pages(value: Any, limits: Limits) -> tuple[Page, ...]:  # noqa: ANN401
 
 
 def _read_page(value: Any, expected: int) -> Page:  # noqa: ANN401
-    number, width, height, raw_text, blocks, has_text, has_images, warnings = _list(value)
+    number, width, height, raw_text, blocks, has_text, has_images, *rest = _list(value)
+    warnings, drawings, separators = rest
     if _integer(number) != expected:
         raise InvalidResponseError
     return Page(
@@ -137,7 +141,22 @@ def _read_page(value: Any, expected: int) -> Page:  # noqa: ANN401
         has_text=_flag(has_text),
         has_images=_flag(has_images),
         warnings=tuple(_matching(_WARNING, item) for item in _list(warnings)),
+        drawings=tuple(_read_drawing(item) for item in _limited(drawings)),
+        separators=tuple(_read_bbox(item) for item in _limited(separators)),
     )
+
+
+def _read_drawing(value: Any) -> Drawing:  # noqa: ANN401
+    bbox, ruled = _list(value)
+    return Drawing(_read_bbox(bbox), _flag(ruled))
+
+
+def _limited(value: Any) -> list[Any]:  # noqa: ANN401
+    """A list whose length bounds the work of later stages."""
+    items = _list(value)
+    if len(items) > MAX_DRAWINGS:
+        raise InvalidResponseError
+    return items
 
 
 def _read_block(value: Any, page_number: int) -> SourceBlock:  # noqa: ANN401

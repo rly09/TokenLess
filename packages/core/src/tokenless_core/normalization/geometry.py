@@ -6,13 +6,7 @@ from tokenless_core.models import BBox, Line
 
 
 def enclosing(lines: Iterable[Line]) -> BBox:
-    boxes = [line.bbox for line in lines]
-    return BBox(
-        min(box.x0 for box in boxes),
-        min(box.y0 for box in boxes),
-        max(box.x1 for box in boxes),
-        max(box.y1 for box in boxes),
-    )
+    return union([line.bbox for line in lines])
 
 
 def share_row(first: Line, second: Line) -> bool:
@@ -31,3 +25,12 @@ def visual_rows(lines: Sequence[Line]) -> list[list[Line]]:
         else:
             rows.append([line])
     return rows
+
+
+def union(boxes: Sequence[BBox]) -> BBox:
+    return BBox(
+        min(box.x0 for box in boxes),
+        min(box.y0 for box in boxes),
+        max(box.x1 for box in boxes),
+        max(box.y1 for box in boxes),
+    )

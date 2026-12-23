@@ -23,9 +23,10 @@ from tokenless_core.models import (
 from tokenless_core.normalization.blocks import DocumentStyle, analyse_style, normalize_page
 from tokenless_core.normalization.furniture import detect_furniture
 from tokenless_core.normalization.reading_order import order_blocks
+from tokenless_core.normalization.structure import analyse_structure
 from tokenless_core.parsers import IsolatedParser, Parser
 
-OPTIMIZER_VERSION = "0.0.1"
+OPTIMIZER_VERSION = "0.0.2"
 
 
 def ingest(path: Path, limits: Limits | None = None, parser: Parser | None = None) -> Document:
@@ -73,10 +74,15 @@ def optimize(document: Document, config: EngineConfig | None = None) -> Optimize
 def _optimize_page(
     page: Page, skip: frozenset[str], removed: list[Transformation], style: DocumentStyle
 ) -> tuple[OptimizedPage, list[Transformation]]:
-    blocks, edits = normalize_page(page, order_blocks(page), skip, style)
+    structure = analyse_structure(page, order_blocks(page, skip), skip, style)
+    blocks, edits = normalize_page(page, structure.pieces, skip, style, structure.kinds)
     audit = [*removed, *edits]
     if is_accounted_for(page.raw_text, (block.text for block in blocks), audit):
-        return OptimizedPage(page.number, tuple(blocks), page.warnings), audit
+        footnotes, captions = structure.links(blocks)
+        return (
+            OptimizedPage(page.number, tuple(blocks), page.warnings, footnotes, captions),
+            audit,
+        )
     log_event("integrity_fallback", page=page.number)
     raw_block = Block(
         id=f"p{page.number}-raw",

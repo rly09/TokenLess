@@ -25,6 +25,7 @@ from tokenless_core.config import Limits
 from tokenless_core.errors import ErrorCode, TokenlessError
 from tokenless_core.intake import SourceFile
 from tokenless_core.models import BBox, Document, Page
+from tokenless_core.parsers._drawings import MAX_DRAWINGS, group_drawings
 from tokenless_core.parsers._glyph_names import GlyphNames
 from tokenless_core.parsers._pdfium_layout import (
     Glyph,
@@ -43,6 +44,7 @@ _FONT_FORCE_BOLD = 1 << 18
 # the name decides. "CMBX" and "CMTT" are the TeX bold and typewriter fonts.
 _BOLD_NAME = re.compile(r"bold|black|heavy|cmbx", re.IGNORECASE)
 _MONO_NAME = re.compile(r"courier|mono|consol|menlo|typewriter|cmtt", re.IGNORECASE)
+_MIN_RULE = 20.0  # points: a shorter line separates nothing
 _THIN = 3.0  # points: a filled rectangle this thin is a drawn rule
 _MAX_FORM_DEPTH = 8
 _TEXT_ANNOTATIONS = {raw.FPDF_ANNOT_WIDGET, raw.FPDF_ANNOT_FREETEXT, raw.FPDF_ANNOT_STAMP}
@@ -88,6 +90,7 @@ class _Field(NamedTuple):
 
 class _Drawings(NamedTuple):
     rules: list[Rule]
+    shapes: list[tuple[BBox, bool]]  # box, and whether it is a line or plain box
     has_images: bool
     image_area: float
     has_figures: bool  # drawn shapes other than rules, for example letters drawn as outlines
@@ -293,6 +296,8 @@ def _parse_page(pdf: Any, index: int, names: GlyphNames) -> Page:  # noqa: ANN40
         has_text=has_text,
         has_images=drawings.has_images,
         warnings=tuple(warnings),
+        drawings=group_drawings(drawings.shapes, width, height),
+        separators=_separators(drawings.rules),
     )
 
 
@@ -554,19 +559,58 @@ def _style(textpage: Any, index: int) -> Style:  # noqa: ANN401
 
 def _read_drawings(objects: list[_Object], to_page: _ToPage) -> _Drawings:
     rules: list[Rule] = []
+    shapes: list[tuple[BBox, bool]] = []
     has_images = has_figures = False
     image_area = 0.0
     for item, outer in objects:
         kind = raw.FPDFPageObj_GetType(item)
         if kind == raw.FPDF_PAGEOBJ_IMAGE:
             has_images = True
-            a, b, c, d, *_ = _multiply(_matrix(item), outer)
+            a, b, c, d, e, f = _multiply(_matrix(item), outer)
+            shapes.append((_unit_square((a, b, c, d, e, f), to_page), False))
             image_area += abs(a * d - b * c)  # an image fills the unit square
         elif kind == raw.FPDF_PAGEOBJ_PATH:
             found = list(_path_rules(item, _multiply(_matrix(item), outer), to_page))
             rules.extend(found)
+            shapes.extend((_rule_box(rule), True) for rule in found)
+            if not found and (box := _path_box(item, outer, to_page)) is not None:
+                shapes.append((box, False))
             has_figures = has_figures or not found
-    return _Drawings(rules, has_images, image_area, has_figures)
+    return _Drawings(rules, shapes, has_images, image_area, has_figures)
+
+
+def _rule_box(rule: Rule) -> BBox:
+    if rule.horizontal:
+        return BBox(rule.start, rule.at, rule.end, rule.at)
+    return BBox(rule.at, rule.start, rule.at, rule.end)
+
+
+def _unit_square(matrix: _Matrix, to_page: _ToPage) -> BBox:
+    """The box of an image, which fills the unit square of its matrix."""
+    a, b, c, d, e, f = matrix
+    corners = [to_page(a * x + c * y + e, b * x + d * y + f) for x in (0, 1) for y in (0, 1)]
+    xs, ys = zip(*corners, strict=True)
+    return BBox(min(xs), min(ys), max(xs), max(ys))
+
+
+def _path_box(item: Any, outer: _Matrix, to_page: _ToPage) -> BBox | None:  # noqa: ANN401
+    """The box of a visible path. PDFium reports it in the space of the enclosing form."""
+    fill, stroke = ctypes.c_int(), ctypes.c_int()
+    raw.FPDFPath_GetDrawMode(item, fill, stroke)
+    if not fill.value and not stroke.value:
+        return None
+    left, bottom, right, top = (ctypes.c_float() for _ in range(4))
+    if not raw.FPDFPageObj_GetBounds(item, left, bottom, right, top):
+        return None
+    width, height = right.value - left.value, top.value - bottom.value
+    unit = (width, 0.0, 0.0, height, left.value, bottom.value)
+    return _unit_square(_multiply(unit, outer), to_page)
+
+
+def _separators(rules: list[Rule]) -> tuple[BBox, ...]:
+    """Horizontal rules from top to bottom. Pages with very many are drawings."""
+    boxes = sorted({_rule_box(r) for r in rules if r.horizontal and r.end - r.start >= _MIN_RULE})
+    return tuple(sorted(boxes, key=lambda b: b.y0)) if len(boxes) <= MAX_DRAWINGS else ()
 
 
 def _objects(page: Any) -> Iterator[_Object]:  # noqa: ANN401

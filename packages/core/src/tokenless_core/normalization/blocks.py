@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from itertools import pairwise
 from math import ceil
@@ -23,6 +23,7 @@ from tokenless_core.models import (
 )
 from tokenless_core.normalization.characters import clean_characters, collapse_spaces
 from tokenless_core.normalization.geometry import enclosing, visual_rows
+from tokenless_core.normalization.reading_order import is_prose
 
 BULLETS = frozenset("•◦‣▪■●○–*-")
 _ITEM = re.compile(r"(?:[•◦‣▪■●○]|[-–*]\s|\(?\d{1,3}[.)]\s|\(?[a-zA-Z][.)]\s)")
@@ -30,6 +31,9 @@ _BROKEN_WORD = re.compile(r"([^\W\d_]+)-$")
 _FIRST_WORD = re.compile(r"([^\W\d_]+)")
 _WORDS = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*")
 _SOFT_HYPHEN = "\u00ad"
+_COLUMN_START = 3.0  # em: indented lines belong to the column too
+_MIN_COLUMN = 8  # lines
+_MIN_PARAGRAPH = 4  # lines; headings are shorter
 _CELL_SEPARATOR = " | "
 
 
@@ -66,22 +70,35 @@ class _Edits:
 
 def analyse_style(document: Document) -> DocumentStyle:
     sizes: Counter[float] = Counter()
+    in_paragraphs: Counter[float] = Counter()
     words: set[str] = set()
     for page in document.pages:
         for block in page.blocks:
             for line in block.lines:
-                sizes[_rounded(line.font_size)] += len(line.text)
+                size = _rounded(line.font_size)
+                sizes[size] += len(line.text)
+                if len(block.lines) >= _MIN_PARAGRAPH:
+                    in_paragraphs[size] += len(line.text)
                 # Expand ligatures first, or "speci\ufb01ed" is no evidence for "specified".
                 text = clean_characters(line.text).text
                 words.update(word.lower() for word in _WORDS.findall(text))
     body = sizes.most_common(1)[0][0] if sizes else 10.0
-    larger = sorted((size for size in sizes if size >= 1.12 * body), reverse=True)
+    # A document can have body text in two sizes. A size that is mostly used in long blocks is one.
+    larger = sorted(
+        (s for s in sizes if s >= 1.12 * body and 2 * in_paragraphs[s] < sizes[s]), reverse=True
+    )
     return DocumentStyle(body, tuple(larger), frozenset(words))
 
 
 def normalize_page(
-    page: Page, ordered: Sequence[SourceBlock], skip: frozenset[str], style: DocumentStyle
+    page: Page,
+    ordered: Sequence[SourceBlock],
+    skip: frozenset[str],
+    style: DocumentStyle,
+    kinds: Mapping[str, BlockType] | None = None,
 ) -> tuple[list[Block], list[Transformation]]:
+    """`kinds` gives the type of pieces that were recognised by their place on the page."""
+    known = kinds or {}
     blocks: list[Block] = []
     edits: list[Transformation] = []
     margins = _right_margins(ordered)
@@ -93,7 +110,8 @@ def normalize_page(
             lines = [line for line in source.lines if line.id not in skip]
             if not lines:
                 continue
-            block, records = _text_block(lines, page.number, block_id, style, margins)
+            kind = known.get(source.id)
+            block, records = _text_block(lines, page.number, block_id, style, margins, kind)
         blocks.append(block)
         edits.extend(records)
     return blocks, edits
@@ -140,10 +158,11 @@ def _text_block(
     block_id: str,
     style: DocumentStyle,
     margins: dict[str, float],
+    known: BlockType | None,
 ) -> tuple[Block, list[Transformation]]:
     edits = _Edits(page_number)
     rows = visual_rows(lines)
-    kind, level = _classify(lines, rows, style)
+    kind, level = (known, 0) if known else classify(lines, rows, style)
     if kind is BlockType.CODE:
         text = _code_text(rows, edits)
     elif kind is BlockType.ROWS:
@@ -152,13 +171,14 @@ def _text_block(
         edits.add("mark_aligned_cells", lines, inserted=separators)
         text = "\n".join(rendered)
     else:
-        text = _flowing_text(rows, edits, style, margins, single_line=kind is BlockType.HEADING)
+        single_line = kind in (BlockType.HEADING, BlockType.CAPTION)
+        text = _flowing_text(rows, edits, style, margins, single_line=single_line)
     box: BBox = enclosing(lines)
     ids = tuple(line.id for line in lines)
     return Block(block_id, page_number, kind, text, box, ids, level), edits.records
 
 
-def _classify(
+def classify(
     lines: list[Line], rows: list[list[Line]], style: DocumentStyle
 ) -> tuple[BlockType, int]:
     if all(line.monospace for line in lines):
@@ -296,17 +316,28 @@ def _join(
 def _right_margins(blocks: Sequence[SourceBlock]) -> dict[str, float]:
     """Right edge of the text column that each line belongs to.
 
-    A column is approximated by the lines that overlap horizontally. The 90th percentile
-    keeps a single overhanging line from moving the margin.
+    For prose, a column is the prose that begins near the same place. Otherwise, and if there is
+    little of it, all lines that overlap horizontally count. The 90th percentile keeps a single
+    overhanging line from moving the margin.
     """
     lines = [line for block in blocks for line in block.lines]
+    prose = {line.id for line in lines if is_prose(line)}
     margins = {}
     for line in lines:
-        edges = sorted(
-            other.bbox.x1
+        beside = [
+            other
             for other in lines
             if other.bbox.x0 < line.bbox.x1 and other.bbox.x1 > line.bbox.x0
-        )
+        ]
+        if line.id in prose:
+            near = _COLUMN_START * line.font_size
+            column = [
+                other
+                for other in beside
+                if other.id in prose and abs(other.bbox.x0 - line.bbox.x0) <= near
+            ]
+            beside = column if len(column) >= _MIN_COLUMN else beside
+        edges = sorted(other.bbox.x1 for other in beside)
         percentile = edges[ceil(0.9 * (len(edges) - 1))] if edges else line.bbox.x1
         margins[line.id] = max(percentile, line.bbox.x1)
     return margins
