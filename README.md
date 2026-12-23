@@ -9,7 +9,7 @@ Product overview: [docs/README.md](docs/README.md). Findings:
 
 ## Limits to know
 
-- Tested on macOS arm64 only. Linux and Windows count as untested until CI has passed:
+- The CI tests pass on Linux, Windows and macOS. The real documents were checked on macOS arm64 only:
   [docs/PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md).
 - No company 10-K filing has been tested.
 - Scanned pages are reported (`document.pages_requiring_ocr`), not read. There is no OCR yet.
