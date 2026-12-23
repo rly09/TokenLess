@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tokenless-core"
+version = "0.0.1"
+description = "Local-first document extraction and conservative optimization engine"
+readme = "README.md"
+requires-python = ">=3.11"
+# No license has been chosen for TokenLess itself yet: see docs/RELEASE_CHECKLIST.md.
+license-files = ["THIRD_PARTY_NOTICES.txt"]
+classifiers = ["Private :: Do Not Upload"]
+dependencies = [
+    # PDF parsing (ADR-008). pypdf and fontTools read the glyph names that PDFium does not report.
+    "fonttools==4.69.1",
+    "pypdf==7.4.2",
+    "pypdfium2==5.16.0",
+    "tiktoken==0.14.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "hypothesis==6.177.3",
+    "mypy==2.5.0",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "reportlab==5.2.0",
+    "ruff==0.17.8",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tokenless_core"]

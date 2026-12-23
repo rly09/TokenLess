@@ -1,0 +1,5 @@
+# Development comparisons only (ADR-008). PyMuPDF is AGPL-3.0 or commercial: do not add it to a
+# package, an installer, a container image or CI artifacts. Take legal advice before wider use.
+# 1.28.2 is the last release without the bundled ONNX layout model (ADR-007).
+-r requirements-dev.lock
+pymupdf==1.28.2

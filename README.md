@@ -1,0 +1,98 @@
+# TokenLess
+
+Local-first document optimization engine. It prepares PDFs for AI tools with less noise, keeps
+page references, and reports measured token counts.
+
+**Status:** Phase 0 (feasibility) complete. There is no CLI, API, MCP server or extension yet.
+Product overview: [docs/README.md](docs/README.md). Findings:
+[docs/PHASE0_REPORT.md](docs/PHASE0_REPORT.md).
+
+## Limits to know
+
+- Tested on macOS arm64 only. Linux and Windows count as untested until CI has passed:
+  [docs/PLATFORM_SUPPORT.md](docs/PLATFORM_SUPPORT.md).
+- No company 10-K filing has been tested.
+- Scanned pages are reported (`document.pages_requiring_ocr`), not read. There is no OCR yet.
+- Characters that cannot be identified appear as `\ufffd`, with the warning `UNMAPPED_CHARACTERS`.
+
+## Setup
+
+Requires Python 3.11 or newer. Run from the repository root.
+
+```bash
+python3 -m venv .venv
+```
+
+```bash
+.venv/bin/python -m pip install -r requirements-dev.lock
+```
+
+```bash
+.venv/bin/python -m pip install --no-deps -e packages/core
+```
+
+Token counting needs a public 3.6 MB vocabulary file. This is the only step that downloads
+anything at run time, and it sends no document data:
+
+```bash
+.venv/bin/python scripts/fetch_tokenizer.py
+```
+
+## Checks
+
+```bash
+.venv/bin/python -m pytest -q
+```
+
+```bash
+.venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/mypy
+```
+
+The default installation does not include PyMuPDF, so its half of the parser comparison is
+skipped. To run it too, read the license note in the file and install:
+
+```bash
+.venv/bin/python -m pip install -r requirements-comparison.lock
+```
+
+After an intended output change, regenerate the golden files and review the diff:
+
+```bash
+TOKENLESS_UPDATE_GOLDEN=1 .venv/bin/python -m pytest -q tests/integration -k golden
+```
+
+## Phase 0 benchmark
+
+```bash
+cd research && ../.venv/bin/python -m phase0.run_benchmark
+```
+
+Add `--corpus DIR` to measure your own PDFs. Results contain file names, hashes and counts, never
+document text, but review them before committing.
+
+To compare the two PDF parsers, install `requirements-comparison.lock` and run `python -m phase0.compare_parsers` the same way. See
+[docs/PARSER_EVALUATION.md](docs/PARSER_EVALUATION.md).
+
+To repeat the comparison on 54 real documents, run `scripts/fetch_corpus.py` (downloads about
+200 MB), then `python -m validation.run_validation` from `research/`. See
+[docs/PARSER_VALIDATION.md](docs/PARSER_VALIDATION.md).
+
+## Using the engine
+
+```python
+from pathlib import Path
+from tokenless_core import ingest, optimize, to_markdown
+
+document = ingest(Path("paper.pdf"))  # read-only
+result = optimize(document)
+print(to_markdown(result))
+print(result.transformations)  # audit trail; contains document text
+```
+
+## License
+
+No license has been chosen for TokenLess itself. Its PDF dependencies (pypdfium2 with PDFium, pypdf
+and fontTools) are permissive, and their notices are in
+[THIRD_PARTY_NOTICES.txt](packages/core/THIRD_PARTY_NOTICES.txt). PyMuPDF (AGPL-3.0 or commercial)
+is used for development comparisons only and must not be distributed. See ADR-008 in
+[docs/DECISIONS.md](docs/DECISIONS.md) and [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md).

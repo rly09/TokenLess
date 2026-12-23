@@ -1,0 +1,500 @@
+{
+ "created_at": "2026-12-22T15:24:54+00:00",
+ "tokenizer": "tiktoken-0.14.0/o200k_base (model gpt-5)",
+ "parser": "pymupdf-1.28.2",
+ "optimizer": "0.0.1",
+ "config": "42464d15a45254df",
+ "environment": {
+  "platform": "Darwin arm64",
+  "python": "3.15.3",
+  "peak_memory_mb": 180
+ },
+ "fixtures": {
+  "adversarial_repeats": {
+   "sha256": "d68eff9f2e4a8a503066bf91a6bdb9dddfa5760b5e4aac8553a1a4ecdad3babf",
+   "pages": 5,
+   "size_bytes": 10858,
+   "tokens": {
+    "raw": 2927,
+    "whitespace_only": 2736,
+    "normalized_keep_furniture": 2870,
+    "normalized": 2870,
+    "markdown": 2870
+   },
+   "page_marker_tokens": 20,
+   "markdown_change_percent": -1.9,
+   "extract_ms": 63.4,
+   "optimize_ms": 11.2,
+   "pages_fallen_back": 0,
+   "warnings": [],
+   "transformations": {
+    "join_hyphenated_word": 5,
+    "mark_aligned_cells": 45
+   },
+   "fidelity": {
+    "raw": {
+     "units_intact": 95.0,
+     "word_recall": 99.7,
+     "sequence": 99.2,
+     "facts_intact": 100.0,
+     "table_rows": 0.0,
+     "furniture_left": 0,
+     "furniture_total": 0
+    },
+    "markdown": {
+     "units_intact": 100.0,
+     "word_recall": 100.0,
+     "sequence": 100.0,
+     "facts_intact": 100.0,
+     "table_rows": 100.0,
+     "furniture_left": 0,
+     "furniture_total": 0
+    }
+   }
+  },
+  "clean_report": {
+   "sha256": "18be7d215e19579c438773e88ba764f75fd06c0dd8f14f2ba41cb8929b47f39d",
+   "pages": 3,
+   "size_bytes": 7280,
+   "tokens": {
+    "raw": 2401,
+    "whitespace_only": 2312,
+    "normalized_keep_furniture": 2310,
+    "normalized": 2310,
+    "markdown": 2310
+   },
+   "page_marker_tokens": 12,
+   "markdown_change_percent": -3.8,
+   "extract_ms": 54.3,
+   "optimize_ms": 8.6,
+   "pages_fallen_back": 0,
+   "warnings": [],
+   "transformations": {
+    "join_hyphenated_word": 7
+   },
+   "fidelity": {
+    "raw": {
+     "units_intact": 70.8,
+     "word_recall": 99.6,
+     "sequence": 98.8,
+     "facts_intact": null,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 0
+    },
+    "markdown": {
+     "units_intact": 100.0,
+     "word_recall": 100.0,
+     "sequence": 100.0,
+     "facts_intact": null,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 0
+    }
+   }
+  },
+  "equations": {
+   "sha256": "c9d6ead8fc4e6193167a849b549b1c240443848c295249e1b757e794be74686c",
+   "pages": 3,
+   "size_bytes": 12871,
+   "tokens": {
+    "raw": 1081,
+    "whitespace_only": 1020,
+    "normalized_keep_furniture": 1046,
+    "normalized": 1046,
+    "markdown": 1049
+   },
+   "page_marker_tokens": 12,
+   "markdown_change_percent": -3.0,
+   "extract_ms": 23.1,
+   "optimize_ms": 3.4,
+   "pages_fallen_back": 0,
+   "warnings": [],
+   "transformations": {
+    "join_hyphenated_word": 2,
+    "mark_sub_superscript": 12
+   },
+   "fidelity": {
+    "raw": {
+     "units_intact": 92.6,
+     "word_recall": 99.7,
+     "sequence": 99.1,
+     "facts_intact": 0.0,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 0
+    },
+    "markdown": {
+     "units_intact": 100.0,
+     "word_recall": 100.0,
+     "sequence": 100.0,
+     "facts_intact": 100.0,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 0
+    }
+   }
+  },
+  "financial_tables": {
+   "sha256": "d7e4f680312b846cf8141fe9842b357122e3ebf662e70aba0ba244d5b6618a5a",
+   "pages": 4,
+   "size_bytes": 6869,
+   "tokens": {
+    "raw": 886,
+    "whitespace_only": 831,
+    "normalized_keep_furniture": 930,
+    "normalized": 884,
+    "markdown": 910
+   },
+   "page_marker_tokens": 16,
+   "markdown_change_percent": 2.7,
+   "extract_ms": 71.7,
+   "optimize_ms": 2.5,
+   "pages_fallen_back": 0,
+   "warnings": [],
+   "transformations": {
+    "join_hyphenated_word": 1,
+    "mark_aligned_cells": 16,
+    "remove_running_header_footer": 8
+   },
+   "fidelity": {
+    "raw": {
+     "units_intact": 97.9,
+     "word_recall": 99.5,
+     "sequence": 98.5,
+     "facts_intact": 100.0,
+     "table_rows": 0.0,
+     "furniture_left": 8,
+     "furniture_total": 8
+    },
+    "markdown": {
+     "units_intact": 97.9,
+     "word_recall": 99.8,
+     "sequence": 99.3,
+     "facts_intact": 100.0,
+     "table_rows": 100.0,
+     "furniture_left": 0,
+     "furniture_total": 8
+    }
+   }
+  },
+  "interleaved_columns": {
+   "sha256": "fb6aee7d49b354df89ad0d837cbe2e2c0ceda475c44f9ad76324b38ac6e76f8b",
+   "pages": 2,
+   "size_bytes": 5965,
+   "tokens": {
+    "raw": 1984,
+    "whitespace_only": 1816,
+    "normalized_keep_furniture": 1807,
+    "normalized": 1807,
+    "markdown": 1807
+   },
+   "page_marker_tokens": 8,
+   "markdown_change_percent": -8.9,
+   "extract_ms": 43.0,
+   "optimize_ms": 17.5,
+   "pages_fallen_back": 0,
+   "warnings": [],
+   "transformations": {
+    "join_hyphenated_word": 6
+   },
+   "fidelity": {
+    "raw": {
+     "units_intact": 0.0,
+     "word_recall": 99.6,
+     "sequence": 75.8,
+     "facts_intact": null,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 0
+    },
+    "markdown": {
+     "units_intact": 100.0,
+     "word_recall": 100.0,
+     "sequence": 100.0,
+     "facts_intact": null,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 0
+    }
+   }
+  },
+  "lecture_notes": {
+   "sha256": "9f443cdb837088af7b0c5b6bed16aa5093dd60c0a309866a7a68763ab0a65ec1",
+   "pages": 10,
+   "size_bytes": 10972,
+   "tokens": {
+    "raw": 1203,
+    "whitespace_only": 1138,
+    "normalized_keep_furniture": 1205,
+    "normalized": 1011,
+    "markdown": 1031
+   },
+   "page_marker_tokens": 40,
+   "markdown_change_percent": -14.3,
+   "extract_ms": 29.5,
+   "optimize_ms": 3.8,
+   "pages_fallen_back": 0,
+   "warnings": [],
+   "transformations": {
+    "join_hyphenated_word": 1,
+    "remove_running_header_footer": 30
+   },
+   "fidelity": {
+    "raw": {
+     "units_intact": 98.1,
+     "word_recall": 99.9,
+     "sequence": 99.6,
+     "facts_intact": 100.0,
+     "table_rows": null,
+     "furniture_left": 30,
+     "furniture_total": 30
+    },
+    "markdown": {
+     "units_intact": 100.0,
+     "word_recall": 100.0,
+     "sequence": 99.7,
+     "facts_intact": 100.0,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 30
+    }
+   }
+  },
+  "mixed_scanned": {
+   "sha256": "0098f0878747852c89aeebb922bba48c86813e739a1271616098a52ead4f1b84",
+   "pages": 3,
+   "size_bytes": 66676,
+   "tokens": {
+    "raw": 717,
+    "whitespace_only": 692,
+    "normalized_keep_furniture": 701,
+    "normalized": 701,
+    "markdown": 716
+   },
+   "page_marker_tokens": 12,
+   "markdown_change_percent": -0.1,
+   "extract_ms": 18.8,
+   "optimize_ms": 2.5,
+   "pages_fallen_back": 0,
+   "warnings": [
+    "OCR_REQUIRED"
+   ],
+   "transformations": {
+    "join_hyphenated_word": 1
+   },
+   "fidelity": {
+    "raw": {
+     "units_intact": 87.5,
+     "word_recall": 99.8,
+     "sequence": 99.4,
+     "facts_intact": null,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 0
+    },
+    "markdown": {
+     "units_intact": 100.0,
+     "word_recall": 100.0,
+     "sequence": 100.0,
+     "facts_intact": null,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 0
+    }
+   }
+  },
+  "research_two_column": {
+   "sha256": "a8815274d20def26e635cc2204c4a7cb606083aa8f9a899753f06bcfc2bf4b4b",
+   "pages": 5,
+   "size_bytes": 15181,
+   "tokens": {
+    "raw": 5708,
+    "whitespace_only": 5252,
+    "normalized_keep_furniture": 5271,
+    "normalized": 5218,
+    "markdown": 5230
+   },
+   "page_marker_tokens": 20,
+   "markdown_change_percent": -8.4,
+   "extract_ms": 114.2,
+   "optimize_ms": 27.0,
+   "pages_fallen_back": 0,
+   "warnings": [],
+   "transformations": {
+    "join_hyphenated_word": 16,
+    "remove_running_header_footer": 10
+   },
+   "fidelity": {
+    "raw": {
+     "units_intact": 71.7,
+     "word_recall": 99.5,
+     "sequence": 98.4,
+     "facts_intact": 100.0,
+     "table_rows": null,
+     "furniture_left": 10,
+     "furniture_total": 10
+    },
+    "markdown": {
+     "units_intact": 100.0,
+     "word_recall": 100.0,
+     "sequence": 100.0,
+     "facts_intact": 100.0,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 10
+    }
+   }
+  }
+ },
+ "corpus": {
+  "article": {
+   "sha256": "a14ed36be512d56bf9b671b2f58ae18cd19ef17d870628b555cc5e4a823ceaa4",
+   "pages": 11,
+   "size_bytes": 131900,
+   "tokens": {
+    "raw": 9034,
+    "whitespace_only": 8718,
+    "normalized_keep_furniture": 8470,
+    "normalized": 8440,
+    "markdown": 8532
+   },
+   "page_marker_tokens": 44,
+   "markdown_change_percent": -5.6,
+   "extract_ms": 482.4,
+   "optimize_ms": 34.7,
+   "pages_fallen_back": 0,
+   "warnings": [],
+   "transformations": {
+    "clean_characters": 108,
+    "join_hyphenated_word": 45,
+    "remove_running_header_footer": 10
+   }
+  },
+  "bash": {
+   "sha256": "d8a77e0b6832d48548ff09ce3e8e43677ddae707348f00696d67b66c624bb95a",
+   "pages": 65,
+   "size_bytes": 592037,
+   "tokens": {
+    "raw": 51978,
+    "whitespace_only": 49820,
+    "normalized_keep_furniture": 49442,
+    "normalized": 48388,
+    "markdown": 48528
+   },
+   "page_marker_tokens": 260,
+   "markdown_change_percent": -6.6,
+   "extract_ms": 1055.2,
+   "optimize_ms": 183.0,
+   "pages_fallen_back": 0,
+   "warnings": [
+    "PRIVATE_USE_CHARACTERS"
+   ],
+   "transformations": {
+    "clean_characters": 613,
+    "join_hyphenated_word": 227,
+    "mark_aligned_cells": 37,
+    "mark_sub_superscript": 1,
+    "remove_running_header_footer": 128
+   }
+  },
+  "bashref": {
+   "sha256": "67ca55672b6cb6dd268ff09122ac5741fc44f5bc6544a2aee77d7ba7739c60f4",
+   "pages": 158,
+   "size_bytes": 539145,
+   "tokens": {
+    "raw": 96479,
+    "whitespace_only": 92375,
+    "normalized_keep_furniture": 91427,
+    "normalized": 90905,
+    "markdown": 93145
+   },
+   "page_marker_tokens": 632,
+   "markdown_change_percent": -3.5,
+   "extract_ms": 2490.0,
+   "optimize_ms": 323.4,
+   "pages_fallen_back": 0,
+   "warnings": [],
+   "transformations": {
+    "clean_characters": 871,
+    "join_hyphenated_word": 192,
+    "mark_aligned_cells": 1,
+    "remove_running_header_footer": 230
+   }
+  },
+  "builtins": {
+   "sha256": "1c9abd8920b3795bd96b48fbfb61d4c2ee352f8636ca31911cae27ff7c3dfba5",
+   "pages": 17,
+   "size_bytes": 228850,
+   "tokens": {
+    "raw": 14167,
+    "whitespace_only": 13574,
+    "normalized_keep_furniture": 13811,
+    "normalized": 13538,
+    "markdown": 13547
+   },
+   "page_marker_tokens": 68,
+   "markdown_change_percent": -4.4,
+   "extract_ms": 275.4,
+   "optimize_ms": 48.7,
+   "pages_fallen_back": 0,
+   "warnings": [
+    "PRIVATE_USE_CHARACTERS"
+   ],
+   "transformations": {
+    "join_hyphenated_word": 43,
+    "mark_aligned_cells": 17,
+    "remove_running_header_footer": 51
+   }
+  },
+  "rbash": {
+   "sha256": "c702546611d00ad69defd34cccb7d6d02d5fd6dba38b7b10e80666629c627449",
+   "pages": 1,
+   "size_bytes": 43885,
+   "tokens": {
+    "raw": 370,
+    "whitespace_only": 345,
+    "normalized_keep_furniture": 364,
+    "normalized": 364,
+    "markdown": 367
+   },
+   "page_marker_tokens": 4,
+   "markdown_change_percent": -0.8,
+   "extract_ms": 9.6,
+   "optimize_ms": 1.4,
+   "pages_fallen_back": 0,
+   "warnings": [
+    "PRIVATE_USE_CHARACTERS"
+   ],
+   "transformations": {
+    "join_hyphenated_word": 1,
+    "mark_aligned_cells": 1
+   }
+  },
+  "rose94": {
+   "sha256": "8e44c063f37cd6ab0a64c44f1f4c8d245015e5b5a64ff9e068b8c81e99d71bbd",
+   "pages": 13,
+   "size_bytes": 150441,
+   "tokens": {
+    "raw": 10683,
+    "whitespace_only": 10318,
+    "normalized_keep_furniture": 10077,
+    "normalized": 10029,
+    "markdown": 10159
+   },
+   "page_marker_tokens": 52,
+   "markdown_change_percent": -4.9,
+   "extract_ms": 259.9,
+   "optimize_ms": 38.2,
+   "pages_fallen_back": 0,
+   "warnings": [
+    "PRIVATE_USE_CHARACTERS"
+   ],
+   "transformations": {
+    "clean_characters": 111,
+    "join_hyphenated_word": 49,
+    "remove_running_header_footer": 12
+   }
+  }
+ }
+}

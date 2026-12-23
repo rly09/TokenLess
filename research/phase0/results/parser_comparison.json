@@ -1,0 +1,911 @@
+{
+ "created_at": "2026-12-23T06:53:42+00:00",
+ "parsers": [
+  "pymupdf-1.28.2",
+  "pypdfium2-5.16.0"
+ ],
+ "environment": {
+  "platform": "Darwin arm64",
+  "python": "3.15.3"
+ },
+ "documents": {
+  "adversarial_repeats": {
+   "pymupdf": {
+    "parser": "pymupdf-1.28.2",
+    "sha256": "d68eff9f2e4a8a503066bf91a6bdb9dddfa5760b5e4aac8553a1a4ecdad3babf",
+    "pages": 5,
+    "extract_ms": 61.6,
+    "peak_memory_mb": 97,
+    "baseline_memory_mb": 92,
+    "raw_tokens": 2927,
+    "markdown_tokens": 2870,
+    "pages_fallen_back": 0,
+    "warnings": {},
+    "blocks": {
+     "rows": 45,
+     "paragraph": 35
+    },
+    "fidelity_raw": {
+     "units_intact": 95.0,
+     "word_recall": 99.7,
+     "sequence": 99.2,
+     "facts_intact": 100.0,
+     "table_rows": 0.0,
+     "furniture_left": 0,
+     "furniture_total": 0
+    },
+    "fidelity_markdown": {
+     "units_intact": 100.0,
+     "word_recall": 100.0,
+     "sequence": 100.0,
+     "facts_intact": 100.0,
+     "table_rows": 100.0,
+     "furniture_left": 0,
+     "furniture_total": 0
+    }
+   },
+   "pypdfium2": {
+    "parser": "pypdfium2-5.16.0",
+    "sha256": "d68eff9f2e4a8a503066bf91a6bdb9dddfa5760b5e4aac8553a1a4ecdad3babf",
+    "pages": 5,
+    "extract_ms": 128.9,
+    "peak_memory_mb": 98,
+    "baseline_memory_mb": 91,
+    "raw_tokens": 2926,
+    "markdown_tokens": 2870,
+    "pages_fallen_back": 0,
+    "warnings": {},
+    "blocks": {
+     "rows": 45,
+     "paragraph": 35
+    },
+    "fidelity_raw": {
+     "units_intact": 95.0,
+     "word_recall": 99.7,
+     "sequence": 99.2,
+     "facts_intact": 100.0,
+     "table_rows": 0.0,
+     "furniture_left": 0,
+     "furniture_total": 0
+    },
+    "fidelity_markdown": {
+     "units_intact": 100.0,
+     "word_recall": 100.0,
+     "sequence": 100.0,
+     "facts_intact": 100.0,
+     "table_rows": 100.0,
+     "furniture_left": 0,
+     "furniture_total": 0
+    }
+   },
+   "agreement": {
+    "characters_agreement": 100.0,
+    "characters_agreement_worst_page": 100.0,
+    "words_agreement": 100.0,
+    "words_agreement_worst_page": 100.0
+   }
+  },
+  "clean_report": {
+   "pymupdf": {
+    "parser": "pymupdf-1.28.2",
+    "sha256": "18be7d215e19579c438773e88ba764f75fd06c0dd8f14f2ba41cb8929b47f39d",
+    "pages": 3,
+    "extract_ms": 54.3,
+    "peak_memory_mb": 94,
+    "baseline_memory_mb": 89,
+    "raw_tokens": 2401,
+    "markdown_tokens": 2310,
+    "pages_fallen_back": 0,
+    "warnings": {},
+    "blocks": {
+     "heading": 3,
+     "paragraph": 21
+    },
+    "fidelity_raw": {
+     "units_intact": 70.8,
+     "word_recall": 99.6,
+     "sequence": 98.8,
+     "facts_intact": null,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 0
+    },
+    "fidelity_markdown": {
+     "units_intact": 100.0,
+     "word_recall": 100.0,
+     "sequence": 100.0,
+     "facts_intact": null,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 0
+    }
+   },
+   "pypdfium2": {
+    "parser": "pypdfium2-5.16.0",
+    "sha256": "18be7d215e19579c438773e88ba764f75fd06c0dd8f14f2ba41cb8929b47f39d",
+    "pages": 3,
+    "extract_ms": 113.7,
+    "peak_memory_mb": 100,
+    "baseline_memory_mb": 90,
+    "raw_tokens": 2401,
+    "markdown_tokens": 2310,
+    "pages_fallen_back": 0,
+    "warnings": {},
+    "blocks": {
+     "heading": 3,
+     "paragraph": 21
+    },
+    "fidelity_raw": {
+     "units_intact": 70.8,
+     "word_recall": 99.6,
+     "sequence": 98.8,
+     "facts_intact": null,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 0
+    },
+    "fidelity_markdown": {
+     "units_intact": 100.0,
+     "word_recall": 100.0,
+     "sequence": 100.0,
+     "facts_intact": null,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 0
+    }
+   },
+   "agreement": {
+    "characters_agreement": 100.0,
+    "characters_agreement_worst_page": 100.0,
+    "words_agreement": 100.0,
+    "words_agreement_worst_page": 100.0
+   }
+  },
+  "equations": {
+   "pymupdf": {
+    "parser": "pymupdf-1.28.2",
+    "sha256": "c9d6ead8fc4e6193167a849b549b1c240443848c295249e1b757e794be74686c",
+    "pages": 3,
+    "extract_ms": 23.2,
+    "peak_memory_mb": 94,
+    "baseline_memory_mb": 90,
+    "raw_tokens": 1081,
+    "markdown_tokens": 1049,
+    "pages_fallen_back": 0,
+    "warnings": {},
+    "blocks": {
+     "heading": 3,
+     "paragraph": 24
+    },
+    "fidelity_raw": {
+     "units_intact": 92.6,
+     "word_recall": 99.7,
+     "sequence": 99.1,
+     "facts_intact": 0.0,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 0
+    },
+    "fidelity_markdown": {
+     "units_intact": 100.0,
+     "word_recall": 100.0,
+     "sequence": 100.0,
+     "facts_intact": 100.0,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 0
+    }
+   },
+   "pypdfium2": {
+    "parser": "pypdfium2-5.16.0",
+    "sha256": "c9d6ead8fc4e6193167a849b549b1c240443848c295249e1b757e794be74686c",
+    "pages": 3,
+    "extract_ms": 45.5,
+    "peak_memory_mb": 97,
+    "baseline_memory_mb": 90,
+    "raw_tokens": 1081,
+    "markdown_tokens": 1049,
+    "pages_fallen_back": 0,
+    "warnings": {},
+    "blocks": {
+     "heading": 3,
+     "paragraph": 24
+    },
+    "fidelity_raw": {
+     "units_intact": 92.6,
+     "word_recall": 99.7,
+     "sequence": 99.1,
+     "facts_intact": 0.0,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 0
+    },
+    "fidelity_markdown": {
+     "units_intact": 100.0,
+     "word_recall": 100.0,
+     "sequence": 100.0,
+     "facts_intact": 100.0,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 0
+    }
+   },
+   "agreement": {
+    "characters_agreement": 100.0,
+    "characters_agreement_worst_page": 100.0,
+    "words_agreement": 100.0,
+    "words_agreement_worst_page": 100.0
+   }
+  },
+  "financial_tables": {
+   "pymupdf": {
+    "parser": "pymupdf-1.28.2",
+    "sha256": "d7e4f680312b846cf8141fe9842b357122e3ebf662e70aba0ba244d5b6618a5a",
+    "pages": 4,
+    "extract_ms": 70.1,
+    "peak_memory_mb": 97,
+    "baseline_memory_mb": 92,
+    "raw_tokens": 886,
+    "markdown_tokens": 910,
+    "pages_fallen_back": 0,
+    "warnings": {},
+    "blocks": {
+     "heading": 4,
+     "paragraph": 8,
+     "table": 4,
+     "rows": 16
+    },
+    "fidelity_raw": {
+     "units_intact": 97.9,
+     "word_recall": 99.5,
+     "sequence": 98.5,
+     "facts_intact": 100.0,
+     "table_rows": 0.0,
+     "furniture_left": 8,
+     "furniture_total": 8
+    },
+    "fidelity_markdown": {
+     "units_intact": 97.9,
+     "word_recall": 99.8,
+     "sequence": 99.3,
+     "facts_intact": 100.0,
+     "table_rows": 100.0,
+     "furniture_left": 0,
+     "furniture_total": 8
+    }
+   },
+   "pypdfium2": {
+    "parser": "pypdfium2-5.16.0",
+    "sha256": "d7e4f680312b846cf8141fe9842b357122e3ebf662e70aba0ba244d5b6618a5a",
+    "pages": 4,
+    "extract_ms": 38.4,
+    "peak_memory_mb": 97,
+    "baseline_memory_mb": 90,
+    "raw_tokens": 886,
+    "markdown_tokens": 910,
+    "pages_fallen_back": 0,
+    "warnings": {},
+    "blocks": {
+     "heading": 4,
+     "paragraph": 8,
+     "table": 4,
+     "rows": 16
+    },
+    "fidelity_raw": {
+     "units_intact": 97.9,
+     "word_recall": 99.5,
+     "sequence": 98.5,
+     "facts_intact": 100.0,
+     "table_rows": 0.0,
+     "furniture_left": 8,
+     "furniture_total": 8
+    },
+    "fidelity_markdown": {
+     "units_intact": 97.9,
+     "word_recall": 99.8,
+     "sequence": 99.3,
+     "facts_intact": 100.0,
+     "table_rows": 100.0,
+     "furniture_left": 0,
+     "furniture_total": 8
+    }
+   },
+   "agreement": {
+    "characters_agreement": 100.0,
+    "characters_agreement_worst_page": 100.0,
+    "words_agreement": 100.0,
+    "words_agreement_worst_page": 100.0
+   }
+  },
+  "interleaved_columns": {
+   "pymupdf": {
+    "parser": "pymupdf-1.28.2",
+    "sha256": "fb6aee7d49b354df89ad0d837cbe2e2c0ceda475c44f9ad76324b38ac6e76f8b",
+    "pages": 2,
+    "extract_ms": 43.1,
+    "peak_memory_mb": 94,
+    "baseline_memory_mb": 90,
+    "raw_tokens": 1984,
+    "markdown_tokens": 1807,
+    "pages_fallen_back": 0,
+    "warnings": {},
+    "blocks": {
+     "paragraph": 10
+    },
+    "fidelity_raw": {
+     "units_intact": 0.0,
+     "word_recall": 99.6,
+     "sequence": 75.8,
+     "facts_intact": null,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 0
+    },
+    "fidelity_markdown": {
+     "units_intact": 100.0,
+     "word_recall": 100.0,
+     "sequence": 100.0,
+     "facts_intact": null,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 0
+    }
+   },
+   "pypdfium2": {
+    "parser": "pypdfium2-5.16.0",
+    "sha256": "fb6aee7d49b354df89ad0d837cbe2e2c0ceda475c44f9ad76324b38ac6e76f8b",
+    "pages": 2,
+    "extract_ms": 89.6,
+    "peak_memory_mb": 98,
+    "baseline_memory_mb": 90,
+    "raw_tokens": 1984,
+    "markdown_tokens": 1813,
+    "pages_fallen_back": 0,
+    "warnings": {},
+    "blocks": {
+     "paragraph": 21
+    },
+    "fidelity_raw": {
+     "units_intact": 0.0,
+     "word_recall": 99.6,
+     "sequence": 75.8,
+     "facts_intact": null,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 0
+    },
+    "fidelity_markdown": {
+     "units_intact": 100.0,
+     "word_recall": 100.0,
+     "sequence": 100.0,
+     "facts_intact": null,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 0
+    }
+   },
+   "agreement": {
+    "characters_agreement": 100.0,
+    "characters_agreement_worst_page": 100.0,
+    "words_agreement": 100.0,
+    "words_agreement_worst_page": 100.0
+   }
+  },
+  "lecture_notes": {
+   "pymupdf": {
+    "parser": "pymupdf-1.28.2",
+    "sha256": "9f443cdb837088af7b0c5b6bed16aa5093dd60c0a309866a7a68763ab0a65ec1",
+    "pages": 10,
+    "extract_ms": 30.0,
+    "peak_memory_mb": 95,
+    "baseline_memory_mb": 91,
+    "raw_tokens": 1203,
+    "markdown_tokens": 1031,
+    "pages_fallen_back": 0,
+    "warnings": {},
+    "blocks": {
+     "heading": 10,
+     "list": 40,
+     "code": 1
+    },
+    "fidelity_raw": {
+     "units_intact": 98.1,
+     "word_recall": 99.9,
+     "sequence": 99.6,
+     "facts_intact": 100.0,
+     "table_rows": null,
+     "furniture_left": 30,
+     "furniture_total": 30
+    },
+    "fidelity_markdown": {
+     "units_intact": 100.0,
+     "word_recall": 100.0,
+     "sequence": 99.7,
+     "facts_intact": 100.0,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 30
+    }
+   },
+   "pypdfium2": {
+    "parser": "pypdfium2-5.16.0",
+    "sha256": "9f443cdb837088af7b0c5b6bed16aa5093dd60c0a309866a7a68763ab0a65ec1",
+    "pages": 10,
+    "extract_ms": 59.1,
+    "peak_memory_mb": 100,
+    "baseline_memory_mb": 92,
+    "raw_tokens": 1201,
+    "markdown_tokens": 1031,
+    "pages_fallen_back": 0,
+    "warnings": {},
+    "blocks": {
+     "heading": 10,
+     "list": 40,
+     "code": 1
+    },
+    "fidelity_raw": {
+     "units_intact": 98.1,
+     "word_recall": 99.9,
+     "sequence": 99.6,
+     "facts_intact": 100.0,
+     "table_rows": null,
+     "furniture_left": 30,
+     "furniture_total": 30
+    },
+    "fidelity_markdown": {
+     "units_intact": 100.0,
+     "word_recall": 100.0,
+     "sequence": 99.7,
+     "facts_intact": 100.0,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 30
+    }
+   },
+   "agreement": {
+    "characters_agreement": 100.0,
+    "characters_agreement_worst_page": 100.0,
+    "words_agreement": 100.0,
+    "words_agreement_worst_page": 100.0
+   }
+  },
+  "mixed_scanned": {
+   "pymupdf": {
+    "parser": "pymupdf-1.28.2",
+    "sha256": "0098f0878747852c89aeebb922bba48c86813e739a1271616098a52ead4f1b84",
+    "pages": 3,
+    "extract_ms": 19.4,
+    "peak_memory_mb": 94,
+    "baseline_memory_mb": 90,
+    "raw_tokens": 717,
+    "markdown_tokens": 716,
+    "pages_fallen_back": 0,
+    "warnings": {
+     "OCR_REQUIRED": 1
+    },
+    "blocks": {
+     "paragraph": 8
+    },
+    "fidelity_raw": {
+     "units_intact": 87.5,
+     "word_recall": 99.8,
+     "sequence": 99.4,
+     "facts_intact": null,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 0
+    },
+    "fidelity_markdown": {
+     "units_intact": 100.0,
+     "word_recall": 100.0,
+     "sequence": 100.0,
+     "facts_intact": null,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 0
+    }
+   },
+   "pypdfium2": {
+    "parser": "pypdfium2-5.16.0",
+    "sha256": "0098f0878747852c89aeebb922bba48c86813e739a1271616098a52ead4f1b84",
+    "pages": 3,
+    "extract_ms": 40.3,
+    "peak_memory_mb": 97,
+    "baseline_memory_mb": 90,
+    "raw_tokens": 717,
+    "markdown_tokens": 716,
+    "pages_fallen_back": 0,
+    "warnings": {
+     "OCR_REQUIRED": 1
+    },
+    "blocks": {
+     "paragraph": 8
+    },
+    "fidelity_raw": {
+     "units_intact": 87.5,
+     "word_recall": 99.8,
+     "sequence": 99.4,
+     "facts_intact": null,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 0
+    },
+    "fidelity_markdown": {
+     "units_intact": 100.0,
+     "word_recall": 100.0,
+     "sequence": 100.0,
+     "facts_intact": null,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 0
+    }
+   },
+   "agreement": {
+    "characters_agreement": 100.0,
+    "characters_agreement_worst_page": 100.0,
+    "words_agreement": 100.0,
+    "words_agreement_worst_page": 100.0
+   }
+  },
+  "research_two_column": {
+   "pymupdf": {
+    "parser": "pymupdf-1.28.2",
+    "sha256": "a8815274d20def26e635cc2204c4a7cb606083aa8f9a899753f06bcfc2bf4b4b",
+    "pages": 5,
+    "extract_ms": 130.2,
+    "peak_memory_mb": 96,
+    "baseline_memory_mb": 91,
+    "raw_tokens": 5708,
+    "markdown_tokens": 5230,
+    "pages_fallen_back": 0,
+    "warnings": {},
+    "blocks": {
+     "heading": 6,
+     "paragraph": 53
+    },
+    "fidelity_raw": {
+     "units_intact": 71.7,
+     "word_recall": 99.5,
+     "sequence": 98.4,
+     "facts_intact": 100.0,
+     "table_rows": null,
+     "furniture_left": 10,
+     "furniture_total": 10
+    },
+    "fidelity_markdown": {
+     "units_intact": 100.0,
+     "word_recall": 100.0,
+     "sequence": 100.0,
+     "facts_intact": 100.0,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 10
+    }
+   },
+   "pypdfium2": {
+    "parser": "pypdfium2-5.16.0",
+    "sha256": "a8815274d20def26e635cc2204c4a7cb606083aa8f9a899753f06bcfc2bf4b4b",
+    "pages": 5,
+    "extract_ms": 260.3,
+    "peak_memory_mb": 103,
+    "baseline_memory_mb": 90,
+    "raw_tokens": 5708,
+    "markdown_tokens": 5230,
+    "pages_fallen_back": 0,
+    "warnings": {},
+    "blocks": {
+     "heading": 6,
+     "paragraph": 53
+    },
+    "fidelity_raw": {
+     "units_intact": 71.7,
+     "word_recall": 99.5,
+     "sequence": 98.4,
+     "facts_intact": 100.0,
+     "table_rows": null,
+     "furniture_left": 10,
+     "furniture_total": 10
+    },
+    "fidelity_markdown": {
+     "units_intact": 100.0,
+     "word_recall": 100.0,
+     "sequence": 100.0,
+     "facts_intact": 100.0,
+     "table_rows": null,
+     "furniture_left": 0,
+     "furniture_total": 10
+    }
+   },
+   "agreement": {
+    "characters_agreement": 100.0,
+    "characters_agreement_worst_page": 100.0,
+    "words_agreement": 100.0,
+    "words_agreement_worst_page": 100.0
+   }
+  },
+  "article": {
+   "pymupdf": {
+    "parser": "pymupdf-1.28.2",
+    "sha256": "a14ed36be512d56bf9b671b2f58ae18cd19ef17d870628b555cc5e4a823ceaa4",
+    "pages": 11,
+    "extract_ms": 514.1,
+    "peak_memory_mb": 107,
+    "baseline_memory_mb": 91,
+    "raw_tokens": 9034,
+    "markdown_tokens": 8532,
+    "pages_fallen_back": 0,
+    "warnings": {},
+    "blocks": {
+     "heading": 23,
+     "paragraph": 75,
+     "list": 4,
+     "code": 12
+    }
+   },
+   "pypdfium2": {
+    "parser": "pypdfium2-5.16.0",
+    "sha256": "a14ed36be512d56bf9b671b2f58ae18cd19ef17d870628b555cc5e4a823ceaa4",
+    "pages": 11,
+    "extract_ms": 526.6,
+    "peak_memory_mb": 106,
+    "baseline_memory_mb": 92,
+    "raw_tokens": 8821,
+    "markdown_tokens": 8532,
+    "pages_fallen_back": 0,
+    "warnings": {},
+    "blocks": {
+     "heading": 23,
+     "paragraph": 77,
+     "list": 4,
+     "code": 12
+    }
+   },
+   "agreement": {
+    "characters_agreement": 100.0,
+    "characters_agreement_worst_page": 100.0,
+    "words_agreement": 100.0,
+    "words_agreement_worst_page": 100.0
+   }
+  },
+  "bash": {
+   "pymupdf": {
+    "parser": "pymupdf-1.28.2",
+    "sha256": "d8a77e0b6832d48548ff09ce3e8e43677ddae707348f00696d67b66c624bb95a",
+    "pages": 65,
+    "extract_ms": 1168.9,
+    "peak_memory_mb": 120,
+    "baseline_memory_mb": 91,
+    "raw_tokens": 51978,
+    "markdown_tokens": 48528,
+    "pages_fallen_back": 0,
+    "warnings": {
+     "PRIVATE_USE_CHARACTERS": 1
+    },
+    "blocks": {
+     "paragraph": 980,
+     "heading": 142,
+     "rows": 37,
+     "list": 32
+    }
+   },
+   "pypdfium2": {
+    "parser": "pypdfium2-5.16.0",
+    "sha256": "d8a77e0b6832d48548ff09ce3e8e43677ddae707348f00696d67b66c624bb95a",
+    "pages": 65,
+    "extract_ms": 2524.8,
+    "peak_memory_mb": 131,
+    "baseline_memory_mb": 90,
+    "raw_tokens": 50828,
+    "markdown_tokens": 48421,
+    "pages_fallen_back": 0,
+    "warnings": {
+     "PRIVATE_USE_CHARACTERS": 1,
+     "UNMAPPED_CHARACTERS": 4
+    },
+    "blocks": {
+     "paragraph": 1043,
+     "heading": 147,
+     "rows": 38,
+     "code": 1,
+     "list": 37
+    }
+   },
+   "agreement": {
+    "characters_agreement": 99.99,
+    "characters_agreement_worst_page": 99.74,
+    "words_agreement": 99.91,
+    "words_agreement_worst_page": 98.74
+   }
+  },
+  "bashref": {
+   "pymupdf": {
+    "parser": "pymupdf-1.28.2",
+    "sha256": "67ca55672b6cb6dd268ff09122ac5741fc44f5bc6544a2aee77d7ba7739c60f4",
+    "pages": 158,
+    "extract_ms": 2507.1,
+    "peak_memory_mb": 117,
+    "baseline_memory_mb": 89,
+    "raw_tokens": 96479,
+    "markdown_tokens": 93145,
+    "pages_fallen_back": 0,
+    "warnings": {},
+    "blocks": {
+     "heading": 249,
+     "paragraph": 1559,
+     "code": 461,
+     "list": 103,
+     "rows": 1
+    }
+   },
+   "pypdfium2": {
+    "parser": "pypdfium2-5.16.0",
+    "sha256": "67ca55672b6cb6dd268ff09122ac5741fc44f5bc6544a2aee77d7ba7739c60f4",
+    "pages": 158,
+    "extract_ms": 3277.1,
+    "peak_memory_mb": 114,
+    "baseline_memory_mb": 91,
+    "raw_tokens": 94745,
+    "markdown_tokens": 92900,
+    "pages_fallen_back": 0,
+    "warnings": {
+     "UNMAPPED_CHARACTERS": 3
+    },
+    "blocks": {
+     "heading": 249,
+     "paragraph": 1951,
+     "list": 238,
+     "code": 359
+    }
+   },
+   "agreement": {
+    "characters_agreement": 100.0,
+    "characters_agreement_worst_page": 99.9,
+    "words_agreement": 99.88,
+    "words_agreement_worst_page": 97.94
+   }
+  },
+  "builtins": {
+   "pymupdf": {
+    "parser": "pymupdf-1.28.2",
+    "sha256": "1c9abd8920b3795bd96b48fbfb61d4c2ee352f8636ca31911cae27ff7c3dfba5",
+    "pages": 17,
+    "extract_ms": 272.6,
+    "peak_memory_mb": 96,
+    "baseline_memory_mb": 90,
+    "raw_tokens": 14167,
+    "markdown_tokens": 13547,
+    "pages_fallen_back": 0,
+    "warnings": {
+     "PRIVATE_USE_CHARACTERS": 17
+    },
+    "blocks": {
+     "paragraph": 215,
+     "heading": 5,
+     "rows": 17
+    }
+   },
+   "pypdfium2": {
+    "parser": "pypdfium2-5.16.0",
+    "sha256": "1c9abd8920b3795bd96b48fbfb61d4c2ee352f8636ca31911cae27ff7c3dfba5",
+    "pages": 17,
+    "extract_ms": 621.7,
+    "peak_memory_mb": 97,
+    "baseline_memory_mb": 89,
+    "raw_tokens": 14148,
+    "markdown_tokens": 13487,
+    "pages_fallen_back": 0,
+    "warnings": {
+     "PRIVATE_USE_CHARACTERS": 17
+    },
+    "blocks": {
+     "paragraph": 252,
+     "heading": 6,
+     "rows": 19
+    }
+   },
+   "agreement": {
+    "characters_agreement": 100.0,
+    "characters_agreement_worst_page": 100.0,
+    "words_agreement": 99.86,
+    "words_agreement_worst_page": 98.67
+   }
+  },
+  "rbash": {
+   "pymupdf": {
+    "parser": "pymupdf-1.28.2",
+    "sha256": "c702546611d00ad69defd34cccb7d6d02d5fd6dba38b7b10e80666629c627449",
+    "pages": 1,
+    "extract_ms": 9.3,
+    "peak_memory_mb": 93,
+    "baseline_memory_mb": 89,
+    "raw_tokens": 370,
+    "markdown_tokens": 367,
+    "pages_fallen_back": 0,
+    "warnings": {
+     "PRIVATE_USE_CHARACTERS": 1
+    },
+    "blocks": {
+     "paragraph": 6,
+     "heading": 3,
+     "list": 13,
+     "rows": 1
+    }
+   },
+   "pypdfium2": {
+    "parser": "pypdfium2-5.16.0",
+    "sha256": "c702546611d00ad69defd34cccb7d6d02d5fd6dba38b7b10e80666629c627449",
+    "pages": 1,
+    "extract_ms": 18.0,
+    "peak_memory_mb": 92,
+    "baseline_memory_mb": 89,
+    "raw_tokens": 368,
+    "markdown_tokens": 367,
+    "pages_fallen_back": 0,
+    "warnings": {
+     "PRIVATE_USE_CHARACTERS": 1
+    },
+    "blocks": {
+     "paragraph": 6,
+     "heading": 3,
+     "list": 13,
+     "rows": 1
+    }
+   },
+   "agreement": {
+    "characters_agreement": 100.0,
+    "characters_agreement_worst_page": 100.0,
+    "words_agreement": 100.0,
+    "words_agreement_worst_page": 100.0
+   }
+  },
+  "rose94": {
+   "pymupdf": {
+    "parser": "pymupdf-1.28.2",
+    "sha256": "8e44c063f37cd6ab0a64c44f1f4c8d245015e5b5a64ff9e068b8c81e99d71bbd",
+    "pages": 13,
+    "extract_ms": 257.2,
+    "peak_memory_mb": 102,
+    "baseline_memory_mb": 90,
+    "raw_tokens": 10683,
+    "markdown_tokens": 10159,
+    "pages_fallen_back": 0,
+    "warnings": {
+     "PRIVATE_USE_CHARACTERS": 1
+    },
+    "blocks": {
+     "heading": 44,
+     "paragraph": 104,
+     "code": 11,
+     "list": 4
+    }
+   },
+   "pypdfium2": {
+    "parser": "pypdfium2-5.16.0",
+    "sha256": "8e44c063f37cd6ab0a64c44f1f4c8d245015e5b5a64ff9e068b8c81e99d71bbd",
+    "pages": 13,
+    "extract_ms": 475.4,
+    "peak_memory_mb": 104,
+    "baseline_memory_mb": 89,
+    "raw_tokens": 10490,
+    "markdown_tokens": 10156,
+    "pages_fallen_back": 0,
+    "warnings": {
+     "PRIVATE_USE_CHARACTERS": 1,
+     "UNMAPPED_CHARACTERS": 1
+    },
+    "blocks": {
+     "heading": 44,
+     "paragraph": 104,
+     "code": 11,
+     "list": 4
+    }
+   },
+   "agreement": {
+    "characters_agreement": 99.99,
+    "characters_agreement_worst_page": 99.94,
+    "words_agreement": 99.97,
+    "words_agreement_worst_page": 99.17
+   }
+  }
+ }
+}

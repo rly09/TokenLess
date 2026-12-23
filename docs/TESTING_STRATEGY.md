@@ -1,0 +1,99 @@
+# Testing Strategy
+
+## 1. Testing goals
+
+Verify extraction fidelity, safe optimization, retrieval quality, token measurement, privacy, integration behavior and fallback reliability.
+
+## 2. Test layers
+
+### Unit tests
+- File validation.
+- Text normalization.
+- Header/footer detection.
+- Hash-based deduplication.
+- Chunk boundaries.
+- Tokenizer adapter.
+- Token budget enforcement.
+- Provenance mapping.
+
+### Golden document tests
+Maintain fixtures with expected extracted blocks and page references:
+- Simple text PDF.
+- Multi-column paper.
+- Tables.
+- Equations.
+- Footnotes.
+- Repeated headers/footers.
+- Scanned pages.
+- Mixed text/image pages.
+- Rotated pages.
+- Non-English content.
+
+### Property tests
+- Original source is never mutated.
+- Every output block has valid provenance or is explicitly marked generated.
+- Lossless transformations preserve normalized semantic content.
+- Token counts are non-negative and use declared tokenizer.
+- Deletion removes managed data only.
+
+### Integration tests
+- Parser to optimizer.
+- Optimizer to retrieval.
+- Local API to core.
+- MCP tools to core.
+- Browser bridge authentication.
+- Host adapter fallback behavior.
+
+### Security tests
+- Malformed PDFs.
+- Oversized files.
+- Path traversal.
+- Unauthorized local API access.
+- Invalid origin.
+- Prompt injection in document.
+- Network calls in offline mode.
+- No document-content logging.
+
+## 3. Regression policy
+
+Every discovered extraction or optimization bug should become a fixture or regression test when legally possible.
+
+## 4. Browser tests
+
+Test:
+- File picker.
+- Drag and drop.
+- Multiple uploads.
+- Cancellation.
+- Upload race.
+- Host DOM changes.
+- Service offline.
+- Permission denied.
+- Original upload fallback.
+- No accidental duplicate attachment.
+
+## 5. Release gates
+
+No release if:
+- Source page mapping is broken.
+- A lossless operation silently loses content.
+- Original PDF is modified.
+- Local-only mode sends content remotely.
+- Browser adapter claims success when host replacement did not occur.
+- Token report conflates estimates with provider-reported usage.
+
+## 6. Current suite (Phase 0)
+
+Commands are in the root `README.md`.
+
+- `tests/unit`: configuration, intake, limits, logging, tokenizer, normalization, furniture, Markdown and module boundaries. Includes Hypothesis property tests for text preservation.
+- `tests/integration`: eight fixtures checked against golden Markdown, ground truth, provenance, determinism and unchanged originals.
+- Fixture fidelity, provenance and error tests also run against PyMuPDF where `requirements-comparison.lock` is installed, and are skipped otherwise. Golden files cover the default parser only.
+- `tests/unit/test_accepted_exceptions.py` and `tests/corpus`: the four exceptions of ADR-008, on generated and on real documents.
+- `tests/unit/test_forms.py`: filled forms. A stored value is extracted or reported.
+- `tests/unit/test_packaging.py`: reviewed dependencies, license notices, and a run without PyMuPDF.
+- `research/phase0/compare_parsers.py` and `parser_probes.py`: head-to-head parser comparison (`PARSER_EVALUATION.md`).
+- `research/validation`: both parsers on 54 real documents, plus table rows, reading order and OCR lines checked by eye (`PARSER_VALIDATION.md`). Rerun it after every parser change or upgrade.
+- `research/phase0/reference_check.py`: compares a PDF with an independent text version. It found one normalization defect and one PyMuPDF extraction defect that the other checks missed, so keep using it for parser changes.
+
+Not covered yet: footnote linking, non-English text, OCR of scanned pages, sustained fuzzing (short runs on damaged files found no crash), company 10-K filings, and Linux or Windows (the CI workflow has not run yet).

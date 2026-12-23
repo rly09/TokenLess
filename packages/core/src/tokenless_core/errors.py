@@ -1,0 +1,46 @@
+"""Structured errors with stable codes (docs/CORE_ENGINE.md, section 7)."""
+
+from __future__ import annotations
+
+from enum import StrEnum
+
+
+class ErrorCode(StrEnum):
+    FILE_NOT_FOUND = "FILE_NOT_FOUND"
+    UNSUPPORTED_FILE_TYPE = "UNSUPPORTED_FILE_TYPE"
+    PDF_ENCRYPTED = "PDF_ENCRYPTED"
+    PDF_CORRUPT = "PDF_CORRUPT"
+    FILE_TOO_LARGE = "FILE_TOO_LARGE"
+    PAGE_LIMIT_EXCEEDED = "PAGE_LIMIT_EXCEEDED"
+    TIME_LIMIT_EXCEEDED = "TIME_LIMIT_EXCEEDED"
+    TOKENIZER_UNAVAILABLE = "TOKENIZER_UNAVAILABLE"
+    INVALID_CONFIG = "INVALID_CONFIG"
+
+
+class TokenlessError(Exception):
+    """An expected failure. Messages must never contain document content."""
+
+    def __init__(
+        self,
+        code: ErrorCode,
+        message: str,
+        *,
+        stage: str,
+        retryable: bool = False,
+        page: int | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.code = code
+        self.message = message
+        self.stage = stage
+        self.retryable = retryable
+        self.page = page
+
+    def to_dict(self) -> dict[str, object]:
+        return {
+            "code": self.code.value,
+            "message": self.message,
+            "stage": self.stage,
+            "retryable": self.retryable,
+            "page": self.page,
+        }

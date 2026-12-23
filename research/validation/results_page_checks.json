@@ -1,0 +1,249 @@
+{
+ "rows": [
+  {
+   "name": "bea-gdp-2024q1",
+   "page": 9,
+   "set": "development",
+   "rows": 8,
+   "pymupdf": {
+    "kept": 8,
+    "separated": 0
+   },
+   "pypdfium2": {
+    "kept": 8,
+    "separated": 8
+   }
+  },
+  {
+   "name": "occ-annual-report-2022",
+   "page": 17,
+   "set": "development",
+   "rows": 16,
+   "pymupdf": {
+    "kept": 16,
+    "separated": 16
+   },
+   "pypdfium2": {
+    "kept": 16,
+    "separated": 16
+   }
+  },
+  {
+   "name": "irs-p15t",
+   "page": 14,
+   "set": "development",
+   "rows": 10,
+   "pymupdf": {
+    "kept": 0,
+    "separated": 0
+   },
+   "pypdfium2": {
+    "kept": 10,
+    "separated": 10
+   }
+  },
+  {
+   "name": "fed-h41-2024-03-14",
+   "page": 6,
+   "set": "development",
+   "rows": 11,
+   "pymupdf": {
+    "kept": 0,
+    "separated": 0
+   },
+   "pypdfium2": {
+    "kept": 11,
+    "separated": 11
+   }
+  },
+  {
+   "name": "fed-financial-statements-2022",
+   "page": 8,
+   "set": "development",
+   "rows": 8,
+   "pymupdf": {
+    "kept": 8,
+    "separated": 0
+   },
+   "pypdfium2": {
+    "kept": 8,
+    "separated": 8
+   }
+  },
+  {
+   "name": "irs-p527",
+   "page": 16,
+   "set": "development",
+   "rows": 11,
+   "pymupdf": {
+    "kept": 0,
+    "separated": 0
+   },
+   "pypdfium2": {
+    "kept": 11,
+    "separated": 11
+   }
+  },
+  {
+   "name": "irs-p946",
+   "page": 89,
+   "set": "confirmation",
+   "rows": 8,
+   "pymupdf": {
+    "kept": 0,
+    "separated": 0
+   },
+   "pypdfium2": {
+    "kept": 8,
+    "separated": 8
+   }
+  },
+  {
+   "name": "fed-financial-statements-2023",
+   "page": 36,
+   "set": "confirmation",
+   "rows": 8,
+   "pymupdf": {
+    "kept": 8,
+    "separated": 0
+   },
+   "pypdfium2": {
+    "kept": 8,
+    "separated": 8
+   }
+  },
+  {
+   "name": "irs-p15b",
+   "page": 6,
+   "set": "confirmation",
+   "rows": 7,
+   "pymupdf": {
+    "kept": 7,
+    "separated": 7
+   },
+   "pypdfium2": {
+    "kept": 7,
+    "separated": 7
+   }
+  },
+  {
+   "name": "fed-z1-2024-03-07",
+   "page": 21,
+   "set": "confirmation",
+   "rows": 8,
+   "pymupdf": {
+    "kept": 8,
+    "separated": 8
+   },
+   "pypdfium2": {
+    "kept": 8,
+    "separated": 8
+   }
+  },
+  {
+   "name": "bea-gdp-2023q4",
+   "page": 16,
+   "set": "confirmation",
+   "rows": 6,
+   "pymupdf": {
+    "kept": 5,
+    "separated": 0
+   },
+   "pypdfium2": {
+    "kept": 5,
+    "separated": 5
+   }
+  }
+ ],
+ "order": [
+  {
+   "name": "irs-p550",
+   "page": 31,
+   "pairs": 18,
+   "pymupdf": {
+    "in_order": 18,
+    "missing": 0
+   },
+   "pypdfium2": {
+    "in_order": 18,
+    "missing": 0
+   }
+  },
+  {
+   "name": "federal-register-2024-05191",
+   "page": 2,
+   "pairs": 24,
+   "pymupdf": {
+    "in_order": 24,
+    "missing": 0
+   },
+   "pypdfium2": {
+    "in_order": 24,
+    "missing": 0
+   }
+  },
+  {
+   "name": "occ-annual-report-2022",
+   "page": 21,
+   "pairs": 10,
+   "pymupdf": {
+    "in_order": 10,
+    "missing": 0
+   },
+   "pypdfium2": {
+    "in_order": 10,
+    "missing": 0
+   }
+  },
+  {
+   "name": "irs-p527",
+   "page": 16,
+   "pairs": 7,
+   "pymupdf": {
+    "in_order": 6,
+    "missing": 0
+   },
+   "pypdfium2": {
+    "in_order": 6,
+    "missing": 0
+   }
+  },
+  {
+   "name": "arxiv-2405.05394v1",
+   "page": 2,
+   "pairs": 7,
+   "pymupdf": {
+    "in_order": 7,
+    "missing": 0
+   },
+   "pypdfium2": {
+    "in_order": 7,
+    "missing": 0
+   }
+  }
+ ],
+ "ocr_text": [
+  {
+   "name": "nbs-jres-45-255-1950",
+   "page": 1,
+   "lines": 29,
+   "pymupdf": {
+    "found": 15
+   },
+   "pypdfium2": {
+    "found": 18
+   }
+  },
+  {
+   "name": "nbs-jres-49-409-1952",
+   "page": 2,
+   "lines": 20,
+   "pymupdf": {
+    "found": 18
+   },
+   "pypdfium2": {
+    "found": 20
+   }
+  }
+ ]
+}

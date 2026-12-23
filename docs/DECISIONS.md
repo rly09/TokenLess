@@ -1,0 +1,142 @@
+# Architecture Decisions and Open Questions
+
+Record important decisions here. Add new entries rather than silently changing prior decisions.
+
+## ADR-001: Local-first processing
+
+**Status:** Accepted
+
+**Decision:** Process documents locally by default.
+
+**Reason:** Privacy, predictable data handling and reduced dependency on hosted preprocessing.
+
+**Consequences:** Installation, model size, CPU/RAM and OS compatibility need careful management.
+
+## ADR-002: One shared core engine
+
+**Status:** Accepted
+
+**Decision:** Browser, MCP, desktop and SDK integrations call the same core engine.
+
+**Reason:** Avoid duplicated logic and inconsistent optimization behavior.
+
+## ADR-003: Preserve original documents
+
+**Status:** Accepted
+
+**Decision:** Never modify or replace the original file on disk. Optimized representations are derived artifacts.
+
+**Reason:** Reversibility, trust and evidence preservation.
+
+## ADR-004: Conservative optimization by default
+
+**Status:** Accepted
+
+**Decision:** Lossless cleanup is the default. Lossy summarization or omission must be explicit and labelled.
+
+**Reason:** Answer quality and user trust take priority over token reduction.
+
+## ADR-005: Query-aware retrieval is a core capability
+
+**Status:** Accepted
+
+**Decision:** Support retrieval of relevant sections under a token budget.
+
+**Reason:** For long documents and repeated questions, sending selected relevant context can reduce unnecessary input more meaningfully than file conversion alone.
+
+## ADR-006: No universal upload interception claim
+
+**Status:** Accepted
+
+**Decision:** Each host adapter must document its actual capabilities and fallbacks.
+
+**Reason:** Browser and agent platforms differ in upload pipelines and extension points.
+
+## ADR-007: PyMuPDF 1.28.2, not 2.x
+
+- Status: Superseded by ADR-008 for production. The pin still applies to development comparisons.
+- Context: PyMuPDF 2.x requires ONNX Runtime, a layout-model package and six other packages. It could not be installed on Python 3.15 because ONNX Runtime had no wheel.
+- Decision: Pin 1.28.2, the last release without dependencies, behind the `Parser` interface.
+- Alternatives: 2.x (heavier, model-based layout); pypdfium2 (permissive license, more layout work); Docling (evaluate as an optional extra).
+- Consequences: Small, deterministic install. Security fixes may stop reaching 1.x, so review this pin at every release.
+- Date: 2026-12-22
+
+## ADR-008: pypdfium2 is the PDF parser; PyMuPDF is development-only
+
+- Status: **Accepted** by the project owner on 2026-12-23 (proposed 2026-12-22). Replaces the interim decision to develop on PyMuPDF.
+- Context: PyMuPDF is licensed under AGPL-3.0 or a paid commercial license from Artifex. The owner intends a potentially commercial, closed-source product and prefers permissive dependencies, but not at the cost of extraction quality.
+- Decision:
+  1. pypdfium2 is the default parser and a production dependency, with pypdf and fontTools to read glyph names.
+  2. PyMuPDF is not a dependency of any package or extra. Its adapter is `research/pymupdf_reference.py`, installed only through `requirements-comparison.lock`, for development comparisons. Take legal advice before any wider use.
+  3. The `Parser` interface is unchanged. Only `parsers/pdfium_parser.py` may import pypdfium2, only `parsers/_glyph_names.py` may import pypdf and fontTools, and nothing in the core may import PyMuPDF. Tests enforce this.
+  4. Distributions include `packages/core/THIRD_PARTY_NOTICES.txt`.
+- Evidence: `PARSER_EVALUATION.md` and `PARSER_VALIDATION.md` (54 real documents, 2,099 pages).
+- **Accepted exceptions.** The validation gate allowed no document to lose more than 0.5 points of word recall. The owner accepts these four:
+
+  | # | Document | Loss | Cause | Real loss? | Guard |
+  |---|---|--:|---|---|---|
+  | 1 | arXiv 2109.03204 | 0.86 | Letters such as ℕ and 𝟙 in bitmap fonts that do not say which letter they are | **Yes**: 473 characters on 68 of 94 pages | Written as U+FFFD with `UNMAPPED_CHARACTERS`, never guessed. Recovery: `issues/0001-bitmap-glyph-recovery.md` |
+  | 2 | arXiv 2405.05394 | 0.51 | `dt` and `dz` kept as words; the HTML has `d t` | No | Must stay one word |
+  | 3 | NBS J. Res. 45, 255 (1950) | 3.62 | PyMuPDF splits OCR words ("t he"), so joined words count as lost | No | At least 18 of 29 lines read by eye must match (PyMuPDF: 15) |
+  | 4 | NBS J. Res. 49, 409 (1952) | 5.25 | Same | No | At least 20 of 20 lines must match (PyMuPDF: 18) |
+
+  Each has a test on a generated PDF, which always runs, and a test on the real document, which runs where the corpus has been downloaded. The acceptance covers these documents and causes only. A new document over the limit needs a new decision.
+- Not covered by the evidence: **company 10-K filings** (SEC refuses automated downloads), Linux and Windows, languages other than English, and poor scans.
+- Alternatives: release under an AGPL-compatible license; buy a commercial license; ship both parsers, which would not remove PyMuPDF's license question.
+- Consequences: We maintain line, block and table building ourselves. The notices must be regenerated and reviewed at every upgrade. `tokenless_core.parsers.PyMuPDFParser` no longer exists. Get legal advice before the first release.
+- Date: 2026-12-23
+
+## ADR-009: One core package with enforced modules
+
+- Status: Accepted
+- Decision: `packages/core` contains intake, parsers, normalization, serialization, tokenizers and reporting. Split a module into its own package only when something needs to install it separately.
+- Reason: Separate packages would add versioning work with no user yet.
+- Date: 2026-12-22
+
+## ADR-010: Loss classes and page integrity check
+
+- Status: Accepted; refines ADR-004
+- Decision: Whitespace, wrapping, ligatures and script marks are *lossless*. Header/footer removal and rejoining hyphenated words are *reversible*: recorded exactly in the audit trail, with one copy of header wording kept in the output. The default pipeline has no lossy step. A page whose characters cannot be fully accounted for falls back to raw text.
+- Consequences: The audit trail contains document text and must be protected like the document. The check proves nothing was lost or added unrecorded; it does not prove correct order or spacing.
+- Date: 2026-12-22
+
+## ADR-011: Token counts and offline tokenizers
+
+- Status: Accepted
+- Decision: Counts name the tokenizer, its version and the model mapping, and are labelled `local_tokenizer_text_only`. The first adapter is `tiktoken` with `o200k_base`. Vocabularies are fetched explicitly and verified by checksum. A model without a local tokenizer returns `TOKENIZER_UNAVAILABLE`, never a substitute count.
+- Consequences: There is no local count for Claude or Gemini models yet. Remote counting may be added later as an opt-in feature with a clear disclosure.
+- Date: 2026-12-22
+
+## ADR-012: Development baseline
+
+- Status: Accepted
+- Decision: Python 3.11 or newer; standard-library dataclasses for the core model; TOML configuration; pytest, Hypothesis, Ruff and strict mypy; exact dependency pins.
+- Consequences: Validation libraries such as Pydantic arrive with the API in Phase 3. Tested platforms are listed in `PLATFORM_SUPPORT.md`.
+- Date: 2026-12-22
+
+## Open questions
+
+Question 4 is answered for Phase 1 by ADR-011. A threshold for question 9 is proposed in `TOKEN_BENCHMARKING.md`, section 9.
+
+
+1. Which operating systems are first-class for the local service?
+2. Which browser is the first target?
+3. Which AI host is the first integration?
+4. Which tokenizer adapters are required for the first release?
+5. What is the acceptable local memory footprint?
+6. Which OCR engine gives the best quality/resource trade-off?
+7. Is desktop packaging needed for the first public MVP?
+8. What local authentication mechanism will be used for browser-to-service communication?
+9. What quality threshold is required before enabling balanced/compact profiles?
+10. Which name and domain will be used after trademark review?
+
+## Decision template
+
+### ADR-XXX: Title
+
+- Status: Proposed / Accepted / Rejected / Superseded
+- Context:
+- Decision:
+- Alternatives:
+- Consequences:
+- Date:

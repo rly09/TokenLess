@@ -1,0 +1,1296 @@
+{
+ "note": "Read by eye from page images, not from either parser. US government documents only, except for short phrases from one CC-BY-4.0 paper (arXiv 2405.05394). Row: label, then values from left to right. Order: phrases in correct reading order.",
+ "rows": [
+  {
+   "name": "bea-gdp-2024q1",
+   "page": 9,
+   "rows": [
+    [
+     "Gross domestic product (GDP)",
+     "5.8",
+     "1.9",
+     "2.5",
+     "-28.0",
+     "34.8",
+     "4.2",
+     "5.2",
+     "6.2",
+     "3.3",
+     "7.0",
+     "-2.0",
+     "-0.6",
+     "2.7",
+     "2.6",
+     "2.2",
+     "2.1",
+     "4.9",
+     "3.4",
+     "1.4"
+    ],
+    [
+     "Personal consumption expenditures",
+     "8.4",
+     "2.5",
+     "2.2",
+     "-30.2",
+     "40.5",
+     "5.6",
+     "8.9",
+     "13.6",
+     "2.8",
+     "4.0",
+     "0.0",
+     "2.0",
+     "1.6",
+     "1.2",
+     "3.8",
+     "0.8",
+     "3.1",
+     "3.3",
+     "1.5"
+    ],
+    [
+     "Durable goods",
+     "16.7",
+     "-0.3",
+     "4.2",
+     "-0.2",
+     "100.7",
+     "5.7",
+     "28.4",
+     "14.3",
+     "-23.1",
+     "11.1",
+     "1.5",
+     "-0.9",
+     "0.9",
+     "-1.0",
+     "14.0",
+     "-0.3",
+     "6.7",
+     "3.2",
+     "-4.5"
+    ],
+    [
+     "Structures",
+     "-3.2",
+     "-2.1",
+     "13.2",
+     "-40.0",
+     "-8.9",
+     "1.5",
+     "7.8",
+     "1.0",
+     "-4.1",
+     "-7.7",
+     "-1.2",
+     "-0.5",
+     "-1.3",
+     "6.5",
+     "30.3",
+     "16.1",
+     "11.2",
+     "10.9",
+     "3.4"
+    ],
+    [
+     "Residential",
+     "10.7",
+     "-9.0",
+     "-10.6",
+     "-26.7",
+     "66.1",
+     "30.1",
+     "9.8",
+     "-4.4",
+     "-2.7",
+     "-0.5",
+     "-1.8",
+     "-14.1",
+     "-26.4",
+     "-24.9",
+     "-5.3",
+     "-2.2",
+     "6.7",
+     "2.8",
+     "16.0"
+    ],
+    [
+     "Nondefense",
+     "5.9",
+     "-2.9",
+     "5.2",
+     "90.1",
+     "-25.8",
+     "-15.1",
+     "63.4",
+     "-13.9",
+     "-11.4",
+     "11.8",
+     "-6.9",
+     "-9.8",
+     "3.3",
+     "12.6",
+     "9.5",
+     "-0.4",
+     "5.5",
+     "4.8",
+     "0.6"
+    ],
+    [
+     "Average of GDP and GDI",
+     "6.0",
+     "2.0",
+     "1.5",
+     "-29.3",
+     "31.8",
+     "9.6",
+     "4.2",
+     "5.4",
+     "3.4",
+     "6.6",
+     "-0.8",
+     "-0.3",
+     "2.7",
+     "-0.3",
+     "1.4",
+     "1.3",
+     "3.4",
+     "3.5",
+     "1.4"
+    ],
+    [
+     "Gross national product (GNP)",
+     "5.6",
+     "1.9",
+     "2.4",
+     "-29.0",
+     "35.3",
+     "3.7",
+     "5.9",
+     "5.0",
+     "3.1",
+     "7.1",
+     "-2.4",
+     "0.2",
+     "2.4",
+     "2.4",
+     "1.8",
+     "2.3",
+     "4.7",
+     "3.3",
+     "1.2"
+    ]
+   ],
+   "set": "development"
+  },
+  {
+   "name": "occ-annual-report-2022",
+   "page": 17,
+   "rows": [
+    [
+     "Branches",
+     "407",
+     "402",
+     "2",
+     "0",
+     "404"
+    ],
+    [
+     "Capital/sub-debt",
+     "39",
+     "31",
+     "3",
+     "0",
+     "34"
+    ],
+    [
+     "Change in bank control",
+     "7",
+     "4",
+     "1",
+     "0",
+     "5"
+    ],
+    [
+     "Charter conversions",
+     "5",
+     "3",
+     "2",
+     "0",
+     "5"
+    ],
+    [
+     "Licensing other",
+     "37",
+     "24",
+     "3",
+     "0",
+     "27"
+    ],
+    [
+     "Relocations",
+     "151",
+     "152",
+     "0",
+     "0",
+     "152"
+    ],
+    [
+     "Total",
+     "748",
+     "686",
+     "27",
+     "0",
+     "713"
+    ],
+    [
+     "2022",
+     "7",
+     "5",
+     "1",
+     "0",
+     "1"
+    ],
+    [
+     "2020",
+     "13",
+     "10",
+     "10",
+     "0",
+     "4"
+    ],
+    [
+     "2018",
+     "6",
+     "6",
+     "6",
+     "0",
+     "0"
+    ],
+    [
+     "Branches",
+     "45/60",
+     "404",
+     "401",
+     "99.26"
+    ],
+    [
+     "Licensing other",
+     "NA/60",
+     "27",
+     "24",
+     "88.89"
+    ],
+    [
+     "Substantial change in assets",
+     "NA/60",
+     "10",
+     "8",
+     "80.00"
+    ],
+    [
+     "Mutual to stock conversions",
+     "NA/60",
+     "1",
+     "1",
+     "100"
+    ],
+    [
+     "Valley National Bank, Passaic, N.J.",
+     "September 1, 2021",
+     "CRA decision no. 219"
+    ],
+    [
+     "Home Bank, National Association, Lafayette, La.",
+     "February 4, 2022",
+     "CRA decision no. 228"
+    ]
+   ],
+   "set": "development"
+  },
+  {
+   "name": "irs-p15t",
+   "page": 14,
+   "rows": [
+    [
+     "$0",
+     "$160",
+     "$0",
+     "$0",
+     "$0",
+     "$0",
+     "$0",
+     "$0"
+    ],
+    [
+     "$180",
+     "$190",
+     "$0",
+     "$0",
+     "$0",
+     "$0",
+     "$0",
+     "$3"
+    ],
+    [
+     "$280",
+     "$290",
+     "$0",
+     "$0",
+     "$0",
+     "$5",
+     "$0",
+     "$13"
+    ],
+    [
+     "$330",
+     "$340",
+     "$0",
+     "$2",
+     "$0",
+     "$10",
+     "$2",
+     "$19"
+    ],
+    [
+     "$430",
+     "$440",
+     "$0",
+     "$12",
+     "$0",
+     "$20",
+     "$12",
+     "$31"
+    ],
+    [
+     "$480",
+     "$490",
+     "$0",
+     "$17",
+     "$1",
+     "$26",
+     "$17",
+     "$37"
+    ],
+    [
+     "$550",
+     "$560",
+     "$0",
+     "$24",
+     "$8",
+     "$34",
+     "$24",
+     "$45"
+    ],
+    [
+     "$640",
+     "$650",
+     "$1",
+     "$34",
+     "$17",
+     "$45",
+     "$34",
+     "$56"
+    ],
+    [
+     "$700",
+     "$710",
+     "$7",
+     "$41",
+     "$23",
+     "$52",
+     "$41",
+     "$67"
+    ],
+    [
+     "$780",
+     "$790",
+     "$15",
+     "$51",
+     "$31",
+     "$62",
+     "$51",
+     "$85"
+    ]
+   ],
+   "set": "development"
+  },
+  {
+   "name": "fed-h41-2024-03-14",
+   "page": 6,
+   "rows": [
+    [
+     "Gold certificate account",
+     "11,037",
+     "0",
+     "0"
+    ],
+    [
+     "Coin",
+     "1,536",
+     "+12",
+     "+231"
+    ],
+    [
+     "repurchase agreements, and loans",
+     "7,454,170",
+     "+285",
+     "-1,082,720"
+    ],
+    [
+     "U.S. Treasury securities",
+     "4,628,851",
+     "-2,855",
+     "-700,076"
+    ],
+    [
+     "Bills",
+     "205,827",
+     "-3,485",
+     "-77,360"
+    ],
+    [
+     "Notes and bonds, inflation-indexed",
+     "360,612",
+     "0",
+     "-16,412"
+    ],
+    [
+     "Mortgage-backed securities",
+     "2,403,235",
+     "0",
+     "-205,506"
+    ],
+    [
+     "Loans",
+     "172,541",
+     "+3,360",
+     "-145,607"
+    ],
+    [
+     "Items in process of collection",
+     "(0)",
+     "50",
+     "-7",
+     "-7"
+    ],
+    [
+     "Other assets",
+     "36,180",
+     "+2,712",
+     "+529"
+    ],
+    [
+     "Total assets",
+     "(0)",
+     "7,541,969",
+     "+3,112",
+     "-1,097,331"
+    ]
+   ],
+   "set": "development"
+  },
+  {
+   "name": "fed-financial-statements-2022",
+   "page": 8,
+   "rows": [
+    [
+     "to the Treasury",
+     "–",
+     "(1,145)",
+     "–",
+     "(1,145)",
+     "(1,145)",
+     "–",
+     "(1,145)"
+    ],
+    [
+     "Consolidated variable interest entities: Income, net",
+     "–",
+     "48",
+     "–",
+     "48",
+     "48",
+     "927",
+     "975"
+    ],
+    [
+     "Other comprehensive income",
+     "–",
+     "–",
+     "1,640",
+     "1,640",
+     "1,640",
+     "–",
+     "1,640"
+    ],
+    [
+     "Dividends on capital stock",
+     "–",
+     "(583)",
+     "–",
+     "(583)",
+     "(583)",
+     "–",
+     "(583)"
+    ],
+    [
+     "interest - (earnings distribution)",
+     "–",
+     "–",
+     "–",
+     "–",
+     "–",
+     "(529)",
+     "(529)"
+    ],
+    [
+     "(677,534,103 shares of Reserve Bank capital stock)",
+     "33,877",
+     "9,564",
+     "(2,779)",
+     "6,785",
+     "40,662",
+     "19,801",
+     "60,463"
+    ],
+    [
+     "Consolidated variable interest entities: Income, net",
+     "–",
+     "41",
+     "–",
+     "41",
+     "41",
+     "1,701",
+     "1,742"
+    ],
+    [
+     "Dividends on capital stock",
+     "–",
+     "(1,209)",
+     "–",
+     "(1,209)",
+     "(1,209)",
+     "–",
+     "(1,209)"
+    ]
+   ],
+   "set": "development"
+  },
+  {
+   "name": "irs-p527",
+   "page": 16,
+   "rows": [
+    [
+     "1",
+     "20.00%",
+     "35.00%",
+     "25.00%",
+     "15.00%",
+     "5.00%"
+    ],
+    [
+     "2",
+     "32.00",
+     "26.00",
+     "30.00",
+     "34.00",
+     "38.00"
+    ],
+    [
+     "6",
+     "5.76",
+     "1.38",
+     "4.26",
+     "7.06",
+     "9.58"
+    ],
+    [
+     "1",
+     "14.29%",
+     "25.00%",
+     "17.85%",
+     "10.71%",
+     "3.57%"
+    ],
+    [
+     "4",
+     "12.49",
+     "10.93",
+     "11.97",
+     "13.02",
+     "14.06"
+    ],
+    [
+     "7",
+     "8.93",
+     "8.75",
+     "8.87",
+     "8.86",
+     "8.73"
+    ],
+    [
+     "2",
+     "9.50",
+     "9.13",
+     "9.38",
+     "9.63",
+     "9.88"
+    ],
+    [
+     "8",
+     "5.90",
+     "5.91",
+     "5.90",
+     "5.90",
+     "5.90"
+    ],
+    [
+     "Jan.",
+     "3.485%",
+     "3.636%",
+     "3.636%",
+     "3.636%",
+     "3.636%",
+     "3.636%"
+    ],
+    [
+     "June",
+     "1.970",
+     "3.636",
+     "3.636",
+     "3.636",
+     "3.636",
+     "3.636"
+    ],
+    [
+     "Dec.",
+     "0.152",
+     "3.636",
+     "3.636",
+     "3.636",
+     "3.636",
+     "3.636"
+    ]
+   ],
+   "set": "development"
+  },
+  {
+   "name": "irs-p946",
+   "page": 89,
+   "set": "confirmation",
+   "rows": [
+    [
+     "1",
+     "37.50%",
+     "31.25%",
+     "26.79%",
+     "23.44%",
+     "18.75%",
+     "15.63%",
+     "14.42%",
+     "13.39%",
+     "12.50%",
+     "11.72%",
+     "11.03%",
+     "10.42%",
+     "9.87%"
+    ],
+    [
+     "3",
+     "25.00",
+     "25.00",
+     "22.31",
+     "20.15",
+     "17.06",
+     "15.82",
+     "15.19",
+     "14.58",
+     "14.00",
+     "13.45",
+     "12.93",
+     "12.44",
+     "11.98"
+    ],
+    [
+     "4",
+     "9.37",
+     "19.52",
+     "20.15",
+     "16.76",
+     "14.06",
+     "13.07",
+     "12.22",
+     "11.49",
+     "10.93",
+     "10.65",
+     "10.37",
+     "10.09"
+    ],
+    [
+     "8",
+     "4.58",
+     "10.05",
+     "10.82",
+     "10.20",
+     "9.65",
+     "9.17"
+    ],
+    [
+     "10",
+     "3.62",
+     "8.02"
+    ],
+    [
+     "2",
+     "13.59",
+     "13.01",
+     "12.47",
+     "11.98",
+     "11.52",
+     "11.10",
+     "10.71",
+     "10.34",
+     "10.00",
+     "9.38",
+     "8.83",
+     "8.57",
+     "8.34"
+    ],
+    [
+     "12",
+     "2.99",
+     "6.68",
+     "7.32",
+     "7.05",
+     "6.78",
+     "6.55",
+     "6.32",
+     "5.90",
+     "5.54",
+     "5.39",
+     "5.23"
+    ],
+    [
+     "16",
+     "2.21",
+     "5.54",
+     "5.39",
+     "5.23"
+    ]
+   ]
+  },
+  {
+   "name": "fed-financial-statements-2023",
+   "page": 36,
+   "set": "confirmation",
+   "rows": [
+    [
+     "Principal payments and maturities",
+     "(376,705)",
+     "(744)",
+     "(377,449)",
+     "–"
+    ],
+    [
+     "Subtotal of activity",
+     "13,223",
+     "(908)",
+     "12,315",
+     "(26)"
+    ],
+    [
+     "Balance at December 31, 2022",
+     "$2,688,280",
+     "$9,303",
+     "$2,697,583",
+     "$2,584"
+    ],
+    [
+     "Realized gains (losses), net",
+     "(56)",
+     "–",
+     "(56)",
+     "–"
+    ],
+    [
+     "Amortization of premiums and accretion of discounts, net",
+     "(6,359)",
+     "(120)",
+     "(6,479)",
+     "(27)"
+    ],
+    [
+     "Subtotal of activity",
+     "(215,861)",
+     "(386)",
+     "(216,247)",
+     "(27)"
+    ],
+    [
+     "Balance at December 31, 2023",
+     "$2,472,419",
+     "$8,917",
+     "$2,481,336",
+     "$2,557"
+    ],
+    [
+     "Sales",
+     "(276)",
+     "–",
+     "(276)",
+     "–"
+    ]
+   ]
+  },
+  {
+   "name": "irs-p15b",
+   "page": 6,
+   "set": "confirmation",
+   "rows": [
+    [
+     "De minimis (minimal) benefits",
+     "Exempt",
+     "Exempt",
+     "Exempt"
+    ],
+    [
+     "No-additional-cost services",
+     "Exempt3",
+     "Exempt3",
+     "Exempt3"
+    ],
+    [
+     "Adoption assistance",
+     "Exempt2 3",
+     "Taxable",
+     "Taxable"
+    ],
+    [
+     "Working condition benefits",
+     "Exempt",
+     "Exempt",
+     "Exempt"
+    ],
+    [
+     "Employee stock options",
+     "See Employee Stock Options, later in this section."
+    ],
+    [
+     "Achievement awards",
+     "Exempt2 up to $1,600 for qualified plan awards ($400 for nonqualified awards)."
+    ],
+    [
+     "Accident and health benefits",
+     "Exempt (except 2% shareholder-employees of S corporations).",
+     "Exempt",
+     "Exempt"
+    ]
+   ]
+  },
+  {
+   "name": "fed-z1-2024-03-07",
+   "page": 21,
+   "set": "confirmation",
+   "rows": [
+    [
+     "1989",
+     "7.51",
+     "9.39",
+     "10.94",
+     "6.30",
+     "6.29",
+     "7.32",
+     "7.63",
+     "5.31",
+     "10.29",
+     "-0.28"
+    ],
+    [
+     "1998",
+     "7.07",
+     "8.04",
+     "8.08",
+     "7.22",
+     "12.63",
+     "12.34",
+     "-0.26",
+     "6.20",
+     "18.83",
+     "4.93"
+    ],
+    [
+     "2008",
+     "5.84",
+     "0.25",
+     "0.74",
+     "1.31",
+     "5.68",
+     "4.04",
+     "21.44",
+     "1.39",
+     "4.29",
+     "-10.39"
+    ],
+    [
+     "2010",
+     "4.20",
+     "-0.90",
+     "-1.50",
+     "-1.10",
+     "-0.69",
+     "-0.83",
+     "18.53",
+     "2.88",
+     "-4.26",
+     "9.53"
+    ],
+    [
+     "2020",
+     "12.33",
+     "3.52",
+     "3.76",
+     "-0.29",
+     "9.27",
+     "9.54",
+     "24.06",
+     "2.96",
+     "6.22",
+     "2.43"
+    ],
+    [
+     "2023",
+     "5.16",
+     "2.73",
+     "2.84",
+     "2.57",
+     "2.18",
+     "2.13",
+     "9.76",
+     "0.66",
+     "1.78",
+     "3.66"
+    ],
+    [
+     "Q2",
+     "27.01",
+     "-0.61",
+     "2.44",
+     "-6.97",
+     "15.22",
+     "16.12",
+     "64.61",
+     "3.53",
+     "-11.18",
+     "4.60"
+    ],
+    [
+     "Q4",
+     "4.79",
+     "2.44",
+     "2.05",
+     "3.32",
+     "0.82",
+     "0.15",
+     "10.01",
+     "-1.08",
+     "3.56",
+     "5.84"
+    ]
+   ]
+  },
+  {
+   "name": "bea-gdp-2023q4",
+   "page": 16,
+   "set": "confirmation",
+   "rows": [
+    [
+     "Gross domestic product (GDP)",
+     "1.2",
+     "-7.5",
+     "-1.5",
+     "-1.1",
+     "1.6",
+     "11.9",
+     "4.7",
+     "5.4",
+     "3.6",
+     "1.9",
+     "1.7",
+     "0.7",
+     "1.7",
+     "2.4",
+     "2.9",
+     "3.1"
+    ],
+    [
+     "Durable goods",
+     "1.6",
+     "-0.9",
+     "15.3",
+     "15.3",
+     "28.4",
+     "32.8",
+     "4.5",
+     "5.8",
+     "-0.2",
+     "-3.7",
+     "3.0",
+     "0.1",
+     "3.1",
+     "3.2",
+     "4.7",
+     "5.8"
+    ],
+    [
+     "Structures",
+     "4.7",
+     "-10.8",
+     "-16.3",
+     "-14.9",
+     "-12.1",
+     "0.1",
+     "1.4",
+     "-0.9",
+     "-3.1",
+     "-3.4",
+     "-2.7",
+     "0.8",
+     "8.1",
+     "12.3",
+     "15.7",
+     "16.9"
+    ],
+    [
+     "Residential",
+     "6.7",
+     "-2.7",
+     "8.8",
+     "15.9",
+     "14.8",
+     "22.7",
+     "7.3",
+     "0.4",
+     "-2.4",
+     "-5.0",
+     "-11.4",
+     "-17.4",
+     "-18.1",
+     "-15.4",
+     "-7.2",
+     "0.4"
+    ],
+    [
+     "Real disposable personal income",
+     "1.8",
+     "11.9",
+     "7.3",
+     "4.6",
+     "16.2",
+     "-2.5",
+     "-0.3",
+     "0.3",
+     "-12.6",
+     "-5.6",
+     "-3.5",
+     "-1.5",
+     "3.7",
+     "4.9",
+     "4.1",
+     "4.1"
+    ],
+    [
+     "Gross national product",
+     "1.1",
+     "-7.9",
+     "-1.8",
+     "-1.4",
+     "1.3",
+     "11.8",
+     "4.4",
+     "5.2",
+     "3.1",
+     "1.9",
+     "1.8",
+     "0.7",
+     "1.7",
+     "2.2",
+     "2.8",
+     "3.0"
+    ]
+   ]
+  }
+ ],
+ "order": [
+  {
+   "name": "irs-p550",
+   "page": 31,
+   "phrases": [
+    "Example 1.",
+    "Example 2.",
+    "Note:",
+    "Liquidating Distributions",
+    "Any liquidating distribution you receive",
+    "Stock acquired at different times.",
+    "Distributions less than basis.",
+    "Distributions of Stock and Stock",
+    "Taxable stock dividends and stock rights.",
+    "You or any other shareholder",
+    "The distribution gives cash",
+    "The distribution is in convertible",
+    "The distribution gives preferred",
+    "The distribution is on preferred",
+    "The term “stock” includes",
+    "If you receive taxable stock",
+    "Constructive distributions.",
+    "This treatment applies",
+    "Preferred stock redeemable"
+   ],
+   "set": "development"
+  },
+  {
+   "name": "federal-register-2024-05191",
+   "page": 2,
+   "phrases": [
+    "You may view this service",
+    "FOR FURTHER INFORMATION",
+    "SUPPLEMENTARY INFORMATION",
+    "Background",
+    "The FAA issued a notice",
+    "The NPRM published in the",
+    "In the NPRM, the FAA proposed",
+    "inspections specified in AD",
+    "You may examine the MCAI",
+    "Discussion of Final",
+    "The FAA received comments",
+    "Request To Update the Service",
+    "Executive Jet Management, Inc. NetJets",
+    "The FAA agrees to update",
+    "Conclusion",
+    "This product has been approved",
+    "the United States. Pursuant",
+    "Related Service Information",
+    "The FAA reviewed the following",
+    "This service information contains",
+    "This AD also requires",
+    "This service information is reasonably",
+    "Costs of Compliance",
+    "The FAA estimates that this",
+    "The FAA estimates the following"
+   ],
+   "set": "development"
+  },
+  {
+   "name": "occ-annual-report-2022",
+   "page": 21,
+   "phrases": [
+    "As Acting Senior Deputy",
+    "Minh-Hai Tran-Lam",
+    "As Executive Director",
+    "Since joining the OCC",
+    "Ms. Cofield has a bachelor",
+    "I am pleased to present",
+    "The OCC is emerging",
+    "The OCC continues to identify",
+    "During FY 2022",
+    "To keep up with",
+    "In the new fiscal year"
+   ],
+   "set": "development"
+  },
+  {
+   "name": "irs-p527",
+   "page": 16,
+   "phrases": [
+    "Tables 2-2a, 2-2b, and 2-2c.",
+    "sponds to the calendar year",
+    "Example 1.",
+    "Optional MACRS GDS",
+    "MACRS 5-Year",
+    "MACRS 7-Year",
+    "MACRS 15-Year",
+    "Residential Rental Property-GDS"
+   ],
+   "set": "development"
+  },
+  {
+   "name": "arxiv-2405.05394v1",
+   "page": 2,
+   "phrases": [
+    "surements, with only small",
+    "Different materials and sizes",
+    "The projectile is initially",
+    "Rather than releasing",
+    "ity between the projectile",
+    "IMPACT WITHOUT ROTATION",
+    "Figure 2 displays",
+    "Let us then write"
+   ],
+   "set": "development"
+  }
+ ],
+ "ocr_text": [
+  {
+   "name": "nbs-jres-45-255-1950",
+   "page": 1,
+   "lines": [
+    "the principal axes of a matrix, without reducing the order of the matrix.",
+    "It is characterized",
+    "by a wide field of applicability and great accuracy, since the accumulation of rounding errors",
+    "is avoided, through the process of",
+    "Moreover, the method leads to",
+    "a well convergent successive approximation procedure by which the solution of integral",
+    "equations of the Fredholm type and the solution of the eigenvalue problem of linear",
+    "integral operators may be accomplished.",
+    "The eigenvalue problem of linear operators is of",
+    "central importance for all vibration problems of",
+    "physics and engineering.",
+    "The vibrations of elastic",
+    "structures, the flutter problems of aerodynamics,",
+    "the stability problem of electric networks, the",
+    "atomic and molecular vibrations of particle",
+    "are all diverse aspects of the same fundamental",
+    "the principal axis problem of",
+    "In view of the central importance of the",
+    "The present investigation, although starting",
+    "out along classical lines, proceeds nevertheless in",
+    "a different direction.",
+    "The advantages of the",
+    "can be summarized as",
+    "The iterations are used in the most",
+    "fashion, obtaining an arbitrary number of",
+    "eigenvalues and eigensolutions by one single set",
+    "of iterations, without reducing the order of the",
+    "The rapid accumulation of fatal rounding",
+    "errors, common to all iteration processes if applied"
+   ]
+  },
+  {
+   "name": "nbs-jres-49-409-1952",
+   "page": 2,
+   "lines": [
+    "on this method were given by",
+    "at a Symposium",
+    "on August",
+    "Recently, C. Lanczos",
+    "developed a closely",
+    "routine based on his earlier paper on",
+    "Examples and numerical tests",
+    "method have been by R. Hayes,",
+    "and M. Stein.",
+    "Notations and Terminology",
+    "Throughout the following pages we shall",
+    "cerned with the problem of solving a system of",
+    "These equations will be written in the vector",
+    "is the matrix of coefficients",
+    "are the vectors",
+    "It is assumed that",
+    "is nonsingular.",
+    "therefore exists.",
+    "We denote the",
+    "Given two vectors"
+   ]
+  }
+ ]
+}

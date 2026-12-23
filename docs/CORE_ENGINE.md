@@ -1,0 +1,160 @@
+# Core Engine Specification
+
+## 1. Responsibility
+
+The core engine ingests documents, extracts structured content, performs conservative optimization, indexes content and returns query-relevant context with provenance.
+
+It does not control browser UI, interact with provider websites, or make claims about provider billing.
+
+## 2. Canonical pipeline
+
+```text
+DocumentInput
+  -> Validation
+  -> PageDetection
+  -> Extraction
+  -> CanonicalBlocks
+  -> Normalization
+  -> SafeOptimization
+  -> Chunking
+  -> Indexing
+  -> QueryRetrieval
+  -> ContextAssembly
+  -> TokenReport
+```
+
+## 3. Canonical block fields
+
+Every extracted block should support:
+- Stable block ID.
+- Document ID.
+- Page number (1-indexed).
+- Block type: heading, paragraph, list, table, equation, caption, footnote, image reference, unknown.
+- Text or structured payload.
+- Bounding box when available.
+- Reading order.
+- Source offsets when available.
+- Extraction confidence.
+- Transformation history.
+- Provenance links to original blocks.
+
+## 4. Public core operations
+
+Proposed language-level interface:
+
+```python
+document = optimizer.ingest(path, options=IngestOptions())
+report = optimizer.optimize(document, profile="safe")
+result = optimizer.retrieve(
+    document_id=document.id,
+    query="Explain the main method",
+    token_budget=2500,
+    tokenizer="target-model-tokenizer",
+)
+```
+
+These are conceptual interfaces. Final names and types must be agreed in code before integration.
+
+Implemented in Phase 0 (`tokenless_core`):
+
+```python
+document = ingest(path, limits=Limits())  # raises TokenlessError
+result = optimize(document, EngineConfig())  # OptimizedDocument with audit trail
+markdown = to_markdown(result)
+report = build_token_report(result, counter)  # counter: TokenCounter
+```
+
+`retrieve`, profiles and chunking are not implemented. The current behavior is the `safe` profile.
+
+## 5. Core modules
+
+### intake
+- File validation.
+- Hashing.
+- Page count and encryption checks.
+- Resource limits.
+
+### parsers
+- PDF text extraction.
+- Layout extraction.
+- OCR adapter.
+- Table extraction.
+- Parser capability reporting.
+
+### normalization
+- Whitespace normalization.
+- Line-wrap repair.
+- Header/footer candidate detection.
+- Reading-order reconstruction.
+- Table/list/heading normalization.
+
+### optimizer
+- Exact duplicate detection.
+- Safe boilerplate removal.
+- Compact serialization.
+- Transformation audit trail.
+- Reversibility metadata.
+
+### retrieval
+- Chunking.
+- Lexical search.
+- Optional embedding search.
+- Reranking.
+- Neighbor expansion.
+- Token-budget assembly.
+
+### tokenizers
+- Tokenizer interface.
+- Provider/model adapters.
+- Fallback estimator with explicit approximate label.
+
+### reporting
+- Counts.
+- Warnings.
+- Savings calculation.
+- Provenance and transformation report.
+
+## 6. Optimization profiles
+
+- `safe`: lossless/conservative cleanup only.
+- `balanced`: safe cleanup plus query-aware retrieval and optional near-duplicate selection.
+- `compact`: more aggressive context selection; must label omitted content and preserve original source.
+- `custom`: explicit user-defined token budget and feature toggles.
+
+Never silently summarize or discard source content during ingestion.
+
+## 7. Error model
+
+Errors should have stable codes, a human-readable message, stage, retryability and optional page reference.
+
+Implemented: `FILE_NOT_FOUND`, `UNSUPPORTED_FILE_TYPE`, `PDF_ENCRYPTED`, `PDF_CORRUPT`,
+`FILE_TOO_LARGE`, `PAGE_LIMIT_EXCEEDED`, `TIME_LIMIT_EXCEEDED`, `TOKENIZER_UNAVAILABLE`,
+`INVALID_CONFIG`. Page conditions such as `OCR_REQUIRED` are warnings, not errors.
+
+Full planned set:
+- `UNSUPPORTED_FILE_TYPE`
+- `PDF_ENCRYPTED`
+- `PDF_CORRUPT`
+- `FILE_TOO_LARGE`
+- `PAGE_LIMIT_EXCEEDED`
+- `OCR_REQUIRED`: the page is an image without text
+- `OCR_RECOMMENDED`: mostly graphics; text inside them was not read
+- `UNMAPPED_CHARACTERS`: some characters are unknown and written as U+FFFD
+- `FORM_FIELDS_NOT_EXTRACTED`: a filled form field, or a ticked box, is missing from the text
+- `PARSER_PARTIAL_RESULT`
+- `TOKENIZER_UNAVAILABLE`
+- `LOW_RETRIEVAL_CONFIDENCE`
+- `LOCAL_SERVICE_UNAVAILABLE`
+
+## 8. Performance targets
+
+Set initial targets only after measuring on a defined development machine and fixture set. Record:
+- File size.
+- Page count.
+- Text/image page ratio.
+- Processing time.
+- Peak memory.
+- Token counts.
+- Parser and model versions.
+
+Do not set arbitrary universal speed claims.

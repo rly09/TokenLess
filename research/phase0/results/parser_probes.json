@@ -1,0 +1,107 @@
+{
+ "text": {
+  "table_ruled": {
+   "pymupdf": true,
+   "pypdfium2": true
+  },
+  "table_merged_cell": {
+   "pymupdf": true,
+   "pypdfium2": true
+  },
+  "table_dashed_rules": {
+   "pymupdf": true,
+   "pypdfium2": true
+  },
+  "table_no_outer_border": {
+   "pymupdf": false,
+   "pypdfium2": false
+  },
+  "columns_2_interleaved": {
+   "pymupdf": true,
+   "pypdfium2": true
+  },
+  "columns_3_interleaved": {
+   "pymupdf": false,
+   "pypdfium2": false
+  },
+  "landscape_lines_flow": {
+   "pymupdf": false,
+   "pypdfium2": true
+  },
+  "hidden_text": {
+   "pymupdf": [
+    "invisible",
+    "white"
+   ],
+   "pypdfium2": [
+    "invisible",
+    "white"
+   ]
+  },
+  "math_glyph_names": {
+   "pymupdf": {
+    "correct": 36,
+    "of": 38,
+    "marked_unknown": 0,
+    "missing": [
+     "bardbl",
+     "ell"
+    ]
+   },
+   "pypdfium2": {
+    "correct": 28,
+    "of": 38,
+    "marked_unknown": 10,
+    "missing": [
+     "angbracketleft",
+     "angbracketright",
+     "negationslash",
+     "lessorequalslant",
+     "epsilon1",
+     "floorleft",
+     "floorright",
+     "bardbl",
+     "prime",
+     "ell"
+    ]
+   }
+  }
+ },
+ "metadata": {
+  "pymupdf": {
+   "title": "Probe title",
+   "author": "Probe author",
+   "outline": [
+    [
+     1,
+     "First chapter",
+     1
+    ]
+   ],
+   "links": [
+    "https://example.org"
+   ]
+  },
+  "pypdfium2": {
+   "title": "Probe title",
+   "author": "Probe author",
+   "outline": [
+    [
+     1,
+     "First chapter",
+     1
+    ]
+   ],
+   "page_label": ""
+  }
+ },
+ "rendering": {
+  "pages": 35,
+  "ms_per_page": {
+   "pymupdf": 1.9,
+   "pypdfium2": 2.7
+  },
+  "mean_pixel_difference_percent": 1.26,
+  "worst_page_percent": 2.67
+ }
+}

@@ -1,0 +1,86 @@
+# UI/UX Specification
+
+## 1. Design direction
+
+The interface should feel like a serious developer utility: minimal, calm, fast and transparent. Avoid noisy dashboards, excessive gradients, neon effects and artificial AI decoration.
+
+Use a restrained neutral palette, clear typography, compact data visualization and accessible contrast.
+
+## 2. Primary experience
+
+### Desktop companion / web control panel
+- Overview of local engine status.
+- Recent documents.
+- Processing queue.
+- Token reports.
+- Integration status.
+- Privacy and storage settings.
+
+### Document detail
+- File name and page count.
+- Extraction status.
+- Original extracted text count.
+- Cleaned text count.
+- Optimized full-document count.
+- Query-selected context count.
+- Transformation list.
+- Source page map.
+- Warnings and confidence.
+- Preview of optimized Markdown.
+
+### Browser extension popup
+- Enabled/disabled status for current platform.
+- Local service connection status.
+- Processing state.
+- Last optimization report.
+- Per-site controls.
+- Fallback explanation.
+
+### Agent integration
+Keep it mostly invisible during normal use. Provide concise status and source references rather than a large UI.
+
+## 3. Key interaction states
+
+- Idle.
+- File selected.
+- Validating.
+- Extracting.
+- OCR processing.
+- Optimizing.
+- Indexing.
+- Ready.
+- Partial result.
+- Unsupported document.
+- Local service unavailable.
+- Error.
+- Cancelled.
+
+## 4. Token report language
+
+Use precise labels:
+- “Extracted text tokens”
+- “Cleaned text tokens”
+- “Selected context tokens”
+- “Estimated tokens”
+- “Provider-reported input tokens”
+
+Avoid ambiguous labels such as “PDF tokens saved” unless provider accounting confirms the result.
+
+## 5. Trust and transparency
+
+Always disclose:
+- Local vs remote processing.
+- Whether OCR or local models were used.
+- Whether the original PDF remains attached.
+- Whether the full PDF may still be processed by the host.
+- Which pages were selected.
+- What content was omitted from the current context.
+
+## 6. Accessibility
+
+- Keyboard navigable.
+- Screen-reader labels.
+- No color-only status indicators.
+- Respect reduced motion.
+- Adequate contrast.
+- Clear focus states.
