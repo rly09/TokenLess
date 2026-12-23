@@ -42,6 +42,9 @@ _START_LOCK = threading.Lock()
 class IsolatedParser:
     """A `Parser` whose work is done in a worker process.
 
+    The number of simultaneous workers is not limited: whoever calls `parse` from several threads
+    decides it, and each worker may use up to `Limits.max_memory_bytes` (docs/issues/0002).
+
     `create_parser` is called in the worker, so it must be importable from a module.
     `parser_id` must name the parser it creates.
     """
@@ -60,8 +63,12 @@ class IsolatedParser:
 
     def parse(self, source: SourceFile, limits: Limits) -> Document:
         deadline = time.monotonic() + limits.max_seconds
-        # Only the owner can open this folder. The names in it are fixed, never the user's.
-        with tempfile.TemporaryDirectory(prefix="tokenless-", ignore_cleanup_errors=True) as name:
+        try:
+            # Only the owner can open this folder. The names in it are fixed, never the user's.
+            temporary = tempfile.TemporaryDirectory(prefix="tokenless-", ignore_cleanup_errors=True)
+        except OSError as error:
+            raise _failure(ErrorCode.WORKER_START_FAILED, limits) from error
+        with temporary as name:
             folder = Path(name)
             try:
                 (folder / _worker.INPUT_NAME).write_bytes(source.data)
@@ -192,7 +199,8 @@ def _failure(code: ErrorCode, limits: Limits, page: int | None = None) -> Tokenl
         f"{limits.max_memory_bytes // 1024**2} MiB.",
         ErrorCode.TEXT_LIMIT_EXCEEDED: f"The PDF has more text than the limit of "
         f"{limits.max_text_chars} characters.",
-        ErrorCode.WORKER_START_FAILED: "The process that reads PDFs could not be started. A "
+        ErrorCode.WORKER_START_FAILED: "The process that reads PDFs could not be started. The "
+        "folder for temporary files must be writable. A "
         'script must call TokenLess under `if __name__ == "__main__":`, and not from a '
         "multiprocessing pool.",
         ErrorCode.WORKER_CRASHED: "The process that reads PDFs ended unexpectedly. The file may "

@@ -43,18 +43,26 @@ def create_pdfium_parser() -> Parser:
 def run(gate: Connection, folder: str, limits: Limits, create_parser: Callable[[], Parser]) -> None:
     """Entry point. Never lets an exception escape, because its text could contain content."""
     code = EXIT_PARSER_FAILED
+    failure: BaseException | None = None
     try:
         _detach_from_terminal()
-        gate.recv_bytes()  # opened once the parent has set its limits; EOFError if it is gone
+        gate.recv_bytes()  # opened once the parent has set its limits
         # Started first: on Linux the limit on processes counts threads too.
         threading.Thread(target=_end_with_parent, args=(folder,), daemon=True).start()
         code = _work(Path(folder), limits, create_parser)
     except MemoryError:
         code = EXIT_OUT_OF_MEMORY
-    except BaseException:  # noqa: S110 - reported through the exit code
-        pass
-    # Skips the clean-up of libraries, which a damaged file may have left in a bad state.
-    os._exit(code)
+    except BaseException as error:  # reported through the exit code
+        failure = error
+    try:
+        # Also covers an end of the parent before the thread was started, or while it had no turn.
+        parent = multiprocessing.parent_process()
+        if isinstance(failure, EOFError) or (parent is not None and not parent.is_alive()):
+            shutil.rmtree(folder, ignore_errors=True)
+    finally:
+        # Also if memory is exhausted here. Skips the clean-up of libraries, which a damaged file
+        # may have left in a bad state.
+        os._exit(code)
 
 
 def _work(folder: Path, limits: Limits, create_parser: Callable[[], Parser]) -> int:

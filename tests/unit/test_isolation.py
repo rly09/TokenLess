@@ -7,6 +7,7 @@ import multiprocessing
 import multiprocessing.util
 import os
 import random
+import signal
 import subprocess
 import sys
 import tempfile
@@ -23,7 +24,7 @@ from reportlab.pdfgen.canvas import Canvas
 import worker_fakes as fakes
 from helpers import FIXTURE_NAMES, FIXTURES, pdf_from_objects, pdf_with_text, stream
 from tokenless_core import Document, ErrorCode, Limits, TokenlessError, ingest
-from tokenless_core.parsers import IsolatedParser, Parser, PdfiumParser, isolated
+from tokenless_core.parsers import IsolatedParser, Parser, PdfiumParser, _worker, isolated
 from tokenless_core.parsers._wire import InvalidResponseError, decode, encode_pages
 
 WINDOWS = sys.platform == "win32"
@@ -156,6 +157,22 @@ def test_worker_cannot_fill_the_disk(pdf: Path, tmp_path: Path) -> None:
     assert fail(pdf, create, Limits(max_text_chars=10)).code is ErrorCode.PDF_CORRUPT
 
 
+@pytest.mark.skipif(WINDOWS, reason="uses a job object, which the memory and process tests cover")
+def test_every_limit_is_in_force_in_the_worker(pdf: Path) -> None:
+    assert run(pdf, fakes.CheckingLimits, Limits(max_seconds=8)).pages[0].raw_text == "done"
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="no such limit there")
+def test_processor_time_is_limited_without_the_application() -> None:
+    code = (
+        "from tokenless_core.parsers._os_limits import limit_this_process\n"
+        "limit_this_process(2**30, 0.5, 2**20)\n"
+        "while True: pass"
+    )
+    done = subprocess.run([sys.executable, "-c", code], check=False, timeout=60)  # noqa: S603
+    assert done.returncode == -signal.SIGXCPU
+
+
 # Failures
 
 
@@ -257,7 +274,33 @@ def test_script_without_main_guard_gets_an_explanation(pdf: Path, tmp_path: Path
     assert '__name__ == "__main__"' in done.stderr
 
 
+def test_unusable_temporary_folder_is_a_structured_error(
+    pdf: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    with monkeypatch.context() as patch:
+        patch.setattr(tempfile, "tempdir", str(tmp_path / "missing"))
+        assert fail(pdf, fakes.Fake).code is ErrorCode.WORKER_START_FAILED
+
+
 # Clean-up and independence
+
+
+def test_worker_cleans_up_if_the_application_ends_before_the_start(tmp_path: Path) -> None:
+    """The application is gone if the gate is closed without having been opened."""
+    folder = tmp_path / "job"
+    folder.mkdir()
+    (folder / _worker.INPUT_NAME).write_bytes(b"content")
+    context = multiprocessing.get_context("spawn")
+    gate, opener = context.Pipe(duplex=False)
+    process = context.Process(
+        target=_worker.run, args=(gate, str(folder), Limits(), fakes.Fake), daemon=True
+    )
+    process.start()
+    gate.close()
+    opener.close()
+    process.join(60)
+    assert process.exitcode == _worker.EXIT_PARSER_FAILED
+    assert not folder.exists()
 
 
 def test_interruption_of_the_application_stops_the_worker(

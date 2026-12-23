@@ -121,6 +121,23 @@ class Filling(Fake):
             raise TokenlessError(ErrorCode.PDF_CORRUPT, "", stage="extraction") from error
 
 
+class CheckingLimits(Fake):
+    """Fails unless every resource limit of Linux and macOS is a hard limit in this process."""
+
+    def act(self) -> None:
+        if sys.platform != "win32":
+            import resource
+
+            hard = {
+                name: resource.getrlimit(getattr(resource, f"RLIMIT_{name}"))[1]
+                for name in ("AS", "CPU", "FSIZE", "CORE", "NPROC")
+            }
+            if resource.RLIM_INFINITY in hard.values() or hard["CORE"] or hard["NPROC"]:
+                raise RuntimeError
+            if hard["CPU"] > 9:
+                raise RuntimeError
+
+
 class Meeting(Fake):
     """Returns only once all parties are inside their workers at the same time."""
 
