@@ -2,15 +2,15 @@
 
 A platform is supported only after the full test suite has passed on it. Wheels being available is not support.
 
-**Latest result:** on 2026-12-24 all 15 CI jobs passed for commit `46b990a` ([CI run](https://github.com/rly09/TokenLess/actions/runs/51575649535)), with the engine, command line, MCP server
-and desktop service:
+**Latest result:** on 2026-12-24 all 15 CI jobs passed for commit `5dca149` ([CI run](https://github.com/rly09/TokenLess/actions/runs/51584934037)), with the engine, command line, MCP server,
+desktop service and the clean installation:
 
 | | Python | Passed | Skipped |
 |---|---|--:|--:|
-| Linux x64 and arm64 (Ubuntu) | 3.11 and 3.15 | 588 | 25 |
-| macOS arm64 | 3.11 and 3.15 | 588 | 25 |
-| Windows x64 | 3.11 and 3.15 | 581 | 32 |
-| macOS arm64, developer computer | 3.15 | 613 | 0 |
+| Linux x64 and arm64 (Ubuntu) | 3.11 and 3.15 | 665 | 25 |
+| macOS arm64 | 3.11 and 3.15 | 665 | 25 |
+| Windows x64 | 3.11 and 3.15 | 658 | 32 |
+| macOS arm64, developer computer | 3.15 | 690 | 0 |
 
 The skipped tests need PyMuPDF, the real documents or the embedding model, or something that Windows does not have. The other jobs
 check lint, formatting and types, and the built packages (see below). The table and numbers that follow are older.
@@ -52,9 +52,10 @@ hybrid search and the desktop service.
 | | Result |
 |---|---|
 | macOS arm64, Python 3.15 | **Passed** on 2026-12-24, on the developer computer |
-| Linux x64, Windows x64, macOS arm64; Python 3.11 and 3.15 | In the CI configuration. **Not run yet** |
+| Linux x64, Windows x64, macOS arm64; Python 3.11 and 3.15 | **Passed** on 2026-12-24 ([CI run](https://github.com/rly09/TokenLess/actions/runs/51584934037)) |
+| Linux arm64 | Not run. Wheels exist for all dependencies |
 
-Dependencies with wheels were found for all of them, and for Linux arm64, on 2026-12-24.
+The PDF is a small generated report, and the MCP client is a script, not an AI application.
 
 ## MCP server
 

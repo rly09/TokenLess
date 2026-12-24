@@ -177,7 +177,8 @@ M1 installable, stable API ──> M2 agent plugins ──> M3 context packs ─
 
 ### M1. Installable foundation (M)
 
-State on 2026-12-24: implemented on `feature/installable-foundation`. Confirmed on macOS arm64 with Python 3.15 only; CI has not run yet. The release workflow is left out until
+State on 2026-12-24: implemented on `feature/installable-foundation`. The tests and the clean
+installation pass on Linux, Windows and macOS with Python 3.11 and 3.15 ([CI run](https://github.com/rly09/TokenLess/actions/runs/51584934037)). The release workflow is left out until
 the license is chosen.
 
 
