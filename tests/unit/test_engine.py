@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import logging
+import sys
 from pathlib import Path
 
 import pytest
@@ -134,6 +136,19 @@ def test_command_line(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> Non
     assert "TOKENIZER_UNAVAILABLE" in capsys.readouterr().err
     assert main(["delete", *shared]) == 0
     assert "1 index" in capsys.readouterr().out
+
+
+def test_output_does_not_depend_on_the_code_page(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    path = pdf_with_text(tmp_path / "a.pdf", "The café opens at nine.")
+    raw = io.BytesIO()
+    # Like a pipe on Windows, where the code page lacks characters of the document.
+    monkeypatch.setattr(sys, "stdout", io.TextIOWrapper(raw, encoding="ascii"))
+    shared = [str(path), "--data-dir", str(tmp_path / "data")]
+    assert main(["ask", *shared, "When does it open?", "--estimate", "--json"]) == 0
+    sys.stdout.flush()
+    assert "café" in raw.getvalue().decode("utf-8")
 
 
 def test_query_settings_do_not_touch_the_index(tmp_path: Path, parser: CountingParser) -> None:

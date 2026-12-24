@@ -7,10 +7,12 @@ the original is moved, changed or deleted.
 from __future__ import annotations
 
 import shutil
+import sqlite3
 import threading
 import time
 import uuid
 from collections.abc import Callable
+from concurrent.futures import CancelledError
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -35,16 +37,18 @@ from tokenless_desktop.errors import AppError, AppErrorCode, invalid, not_found
 from tokenless_desktop.services.jobs import WorkQueue
 from tokenless_desktop.settings import AppSettings
 from tokenless_desktop.storage import Collection, Document, DocumentState, LibraryStore
+from tokenless_desktop.storage.lock import FolderLock
 
 _BATCH = 16  # passages embedded between two progress updates
 _MAX_NAME = 200
+EMBEDDING_FAILED = "embedding_failed"
 
 
 @dataclass(frozen=True, slots=True)
 class Activity:
-    """What is being done with a document now. Kept in memory only."""
+    """What is being done with a document now, or what failed. Kept in memory only."""
 
-    stage: str  # "reading" or "embedding"
+    stage: str  # "reading", "embedding" or EMBEDDING_FAILED
     done: int = 0
     total: int = 0
 
@@ -59,8 +63,20 @@ class Library:
         release_file: Callable[[Path], None] = lambda path: None,
     ) -> None:
         self.settings = settings
-        self.store = LibraryStore(settings.library_path)
-        self.indexes = IndexStore(settings.index_path)
+        # First, because the steps below would disturb an application that is already running.
+        self._folder_lock = _lock(settings.data_dir)
+        try:
+            self.store = LibraryStore(settings.library_path)
+            self.indexes = IndexStore(settings.index_path)
+            settings.documents_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
+            shutil.rmtree(settings.incoming_dir, ignore_errors=True)  # imports that were cut off
+            settings.incoming_dir.mkdir(mode=0o700)
+        except OSError as error:
+            self._folder_lock.release()
+            raise _storage_failed() from error
+        except (AppError, TokenlessError):
+            self._folder_lock.release()
+            raise
         parser = parser or IsolatedParser()
         self._parser_id = parser.parser_id
         self._engine = ContextEngine(self.indexes, settings.engine, parser)
@@ -74,12 +90,6 @@ class Library:
         self._change = threading.Lock()
         self._reading = WorkQueue("tokenless-read", settings.parsers)
         self._embedding = WorkQueue("tokenless-embed", 1)
-        try:
-            settings.documents_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
-            shutil.rmtree(settings.incoming_dir, ignore_errors=True)  # imports that were cut off
-            settings.incoming_dir.mkdir(mode=0o700)
-        except OSError as error:
-            raise _storage_failed() from error
 
     def resume(self) -> None:
         """Continue what the last run did not finish, and rebuild indexes of older versions."""
@@ -95,6 +105,7 @@ class Library:
     def close(self) -> None:
         self._reading.stop()
         self._embedding.stop()
+        self._folder_lock.release()
 
     # Documents
 
@@ -120,7 +131,11 @@ class Library:
     def add(
         self, incoming: Path, name: str, collection_id: str | None = None
     ) -> tuple[Document, bool]:
-        """Take a file from `incoming_file`. Returns the document and whether it is new."""
+        """Take a file from `incoming_file`. Returns the document and whether it is new.
+
+        If the document is known but its copy is missing, the file becomes the new copy.
+        """
+        restored = False
         try:
             source = read_source(incoming, self.settings.engine.limits)
             document = Document(
@@ -141,11 +156,16 @@ class Library:
                     except OSError as error:
                         self.store.delete_document(document.id)
                         raise _storage_failed() from error
+                elif restored := not self.path(known).exists():
+                    try:
+                        incoming.replace(self.path(known))
+                    except OSError as error:
+                        raise _storage_failed() from error
         finally:
             incoming.unlink(missing_ok=True)
         added = known or document
-        if known is None:
-            self._submit_reading(document.id)
+        if known is None or (restored and known.state is not DocumentState.READY):
+            self._submit_reading(added.id)
         if collection_id is not None:
             self.store.set_member(collection_id, added.id, member=True)
         return self.document(added.id), known is None
@@ -155,6 +175,8 @@ class Library:
         if document.state is DocumentState.FAILED:
             self.indexes.delete(document.content_hash)  # it may be the damaged part
             self._submit_reading(document_id)
+        elif self._has_failed_embedding(document_id):
+            self._submit_embedding(document_id)
 
     def rename(self, document_id: str, name: str) -> None:
         if not self.store.update_document(document_id, name=_clean_name(name)):
@@ -173,6 +195,8 @@ class Library:
             self.indexes.delete(document.content_hash)
             # Last, so that the document stays visible if one of the steps before fails.
             self.store.delete_document(document_id)
+            if self._has_failed_embedding(document_id):
+                self._activity.pop(document_id, None)
         log_event("document_deleted")
 
     def delete_everything(self) -> int:
@@ -224,7 +248,11 @@ class Library:
     # Indexing
 
     def load_index(self, document: Document) -> DocumentIndex:
-        index = self.indexes.load(document.index_key) if document.index_key else None
+        """Raises NOT_READY if there is no usable index. It is then built again."""
+        try:
+            index = self.indexes.load(document.index_key) if document.index_key else None
+        except TokenlessError as error:
+            raise self._rebuild(document, error) from error
         if index is None:
             if document.state is DocumentState.READY:  # a new engine version dropped its index
                 self._submit_reading(document.id)
@@ -235,10 +263,24 @@ class Library:
         vectors = None
         if document.index_key:
             model_id = self.embedder().model_id
-            vectors = self.indexes.load_vectors(document.index_key, model_id)
+            try:
+                vectors = self.indexes.load_vectors(document.index_key, model_id)
+            except TokenlessError as error:
+                raise self._rebuild(document, error) from error
         if vectors is None:
             raise AppError(AppErrorCode.NOT_READY, "Search by meaning is not prepared yet.")
         return vectors
+
+    def _rebuild(self, document: Document, error: TokenlessError) -> Exception:
+        """Replace the damaged index of one document. Returns the error to raise."""
+        if isinstance(error.__cause__, sqlite3.Error):
+            return error  # the whole file is locked or damaged, not one entry
+        with self._change:
+            if self.store.document(document.id) is not None:
+                self.indexes.delete(document.content_hash)
+                self._submit_reading(document.id)
+        log_event("damaged_index_replaced")
+        return AppError(AppErrorCode.NOT_READY, "This document is being read again.")
 
     def embedder(self) -> EmbeddingProvider:
         """Loaded once. Raises the same error every time if it is not installed."""
@@ -270,7 +312,13 @@ class Library:
         )
         self._reading.submit(document_id, lambda: self._read(document_id))
 
+    def _has_failed_embedding(self, document_id: str) -> bool:
+        activity = self._activity.get(document_id)
+        return activity is not None and activity.stage == EMBEDDING_FAILED
+
     def _submit_embedding(self, document_id: str) -> None:
+        if self._has_failed_embedding(document_id):
+            self._activity.pop(document_id, None)
         self._embedding.submit(document_id, lambda: self._embed(document_id))
 
     def _read(self, document_id: str) -> None:
@@ -314,6 +362,7 @@ class Library:
             provider = self.embedder()
         except TokenlessError:
             return  # keyword search works without it
+        failed = False
         try:
             index = self.load_index(document)
             if index.chunks and self.indexes.load_vectors(index.key, provider.model_id) is None:
@@ -330,10 +379,18 @@ class Library:
                         return
                     self.indexes.save_vectors(index.key, provider.model_id, vectors)
             self.store.update_document(document_id, semantic=True)
-        except (TokenlessError, AppError) as error:
-            log_event("embedding_failed", code=error.code.value)
+        except CancelledError:  # the application stops
+            raise
+        except Exception as error:  # a full disk, for example: say so, and offer another try
+            log_event("embedding_failed", code=type(error).__name__)
+            # An index that is being built again is not a failure.
+            failed = not (isinstance(error, AppError) and error.code is AppErrorCode.NOT_READY)
         finally:
-            self._activity.pop(document_id, None)
+            with self._change:
+                if failed and self.store.document(document_id) is not None:
+                    self._activity[document_id] = Activity(EMBEDDING_FAILED)
+                else:
+                    self._activity.pop(document_id, None)
 
     def _load_reviewed_model(self) -> EmbeddingProvider:
         name = self.settings.embedding_model
@@ -344,6 +401,19 @@ class Library:
                 stage="embedding",
             )
         return load_embedding_model(name, self.settings.models_dir)
+
+
+def _lock(folder: Path) -> FolderLock:
+    try:
+        folder.mkdir(parents=True, exist_ok=True, mode=0o700)
+        return FolderLock(folder / "running.lock")
+    except BlockingIOError as error:
+        raise AppError(
+            AppErrorCode.ALREADY_RUNNING,
+            "TokenLess is already running with this library. Use its open window, or close it.",
+        ) from error
+    except OSError as error:
+        raise _storage_failed() from error
 
 
 def _failure(code: str, message: str) -> dict[str, object]:

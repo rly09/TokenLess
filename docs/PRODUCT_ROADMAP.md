@@ -305,9 +305,9 @@ building all three at once, on websites that change. M2 and M3 also deliver tran
 
 1. Merge the open work into `main`, in this order:
    1. [Pull request 2](https://github.com/rly09/TokenLess/pull/2), `feature/mcp-server` into `main`. It contains all of `feature/layout-intelligence`, which needs no pull
-      request of its own. Use a merge commit: a squash or rebase would give its commits new identities, and pull request 3 would conflict.
-   2. [Pull request 3](https://github.com/rly09/TokenLess/pull/3), `feature/installable-foundation`, which is M1. It builds on pull request 2 and has `feature/mcp-server` as its
-      base until that is merged. Then its base becomes `main`, and CI has to pass again.
+      request of its own. **Merged on 2026-12-24** with a merge commit.
+   2. [Pull request 3](https://github.com/rly09/TokenLess/pull/3), `feature/installable-foundation`, which is M1. Its base is now `main`. CI has to
+      pass again before it is merged.
 2. List the names that MCP and desktop use, decide which become public, and add the test.
 3. `setup`, `doctor` and `optimize`.
 4. Version ranges, notices, wheels in CI.

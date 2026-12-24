@@ -13,7 +13,7 @@ export const onChange = (listener) => { listeners.add(listener); return () => li
 export const documentById = (id) => state.documents.find((item) => item.id === id);
 
 const isBusy = (item) => item.state === "queued" || item.state === "indexing"
-  || (item.state === "ready" && !item.semantic && !state.semantic_problem);
+  || (item.state === "ready" && !item.semantic && !state.semantic_problem && item.activity?.stage !== "embedding_failed");
 
 export async function refresh() {
   clearTimeout(timer);

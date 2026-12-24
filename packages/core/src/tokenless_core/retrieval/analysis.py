@@ -7,9 +7,10 @@ import unicodedata
 
 from tokenless_core.retrieval.stemmer import stem
 
-ANALYSIS_VERSION = "1"
+ANALYSIS_VERSION = "2"
 
 _SUBSCRIPT = re.compile(r"_(?:\{([^{}]*)\}|(?=\w))")
+_IDENTIFIER = re.compile(r"[^\W_]+(?:_+[^\W_]+)+")
 _WORD = re.compile(r"[^\W_]+(?:[-'./,&][^\W_]+)*")
 _PART = re.compile(r"[^\W_]+")
 _NUMBER = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+")
@@ -110,7 +111,10 @@ def normalize(text: str) -> str:
 
 
 def terms(text: str) -> list[str]:
-    """Stems, plus the whole of each compound, such as `input-output` or `604-32-031`."""
+    """Stems, plus the whole of each compound, such as `input-output` or `604-32-031`.
+
+    `max_tokens` gives `maxtoken`, which also finds a real subscript, and its parts.
+    """
     found: list[str] = []
     for match in _WORD.finditer(normalize(text)):
         word = match[0]
@@ -122,6 +126,7 @@ def terms(text: str) -> list[str]:
         if len(parts) > 1:
             found.append(word)
         found.extend(stem(part) for part in parts)
+    found.extend(stem(part) for part in _identifier_parts(text))
     return found
 
 
@@ -129,7 +134,21 @@ def query_terms(text: str) -> list[str]:
     """Distinct terms without function words, unless nothing else is left."""
     words = _WORD.findall(normalize(text))
     kept = [word for word in words if word not in STOPWORDS]
-    return list(dict.fromkeys(term for word in kept or words for term in terms(word)))
+    found = [term for word in kept or words for term in terms(word)]
+    found.extend(stem(part) for part in _identifier_parts(text) if part not in STOPWORDS)
+    return list(dict.fromkeys(found))
+
+
+def _identifier_parts(text: str) -> list[str]:
+    """`max` and `tokens` of `max_tokens`. Single characters and digits are left out: they are
+    mostly the letters and indices of formulas, such as `x_1`."""
+    plain = unicodedata.normalize("NFKC", text.translate(_DASHES)).casefold()
+    return [
+        part
+        for match in _IDENTIFIER.finditer(plain)
+        for part in _PART.findall(match[0])
+        if len(part) > 1 and not part.isdecimal()
+    ]
 
 
 def phrase_key(text: str) -> str:

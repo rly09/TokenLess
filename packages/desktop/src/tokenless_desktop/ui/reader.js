@@ -42,8 +42,7 @@ export async function open(id, { spans = null } = {}) {
     root.replaceChildren(...next.nodes);
     if (!document.body.classList.contains("wide")) document.body.classList.add("split");
     openListeners.forEach((listener) => listener());
-    await next.load(!spans);
-    if (doc !== next) return;
+    next.load(!spans);
   }
   if (spans) await doc.showPassage(spans);
 }
@@ -73,6 +72,8 @@ function createReader(id) {
   let zoom = null; // null: fit to width
   let current = 1;
   let passage = null; // { marks, order, at }
+  let asked = 0; // number of the latest request for a passage
+  let loading = null;
   let find = null; // { text, places: [[page, index]], at, pages: Map }
   let alive = true;
   let observer = null;
@@ -273,17 +274,20 @@ function createReader(id) {
   // A passage from the search or the workspace
 
   async function showPassage(spans) {
-    if (!pages.length) return;
+    const mine = ++asked;
+    await loading;
+    if (!alive || mine !== asked || !pages.length) return;
     const first = spans[0]?.[0] ?? 1;
     let reply;
     try {
       reply = await api.post(`/api/documents/${id}/marks`, { spans });
     } catch (error) {
+      if (!alive || mine !== asked) return;
       goTo(first);
       toast(error.message);
       return;
     }
-    if (!alive) return;
+    if (!alive || mine !== asked) return; // another passage was chosen meanwhile
     passage = { marks: reply.pages };
     const numbers = [...new Set(spans.map(([page]) => page))].sort((a, b) => a - b);
     const target = numbers.find((page) => reply.pages[page]?.length) ?? first;
@@ -298,6 +302,7 @@ function createReader(id) {
   }
 
   function clearPassage() {
+    asked += 1;
     passage = null;
     passageBar.hidden = true;
     pages.filter((page) => page.near).forEach(drawHits);
@@ -367,7 +372,7 @@ function createReader(id) {
   const stop = onChange(() => { if (documentById(id)) drawBar(); else close(); });
 
   return {
-    id, nodes: [bar, findBar, passageBar, scroller], load, drawBar, showPassage, openFind, zoomBy, fitWidth,
+    id, nodes: [bar, findBar, passageBar, scroller], load: (restore) => { loading = load(restore); }, drawBar, showPassage, openFind, zoomBy, fitWidth,
     fit: () => { if (!zoom) setZoom(null); },
     escape: () => { if (!findBar.hidden) closeFind(); else if (passage) clearPassage(); },
     leave: () => {

@@ -70,6 +70,19 @@ def test_terms_keep_numbers_and_compounds() -> None:
     assert "tenant" in terms("tenant\u2019s")
 
 
+def test_identifiers_are_found_whole_and_by_their_words() -> None:
+    text = "Set the max_tokens parameter to limit the length."
+    for question in ("max_tokens", "max tokens", "tokens", "MAX_TOKENS"):
+        hits = bm25("Nothing here.", text).retrieve(Query.parse(question), 10).hits
+        assert [hit.chunk for hit in hits] == [1], question
+    assert query_terms("list_of_items") == ["listofitem", "list", "item"]
+
+
+def test_subscripts_are_still_one_word() -> None:
+    assert terms("x_1") == terms("x_{1}") == ["x1"]
+    assert set(terms("d_{model}")) <= set(terms("d_model"))
+
+
 def test_questions_lose_function_words_but_not_negations() -> None:
     assert query_terms("What is not the tax?") == ["not", "tax"]
     assert query_terms("Who is it?") == ["who", "is", "it"]  # better than an empty search
