@@ -19,16 +19,16 @@ Windows and macOS with Python 3.11 and 3.15; the interface and the window have b
 This opens the default browser. For a window of its own, install pywebview (BSD-3-Clause) once:
 
 ```bash
-.venv/bin/python -m pip install "pywebview==6.2.1"
+.venv/bin/python -m pip install "pywebview>=6.2.1,<7"
 ```
 
 On Linux, pywebview also needs GTK or Qt with their own licenses (PyGObject is LGPL, PyQt is GPL or commercial). TokenLess does not
 name them as dependencies. Without them the browser opens.
 
-Search by meaning is optional and needs numpy (in `requirements-dev.lock`) and a model, a download of about 130 MB:
+Search by meaning is optional and needs numpy (extra `semantic`) and a model, a download of 134 MB that asks first:
 
 ```bash
-.venv/bin/python scripts/fetch_embedding_model.py --dir ~/.tokenless/models
+.venv/bin/tokenless setup --tokenizer none
 ```
 
 | Option | Effect |

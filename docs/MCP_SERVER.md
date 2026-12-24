@@ -9,31 +9,29 @@ only, on one paper (section 6). Reasons for the design: ADR-022. Next steps: `MC
 
 ## 1. Install
 
-From the repository root, after the setup in the main `README.md`:
-
-```bash
-.venv/bin/python -m pip install --no-deps -e packages/mcp
-```
+Follow "Install" in the main `README.md`. It needs the built packages, not the repository.
 
 Check the settings. `--allow` names a folder whose PDFs may be read; nothing else is readable.
 
 ```bash
-.venv/bin/tokenless-mcp --check --allow ~/Documents/papers
+tokenless-mcp --check --allow ~/Documents/papers
 ```
 
 Keyword search works at once. For search by meaning as well, which found more of the evidence in our tests, install the
-local model once (130 MB). The script saves it elsewhere by default, so name the data folder of the server:
+extra `semantic` and the local model once (134 MB). It shows source, license and size, and asks first:
 
 ```bash
-.venv/bin/python scripts/fetch_embedding_model.py --dir ~/.tokenless/models
+tokenless setup
 ```
+
+`tokenless doctor` shows the full path of `tokenless-mcp`, which the clients need.
 
 ## 2. Connect a client
 
 Every client needs the same command, with **absolute paths**:
 
 ```text
-/path/to/tokenless/.venv/bin/tokenless-mcp --allow /path/to/papers
+/path/to/tokenless-mcp --allow /path/to/papers
 ```
 
 The syntax below is from the official documentation of each client or of the MCP SDK, read on 2026-12-24.
@@ -41,20 +39,20 @@ The syntax below is from the official documentation of each client or of the MCP
 **Claude Code**
 
 ```bash
-claude mcp add tokenless -- /path/to/tokenless/.venv/bin/tokenless-mcp --allow /path/to/papers
+claude mcp add tokenless -- /path/to/tokenless-mcp --allow /path/to/papers
 ```
 
 **Codex**
 
 ```bash
-codex mcp add tokenless -- /path/to/tokenless/.venv/bin/tokenless-mcp --allow /path/to/papers
+codex mcp add tokenless -- /path/to/tokenless-mcp --allow /path/to/papers
 ```
 
 Codex stops a tool after 60 seconds by default. For long PDFs, set `tool_timeout_sec` in `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.tokenless]
-command = "/path/to/tokenless/.venv/bin/tokenless-mcp"
+command = "/path/to/tokenless-mcp"
 args = ["--allow", "/path/to/papers"]
 tool_timeout_sec = 300
 ```
@@ -65,7 +63,7 @@ For `codex exec`, where nobody can approve calls, add `default_tools_approval_mo
 **Antigravity**
 
 ```bash
-agy mcp add tokenless -- /path/to/tokenless/.venv/bin/tokenless-mcp --allow /path/to/papers
+agy mcp add tokenless -- /path/to/tokenless-mcp --allow /path/to/papers
 ```
 
 **Claude Desktop** (`claude_desktop_config.json`) **and Cursor** (`.cursor/mcp.json`)
@@ -74,7 +72,7 @@ agy mcp add tokenless -- /path/to/tokenless/.venv/bin/tokenless-mcp --allow /pat
 {
   "mcpServers": {
     "tokenless": {
-      "command": "/path/to/tokenless/.venv/bin/tokenless-mcp",
+      "command": "/path/to/tokenless-mcp",
       "args": ["--allow", "/path/to/papers"]
     }
   }
@@ -146,7 +144,7 @@ answers equally well from the excerpts has not been measured.
 | `--allow FOLDER` | none, required | Can be repeated. Includes subfolders |
 | `--data-dir FOLDER` | `~/.tokenless` or `TOKENLESS_HOME` | Shared with the `tokenless` command. Use the option: many clients do not pass on environment variables |
 | `--default-budget`, `--max-budget` | 2000, 20000 | |
-| `--model NAME` | estimate | Exact counts; needs `scripts/fetch_tokenizer.py --dir ~/.tokenless/tokenizers` |
+| `--model NAME` | estimate | Exact counts; needs `tokenless setup` |
 | `--embedding-model NAME` | `bge-small-en-v1.5` | `none` turns semantic search off |
 | `--embed-limit N` | 200 | Longest document, in passages, that is prepared for hybrid search unasked |
 | `--max-parsers N` | 2 | PDFs read at once. Each may use 1 GiB |

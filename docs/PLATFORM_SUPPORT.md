@@ -44,6 +44,18 @@ In CI they pass on all eight combinations above, except for 22 to 26 tests that 
 The macOS memory limit was tested on macOS 26 and 27. Older versions were not tested. Section 11 of
 `SECURITY_PRIVACY.md` lists what each platform enforces. The cost of isolation was measured on macOS only.
 
+## Installed packages
+
+`scripts/clean_install_test.py` builds a new environment outside the checkout and uses the wheels there: `setup`, `doctor`, questions, `optimize`, an MCP client,
+hybrid search and the desktop service.
+
+| | Result |
+|---|---|
+| macOS arm64, Python 3.15 | **Passed** on 2026-12-24, on the developer computer |
+| Linux x64, Windows x64, macOS arm64; Python 3.11 and 3.15 | In the CI configuration. **Not run yet** |
+
+Dependencies with wheels were found for all of them, and for Linux arm64, on 2026-12-24.
+
 ## MCP server
 
 Its tests pass in CI on all platforms of the latest result. AI clients were tried on macOS arm64 only (`MCP_SERVER.md`).

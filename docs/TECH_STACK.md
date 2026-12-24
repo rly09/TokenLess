@@ -55,7 +55,7 @@ Adopted in Phase 0: Python 3.11+, pypdfium2 5.16.0, tiktoken 0.14.0, pytest, Hyp
 
 ## 5. Dependency policy
 
-- Pin versions.
+- Exact versions in the lock files, which development and CI use. Ranges in the packages, from the tested version to the next that may break (ADR-026).
 - Review security advisories and licenses.
 - Keep optional heavy dependencies behind extras.
 - Do not download models automatically without clear disclosure.

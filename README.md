@@ -5,7 +5,7 @@ page references, and reports measured token counts.
 
 **Status:** working local prototype: it indexes a PDF and selects the passages for a question within a
 token budget, on the command line, as a local MCP server for AI clients, or in a desktop application.
-There is no installer, public HTTP API or browser extension yet.
+It can be installed as Python packages, which are not published yet. There is no public HTTP API or browser extension.
 Product overview: [docs/README.md](docs/README.md). Findings:
 [docs/PHASE0_REPORT.md](docs/PHASE0_REPORT.md).
 
@@ -17,9 +17,47 @@ Product overview: [docs/README.md](docs/README.md). Findings:
 - Scanned pages are reported (`document.pages_requiring_ocr`), not read. There is no OCR yet.
 - Characters that cannot be identified appear as `\ufffd`, with the warning `UNMAPPED_CHARACTERS`.
 
-## Setup
+## Install
 
-Requires Python 3.11 or newer. Run from the repository root.
+Requires Python 3.11 or newer. The packages are not on PyPI, because no license has been chosen yet. Build them once, from the
+repository root:
+
+```bash
+python3 -m pip wheel --no-deps -w dist packages/core packages/mcp
+```
+
+The files in `dist` are all that another computer needs. There, in a new virtual environment, install the command line and the MCP server
+with search by meaning:
+
+```bash
+python -m pip install --find-links dist "tokenless-mcp[semantic]"
+```
+
+Then download the tokenizer and the search model. The command shows source, license, size and SHA-256 of each file and asks first. No
+document data is sent, and it is the only command that uses the network:
+
+```bash
+tokenless setup
+```
+
+```bash
+tokenless doctor
+```
+
+`doctor` checks the installation and says how to repair it. Without `setup`, keyword search works, and token counts are estimates (`--estimate`).
+
+## Convert a PDF to Markdown
+
+```bash
+tokenless optimize paper.pdf --out paper.md --report paper.json
+```
+
+The report has the token counts before and after, and every change with the text that was removed or inserted. The PDF is only read. An output that
+exists is replaced only with `--force`, and a PDF never.
+
+## Setup for development
+
+Run from the repository root.
 
 ```bash
 python3 -m venv .venv
@@ -33,8 +71,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip install --no-deps -e packages/core
 ```
 
-Token counting needs a public 3.6 MB vocabulary file. This is the only step that downloads
-anything at run time, and it sends no document data:
+The tests need the public 3.6 MB vocabulary file. This saves it in `.cache`:
 
 ```bash
 .venv/bin/python scripts/fetch_tokenizer.py
@@ -61,6 +98,16 @@ After an intended output change, regenerate the golden files and review the diff
 
 ```bash
 TOKENLESS_UPDATE_GOLDEN=1 .venv/bin/python -m pytest -q tests/integration -k golden
+```
+
+To build the packages and use them in a new environment outside the checkout, as CI does on Linux, Windows and macOS:
+
+```bash
+.venv/bin/python -m pip wheel --no-deps -w dist packages/core packages/mcp packages/desktop
+```
+
+```bash
+.venv/bin/python scripts/clean_install_test.py dist --model --desktop
 ```
 
 ## Phase 0 benchmark
@@ -103,18 +150,14 @@ limits: [docs/DESKTOP_APP.md](docs/DESKTOP_APP.md).
 ## Ask a question about a PDF
 
 ```bash
-.venv/bin/python -m tokenless_core ask paper.pdf "What was the sample size?" --budget 2000 --data-dir .cache
+tokenless ask paper.pdf "What was the sample size?" --budget 2000
 ```
 
 It prints the selected passages with page marks, the token counts of the document and the prompt, and what
-was left out. The PDF is parsed only once. The index in `--data-dir` contains its text; `tokenless delete`
+was left out. The PDF is parsed only once. The index in `~/.tokenless` contains its text; `tokenless delete`
 removes it. No question or document leaves the computer, and no AI model is called.
 
-`--method hybrid` also searches by meaning. It needs numpy and a model of about 130 MB:
-
-```bash
-.venv/bin/python scripts/fetch_embedding_model.py
-```
+`--method hybrid` also searches by meaning. It needs the extra `semantic` and the model of 134 MB from `tokenless setup`.
 
 How it works: [docs/CONTEXT_ENGINE.md](docs/CONTEXT_ENGINE.md). How well:
 [docs/RETRIEVAL_EVALUATION.md](docs/RETRIEVAL_EVALUATION.md). Whether a model answers equally well from the shorter
@@ -122,12 +165,10 @@ context is not measured yet: [docs/ANSWER_QUALITY_EVALUATION.md](docs/ANSWER_QUA
 
 ## Use it from an AI client (MCP)
 
-```bash
-.venv/bin/python -m pip install --no-deps -e packages/mcp
-```
+With the environment of the installation active:
 
 ```bash
-claude mcp add tokenless -- "$PWD/.venv/bin/tokenless-mcp" --allow "$HOME/Documents"
+claude mcp add tokenless -- "$(command -v tokenless-mcp)" --allow "$HOME/Documents"
 ```
 
 The client can then read PDFs in the allowed folder, search them and fetch passages with page numbers within a
@@ -148,14 +189,15 @@ if __name__ == "__main__":  # required: the PDF is parsed in a new process
     print(result.transformations)  # audit trail; contains document text
 ```
 
+Public names, examples and the rules for changes: [docs/PYTHON_API.md](docs/PYTHON_API.md).
+
 The PDF is parsed in a separate process with limits on time, memory, pages and text
 ([docs/CORE_ENGINE.md](docs/CORE_ENGINE.md), section 7). That process is not a sandbox:
 [docs/SECURITY_PRIVACY.md](docs/SECURITY_PRIVACY.md), section 12.
 
 ## License
 
-No license has been chosen for TokenLess itself. Its PDF dependencies (pypdfium2 with PDFium, pypdf
-and fontTools) are permissive, and their notices are in
-[THIRD_PARTY_NOTICES.txt](packages/core/THIRD_PARTY_NOTICES.txt). PyMuPDF (AGPL-3.0 or commercial)
+No license has been chosen for TokenLess itself. Its dependencies are permissive, except certifi (MPL-2.0). Each package has their
+notices in `THIRD_PARTY_NOTICES.txt`, for example [those of the core](packages/core/THIRD_PARTY_NOTICES.txt). PyMuPDF (AGPL-3.0 or commercial)
 is used for development comparisons only and must not be distributed. See ADR-008 in
 [docs/DECISIONS.md](docs/DECISIONS.md) and [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md).

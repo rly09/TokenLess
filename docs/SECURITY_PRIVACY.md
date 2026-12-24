@@ -114,6 +114,8 @@ Deleting TokenLess data must not delete the user's original PDF unless explicitl
 | Scripts and actions in a PDF | Not executed: the PDFium build has no JavaScript engine. Tested |
 | Evaluation sends nothing without approval | `research/answers/gate.py`: a written approval for the exact requests, and a spending limit. Tested. Public documents only |
 | Core has no network code | Enforced by an import test. Tokenizer loading is also tested with sockets blocked |
+| Downloads (`tokenless setup`) | Separate module that only this command loads. Shows source, license, size and SHA-256, and asks first; without a terminal it needs `--yes`. A file is kept only if size and SHA-256 match. Sends no document data and no stored password. Tested. The servers see the IP address |
+| `tokenless optimize` never writes over a PDF | Tested, also with links, other names and `--force`. The report contains document text |
 | No content in logs | Allow-listed log fields, tested. The worker's own output is discarded |
 | Image-pixel limit | Not needed yet: images are not decoded during ingestion |
 | MCP server reads only PDFs in folders that the user named | Implemented, tested with `..`, links and look-alike names. A file that is swapped for a link between check and reading is not covered |

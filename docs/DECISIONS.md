@@ -300,6 +300,36 @@ Record important decisions here. Add new entries rather than silently changing p
 - Consequences: Until a model is chosen and evaluated, the workspace is a search with a token budget, not a chat.
 - Date: 2026-12-24
 
+## ADR-025: Two public modules, and downloads outside the core
+
+- Status: **Proposed**
+- Context: Two adapters used 13 internal modules, so any change in the engine could break them. An installed package told users to run
+  scripts that it did not contain. The core must not have network code (ADR-008, 009, 011).
+- Decision:
+  1. `tokenless_core` is for applications, `tokenless_core.integration` for adapters. Everything else is internal. Tests fix the names, keep the
+     adapters to these modules, and require documentation.
+  2. `tokenless setup` downloads the tokenizer and the model. Its code is a second module, `tokenless_setup`, in the same package. The rule and
+     the test for the core stay as they were.
+  3. It shows everything first and needs a yes. Without a terminal it needs `--yes`, so that an agent does not download by accident.
+- Alternatives:
+  - A download module inside the core: needs an exception in the network test.
+  - A separate package: one more thing to install, for the first command that a user needs.
+  - Downloading at first use: hidden network access.
+- Consequences: Old import paths still work, without a promise. `requests` is now a direct dependency; tiktoken needed it already.
+- Evidence: `tests/unit/test_public_api.py`, `tests/unit/test_commands.py`.
+- Date: 2026-12-24
+
+## ADR-026: Version ranges in packages, exact versions in lock files
+
+- Status: **Proposed**
+- Context: Exact versions in a library prevent installing it next to others and block security updates. The quality of extraction was measured
+  with exact versions only.
+- Decision: The lowest version is the one in `requirements-dev.lock`, with which all tests ran. The limit is the next version that may break the
+  interface. For tiktoken it is narrow: with other names for its cache files it would download by itself. A test keeps ranges and lock in step.
+- Consequences: A user can get a newer PDFium than the tested one, and its text can differ. Results name the parser version, and the index is
+  rebuilt when it changes. The clean installation in CI uses the newest allowed versions, so it finds breaks. It does not measure quality.
+- Date: 2026-12-24
+
 ## Open questions
 
 Question 4 is answered for Phase 1 by ADR-011. A threshold for question 9 is proposed in `TOKEN_BENCHMARKING.md`, section 9.
