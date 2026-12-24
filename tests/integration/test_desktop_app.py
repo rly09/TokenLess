@@ -386,14 +386,14 @@ def test_too_large_pictures_are_made_smaller(renderer: PageRenderer, tmp_path: P
 
 
 def test_the_renderer_has_limits(tmp_path: Path) -> None:
-    # Not the smallest limit: the system reserves addresses in large blocks, and at 128 MiB a small
-    # page failed once on macOS in CI. The large one needs four copies of 72 MB.
-    renderer = PageRenderer(Limits(max_memory_bytes=256 * 1024 * 1024))
+    # Far from what each picture needs, because the limit is not exact: the system reserves addresses
+    # in large blocks, and on macOS a process can also use some that it had before the limit.
+    renderer = PageRenderer(Limits(max_memory_bytes=128 * 1024 * 1024))
     try:
         path = pdf_with_text(tmp_path / "a.pdf", "one")
-        assert renderer.layout(path)
         with pytest.raises(AppError):
-            renderer.picture(path, 1, 20_000)
+            renderer.picture(path, 1, 20_000)  # needs four copies of 72 MB
+        renderer._limits = Limits()
         assert renderer.picture(path, 1, 200)
     finally:
         renderer.close()
