@@ -1,8 +1,8 @@
-# Workspace-level developer tooling. The distributable packages are packages/core, packages/mcp and packages/desktop.
+# Workspace-level developer tooling. The distributable packages are packages/core, packages/context, packages/mcp and packages/desktop.
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-src = ["packages/core/src", "packages/mcp/src", "packages/desktop/src", "research", "tests"]
+src = ["packages/core/src", "packages/context/src", "packages/mcp/src", "packages/desktop/src", "research", "tests"]
 extend-exclude = [".venv", ".cache"]
 
 [tool.ruff.lint]
@@ -21,13 +21,13 @@ ignore = [
 [tool.mypy]
 python_version = "3.11"
 strict = true
-mypy_path = ["packages/core/src", "packages/mcp/src", "packages/desktop/src", "research", "tests"]
+mypy_path = ["packages/core/src", "packages/context/src", "packages/mcp/src", "packages/desktop/src", "research", "tests"]
 explicit_package_bases = true
 untyped_calls_exclude = ["pymupdf", "pypdfium2", "pypdfium2_raw", "fontTools"]
-files = ["packages/core/src", "packages/mcp/src", "packages/desktop/src", "research", "scripts", "tests"]
+files = ["packages/core/src", "packages/context/src", "packages/mcp/src", "packages/desktop/src", "research", "scripts", "tests"]
 
 [[tool.mypy.overrides]]
-module = ["reportlab.*", "pymupdf.*", "pypdfium2.*", "pypdfium2_raw.*", "fontTools.*"]
+module = ["reportlab.*", "jsonschema.*", "pymupdf.*", "pypdfium2.*", "pypdfium2_raw.*", "fontTools.*"]
 ignore_missing_imports = true
 
 # Installed only in the isolated evaluation environment, requirements-evaluation.lock.

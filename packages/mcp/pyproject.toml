@@ -25,6 +25,7 @@ classifiers = [
 ]
 dependencies = [
     "mcp>=2.4.1,<3", # MIT; the official SDK (ADR-022)
+    "tokenless-context>=0.1.0,<0.2",
     "tokenless-core>=0.1.0,<0.2",
 ]
 

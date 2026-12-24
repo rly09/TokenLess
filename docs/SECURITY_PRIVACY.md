@@ -18,6 +18,7 @@ Protect against:
 - Data leakage through logs, telemetry or crash reports.
 - Resource exhaustion from huge or recursive documents.
 - Accidental cloud transmission.
+- Hostile or damaged context packs, and secrets inside them.
 
 ## 3. PDF handling
 
@@ -82,6 +83,9 @@ and macOS only the owner can read it. On Windows it has the permissions of its f
 chunks, vectors and counts of one document and overwrites them in the file. Copies in backups, snapshots or freed
 disk blocks are outside its control.
 
+Context packs (`CONTEXT_PACKS.md`, section 7) are in a second file, `context.sqlite3`, with the same permissions. `tokenless pack delete` overwrites the text of a pack.
+Exported files are not affected.
+
 Deleting TokenLess data must not delete the user's original PDF unless explicitly requested.
 
 ## 9. Security release checklist
@@ -122,6 +126,14 @@ Deleting TokenLess data must not delete the user's original PDF unless explicitl
 | MCP server reaches only documents of its session | Implemented, tested. The index itself is shared with the command line |
 | MCP server uses no network and opens no port | Tested with connections blocked. The excerpts do go to the model of the AI client |
 | Failures and logs of the MCP server have no content | Tested. An unexpected failure is logged by its type only |
+| Context packs from others | Size limit, strict checks and digest before anything is stored. Tested with random damage and hostile files. The digest does not prove who wrote a pack |
+| Packs and exported files are never replaced silently | Tested, also with links, and with several writers at once |
+| Text of a pack stays inside its marks | Tested. Reduces prompt injection, does not prevent it |
+| Warnings for likely secrets and hidden characters | Common patterns only. The warning names the entry, never the text. Tested |
+| Access of agents to packs | Off by default, then only the named spaces. No tool to delete or replace. Tested |
+| Pack text in the terminal | Control characters are shown as codes, except in redirected output of `render`. Tested |
+| Packs at rest | **Not encrypted** |
+| Very long words in a search | Take time that grows with the square of their length (`retrieval/analysis.py`). Packs are protected. **PDFs are not** |
 | Desktop service | Loopback only. Exact host name, own origin and a random key per start are required. Tested |
 | Desktop interface loads and contacts nothing else | Content security policy, tested. Document text is never inserted as markup, tested |
 | Desktop page images | Drawn in a separate process with memory and time limits. Tested. At most about 24 million pixels |

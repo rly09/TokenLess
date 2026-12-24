@@ -356,8 +356,9 @@ def test_dependencies_are_the_reviewed_ones() -> None:
         (REPO_ROOT / "packages" / "core" / "pyproject.toml").read_text(encoding="utf-8")
     )["project"]
     lock = (REPO_ROOT / "requirements-dev.lock").read_text(encoding="utf-8").splitlines()
-    sdk, engine = project["dependencies"]
+    sdk, context, engine = project["dependencies"]
     name, lowest = sdk.removesuffix(",<3").split(">=")
     assert name == "mcp"
     assert f"mcp=={lowest}" in lock  # the tested version is the lowest one allowed
     assert engine == f"tokenless-core>={core['version']},<0.2"
+    assert context == f"tokenless-context>={core['version']},<0.2"

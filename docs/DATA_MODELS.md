@@ -122,7 +122,11 @@ Keep separate metrics:
 
 Never label extracted-text tokens as actual PDF upload tokens unless the provider confirms that accounting.
 
-## 8. Data retention
+## 8. Context pack
+
+Implemented in `packages/context`. Fields, limits and digest: `CONTEXT_PACKS.md`, section 4.
+
+## 9. Data retention
 
 - Store only what is required for local indexing.
 - Make cache retention configurable.

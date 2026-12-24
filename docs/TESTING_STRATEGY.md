@@ -67,6 +67,22 @@ local stub. `EMBEDDING_VALIDATION.md` compares the encoder with PyTorch.
 
 Every discovered extraction or optimization bug should become a fixture or regression test when legally possible.
 
+### What runs in CI
+
+| Event | Tests | Clean installation |
+|---|---|---|
+| Pull request, manual run `quick` | Linux x64 3.11, Linux arm64 3.15, Windows 3.15, macOS 3.11 | Linux 3.15, Windows 3.11 |
+| Push to `main`, manual run `full` | Those four systems, each with 3.11 and 3.15 | Linux, Windows and macOS, each with 3.11 and 3.15 |
+
+Lint and types run first, always. The rest is skipped if the same files, apart from text that no test reads, have already passed
+(ADR-029, `scripts/ci_plan.py`). Before merging a change to process isolation, file handling or packaging, start a full run:
+
+```bash
+gh workflow run ci.yml --ref YOUR_BRANCH -f scope=full
+```
+
+If one job fails for a reason outside the code, repeat only that job with `gh run rerun RUN_ID --failed`.
+
 ## 4. Browser tests
 
 Test:

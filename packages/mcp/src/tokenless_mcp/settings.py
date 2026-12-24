@@ -24,6 +24,8 @@ class ServerSettings:
     embed_limit: int = 200
     # Each parser may use `Limits.max_memory_bytes`.
     max_parsers: int = 2
+    # Spaces of context packs that the client may use. Empty: there are no tools for packs.
+    pack_spaces: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         _require(

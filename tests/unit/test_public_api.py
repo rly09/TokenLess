@@ -56,7 +56,7 @@ def _engine_imports(path: Path) -> set[str]:
     return {name for name in found if name.split(".")[0] in ("tokenless_core", "tokenless_setup")}
 
 
-@pytest.mark.parametrize("package", ["mcp", "desktop"])
+@pytest.mark.parametrize("package", ["context", "mcp", "desktop"])
 def test_adapters_use_only_the_public_interface(package: str) -> None:
     files = list((REPO_ROOT / "packages" / package).rglob("*.py"))
     assert files

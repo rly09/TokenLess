@@ -109,8 +109,13 @@ intake         read once, size limit, type check, SHA-256
 
 Dependencies point one way. Tests enforce that each PDF library is imported by its own adapter only, only
 the tokenizer adapter imports tiktoken, and no core module imports a network library. Downloads are in a separate module,
-`tokenless_setup`, which only the command `tokenless setup` loads (ADR-025). The MCP server and the desktop application import only
+`tokenless_setup`, which only the command `tokenless setup` loads (ADR-025). The MCP server, the desktop application and the context packs import only
 `tokenless_core` and `tokenless_core.integration` (`PYTHON_API.md`).
+
+### Context packs
+
+`packages/context` (`tokenless_context`) sits between the core and the hosts (ADR-027). It has the pack format, its storage and the text for AI tools. The command
+`tokenless pack` and the MCP server use it. It takes ranking, budgets and token counts from the core.
 
 ### Layout stages
 

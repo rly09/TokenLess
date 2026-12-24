@@ -17,7 +17,9 @@ if TYPE_CHECKING:
 
 
 def main(arguments: Sequence[str] | None = None) -> int:
+    from tokenless_context import PackError
     from tokenless_core import TokenlessError, default_data_dir
+    from tokenless_mcp.packs import PackService
 
     options = _parser().parse_args(arguments)
     logging.basicConfig(  # to stderr: stdout belongs to the protocol
@@ -27,7 +29,9 @@ def main(arguments: Sequence[str] | None = None) -> int:
         logging.getLogger("tokenless").setLevel(logging.INFO)
     try:
         service = _service(options, (options.data_dir or default_data_dir()).expanduser())
-    except TokenlessError as error:
+        if service.settings.pack_spaces:  # also checks the names and that the packs can be read
+            PackService(service, service.settings.pack_spaces)
+    except (TokenlessError, PackError) as error:
         sys.stderr.write(f"{error.code.value}: {error.message}\n")
         return 1
     if options.check:
@@ -77,6 +81,14 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--max-parsers", type=int, default=2, help="PDFs read at the same time (default: 2)"
     )
+    parser.add_argument(
+        "--packs",
+        action="append",
+        default=[],
+        metavar="SPACE",
+        help="let the client list, load and save context packs of this space; can be repeated; "
+        "new packs go to the first one (default: no access to packs)",
+    )
     parser.add_argument("--verbose", action="store_true", help="log events, never content")
     parser.add_argument("--check", action="store_true", help="show the settings and stop")
     return parser
@@ -98,6 +110,7 @@ def _service(options: argparse.Namespace, data_dir: Path) -> DocumentService:
             embedding_model=None if options.embedding_model == "none" else options.embedding_model,
             embed_limit=options.embed_limit,
             max_parsers=options.max_parsers,
+            pack_spaces=tuple(options.packs),
         )
     )
 
@@ -114,6 +127,7 @@ def _summary(service: DocumentService) -> str:
         f"Search    {'keywords only. ' + problem if problem else 'keywords and meaning'}",
         f"Models    {settings.data_dir / 'models'}",
         f"Parsers   {settings.max_parsers}, together at most {memory} MiB",
+        f"Packs     {', '.join(settings.pack_spaces) or 'no access'}",
         "Ready. Start without --check from an AI client.",
     ]
     return "\n".join(lines) + "\n"

@@ -12,6 +12,8 @@ desktop service and the clean installation:
 | Windows x64 | 3.11 and 3.15 | 658 | 32 |
 | macOS arm64, developer computer | 3.15 | 690 | 0 |
 
+Context packs (milestone M2) are newer than this run. They were tested on macOS arm64 with Python 3.15 only.
+
 The skipped tests need PyMuPDF, the real documents or the embedding model, or something that Windows does not have. The other jobs
 check lint, formatting and types, and the built packages (see below). The table and numbers that follow are older.
 
@@ -87,5 +89,6 @@ and is not exact there (`SECURITY_PRIVACY.md`, section 11). The test now stays f
 
 ## What CI does not cover
 
+- Pull requests run only some of the combinations (ADR-029). A claim in this file needs a full run: a push to `main`, or a manual run with the scope `full`.
 - The comparison with PyMuPDF, which is not installed there (ADR-008). Those tests are skipped.
 - The four real documents behind the accepted exceptions, which are not redistributed. The generated versions run.

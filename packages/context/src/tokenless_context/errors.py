@@ -1,0 +1,32 @@
+"""Failures of packs. Failures of the engine are `TokenlessError`."""
+
+from __future__ import annotations
+
+from enum import StrEnum
+
+
+class PackErrorCode(StrEnum):
+    PACK_NOT_FOUND = "PACK_NOT_FOUND"
+    PACK_EXISTS = "PACK_EXISTS"
+    PACK_CHANGED = "PACK_CHANGED"
+    PACK_INVALID = "PACK_INVALID"
+    PACK_DAMAGED = "PACK_DAMAGED"
+    PACK_TOO_LARGE = "PACK_TOO_LARGE"
+    PACK_VERSION_UNSUPPORTED = "PACK_VERSION_UNSUPPORTED"
+    FILE_EXISTS = "FILE_EXISTS"
+    FILE_UNREADABLE = "FILE_UNREADABLE"
+    STORE_UNAVAILABLE = "STORE_UNAVAILABLE"
+    EVIDENCE_NOT_FOUND = "EVIDENCE_NOT_FOUND"
+
+
+class PackError(Exception):
+    """An expected failure. The message names places in a pack, never its content."""
+
+    def __init__(self, code: PackErrorCode, message: str) -> None:
+        super().__init__(message)
+        self.code = code
+        self.message = message
+
+
+def invalid(message: str) -> PackError:
+    return PackError(PackErrorCode.PACK_INVALID, message)
