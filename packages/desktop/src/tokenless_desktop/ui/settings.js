@@ -25,7 +25,7 @@ export function settingsView(root) {
       onclick: () => act(() => api.patch("/api/preferences", { theme: id })),
     }, label)));
     meaning.textContent = state.semantic_problem
-      ? `${state.semantic_problem} Keyword search works without it. To install it, run scripts/fetch_embedding_model.py --dir "${state.models_folder}" (a download of about 130 MB) and start TokenLess again.`
+      ? `${state.semantic_problem} Keyword search works without it. To install it, run tokenless setup --tokenizer none --embedding-model bge-small-en-v1.5 --data-dir "${state.home_folder}" (a download of about 130 MB) and start TokenLess again.`
       : "A small model on this computer compares the meaning of your question with every passage. It is prepared once for each document.";
     model.textContent = state.model
       ? `${state.model} writes answers on this computer.`

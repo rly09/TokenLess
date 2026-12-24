@@ -17,8 +17,7 @@ from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
 from tokenless_core import ErrorCode, TokenlessError
-from tokenless_core.log import log_event
-from tokenless_core.retrieval.analysis import query_terms
+from tokenless_core.integration import log_event, query_terms
 from tokenless_desktop.application import Application
 from tokenless_desktop.errors import AppError, AppErrorCode, invalid
 from tokenless_desktop.services.search import excerpt
@@ -111,6 +110,7 @@ class _Api:
             "preferences": {"theme": "system", **library.store.preferences()},
             "semantic_problem": library.semantic_problem(),
             "models_folder": str(self._app.settings.models_dir),
+            "home_folder": str(self._app.settings.home),
             "model": self._app.workspace.model_id,
         }
 

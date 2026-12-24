@@ -308,7 +308,8 @@ def test_check_shows_the_settings(tmp_path: Path, capsys: pytest.CaptureFixture[
     output = capsys.readouterr().out
     assert str(tmp_path.resolve()) in output
     assert "estimated" in output
-    assert f'--dir "{tmp_path / "data" / "models"}"' in output  # where this server looks
+    assert "tokenless setup " in output
+    assert f'--data-dir "{tmp_path / "data"}"' in output  # where this server looks
     assert main(["--check", *data]) == 1
     assert "--allow" in capsys.readouterr().err
     # No vocabulary: an error, never a silent substitute (ADR-011).
@@ -356,6 +357,7 @@ def test_dependencies_are_the_reviewed_ones() -> None:
     )["project"]
     lock = (REPO_ROOT / "requirements-dev.lock").read_text(encoding="utf-8").splitlines()
     sdk, engine = project["dependencies"]
-    assert sdk.startswith("mcp==")
-    assert sdk in lock
-    assert engine == f"tokenless-core=={core['version']}"
+    name, lowest = sdk.removesuffix(",<3").split(">=")
+    assert name == "mcp"
+    assert f"mcp=={lowest}" in lock  # the tested version is the lowest one allowed
+    assert engine == f"tokenless-core>={core['version']},<0.2"

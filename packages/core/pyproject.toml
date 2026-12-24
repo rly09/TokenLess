@@ -4,20 +4,41 @@ build-backend = "hatchling.build"
 
 [project]
 name = "tokenless-core"
-version = "0.0.1"
-description = "Local-first document extraction and conservative optimization engine"
+version = "0.1.0"
+description = "Local context engine for AI tools: PDF passages with page numbers, within a token budget"
 readme = "README.md"
 requires-python = ">=3.11"
 # No license has been chosen for TokenLess itself yet: see docs/RELEASE_CHECKLIST.md.
 license-files = ["THIRD_PARTY_NOTICES.txt"]
-classifiers = ["Private :: Do Not Upload"]
+keywords = ["pdf", "context", "retrieval", "tokens", "local-first", "llm"]
+classifiers = [
+    # Stops an accidental upload. Remove it only for an approved release (docs/RELEASE_CHECKLIST.md).
+    "Private :: Do Not Upload",
+    "Development Status :: 3 - Alpha",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.15",
+    "Typing :: Typed",
+]
+# Lowest version: the one in requirements-dev.lock, which every test ran with. Upper limit: the next
+# version that may break the interface. tests/unit/test_packaging.py keeps the two in step.
 dependencies = [
     # PDF parsing (ADR-008). pypdf and fontTools read the glyph names that PDFium does not report.
-    "fonttools==4.69.1",
-    "pypdf==7.4.2",
-    "pypdfium2==5.16.0",
-    "tiktoken==0.14.0",
+    "fonttools>=4.69.1,<5",
+    "pypdf>=7.4.2,<8",
+    "pypdfium2>=5.16.0,<6",
+    # Used by `tokenless setup` only. tiktoken needs it anyway.
+    "requests>=2.34.2,<3",
+    # Narrow, because we rely on how it names its cache files. With other names it would download.
+    "tiktoken>=0.14.0,<0.15",
 ]
+
+[project.urls]
+Repository = "https://github.com/rly09/TokenLess"
+Issues = "https://github.com/rly09/TokenLess/issues"
 
 [project.scripts]
 tokenless = "tokenless_core.cli:main"
@@ -26,8 +47,8 @@ tokenless = "tokenless_core.cli:main"
 # Local embedding models for semantic and hybrid retrieval. BM25 needs nothing extra.
 semantic = [
     # 2.4.6 is the last release with wheels for Python 3.11; Python 3.15 needs a later one.
-    "numpy==2.4.6; python_version < '3.12'",
-    "numpy==2.5.5; python_version >= '3.12'",
+    "numpy>=2.4.6,<3; python_version < '3.12'",
+    "numpy>=2.5.5,<3; python_version >= '3.12'",
 ]
 dev = [
     "hypothesis==6.177.3",
@@ -39,4 +60,4 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/tokenless_core"]
+packages = ["src/tokenless_core", "src/tokenless_setup"]

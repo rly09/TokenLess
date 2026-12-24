@@ -2,18 +2,17 @@
 
 from __future__ import annotations
 
-import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from tokenless_core import EngineConfig
+from tokenless_core import EngineConfig, default_data_dir
 
 DEFAULT_MODEL = "bge-small-en-v1.5"
 
 
 def default_home() -> Path:
     """The folder that the command line and the MCP server use too, for models."""
-    return Path(os.environ.get("TOKENLESS_HOME", Path.home() / ".tokenless"))
+    return default_data_dir()
 
 
 @dataclass(frozen=True, slots=True)

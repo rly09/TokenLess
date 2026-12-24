@@ -6,9 +6,7 @@ import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from tokenless_core.chunking import Chunk
-from tokenless_core.chunking.sentences import sentence_starts
-from tokenless_core.retrieval.analysis import query_terms, terms
+from tokenless_core.integration import Chunk, query_terms, sentence_starts, terms
 from tokenless_desktop.errors import invalid
 from tokenless_desktop.services.corpus import METHODS, CorpusRanker
 

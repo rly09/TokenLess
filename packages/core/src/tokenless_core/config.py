@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import tomllib
 from dataclasses import asdict, dataclass, field, fields
 from pathlib import Path
@@ -138,6 +139,11 @@ class EngineConfig:
 
 def _digest(settings: dict[str, Any]) -> str:
     return hashlib.sha256(json.dumps(settings, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def default_data_dir() -> Path:
+    """The folder that the command line, the MCP server and the desktop application share."""
+    return Path(os.environ.get("TOKENLESS_HOME", Path.home() / ".tokenless")).expanduser()
 
 
 def load_config(path: Path) -> EngineConfig:

@@ -1,34 +1,27 @@
-"""Explicitly download the tokenizer vocabulary used for local token counts.
+"""For work on this repository: fetch the tokenizer vocabulary into .cache.
 
-This script and `fetch_corpus.py` are the only ones that use the network. It downloads a
+Installed copies use `tokenless setup`, which this script shares its code with. It downloads a
 public vocabulary file, verifies its SHA-256, and sends no document data.
-The core package itself never downloads anything.
 """
 
 from __future__ import annotations
 
 import argparse
-import os
 from pathlib import Path
 
+from tokenless_core.assets import DEFAULT_TOKENIZER, tokenizer_asset
 from tokenless_core.tokenizers.tiktoken_adapter import VOCABULARIES
+from tokenless_setup.command import run
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--encoding", choices=sorted(VOCABULARIES), default="o200k_base")
+    parser.add_argument("--encoding", choices=sorted(VOCABULARIES), default=DEFAULT_TOKENIZER)
     parser.add_argument("--dir", type=Path, default=REPO_ROOT / ".cache" / "tokenizers")
     args = parser.parse_args()
-
-    args.dir.mkdir(parents=True, exist_ok=True)
-    os.environ["TIKTOKEN_CACHE_DIR"] = str(args.dir)
-    from tiktoken.load import read_file_cached
-
-    vocabulary = VOCABULARIES[args.encoding]
-    data = read_file_cached(vocabulary.url, vocabulary.sha256)
-    print(f"{args.encoding}: {len(data):,} bytes verified in {args.dir}")
+    raise SystemExit(run([tokenizer_asset(args.encoding, args.dir)], agreed=True, dry_run=False))
 
 
 if __name__ == "__main__":

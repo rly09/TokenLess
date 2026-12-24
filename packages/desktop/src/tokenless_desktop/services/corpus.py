@@ -13,17 +13,17 @@ from collections.abc import Sequence
 from dataclasses import dataclass, replace
 
 from tokenless_core import DocumentIndex, RetrievalOptions
-from tokenless_core.chunking import Chunk
-from tokenless_core.retrieval import (
+from tokenless_core.integration import (
     Bm25Retriever,
+    Chunk,
     HybridRetriever,
     Query,
     Ranking,
     Retriever,
     SemanticRetriever,
     TermIndex,
+    Vector,
 )
-from tokenless_core.retrieval.embeddings import Vector
 from tokenless_desktop.errors import AppError
 from tokenless_desktop.services.library import Library
 from tokenless_desktop.storage import Document, DocumentState

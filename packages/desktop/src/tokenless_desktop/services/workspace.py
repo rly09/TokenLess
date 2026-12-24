@@ -8,12 +8,8 @@ import uuid
 from collections.abc import Sequence
 from dataclasses import replace
 
-from tokenless_core import TokenBudget
-from tokenless_core.chunking import Chunk
-from tokenless_core.log import log_event
-from tokenless_core.retrieval import Query
-from tokenless_core.selection import Selection, select_context
-from tokenless_core.tokenizers import EstimatedCounter
+from tokenless_core import EstimatedCounter, TokenBudget
+from tokenless_core.integration import Chunk, Query, Selection, log_event, select_context
 from tokenless_desktop.errors import invalid, not_found
 from tokenless_desktop.services.answers import AnswerProvider
 from tokenless_desktop.services.corpus import AUTO, Corpus, CorpusRanker, Ranked

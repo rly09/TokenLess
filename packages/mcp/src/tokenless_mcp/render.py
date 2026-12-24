@@ -9,8 +9,7 @@ from __future__ import annotations
 from collections.abc import Iterable, Mapping
 
 from tokenless_core import ContextResult, DocumentIndex, Status
-from tokenless_core.chunking.sentences import sentence_starts
-from tokenless_core.retrieval import Ranking
+from tokenless_core.integration import Ranking, sentence_starts
 from tokenless_mcp.partial import STATUS_ROOM, score, term_weights
 
 _EXTRACT_CHARS = 400

@@ -7,7 +7,7 @@ import threading
 from collections.abc import Callable
 from concurrent.futures import CancelledError
 
-from tokenless_core.log import log_event
+from tokenless_core.integration import log_event
 
 
 class WorkQueue:

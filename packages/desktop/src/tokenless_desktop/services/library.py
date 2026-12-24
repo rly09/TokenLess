@@ -14,12 +14,23 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from tokenless_core import ContextEngine, DocumentIndex, ErrorCode, IndexStore, TokenlessError
-from tokenless_core.indexing import index_key
-from tokenless_core.intake import read_source
-from tokenless_core.log import log_event
-from tokenless_core.parsers import IsolatedParser, Parser
-from tokenless_core.retrieval.embeddings import EmbeddingProvider, Vector, load_embedding_model
+from tokenless_core import (
+    ContextEngine,
+    DocumentIndex,
+    ErrorCode,
+    IndexStore,
+    TokenlessError,
+    load_embedding_model,
+)
+from tokenless_core.integration import (
+    EmbeddingProvider,
+    IsolatedParser,
+    Parser,
+    Vector,
+    index_key,
+    log_event,
+    read_source,
+)
 from tokenless_desktop.errors import AppError, AppErrorCode, invalid, not_found
 from tokenless_desktop.services.jobs import WorkQueue
 from tokenless_desktop.settings import AppSettings

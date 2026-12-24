@@ -4,16 +4,37 @@ build-backend = "hatchling.build"
 
 [project]
 name = "tokenless-mcp"
-version = "0.0.1"
-description = "Local MCP server for the TokenLess document engine"
+version = "0.1.0"
+description = "Local MCP server that gives AI clients PDF passages with page numbers"
 readme = "README.md"
 requires-python = ">=3.11"
 # No license has been chosen for TokenLess itself yet: see docs/RELEASE_CHECKLIST.md.
-classifiers = ["Private :: Do Not Upload"]
-dependencies = [
-    "mcp==2.4.1", # MIT; the official SDK (ADR-022)
-    "tokenless-core==0.0.1",
+license-files = ["THIRD_PARTY_NOTICES.txt"]
+keywords = ["mcp", "pdf", "context", "retrieval", "local-first"]
+classifiers = [
+    # Stops an accidental upload. Remove it only for an approved release (docs/RELEASE_CHECKLIST.md).
+    "Private :: Do Not Upload",
+    "Development Status :: 3 - Alpha",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.15",
+    "Typing :: Typed",
 ]
+dependencies = [
+    "mcp>=2.4.1,<3", # MIT; the official SDK (ADR-022)
+    "tokenless-core>=0.1.0,<0.2",
+]
+
+[project.optional-dependencies]
+# Search by meaning. The model itself is installed with `tokenless setup`.
+semantic = ["tokenless-core[semantic]>=0.1.0,<0.2"]
+
+[project.urls]
+Repository = "https://github.com/rly09/TokenLess"
+Issues = "https://github.com/rly09/TokenLess/issues"
 
 [project.scripts]
 tokenless-mcp = "tokenless_mcp.cli:main"

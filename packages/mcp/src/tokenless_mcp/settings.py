@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from tokenless_core import EngineConfig, ErrorCode, TokenlessError
-from tokenless_core.retrieval.embeddings import MODELS
+from tokenless_core.integration import MODELS
 
 MIN_BUDGET = 300  # room for the status lines of a reply and a short passage
 

@@ -12,14 +12,16 @@ from tokenless_core import (
     ContextResult,
     DocumentIndex,
     ErrorCode,
+    EstimatedCounter,
     IndexStore,
+    Status,
+    TiktokenCounter,
+    TokenBudget,
+    TokenCounter,
     TokenlessError,
+    load_embedding_model,
 )
-from tokenless_core.parsers import Parser
-from tokenless_core.retrieval import Ranking
-from tokenless_core.retrieval.embeddings import EmbeddingProvider, Vector, load_embedding_model
-from tokenless_core.selection import Status, TokenBudget
-from tokenless_core.tokenizers import EstimatedCounter, TiktokenCounter, TokenCounter
+from tokenless_core.integration import EmbeddingProvider, Parser, Ranking, Vector
 from tokenless_mcp.access import AllowedFolders
 from tokenless_mcp.errors import ServerError, ServerErrorCode
 from tokenless_mcp.jobs import Progress
@@ -244,11 +246,12 @@ class DocumentService:
             )
         folder = self.settings.data_dir / "models"
         if not (folder / name).is_dir():
-            # The script saves elsewhere by default, so the general message would mislead here.
+            # With the folder, because the server may use another one than the command does.
             raise TokenlessError(
                 ErrorCode.EMBEDDING_UNAVAILABLE,
                 "The model for semantic search is not installed. The user can install it with "
-                f'scripts/fetch_embedding_model.py --model {name} --dir "{folder.absolute()}"',
+                f"tokenless setup --tokenizer none --embedding-model {name} "
+                f'--data-dir "{folder.absolute().parent}"',
                 stage="embedding",
             )
         return load_embedding_model(name, folder)
