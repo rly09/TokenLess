@@ -5,6 +5,7 @@ page references, and reports measured token counts.
 
 **Status:** working local prototype: it indexes a PDF and selects the passages for a question within a
 token budget, on the command line, as a local MCP server for AI clients, or in a desktop application.
+It also carries the state of a task between AI tools in a context pack.
 It can be installed as Python packages, which are not published yet. There is no public HTTP API or browser extension.
 Product overview: [docs/README.md](docs/README.md). Findings:
 [docs/PHASE0_REPORT.md](docs/PHASE0_REPORT.md).
@@ -23,7 +24,7 @@ Requires Python 3.11 or newer. The packages are not on PyPI, because no license 
 repository root:
 
 ```bash
-python3 -m pip wheel --no-deps -w dist packages/core packages/mcp
+python3 -m pip wheel --no-deps -w dist packages/core packages/context packages/mcp
 ```
 
 The files in `dist` are all that another computer needs. There, in a new virtual environment, install the command line and the MCP server
@@ -68,7 +69,7 @@ python3 -m venv .venv
 ```
 
 ```bash
-.venv/bin/python -m pip install --no-deps -e packages/core
+.venv/bin/python -m pip install --no-deps -e packages/core -e packages/context -e packages/mcp -e packages/desktop
 ```
 
 The tests need the public 3.6 MB vocabulary file. This saves it in `.cache`:
@@ -103,7 +104,7 @@ TOKENLESS_UPDATE_GOLDEN=1 .venv/bin/python -m pytest -q tests/integration -k gol
 To build the packages and use them in a new environment outside the checkout, as CI does on Linux, Windows and macOS:
 
 ```bash
-.venv/bin/python -m pip wheel --no-deps -w dist packages/core packages/mcp packages/desktop
+.venv/bin/python -m pip wheel --no-deps -w dist packages/core packages/context packages/mcp packages/desktop
 ```
 
 ```bash
@@ -175,6 +176,26 @@ The client can then read PDFs in the allowed folder, search them and fetch passa
 token budget. The server itself uses no network, API key or AI model. Other clients, tools and limits:
 [docs/MCP_SERVER.md](docs/MCP_SERVER.md). Claude Code and Codex connect and call the tools; only Codex
 has been tested with a real model, on one paper: [docs/MCP_PHASE_B_REPORT.md](docs/MCP_PHASE_B_REPORT.md).
+
+## Take a task to another AI tool
+
+A context pack holds goal, requirements, decisions, code and quotes with their pages. Make one from the answer of the AI that you are using, then paste the text into the
+next one:
+
+```bash
+tokenless pack form
+```
+
+```bash
+tokenless pack create --form reply.md
+```
+
+```bash
+tokenless pack render ID --budget 4000
+```
+
+Everything stays on this computer. Commands, format and limits: [docs/CONTEXT_PACKS.md](docs/CONTEXT_PACKS.md). How well a real model continues from a pack has not been
+tested.
 
 ## Using the engine
 

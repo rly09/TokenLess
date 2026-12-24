@@ -330,6 +330,55 @@ Record important decisions here. Add new entries rather than silently changing p
   rebuilt when it changes. The clean installation in CI uses the newest allowed versions, so it finds breaks. It does not measure quality.
 - Date: 2026-12-24
 
+## ADR-027: Context packs in a package of their own
+
+- Status: **Proposed**
+- Context: A task should move between AI tools. Terminal, MCP server and later the browser need the same packs. The core is about documents.
+- Decision:
+  1. `packages/context` contains format, storage, rendering and the command. It uses only the public interface of the core. The core does not know it.
+  2. `tokenless` finds commands of other packages through the entry point group `tokenless.commands`. They cannot replace a command of the core.
+  3. The MCP server gives access to packs only with `--packs SPACE`. Agents add revisions. They cannot delete or replace.
+  4. TokenLess calls no model to condense a chat. The user's own AI fills in a form, and the entries are marked as written by a model.
+- Alternatives:
+  - In the core: mixes tasks and chats into the document engine.
+  - In the MCP package: terminal and browser would depend on MCP.
+- Consequences: The core needed no change in ranking, selection or counting. The document service stays in the MCP package until the browser host needs it (M3).
+- Evidence: `tests/unit/test_context_*.py`, `tests/integration/test_mcp_packs.py`.
+- Date: 2026-12-24
+
+## ADR-028: Format and storage of context packs
+
+- Status: **Proposed**
+- Context: Packs are kept, sent to others and read by programs in other languages. They can be damaged or hostile.
+- Decision:
+  1. One JSON file with a version, a JSON Schema and strict checks. Readers keep what they do not know in 1.x and refuse 2.x.
+  2. The digest covers everything except itself, over canonical JSON (RFC 8785) without fractions, so JavaScript can repeat it. It is not a signature.
+  3. Statements and quotes are separate lists. Only the engine creates quotes from a PDF.
+  4. Markdown is an output, not a part of the file. A copy inside the JSON could disagree with the entries.
+  5. Packs have a database of their own. It is never dropped. Every change is a new revision, and an import never replaces without a request.
+- Alternatives:
+  - ZIP with several files: needs protection against path tricks and archive bombs, and cannot be pasted.
+  - PAM 1.0 or OMP 2.0: no requirements or decisions, and no known use.
+  - Signatures: need keys and trust between people. Can be added in 1.x.
+- Consequences: Earlier revisions are not kept as a whole; replaced entries stay visible. The database is not encrypted.
+- Date: 2026-12-24
+
+## ADR-029: Fewer CI jobs on pull requests, all jobs on merges
+
+- Status: **Accepted** on 2026-12-24
+- Context: The included GitHub minutes were almost used up. macOS jobs, at about ten times the price of Linux, were 67% of the cost. Runs were repeated for changes of text only.
+- Decision:
+  1. Pull requests, and manual runs by default, test each operating system once and both Python versions, and install the packages on Linux and Windows. A push to `main` runs all 15 jobs of before.
+  2. Lint and types run first. The other jobs start only if they pass.
+  3. If the same files have already passed, the other jobs are skipped. `docs/*.md` (except `PYTHON_API.md`), `README.md` and `AGENTS.md` do not count, because no test and no package reads them. A pass of a pull request never counts for `main`.
+  4. A manual run with the scope `full` runs all jobs and is never skipped.
+- Alternatives:
+  - Path filters of GitHub: they compare the whole pull request, so a commit of text in a pull request with code would still run everything.
+  - No macOS on pull requests: cheaper, but a problem there would be found only after the merge.
+- Consequences: A problem only on Windows with Python 3.11, macOS with Python 3.15, or in the clean installation on macOS is found at the merge, unless a full run is started before. A test that reads another document must add it to `TESTED_DOCS` in `scripts/ci_plan.py`.
+- Evidence: applied to the 33 runs until then, these rules would have cost about 54% less. This is a calculation, not a measurement.
+- Date: 2026-12-24
+
 ## Open questions
 
 Question 4 is answered for Phase 1 by ADR-011. A threshold for question 9 is proposed in `TOKEN_BENCHMARKING.md`, section 9.

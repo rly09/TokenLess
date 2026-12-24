@@ -72,7 +72,13 @@ NOT_INCLUDED = {
     "pywin32": "PSF and others. Windows only.",
     "pywebview": "BSD-3-Clause. Extra `window`.",
 }
-NOTICES = {"core": PACKAGES, "mcp": MCP_PACKAGES, "desktop": DESKTOP_PACKAGES}
+CONTEXT_PACKAGES: dict[str, str] = {}  # nothing besides tokenless-core
+NOTICES = {
+    "core": PACKAGES,
+    "context": CONTEXT_PACKAGES,
+    "mcp": MCP_PACKAGES,
+    "desktop": DESKTOP_PACKAGES,
+}
 _PDF_CREDITS = """\
 FreeType and the Independent JPEG Group ask for these credits in the documentation:
 

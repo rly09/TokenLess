@@ -1,0 +1,299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:tokenless:context-pack:1",
+  "title": "TokenLess context pack, version 1",
+  "description": "Unknown fields and unknown kinds belong to later 1.x versions: keep them. No number has a fraction. Not expressed here: links between IDs, and the digest (docs/CONTEXT_PACKS.md).",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "manifest",
+    "entries",
+    "evidence",
+    "sources",
+    "digest"
+  ],
+  "properties": {
+    "format": {
+      "const": "tokenless.context-pack"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]{1,4}$"
+    },
+    "manifest": {
+      "type": "object",
+      "required": [
+        "id",
+        "revision",
+        "title",
+        "created_at",
+        "updated_at",
+        "generator"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/packId"
+        },
+        "revision": {
+          "$ref": "#/$defs/number"
+        },
+        "title": {
+          "$ref": "#/$defs/name"
+        },
+        "created_at": {
+          "$ref": "#/$defs/time"
+        },
+        "updated_at": {
+          "$ref": "#/$defs/time"
+        },
+        "generator": {
+          "$ref": "#/$defs/name"
+        },
+        "copied_from": {
+          "$ref": "#/$defs/packId"
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "digest": {
+      "description": "SHA-256 of the RFC 8785 form of the pack without this field",
+      "type": "object",
+      "required": [
+        "algorithm",
+        "value"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "sha256"
+        },
+        "value": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "packId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "word": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "number": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000000,
+      "pattern": "\\S"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029]*[^\\s\\u0000-\\u001f\\u007f-\\u009f][^\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029]*$"
+    },
+    "entry": {
+      "description": "A statement by a person or a model",
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "text",
+        "origin"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "$ref": "#/$defs/word",
+          "description": "goal, requirement, decision, open_question, next_step, code, fact or note"
+        },
+        "status": {
+          "$ref": "#/$defs/word",
+          "default": "active",
+          "description": "active, done or superseded"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "reason": {
+          "$ref": "#/$defs/text"
+        },
+        "origin": {
+          "type": "object",
+          "required": [
+            "by",
+            "via"
+          ],
+          "properties": {
+            "by": {
+              "enum": [
+                "user",
+                "model"
+              ]
+            },
+            "via": {
+              "$ref": "#/$defs/word"
+            },
+            "platform": {
+              "$ref": "#/$defs/name"
+            },
+            "model": {
+              "$ref": "#/$defs/name"
+            }
+          }
+        },
+        "code": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "language": {
+              "$ref": "#/$defs/name"
+            },
+            "path": {
+              "$ref": "#/$defs/name",
+              "description": "Relative, without '..'"
+            },
+            "commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{7,64}$"
+            }
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 5000,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "supersedes": {
+          "type": "array",
+          "maxItems": 5000,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    },
+    "evidence": {
+      "description": "Text quoted word for word from a source",
+      "type": "object",
+      "required": [
+        "id",
+        "source",
+        "quotes"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "source": {
+          "$ref": "#/$defs/id"
+        },
+        "section": {
+          "type": "array",
+          "maxItems": 5000,
+          "items": {
+            "$ref": "#/$defs/name"
+          }
+        },
+        "quotes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5000,
+          "items": {
+            "type": "object",
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "$ref": "#/$defs/text"
+              },
+              "page": {
+                "$ref": "#/$defs/number"
+              },
+              "block": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "$ref": "#/$defs/word",
+          "description": "document, conversation, file, web or other"
+        },
+        "title": {
+          "$ref": "#/$defs/name",
+          "description": "A file name without its folder"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "pages": {
+          "$ref": "#/$defs/number"
+        },
+        "platform": {
+          "$ref": "#/$defs/name"
+        },
+        "parser": {
+          "$ref": "#/$defs/name"
+        }
+      }
+    }
+  }
+}

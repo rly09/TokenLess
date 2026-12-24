@@ -1,0 +1,155 @@
+{
+  "format": "tokenless.context-pack",
+  "version": "1.0",
+  "manifest": {
+    "id": "11111111-2222-3333-4444-555555555555",
+    "revision": 1,
+    "title": "Pack store – Überblick 🗂",
+    "created_at": "2026-12-24T10:00:00Z",
+    "updated_at": "2026-12-24T10:00:00Z",
+    "generator": "tokenless-context 0.1.0"
+  },
+  "entries": [
+    {
+      "id": "e1",
+      "kind": "goal",
+      "status": "active",
+      "text": "Design the pack store",
+      "origin": {
+        "by": "user",
+        "via": "command_line"
+      }
+    },
+    {
+      "id": "e2",
+      "kind": "requirement",
+      "status": "active",
+      "text": "No field may be removed",
+      "origin": {
+        "by": "user",
+        "via": "command_line"
+      },
+      "evidence": [
+        "v1"
+      ]
+    },
+    {
+      "id": "e3",
+      "kind": "decision",
+      "status": "superseded",
+      "text": "Use Postgres",
+      "origin": {
+        "by": "model",
+        "via": "handoff_form",
+        "platform": "chatgpt"
+      }
+    },
+    {
+      "id": "e4",
+      "kind": "decision",
+      "status": "active",
+      "text": "Use SQLite",
+      "reason": "It is local",
+      "origin": {
+        "by": "model",
+        "via": "handoff_form",
+        "platform": "chatgpt"
+      },
+      "supersedes": [
+        "e3"
+      ]
+    },
+    {
+      "id": "e5",
+      "kind": "next_step",
+      "status": "active",
+      "text": "Write the migration test",
+      "origin": {
+        "by": "model",
+        "via": "handoff_form",
+        "platform": "chatgpt"
+      }
+    },
+    {
+      "id": "e6",
+      "kind": "code",
+      "status": "active",
+      "text": "def f(x):\r\n\treturn '```' + x  \n",
+      "code": {
+        "language": "python",
+        "path": "src/f.py",
+        "commit": "abcdef1"
+      },
+      "origin": {
+        "by": "model",
+        "via": "handoff_form",
+        "platform": "chatgpt"
+      }
+    },
+    {
+      "id": "e7",
+      "kind": "fact",
+      "status": "active",
+      "text": "A parser may use 1 GiB",
+      "origin": {
+        "by": "model",
+        "via": "handoff_form",
+        "platform": "chatgpt"
+      }
+    },
+    {
+      "id": "e8",
+      "kind": "note",
+      "status": "active",
+      "text": "Lunch was good",
+      "origin": {
+        "by": "user",
+        "via": "command_line"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "v1",
+      "source": "s1",
+      "section": [
+        "2 Terms"
+      ],
+      "quotes": [
+        {
+          "page": 4,
+          "block": "p4-n2",
+          "text": "The notice period is 30 days."
+        }
+      ]
+    },
+    {
+      "id": "v2",
+      "source": "s2",
+      "quotes": [
+        {
+          "text": "Use SQLite,\nnot Postgres."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "type": "document",
+      "title": "contract.pdf",
+      "sha256": "abababababababababababababababababababababababababababababababab",
+      "pages": 9
+    },
+    {
+      "id": "s2",
+      "type": "conversation",
+      "title": "Storage",
+      "platform": "chatgpt"
+    }
+  ],
+  "digest": {
+    "algorithm": "sha256",
+    "value": "dd4f6ce2b5b9e79d609cfeb24638e367d1d452c6a978d39d5d074a0ca2231725"
+  }
+}

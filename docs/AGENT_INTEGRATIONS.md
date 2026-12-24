@@ -7,6 +7,8 @@ Make TokenLess usable from coding agents and AI desktop applications through sup
 The MCP server exists (`MCP_SERVER.md`). Its section 6 lists the hosts that were tested and how. The skill is in
 `integrations/skills/tokenless`.
 
+To continue a task in another agent, start the server with `--packs` (`CONTEXT_PACKS.md`, section 5).
+
 ## 2. Shared principle
 
 All agent integrations must call the same local TokenLess engine. Skills explain workflow; MCP exposes operations; hooks automate supported events. None should duplicate parsing or optimization logic.

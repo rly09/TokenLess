@@ -178,6 +178,20 @@ class DocumentService:
                 return reply
             allowance = max(1, allowance - excess)
 
+    def select(
+        self, document_id: str, question: str, token_budget: int
+    ) -> tuple[DocumentRecord, DocumentIndex, ContextResult]:
+        """The passages themselves, with the search that `auto` uses."""
+        record = self.record(document_id)
+        index = self._load(record)
+        method = _method(record, AUTO)
+        budget = _budget(token_budget)
+        return (
+            record,
+            index,
+            self._engine.build_context(index, question, self.counter, budget, method),
+        )
+
     # Details
 
     def _best_left_out(

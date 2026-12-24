@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tokenless-context"
+version = "0.1.0"
+description = "Portable context packs: goals, decisions and quoted evidence, carried between AI tools"
+readme = "README.md"
+requires-python = ">=3.11"
+# No license has been chosen for TokenLess itself yet: see docs/RELEASE_CHECKLIST.md.
+license-files = ["THIRD_PARTY_NOTICES.txt"]
+keywords = ["context", "llm", "handoff", "local-first", "tokens"]
+classifiers = [
+    # Stops an accidental upload. Remove it only for an approved release (docs/RELEASE_CHECKLIST.md).
+    "Private :: Do Not Upload",
+    "Development Status :: 3 - Alpha",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.15",
+    "Typing :: Typed",
+]
+dependencies = [
+    "tokenless-core>=0.1.0,<0.2",
+]
+
+[project.urls]
+Repository = "https://github.com/rly09/TokenLess"
+Issues = "https://github.com/rly09/TokenLess/issues"
+
+# `tokenless pack`: the core finds the command by this name and does not know the package.
+[project.entry-points."tokenless.commands"]
+pack = "tokenless_context.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tokenless_context"]

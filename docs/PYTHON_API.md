@@ -132,6 +132,10 @@ engine = ContextEngine(
 | `tokenless doctor` | Checks the installation without network. Exit code 1 if something is broken. `--json` |
 | `tokenless optimize FILE --out FILE.md --report FILE.json` | A whole PDF as Markdown, with token counts and every change. Never overwrites a PDF; replaces another file only with `--force` |
 | `tokenless index`, `ask`, `delete` | Index, question, deletion (`CONTEXT_ENGINE.md`) |
+| `tokenless pack` | Context packs (`CONTEXT_PACKS.md`), if `tokenless-context` is installed |
+
+Another package can add a command with an entry point in the group `tokenless.commands`. The function gets the remaining arguments and returns the exit code. It cannot
+replace a command of the engine.
 
 The report contains the text that was removed or inserted. Treat it like the PDF.
 

@@ -19,7 +19,8 @@ from helpers import REPO_ROOT
 
 CORE = REPO_ROOT / "packages" / "core"
 PRODUCTION = {"fonttools", "pypdf", "pypdfium2", "requests", "tiktoken"}
-PACKAGES = ("core", "mcp", "desktop")
+PACKAGES = ("core", "context", "mcp", "desktop")
+OWN = {"tokenless-core", "tokenless-context"}
 LOCK = (REPO_ROOT / "requirements-dev.lock").read_text(encoding="utf-8").splitlines()
 
 
@@ -68,7 +69,7 @@ def test_dependency_ranges_start_at_the_tested_version(package: str) -> None:
         match = re.fullmatch(r"([\w-]+)(?:\[\w+\])?>=([\d.]+),<([\d.]+)(; .+)?", item)
         assert match, item
         name, lowest, limit, marker = match.groups()
-        if name == "tokenless-core":
+        if name in OWN:
             assert item.endswith(own)
             continue
         assert f"{name}=={lowest}{marker or ''}" in LOCK, item
@@ -91,7 +92,7 @@ def _installs(package: str) -> set[str]:
     while waiting:
         item = waiting.pop()
         name = re.sub(r"[-_.]+", "-", item.name).lower()
-        if name in found or name == "tokenless-core":
+        if name in found or name in OWN:
             continue
         try:
             requires = distribution(name).requires or []

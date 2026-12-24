@@ -28,7 +28,8 @@ import asyncio, sys
 from mcp import Client, StdioServerParameters
 
 async def main(server, pdf, folder, data, outside):
-    options = StdioServerParameters(command=server, args=["--allow", folder, "--data-dir", data])
+    args = ["--allow", folder, "--data-dir", data, "--packs", "default"]
+    options = StdioServerParameters(command=server, args=args)
     async with Client(options) as client:
         tools = {tool.name for tool in (await client.list_tools()).tools}
         assert {"ingest_document", "search_document", "retrieve_context"} <= tools, tools
@@ -41,6 +42,9 @@ async def main(server, pdf, folder, data, outside):
         reply = await client.call_tool("retrieve_context", question)
         assert not reply.is_error, reply.content
         assert "[p. " in reply.content[0].text, reply.content[0].text
+        packs = (await client.call_tool("list_contexts", {})).structured_content["packs"]
+        loaded = await client.call_tool("load_context", {"pack_id": packs[0]["pack_id"]})
+        assert not loaded.is_error and "Never round" in loaded.content[0].text, loaded.content
         print("search:", "hybrid" if "search hybrid" in reply.content[0].text else "bm25")
 
 if __name__ == "__main__":
@@ -109,6 +113,7 @@ def use(computer: Computer, options: argparse.Namespace) -> None:
     before = hashlib.sha256(pdf.read_bytes()).hexdigest()
     use_setup(computer, pdf, options)
     use_commands(computer, pdf, options)
+    use_packs(computer, pdf)
     use_mcp(computer, pdf, options)
     check(hashlib.sha256(pdf.read_bytes()).hexdigest() == before, "the PDF was changed")
     if options.desktop:
@@ -167,6 +172,25 @@ def use_commands(computer: Computer, pdf: Path, options: argparse.Namespace) -> 
     check("o200k_base" in tokens["tokenizer_id"], str(tokens))
     computer.run("tokenless", "optimize", str(pdf), "--out", str(pdf), "--force", expected=1)
     print("Questions and optimize: OK")
+
+
+def use_packs(computer: Computer, pdf: Path) -> None:
+    """Create a pack, carry it to another data folder as a file, and use it there."""
+    statements = ("--goal", "Review the report", "--requirement", "Never round a number")
+    evidence = ("--pdf", str(pdf), "--question", QUESTION)
+    made = computer.run("tokenless", "pack", "create", "--title", "Review", *statements, *evidence)
+    pack = made.split("Created ")[1].split()[0]
+    file, other = computer.folder / "review.tokenless.json", str(computer.folder / "other")
+    computer.run("tokenless", "pack", "export", pack, "--out", str(file))
+    computer.run("tokenless", "pack", "export", pack, "--out", str(file), expected=1)
+    computer.run("tokenless", "pack", "import", str(file), "--data-dir", other)
+    verified = computer.run("tokenless", "pack", "verify", str(file), "--pdf", str(pdf))
+    check("NOT FOUND" not in verified and "quotes found" in verified, verified)
+    text = computer.run("tokenless", "pack", "render", pack, "--data-dir", other)
+    check("Never round a number" in text and "report.pdf, p. " in text, text)
+    file.write_text(file.read_text(encoding="utf-8").replace("Never", "Always"), encoding="utf-8")
+    computer.run("tokenless", "pack", "verify", str(file), expected=1)
+    print("Context packs: OK")
 
 
 def use_mcp(computer: Computer, pdf: Path, options: argparse.Namespace) -> None:

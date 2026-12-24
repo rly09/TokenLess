@@ -102,6 +102,8 @@ A file attached to a chat does not reach the server. The client must call the to
 | `list_documents` | | Documents of this session and allowed folders |
 | `delete_document` | `document_id` | Deletes stored text, index and vectors, never the PDF |
 
+With `--packs SPACE` there are three more, `list_contexts`, `load_context` and `save_context`: see `CONTEXT_PACKS.md`, section 5.
+
 - **IDs** come from the content of the PDF and are valid for one session. After a restart, ingest again: a PDF that was read
   before takes well under a second.
 - **`method`**: `auto` uses hybrid search if the document is prepared for it, else BM25. The reply names the method. An explicit
@@ -147,6 +149,7 @@ answers equally well from the excerpts has not been measured.
 | `--model NAME` | estimate | Exact counts; needs `tokenless setup` |
 | `--embedding-model NAME` | `bge-small-en-v1.5` | `none` turns semantic search off |
 | `--embed-limit N` | 200 | Longest document, in passages, that is prepared for hybrid search unasked |
+| `--packs SPACE` | no access | Context packs of this space. Can be repeated; new packs go to the first |
 | `--max-parsers N` | 2 | PDFs read at once. Each may use 1 GiB |
 | `--config FILE` | | Limits, chunking and search settings of the engine (TOML) |
 | `--check`, `--verbose` | | Show the settings and stop; log events to stderr, never content |
@@ -172,6 +175,7 @@ answers equally well from the excerpts has not been measured.
 | Codex CLI 0.179.0-alpha.5.1 (in ChatGPT 26.1215) | **Tested with a real model**, `gpt-6-luna`, on one paper: 7 of 8 answers complete and correct. The eighth was incomplete under a budget of 500 and is correct since a fix. See `MCP_PHASE_B_REPORT.md` |
 | Antigravity CLI 1.5.28 | Accepts the configuration. **Connection not tested** |
 | Claude Desktop, Cursor, VS Code | **Not tested** |
+| Context pack tools | Automated tests and a scripted client on macOS arm64. **Not tested with an AI client or a real model** |
 | Linux x64 and arm64, Windows x64, macOS; Python 3.11 and 3.15 | The automated tests pass in CI, without an AI client. On Windows, the tests for links and Ctrl+C are skipped. On x64 and macOS arm64, CI also installs the package and asks one question with hybrid search and the real search model (`PLATFORM_SUPPORT.md`) |
 
 Checked on 2026-12-24, macOS arm64. Only the Codex test involved an AI model. It was one paper with few runs, so it shows
@@ -185,8 +189,8 @@ of the server.
 
 ## 7. Errors
 
-An error starts with a code: `PATH_NOT_ALLOWED`, `DOCUMENT_NOT_INGESTED`, `SERVER_BUSY`, `SERVER_STOPPING`, `INTERNAL_ERROR`, or a code
-of the engine such as `FILE_NOT_FOUND`, `PDF_ENCRYPTED` or `TIME_LIMIT_EXCEEDED`. The client's model sees it and can react.
+An error starts with a code: `PATH_NOT_ALLOWED`, `DOCUMENT_NOT_INGESTED`, `SERVER_BUSY`, `SERVER_STOPPING`, `INTERNAL_ERROR`, a code of the packs such as
+`PACK_NOT_FOUND` or `PACK_CHANGED`, or a code of the engine such as `FILE_NOT_FOUND`, `PDF_ENCRYPTED` or `TIME_LIMIT_EXCEEDED`. The client's model sees it and can react.
 
 If a client shows no tools, run its command in a terminal with `--check` added. The usual reasons are a relative path and a
 client that was not restarted.

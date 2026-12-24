@@ -8,7 +8,8 @@ import io
 import json
 import sys
 import time
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
+from importlib.metadata import EntryPoint, entry_points
 from pathlib import Path
 
 from tokenless_core import __version__
@@ -29,10 +30,16 @@ from tokenless_core.tokenizers.tiktoken_adapter import VOCABULARIES
 
 _EXIT_CODES = {Status.OK: 0, Status.PARTIAL: 0, Status.NO_MATCH: 3, Status.BUDGET_INSUFFICIENT: 4}
 _NONE = "none"
+_OWN_COMMANDS = frozenset({"setup", "doctor", "optimize", "index", "delete", "ask"})
+_COMMANDS = "tokenless.commands"  # entry points of packages that add a command, such as `pack`
 
 
 def main(arguments: Sequence[str] | None = None) -> int:
-    options = _parser().parse_args(arguments)
+    given = list(sys.argv[1:] if arguments is None else arguments)
+    added = _added_commands()
+    if given and given[0] in added:  # before our own parser, which does not know its options
+        return int(added[given[0]].load()(given[1:]))
+    options = _parser(added).parse_args(given)
     if isinstance(sys.stdout, io.TextIOWrapper) and not sys.stdout.isatty():
         # Otherwise Windows before Python 3.15 cannot write every character to a file or pipe.
         sys.stdout.reconfigure(encoding="utf-8")
@@ -44,6 +51,13 @@ def main(arguments: Sequence[str] | None = None) -> int:
     except KeyboardInterrupt:
         sys.stderr.write("Stopped.\n")
         return 130
+
+
+def _added_commands() -> dict[str, EntryPoint]:
+    """Commands of other installed packages. The engine knows only their names, and none of them
+    can take the place of its own commands."""
+    found = entry_points(group=_COMMANDS)
+    return {entry.name: entry for entry in found if entry.name not in _OWN_COMMANDS}
 
 
 def _hint(error: TokenlessError, options: argparse.Namespace) -> str:
@@ -58,7 +72,7 @@ def _hint(error: TokenlessError, options: argparse.Namespace) -> str:
     return hint
 
 
-def _parser() -> argparse.ArgumentParser:
+def _parser(added: Mapping[str, EntryPoint]) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="tokenless", description="Local PDF context engine")
     parser.add_argument("--version", action="version", version=f"tokenless {__version__}")
     commands = parser.add_subparsers(required=True, metavar="COMMAND")
@@ -133,6 +147,10 @@ def _parser() -> argparse.ArgumentParser:
     ask.add_argument("--json", action="store_true", help="complete result as JSON")
     ask.add_argument("--prompt", action="store_true", help="only the finished prompt")
     ask.set_defaults(run=_ask)
+
+    for name, entry in sorted(added.items()):
+        package = entry.dist.name if entry.dist else "another package"
+        commands.add_parser(name, help=f"from {package}: tokenless {name} --help")
     return parser
 
 
