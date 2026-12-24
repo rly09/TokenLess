@@ -386,7 +386,7 @@ def test_too_large_pictures_are_made_smaller(renderer: PageRenderer, tmp_path: P
 
 
 def test_the_renderer_has_limits(tmp_path: Path) -> None:
-    # Far from what each picture needs, because the limit is not exact: the system reserves addresses
+    # Far from what each picture needs, because the limit is not exact: the system reserves memory
     # in large blocks, and on macOS a process can also use some that it had before the limit.
     renderer = PageRenderer(Limits(max_memory_bytes=128 * 1024 * 1024))
     try:
