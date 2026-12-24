@@ -86,32 +86,27 @@ def _drop(word: str) -> str:
     return word
 
 
-def _is_consonant(word: str, index: int) -> bool:
-    if word[index] in "aeiou":
-        return False
-    return word[index] != "y" or index == 0 or not _is_consonant(word, index - 1)
+def _consonants(word: str) -> list[bool]:
+    """Whether each letter is a consonant. A `y` is one at the start or after a vowel, so one pass
+    from the left is enough, however long a run of `y` in an untrusted document is."""
+    kinds: list[bool] = []
+    for letter in word:
+        kinds.append(letter not in "aeiou" and (letter != "y" or not kinds or not kinds[-1]))
+    return kinds
 
 
 def _measure(word: str) -> int:
     """Number of vowel-consonant sequences."""
-    kinds = [_is_consonant(word, index) for index in range(len(word))]
-    return sum(not before and after for before, after in pairwise(kinds))
+    return sum(not before and after for before, after in pairwise(_consonants(word)))
 
 
 def _has_vowel(word: str) -> bool:
-    return any(not _is_consonant(word, index) for index in range(len(word)))
+    return not all(_consonants(word))
 
 
 def _double_consonant(word: str) -> bool:
-    return len(word) > 1 and word[-1] == word[-2] and _is_consonant(word, len(word) - 1)
+    return len(word) > 1 and word[-1] == word[-2] and _consonants(word)[-1]
 
 
 def _short_end(word: str) -> bool:
-    size = len(word)
-    return (
-        size > 2
-        and _is_consonant(word, size - 3)
-        and not _is_consonant(word, size - 2)
-        and _is_consonant(word, size - 1)
-        and word[-1] not in "wxy"
-    )
+    return _consonants(word)[-3:] == [True, False, True] and word[-1] not in "wxy"
