@@ -4,8 +4,8 @@ Local-first document optimization engine. It prepares PDFs for AI tools with les
 page references, and reports measured token counts.
 
 **Status:** working local prototype: it indexes a PDF and selects the passages for a question within a
-token budget, on the command line or as a local MCP server for AI clients. There is no HTTP API or
-extension yet.
+token budget, on the command line, as a local MCP server for AI clients, or in a desktop application.
+There is no installer, public HTTP API or browser extension yet.
 Product overview: [docs/README.md](docs/README.md). Findings:
 [docs/PHASE0_REPORT.md](docs/PHASE0_REPORT.md).
 
@@ -84,6 +84,20 @@ To compare the page layout with an older version on real pages, see section 9 of
 
 To measure what the separate parser process costs, run `python -m isolation.run_benchmark` from
 `research/`. Results: [isolation.md](research/isolation/results/isolation.md).
+
+## Desktop application
+
+```bash
+.venv/bin/python -m pip install --no-deps -e packages/desktop
+```
+
+```bash
+.venv/bin/tokenless-desktop
+```
+
+A library, reader, search and evidence workspace for your PDFs. Everything stays on this computer. It quotes passages with their
+pages; it writes no answers, because no language model is included. Tested on macOS only. Window, options, data and
+limits: [docs/DESKTOP_APP.md](docs/DESKTOP_APP.md).
 
 ## Ask a question about a PDF
 

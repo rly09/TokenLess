@@ -36,6 +36,11 @@ The macOS memory limit was tested on macOS 26 and 27. Older versions were not te
 Tested on macOS arm64 with Python 3.15 only. Wheels of all its dependencies exist for the platforms in CI. The CI workflow
 includes its tests, but has not run with them yet.
 
+## Desktop application
+
+Tested on macOS 27 arm64 with Python 3.15 only, the window as well as the browser. The CI workflow includes its tests, but has not run
+with them yet. CI does not install pywebview, so the window is only ever tested by hand.
+
 ## Windows details
 
 - `.gitattributes` keeps line endings as LF and PDFs binary, because goldens and hashes are compared exactly.

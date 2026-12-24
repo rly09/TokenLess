@@ -4,6 +4,8 @@
 
 Define a stable local API shared by desktop UI, browser extension bridge and other local clients.
 
+The private routes of the desktop application (`DESKTOP_APP.md`) are not this API.
+
 This is an initial contract proposal. Final routes and schemas should be versioned before public release.
 
 ## 2. Service requirements

@@ -266,6 +266,40 @@ Record important decisions here. Add new entries rather than silently changing p
 - Evidence: `MCP_SERVER.md`, sections 5 and 6.
 - Date: 2026-12-24
 
+## ADR-023: The desktop application is a loopback service with a web interface
+
+- Status: **Proposed**
+- Context: Users need a library, reader and search. The engine is Python, dependencies should be permissive, and Python 3.11 and 3.15 must work.
+- Decision:
+  1. A separate package `packages/desktop`. The core does not know it.
+  2. A local Starlette service with plain JavaScript modules and no build step. Both server packages are already pinned for the MCP server.
+  3. pywebview (BSD-3-Clause) shows it in the web view of the system. It is optional; without it the browser is used.
+  4. The service needs a random key per start, an exact host name and the same origin.
+  5. Pages are drawn by PDFium in one persistent process with the limits of ADR-013. The application never loads PDFium.
+  6. The library keeps its own copy of each PDF and its own index.
+- Alternatives:
+  - PySide6: one language and native controls, but LGPL, and a large download.
+  - Tauri: small installers, but Rust, a second language and a bundled Python process. It could later show the same service.
+  - Electron: the same web view everywhere, but large, and a second runtime.
+  - PDF.js: would parse untrusted PDFs in the window without our limits, and differ from the engine's text.
+  - Linking to originals: saves space, but citations break when a file changes.
+- Consequences: The disk holds each PDF twice. pywebview is only distributed as source for one dependency (`proxy_tools`), so CI does not
+  install it, and the window is tested by hand. Whether it can be packaged on Windows and Linux is not known.
+- Evidence: `DESKTOP_APP.md`, section 6.
+- Date: 2026-12-24
+
+## ADR-024: The workspace shows evidence; answers need a local model
+
+- Status: **Proposed**
+- Context: A chat is wanted, without paid services or keys. The quality of answers from selected context is not measured.
+- Decision: Every question returns quoted passages. An `AnswerProvider` can add a generated answer, which is stored and shown apart from
+  the evidence with the name of its model. None is included. Deleting a document deletes answers that used it.
+- Alternatives:
+  - Shipping a small model now: gigabytes to download, and an unmeasured quality.
+  - Joining sentences to something that looks like an answer: would present extraction as understanding.
+- Consequences: Until a model is chosen and evaluated, the workspace is a search with a token budget, not a chat.
+- Date: 2026-12-24
+
 ## Open questions
 
 Question 4 is answered for Phase 1 by ADR-011. A threshold for question 9 is proposed in `TOKEN_BENCHMARKING.md`, section 9.

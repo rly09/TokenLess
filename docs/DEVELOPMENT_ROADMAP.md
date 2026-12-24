@@ -126,6 +126,15 @@ Exit criteria for each:
 
 ## Phase 6 — Desktop product and SDK
 
+**Status:** started early, because the owner put the product first (2026-12-24). The application works on macOS from a checkout:
+library, reader, search and evidence workspace (`DESKTOP_APP.md`, ADR-023, ADR-024).
+
+Next, in this order:
+1. Run its tests in CI on Linux, Windows and Python 3.11.
+2. Choose and evaluate a local language model for answers.
+3. Build an installer, first for macOS. Then check the window on Windows and Linux.
+4. Automatic tests of the interface.
+
 Potential deliverables:
 - Desktop packaging.
 - Background service lifecycle.

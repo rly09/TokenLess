@@ -120,6 +120,11 @@ Deleting TokenLess data must not delete the user's original PDF unless explicitl
 | MCP server reaches only documents of its session | Implemented, tested. The index itself is shared with the command line |
 | MCP server uses no network and opens no port | Tested with connections blocked. The excerpts do go to the model of the AI client |
 | Failures and logs of the MCP server have no content | Tested. An unexpected failure is logged by its type only |
+| Desktop service | Loopback only. Exact host name, own origin and a random key per start are required. Tested |
+| Desktop interface loads and contacts nothing else | Content security policy, tested. Document text is never inserted as markup, tested |
+| Desktop page images | Drawn in a separate process with memory and time limits. Tested. At most about 24 million pixels |
+| Deletion in the desktop application | Copy, text, vectors, evidence and answers. Tested by searching the files. PDF copies are not overwritten |
+| Desktop data at rest | **Not encrypted** |
 | Fuzzing | Short runs only: 1,276 damaged files, no crash (`PARSER_EVALUATION.md`, `PARSER_VALIDATION.md`) |
 
 ## 11. Worker limits by platform
@@ -155,7 +160,7 @@ Also not covered:
 - **The number of simultaneous workers is not limited, and neither is their total memory.** The memory limit holds for
   each worker alone: 20 documents at once may use 20 GiB with the default settings. A caller that uses threads must
   bound them, so that jobs × `max_memory_bytes` stays well below the free memory. Follow-up:
-  `issues/0002-concurrency-and-memory-budget.md`. The MCP server bounds itself: two parsers at once by default, eight waiting, the rest refused.
+  `issues/0002-concurrency-and-memory-budget.md`. The MCP server bounds itself: two parsers at once by default, eight waiting, the rest refused. The desktop application parses two documents at once and has one process for drawing.
 - A copy of the PDF and the extracted text are on the disk for a short time, in the user's temporary folder. They are
   deleted, not overwritten. If the computer stops at that moment, or the application is killed just after the worker has
   ended, they stay.

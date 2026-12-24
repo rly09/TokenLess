@@ -23,6 +23,7 @@
 - [ ] `scripts/build_notices.py` rerun for the shipped versions, and the difference reviewed.
 - [ ] License review and notices for the numpy wheels (extra `semantic`). They bundle libraries that differ by platform. Also for the embedding models, if they are shipped: bge-small-en-v1.5 (MIT), all-MiniLM-L6-v2 (Apache-2.0).
 - [ ] Notices added for the MCP SDK and its dependencies, if `tokenless-mcp` is shipped. All are permissive (ADR-022).
+- [ ] Notices added for Starlette, uvicorn, pywebview and their dependencies, if the desktop application is shipped. All are permissive (ADR-023).
 - [ ] Notices added for tiktoken and its dependencies (regex, requests, certifi, urllib3, idna, charset-normalizer). certifi is MPL-2.0.
 - [ ] FreeType and Independent JPEG Group credits appear in the product documentation.
 - [ ] PyMuPDF is absent from every package, installer and image (`scripts/smoke_test.py`).

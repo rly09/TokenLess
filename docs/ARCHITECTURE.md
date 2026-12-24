@@ -166,7 +166,7 @@ Initial recommended model:
 - One local process exposes a loopback-only API.
 - Browser extension communicates with it using a narrowly scoped native messaging bridge or another secure, supported mechanism.
 - MCP server invokes the same core package.
-- Desktop UI calls the local API.
+- Desktop UI calls the local API. Today it has a private service of its own (`DESKTOP_APP.md`), which is not meant for other clients.
 - The service binds only to loopback, uses an ephemeral authentication token, validates origins and rejects arbitrary remote hosts.
 
 Do not expose an unauthenticated local HTTP service to the network.
