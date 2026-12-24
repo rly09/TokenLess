@@ -370,6 +370,40 @@ def test_body_text_in_a_second_size_is_no_heading() -> None:
     assert texts(result, BlockType.HEADING) == []
 
 
+def test_a_bold_title_in_the_size_of_running_text_is_a_heading() -> None:
+    """As in the Federal Register: rules in 9 pt with bold titles, and most text in 8 pt."""
+    small = [line(f"{n} {FULL}", x=40, y=100 + n * 10, size=8) for n in range(30)]
+    larger = [line(f"{n} {FULL}", x=40, y=500 + n * 12, size=10) for n in range(5)]
+    label = [line("ADDRESSES:", x=40, y=440, size=10, bold=True)]
+    title = [
+        line("Request To Update the Service Information", x=40, y=460, size=10, bold=True),
+        line("to the Latest Revision", x=40, y=472, size=10, bold=True),
+    ]
+    plain = [line("One line in the larger size", x=40, y=600, size=10)]
+    result = only_page(page(1, small, label, title, larger, plain))
+    assert texts(result, BlockType.HEADING) == [
+        "ADDRESSES:",
+        "Request To Update the Service Information to the Latest Revision",
+    ]
+    assert {block.heading_level for block in result.blocks if block.type is BlockType.HEADING} == {
+        1
+    }
+
+
+def test_long_bold_titles_do_not_make_their_size_running_text() -> None:
+    """As in IRS Publication 15-T: a title of four lines outweighs the short ones."""
+    body = [line(f"{n} {FULL}", x=40, y=300 + n * 12) for n in range(20)]
+    long = [
+        line(f"A long title {n} {FULL}", x=40, y=100 + n * 20, size=17, bold=True) for n in range(4)
+    ]
+    numbered = [
+        line("6. Alternative Methods", x=40, y=220, size=17, bold=True),
+        line("for Figuring Withholding", x=40, y=240, size=17, bold=True),
+    ]
+    result = only_page(page(1, long, numbered, body))
+    assert "6. Alternative Methods for Figuring Withholding" in texts(result, BlockType.HEADING)
+
+
 # Paragraphs with small indents
 
 

@@ -42,7 +42,8 @@ class DocumentStyle:
     """Document-wide evidence used for local decisions."""
 
     body_size: float
-    heading_sizes: tuple[float, ...]
+    heading_sizes: tuple[float, ...]  # largest first
+    text_sizes: frozenset[float]  # heading sizes that running text has too: only bold is a heading
     words: frozenset[str]
 
 
@@ -71,23 +72,28 @@ class _Edits:
 def analyse_style(document: Document) -> DocumentStyle:
     sizes: Counter[float] = Counter()
     in_paragraphs: Counter[float] = Counter()
+    with_titles: set[float] = set()
     words: set[str] = set()
     for page in document.pages:
         for block in page.blocks:
+            if _is_bold_title(block.lines):
+                with_titles.add(_rounded(block.lines[0].font_size))
             for line in block.lines:
                 size = _rounded(line.font_size)
                 sizes[size] += len(line.text)
-                if len(block.lines) >= _MIN_PARAGRAPH:
+                # Bold text is left out: a long title, or titles close together, are no paragraph.
+                if len(block.lines) >= _MIN_PARAGRAPH and not line.bold:
                     in_paragraphs[size] += len(line.text)
                 # Expand ligatures first, or "speci\ufb01ed" is no evidence for "specified".
                 text = clean_characters(line.text).text
                 words.update(word.lower() for word in _WORDS.findall(text))
     body = sizes.most_common(1)[0][0] if sizes else 10.0
+    larger = [size for size in sizes if size >= 1.12 * body]
     # A document can have body text in two sizes. A size that is mostly used in long blocks is one.
-    larger = sorted(
-        (s for s in sizes if s >= 1.12 * body and 2 * in_paragraphs[s] < sizes[s]), reverse=True
-    )
-    return DocumentStyle(body, tuple(larger), frozenset(words))
+    # Its headings can only be told from it if they are bold.
+    running = frozenset(size for size in larger if 2 * in_paragraphs[size] >= sizes[size])
+    headings = sorted((s for s in larger if s not in running or s in with_titles), reverse=True)
+    return DocumentStyle(body, tuple(headings), running, frozenset(words))
 
 
 def normalize_page(
@@ -192,6 +198,7 @@ def classify(
         is_short
         and size in style.heading_sizes
         and len({_rounded(x.font_size) for x in lines}) == 1
+        and (size not in style.text_sizes or all(line.bold for line in lines))
     ):
         return BlockType.HEADING, min(style.heading_sizes.index(size) + 1, 4)
     is_bold_title = all(line.bold for line in lines) and len(rows) == 1 and text[-1:] not in ".,;:"
@@ -200,6 +207,15 @@ def classify(
     if _ITEM.match(text):
         return BlockType.LIST, 0
     return BlockType.PARAGRAPH, 0
+
+
+def _is_bold_title(lines: Sequence[Line]) -> bool:
+    return (
+        0 < len(lines) < _MIN_PARAGRAPH
+        and all(line.bold for line in lines)
+        and any(char.isalpha() for line in lines for char in line.text)
+        and len({_rounded(line.font_size) for line in lines}) == 1
+    )
 
 
 def _is_aligned(rows: list[list[Line]]) -> bool:

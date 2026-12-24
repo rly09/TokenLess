@@ -433,6 +433,22 @@ condition keeps lists with hanging indents whole. A larger bold heading of up to
 - 5 paragraphs are still missed on the new papers. One is divided at lines with raised and lowered characters, one ends at a bullet, one at an
   equation, one follows an e-mail address without a full stop, and one begins with a line that is too short to count as full.
 
+### After the result: headings (optimizer 0.0.5)
+
+This fix too was developed with documents that had been seen. **It does not validate the engine.**
+
+Cause: a font size used mostly in long blocks counts as a second size of body text, and `analyse_style` then took no headings from it. In
+the Federal Register document, the bold titles have the size of the text of the rules. In IRS Publication 15-T, long titles counted as long blocks.
+
+Now bold text does not count as evidence of body text, and in a size that running text has too, a block of up to three lines is a heading if
+all of it is bold.
+
+- On the 71 PDFs, 17 headings were added in three documents: 13 in the Federal Register document, 3 in Publication 15-T and 1 in arXiv 1902.05497.
+  All 17 were read, and are headings. None was lost, and the text of the output is the same. Levels changed in these three and in the GDP release.
+- Compared with the engine before the layout work, the headings of these two documents that are still missing are lines of body text that it had
+  wrongly marked, and labels such as "ACTION: Final rule.", of which only the first word is bold.
+- A title in the size of running text that is not bold is still not recognised.
+
 ## 9. Not tested
 
 Three-column papers of publishers other than the three here, real documents on Linux or Windows, languages other than English, and time or memory in this round

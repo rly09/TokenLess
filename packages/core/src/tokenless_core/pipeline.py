@@ -26,7 +26,7 @@ from tokenless_core.normalization.reading_order import order_blocks
 from tokenless_core.normalization.structure import analyse_structure
 from tokenless_core.parsers import IsolatedParser, Parser
 
-OPTIMIZER_VERSION = "0.0.4"
+OPTIMIZER_VERSION = "0.0.5"
 
 
 def ingest(path: Path, limits: Limits | None = None, parser: Parser | None = None) -> Document:
