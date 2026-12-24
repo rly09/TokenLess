@@ -385,13 +385,14 @@ def test_too_large_pictures_are_made_smaller(renderer: PageRenderer, tmp_path: P
     assert width * height < 25_000_000
 
 
-@pytest.mark.skipif(sys.platform == "win32", reason="Windows limits the process from outside")
 def test_the_renderer_has_limits(tmp_path: Path) -> None:
-    renderer = PageRenderer(Limits(max_memory_bytes=128 * 1024 * 1024))
+    # Not the smallest limit: the system reserves addresses in large blocks, and at 128 MiB a small
+    # page failed once on macOS in CI. The large one needs four copies of 72 MB.
+    renderer = PageRenderer(Limits(max_memory_bytes=256 * 1024 * 1024))
     try:
         path = pdf_with_text(tmp_path / "a.pdf", "one")
         assert renderer.layout(path)
-        with pytest.raises(AppError):  # about 24 million pixels need more than that
+        with pytest.raises(AppError):
             renderer.picture(path, 1, 20_000)
         assert renderer.picture(path, 1, 200)
     finally:
