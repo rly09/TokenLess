@@ -3,8 +3,8 @@
 A local PDF library, reader, search and evidence workspace. It is an adapter in `packages/desktop` around the core engine.
 Reasons for the design: ADR-023 and ADR-024.
 
-**Status:** works on macOS arm64 with Python 3.15, from a checkout. There is no installer. Not run on Linux, Windows or
-Python 3.11 yet.
+**Status:** works on macOS arm64 from a checkout. There is no installer. The service behind the interface passes its tests on Linux,
+Windows and macOS with Python 3.11 and 3.15; the interface and the window have been used on macOS only (`PLATFORM_SUPPORT.md`).
 
 ## 1. Start
 
@@ -104,7 +104,8 @@ nothing is known about the quality of answers.
 ## 6. Tested
 
 Automatic tests: `tests/unit/test_desktop_parts.py` and `tests/integration/test_desktop_app.py`. They use real PDFs, processes,
-databases and HTTP, but no browser, so **the interface has no automatic tests**.
+databases and HTTP, but no browser, so **the interface has no automatic tests**. They pass in CI on Linux, Windows and macOS with
+Python 3.11 and 3.15 ([CI run](https://github.com/rly09/TokenLess/actions/runs/51575649535)). `scripts/smoke_test_desktop.py` checks the installed package there too.
 
 By hand on macOS on 2026-12-24, with three public documents (29, 49 and 188 pages) and one locked file:
 
@@ -127,7 +128,7 @@ Measured on the same computer:
 | Marks for 384 passages | all at least partly, 345 completely |
 
 **Not checked:** file dialog and drag and drop in the native window; screen readers; very large libraries (the corpus is
-held in memory); other platforms; an installer.
+held in memory); the interface and window on Linux and Windows; an installer.
 
 ## 7. Limits
 

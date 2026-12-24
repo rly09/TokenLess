@@ -145,7 +145,8 @@ in force inside the worker, and that `RLIMIT_CPU` ends a process without help fr
 If a limit cannot be set, the worker does not read the PDF and the result is `WORKER_START_FAILED`.
 
 On Linux and macOS the memory limit counts reserved addresses beyond the size of the worker at its start. It can
-therefore stop a document slightly before that much memory is really in use.
+therefore stop a document slightly before that much memory is really in use. On macOS it can also stop it later: with a limit of 256 MiB,
+a picture that needs about 275 MiB was drawn once in CI.
 
 ## 12. What isolation does not do
 

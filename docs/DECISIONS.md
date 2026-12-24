@@ -285,7 +285,7 @@ Record important decisions here. Add new entries rather than silently changing p
   - Linking to originals: saves space, but citations break when a file changes.
 - Consequences: The disk holds each PDF twice. pywebview is only distributed as source for one dependency (`proxy_tools`), so CI does not
   install it, and the window is tested by hand. Whether it can be packaged on Windows and Linux is not known.
-- Evidence: `DESKTOP_APP.md`, section 6.
+- Evidence: `DESKTOP_APP.md`, section 6. CI confirms the service, not the window, on Linux and Windows (`PLATFORM_SUPPORT.md`).
 - Date: 2026-12-24
 
 ## ADR-024: The workspace shows evidence; answers need a local model

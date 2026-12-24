@@ -96,7 +96,8 @@ To measure what the separate parser process costs, run `python -m isolation.run_
 ```
 
 A library, reader, search and evidence workspace for your PDFs. Everything stays on this computer. It quotes passages with their
-pages; it writes no answers, because no language model is included. Tested on macOS only. Window, options, data and
+pages; it writes no answers, because no language model is included. The interface was tested on macOS only, the service behind
+it also on Linux and Windows. Window, options, data and
 limits: [docs/DESKTOP_APP.md](docs/DESKTOP_APP.md).
 
 ## Ask a question about a PDF

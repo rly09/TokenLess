@@ -130,10 +130,12 @@ Exit criteria for each:
 library, reader, search and evidence workspace (`DESKTOP_APP.md`, ADR-023, ADR-024).
 
 Next, in this order:
-1. Run its tests in CI on Linux, Windows and Python 3.11.
-2. Choose and evaluate a local language model for answers.
-3. Build an installer, first for macOS. Then check the window on Windows and Linux.
-4. Automatic tests of the interface.
+1. Done: the tests of the service and the built package pass in CI on Linux, Windows and macOS with Python 3.11 and 3.15
+   (2026-12-24, `PLATFORM_SUPPORT.md`).
+2. Build an installer for macOS, and let some people use it with their own documents.
+3. Automatic tests of the interface in a browser, in CI. They would also cover Linux and Windows, where it has never been used.
+4. Check the window on Windows, then on Linux.
+5. Choose and evaluate a local language model for answers.
 
 Potential deliverables:
 - Desktop packaging.
