@@ -17,7 +17,7 @@ say so and read the PDF in the usual way.
    - `ok`: answer.
    - `partial`: answer if the evidence is there. If not, repeat with the suggested `token_budget`.
    - `weak_match` or `no_match`: try other words once or twice. Then say that you did not find it.
-   - `budget_insufficient`: repeat with the suggested `token_budget`.
+   - `budget_insufficient`: you got a part of the best passage, or nothing. Repeat with the suggested `token_budget`.
 5. Cite pages as `[p. N]`, using only pages that the reply names.
 
 Rules:

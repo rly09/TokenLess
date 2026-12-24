@@ -192,6 +192,7 @@ def _create_mcp(server: Server) -> MCPServer[Any]:
     ) -> str:
         """Return the passages of a PDF that answer a question, complete and with page marks,
         within a token budget. Says what was left out and warns if the document may not answer it.
+        If the budget is too small for the best passage, returns a part of it and says so.
         """
 
         def work() -> str:

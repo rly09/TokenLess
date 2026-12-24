@@ -117,8 +117,8 @@ claude mcp add tokenless -- "$PWD/.venv/bin/tokenless-mcp" --allow "$HOME/Docume
 
 The client can then read PDFs in the allowed folder, search them and fetch passages with page numbers within a
 token budget. The server itself uses no network, API key or AI model. Other clients, tools and limits:
-[docs/MCP_SERVER.md](docs/MCP_SERVER.md). Claude Code and Codex connect and call the tools; a session
-with a real model has not been tested yet.
+[docs/MCP_SERVER.md](docs/MCP_SERVER.md). Claude Code and Codex connect and call the tools; only Codex
+has been tested with a real model, on one paper: [docs/MCP_PHASE_B_REPORT.md](docs/MCP_PHASE_B_REPORT.md).
 
 ## Using the engine
 

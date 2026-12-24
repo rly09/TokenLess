@@ -4,8 +4,8 @@
 with page numbers and within a token budget, instead of the whole file. The server runs on your computer, opens no
 port, needs no API key and calls no AI model.
 
-Status: first version. Claude Code and Codex connect and call the tools on macOS arm64. **No session with a real model has
-been tested yet** (section 6). Reasons for the design: ADR-022. Next steps: `MCP_IMPLEMENTATION_PLAN.md`.
+Status: first version. Claude Code and Codex connect and call the tools on macOS arm64. With a real model it was tested in Codex
+only, on one paper (section 6). Reasons for the design: ADR-022. Next steps: `MCP_IMPLEMENTATION_PLAN.md`.
 
 ## 1. Install
 
@@ -58,6 +58,9 @@ command = "/path/to/tokenless/.venv/bin/tokenless-mcp"
 args = ["--allow", "/path/to/papers"]
 tool_timeout_sec = 300
 ```
+
+For `codex exec`, where nobody can approve calls, add `default_tools_approval_mode = "approve"` and
+`enabled_tools = ["ingest_document", "search_document", "retrieve_context", "list_documents"]`.
 
 **Antigravity**
 
@@ -130,7 +133,7 @@ Question: ...
 | `ok` | Everything judged relevant is included |
 | `partial` | Some passages did not fit. Their pages are named, and usually the budget that would hold them |
 | `weak_match` | Important words of the question are missing. The document may not contain the answer |
-| `budget_insufficient` | Not even the best passage fits |
+| `budget_insufficient` | The best passage does not fit. If there is room, its sentences that match the question best are shown, uncut and marked with `[...]` |
 | `no_match` | Nothing matches |
 
 The token numbers compare the excerpts with all extracted text. They are not a saving on a bill, and whether a model
@@ -168,13 +171,16 @@ answers equally well from the excerpts has not been measured.
 |---|---|
 | Official Python SDK 2.4.1, stdio, current and older protocol | Passed, macOS arm64, Python 3.15 |
 | Claude Code 2.1.355 | Connects. A scripted stand-in for the model called the tools: replies, errors, server instructions and the skill arrive as intended |
-| Codex CLI 0.179.0-alpha.5.1 (in ChatGPT 26.1215) | Connects. The tools were called through its app server, without a model |
+| Codex CLI 0.179.0-alpha.5.1 (in ChatGPT 26.1215) | **Tested with a real model**, `gpt-6-luna`, on one paper: 7 of 8 answers complete and correct. The eighth was incomplete under a budget of 500 and is correct since a fix. See `MCP_PHASE_B_REPORT.md` |
 | Antigravity CLI 1.5.28 | Accepts the configuration. **Connection not tested** |
 | Claude Desktop, Cursor, VS Code | **Not tested** |
-| Linux, Windows | **Not tested**; the CI workflow now includes these tests |
+| Linux x64 and arm64, Windows x64, macOS; Python 3.11 and 3.15 | The automated tests pass in CI, without an AI client. On Windows, the tests for links and Ctrl+C are skipped. Semantic search with the real model is not tested in CI |
 
-Checked on 2026-12-24, macOS arm64. In all of these no AI model was involved. So it is not known yet how well a model chooses the
-tools, words its questions or cites pages. Versions change; check again before you rely on this table.
+Checked on 2026-12-24, macOS arm64. Only the Codex test involved an AI model. It was one paper with few runs, so it shows
+that the tools work, not how good the answers are in general. Versions change; check again before you rely on this table.
+
+Give `retrieve_context` at least 1,000 tokens. One passage often needs 900. With less, only part of it is returned, and below about 500
+often nothing.
 
 Claude Code loads the tool descriptions only when they are needed. At the start the model sees the names and the instructions
 of the server.

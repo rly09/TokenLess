@@ -7,7 +7,14 @@ from collections.abc import Callable
 from dataclasses import dataclass, replace
 from pathlib import Path
 
-from tokenless_core import ContextEngine, DocumentIndex, ErrorCode, IndexStore, TokenlessError
+from tokenless_core import (
+    ContextEngine,
+    ContextResult,
+    DocumentIndex,
+    ErrorCode,
+    IndexStore,
+    TokenlessError,
+)
 from tokenless_core.parsers import Parser
 from tokenless_core.retrieval import Ranking
 from tokenless_core.retrieval.embeddings import EmbeddingProvider, Vector, load_embedding_model
@@ -16,6 +23,7 @@ from tokenless_core.tokenizers import EstimatedCounter, TiktokenCounter, TokenCo
 from tokenless_mcp.access import AllowedFolders
 from tokenless_mcp.errors import ServerError, ServerErrorCode
 from tokenless_mcp.jobs import Progress
+from tokenless_mcp.partial import with_best_part
 from tokenless_mcp.render import context_reply, search_reply
 from tokenless_mcp.settings import ServerSettings
 
@@ -141,17 +149,51 @@ class DocumentService:
         changed = self._changed(record)
         limit = _budget(token_budget).available(self.counter.count_type)
         allowance = token_budget
+
+        def show(result: ContextResult) -> str:
+            return context_reply(result, index, self.settings.max_budget, changed)
+
         while True:
             result = self._engine.build_context(
                 index, question, self.counter, _budget(allowance), _method(record, method)
             )
-            reply = context_reply(result, index, self.settings.max_budget, changed)
+            reply = show(result)
             excess = self.counter.count(reply) - limit
+            left_out = self._best_left_out(result, index, question)
+            if left_out is not None:
+                part = with_best_part(
+                    result,
+                    index,
+                    question,
+                    left_out,
+                    self.counter.count,
+                    lambda found: self.counter.count(show(found)),
+                    limit,
+                )
+                if part is not None:
+                    return show(part)
             if excess <= 0 or result.status in (Status.NO_MATCH, Status.BUDGET_INSUFFICIENT):
                 return reply
             allowance = max(1, allowance - excess)
 
     # Details
+
+    def _best_left_out(
+        self, result: ContextResult, index: DocumentIndex, question: str
+    ) -> int | None:
+        """The most relevant passage, if it did not fit."""
+        omissions = result.selection.omissions
+        if not omissions or omissions[0].reason != "budget":
+            return None
+        first = omissions[0]  # the omissions are ranked, but selected passages may come before
+        if result.status is Status.BUDGET_INSUFFICIENT:
+            return first.chunk
+        if not first.outranks_selected:
+            return None
+        limit = self.settings.engine.selection.min_relevance
+        hits = self._engine.rank(index, question, result.method).hits
+        best = next((hit.chunk for hit in hits if hit.relevance >= limit), None)
+        return best if best == first.chunk else None
 
     def semantic_problem(self) -> str | None:
         """Why there is no semantic search, or None if there is."""

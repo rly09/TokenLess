@@ -16,10 +16,13 @@ import pytest
 
 from helpers import REPO_ROOT
 from tokenless_core import ErrorCode, TokenlessError
+from tokenless_core.chunking import Chunk, Span
+from tokenless_core.models import BlockType
 from tokenless_mcp.access import AllowedFolders
 from tokenless_mcp.cli import main
 from tokenless_mcp.errors import ServerError, ServerErrorCode
 from tokenless_mcp.jobs import JobPool, Progress
+from tokenless_mcp.partial import _units
 from tokenless_mcp.render import extract, page_ranges
 from tokenless_mcp.settings import ServerSettings
 
@@ -217,12 +220,67 @@ def test_page_ranges() -> None:
 
 def test_an_extract_shows_the_match_and_its_cuts() -> None:
     text = "First words. " * 40 + "The deposit is refundable. " + "Other words. " * 60
-    found = extract(text, frozenset({"deposit"}))
+    found = extract(text, {"deposit": 1.0})
     assert found.startswith("[...] The deposit is refundable.")
     assert found.endswith("[...]")
     assert len(found) < 420
-    assert extract("Short text.", frozenset({"none"})) == "Short text."
-    assert len(extract("x" * 5000, frozenset())) < 420
+    assert extract("Short text.", {"none": 1.0}) == "Short text."
+    assert len(extract("x" * 5000, {})) < 420
+
+
+def test_an_extract_prefers_rare_words_over_many_common_ones() -> None:
+    """As in the paper of the Phase B test: the answer was just behind the cut."""
+    common = "The models use molecules and atoms of the dataset. "
+    text = common + "Grids cover the points. " * 14 + "We ignore P, I and B as they are rare. "
+    text += "Other words. " * 60
+    weights = {"model": 0.2, "molecul": 0.2, "atom": 0.2, "dataset": 0.2, "ignor": 3.0}
+    assert "We ignore P, I and B" in extract(text, weights)
+
+
+def test_an_extract_at_the_end_shows_what_comes_before() -> None:
+    text = "Other words. " * 60 + "The deposit is refundable."
+    found = extract(text, {"deposit": 1.0})
+    assert found.endswith("Other words. The deposit is refundable.")
+    assert 300 < len(found) <= 420
+
+
+# Parts of a passage
+
+
+def test_a_score_does_not_depend_on_the_hash_seed() -> None:
+    code = (
+        "from tokenless_mcp.partial import score;"
+        "words = [f'word{n}' for n in range(40)];"
+        "print(repr(score(' '.join(words), {w: 1 / (n + 3) for n, w in enumerate(words)})))"
+    )
+    results = {
+        subprocess.run(  # noqa: S603 - fixed arguments
+            [sys.executable, "-c", code],
+            env={**os.environ, "PYTHONHASHSEED": seed},
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=30,
+        ).stdout
+        for seed in ("1", "2", "3", "4")
+    }
+    assert len(results) == 1
+    assert float(results.pop()) > 0
+
+
+def test_only_paragraphs_are_divided_and_a_repeated_header_stays() -> None:
+    table = Span("p2-n1", 2, BlockType.TABLE, 0, 9, "A. B. C.\n")
+    header = Span("p3-n1", 3, BlockType.TABLE, 0, 4, "Head", repeated=True)
+    rows = Span("p3-n1", 3, BlockType.TABLE, 9, 13, "Rows")
+    prose = Span("p1-n1", 1, BlockType.PARAGRAPH, 0, 26, "One is here. Two is there.")
+    units = _units(Chunk(0, (), (prose, table, header, rows)))
+    assert [[span.text for span in unit] for unit in units] == [
+        ["One is here. "],
+        ["Two is there."],
+        ["A. B. C.\n"],
+        ["Head", "Rows"],
+    ]
+    assert [(unit[0].start, unit[0].end) for unit in units[:2]] == [(0, 13), (13, 26)]
 
 
 # Settings, command line, packaging
@@ -264,7 +322,7 @@ def test_parser_processes_do_not_load_the_protocol() -> None:
         "import sys, tokenless_mcp.__main__\n"
         "sys.exit(any(name in sys.modules for name in ('mcp', 'pydantic', 'tokenless_mcp.server')))"
     )
-    assert subprocess.run([sys.executable, "-c", code], check=False).returncode == 0  # noqa: S603
+    assert subprocess.run([sys.executable, "-c", code], check=False).returncode == 0  # noqa: S603 - fixed arguments
 
 
 def test_the_skill_names_what_exists() -> None:

@@ -13,6 +13,7 @@ import signal
 import socket
 import subprocess
 import sys
+import textwrap
 import threading
 import time
 from collections.abc import Awaitable, Callable
@@ -22,6 +23,7 @@ from typing import Any
 import pytest
 from mcp import Client, StdioServerParameters
 from mcp.types import CallToolResult, TextContent
+from reportlab.pdfgen.canvas import Canvas
 
 from helpers import FIXTURES, LOCKED_PDF, REPO_ROOT, TOKENIZER_DIR, FakeEmbedder, pdf_with_text
 from tokenless_core import EngineConfig, Limits, TokenlessError
@@ -207,6 +209,67 @@ def test_a_suggested_budget_is_enough(rig: Rig) -> None:
             if "partial" in reply.splitlines()[0]:
                 assert better.startswith(("Status: ok", "Status: weak_match"))
         assert len(seen) > 1
+
+    rig.run(scenario)
+
+
+def test_a_small_budget_gets_the_best_part_of_the_passage(rig: Rig) -> None:
+    filler = " ".join(f"Sample {n} was stored in a dry room for the usual time." for n in range(30))
+    answer = "We ignore phosphorus because it appears in few samples."
+    canvas = Canvas(str(rig.docs / "a.pdf"), pagesize=(595, 842), invariant=True)
+    lines = canvas.beginText(72, 770)
+    lines.textLines(textwrap.wrap(f"{filler} {answer} {filler}", 85))
+    canvas.drawText(lines)
+    # A short passage that matches a little and fits must not take the place of the best one.
+    canvas.showPage()
+    canvas.drawString(72, 742, "Phosphorus is an element.")
+    canvas.save()
+    counter = rig.server().service.counter
+
+    async def scenario(client: Client) -> None:
+        document_id = (await ingest(client, "a.pdf"))["document_id"]
+        for budget in (450, 600, 700):
+            reply = text(
+                await client.call_tool(
+                    "retrieve_context",
+                    {
+                        "document_id": document_id,
+                        "question": "Why was phosphorus ignored?",
+                        "token_budget": budget,
+                    },
+                )
+            )
+            assert counter.count(reply) <= budget * 0.85
+            assert reply.startswith("Status: budget_insufficient.")
+            assert "Only the part of it that matches best is shown." in reply
+            assert re.search(r"token_budget=\d+ would hold it", reply)
+            assert "LOW_RETRIEVAL_CONFIDENCE" not in reply
+            excerpts = " ".join(reply.split("<excerpts-")[1].split("</excerpts-")[0].split())
+            assert answer in excerpts
+            assert "[p. 1]" in excerpts
+            assert "[...]" in excerpts
+            body = excerpts.split("[p. 1] ")[1].removesuffix("[...]").strip()
+            assert body.startswith(("Sample", "We ignore"))
+            assert body.endswith(".")
+
+        seen = set()
+        for budget in range(300, 1300, 50):  # the suggestion is enough for the whole passage
+            arguments = {"document_id": document_id, "question": "Why was phosphorus ignored?"}
+            reply = text(
+                await client.call_tool("retrieve_context", {**arguments, "token_budget": budget})
+            )
+            assert counter.count(reply) <= budget
+            seen.add(reply.split()[1])
+            if not reply.startswith("Status: budget_insufficient."):
+                assert answer in " ".join(reply.split())
+                continue
+            suggested = re.search(r"token_budget=(\d+)", reply)
+            assert suggested
+            again = {**arguments, "token_budget": int(suggested[1])}
+            better = text(await client.call_tool("retrieve_context", again))
+            assert better.startswith("Status: partial.")
+            assert answer in " ".join(better.split())
+        assert seen == {"budget_insufficient.", "partial.", "ok."}
 
     rig.run(scenario)
 

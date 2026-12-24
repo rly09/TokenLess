@@ -39,8 +39,9 @@ None of these needs a change in the core.
 **Phase B: proven in real hosts.** Try it in Claude Code, Claude Desktop, Codex, Cursor and VS Code, one at a time, and record
 versions and limits in the compatibility table. Skill for agents. Run CI on Linux and Windows.
 
-Status on 2026-12-24: Claude Code and Codex connect and call the tools, tested without a model; the skill is written. Open: a
-session with a real model, Antigravity, Claude Desktop, Cursor, VS Code, and CI on Linux and Windows.
+Status on 2026-12-24: Claude Code and Codex connect and call the tools, tested without a model; the skill is written; CI
+passes on Linux, Windows and macOS. A real model answered through Codex (`MCP_PHASE_B_REPORT.md`). Open: Claude Code with a real model,
+Antigravity, Claude Desktop, Cursor and VS Code.
 
 **Phase C: better reading.** `read_pages` and a page range for retrieval; search across several documents; cancel a running
 parser process.
