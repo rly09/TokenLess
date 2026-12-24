@@ -2,19 +2,29 @@
 
 A platform is supported only after the full test suite has passed on it. Wheels being available is not support.
 
-**Latest result:** on 2026-12-24 all 15 CI jobs passed for commit `5dca149` ([CI run](https://github.com/rly09/TokenLess/actions/runs/51584934037)), with the engine, command line, MCP server,
+There are two kinds of evidence here, and one does not replace the other:
+
+- **Automated:** tests that CI repeats on every listed system. They use scripts as clients. No language model, AI application or chat website takes part.
+- **By hand:** trials with real applications, on one computer (macOS arm64), once or a few times. They are in "Trials by hand".
+
+## Automated tests
+
+**Latest full run:** on 2026-12-24 all jobs passed on `main` at `8b94c67` ([CI run](https://github.com/rly09/TokenLess/actions/runs/51619037712)), with the engine, command line, context packs, MCP server,
 desktop service and the clean installation:
 
 | | Python | Passed | Skipped |
 |---|---|--:|--:|
-| Linux x64 and arm64 (Ubuntu) | 3.11 and 3.15 | 665 | 25 |
-| macOS arm64 | 3.11 and 3.15 | 665 | 25 |
-| Windows x64 | 3.11 and 3.15 | 658 | 32 |
-| macOS arm64, developer computer | 3.15 | 690 | 0 |
+| Linux x64 and arm64 (Ubuntu) | 3.11 and 3.15 | 833 | 25 |
+| macOS arm64 | 3.11 and 3.15 | 833 | 25 |
+| Windows x64 | 3.11 and 3.15 | 825 | 33 |
 
-Context packs (milestone M2) are newer than this run. They were tested on macOS arm64 with Python 3.15 only.
+`main` at `51d2da8` is newer by one fix and its 11 tests ([pull request 6](https://github.com/rly09/TokenLess/pull/6)). The same files passed the smaller set of jobs for pull requests
+([CI run](https://github.com/rly09/TokenLess/actions/runs/51620024628)): Linux x64 and macOS with Python 3.11, Linux arm64 and Windows with Python 3.15. The run is marked as failed, because its last job, which only
+stores a marker, did not start. **There is no full run for this commit.** On the developer computer (macOS arm64, Python 3.15) all 869 tests passed, none skipped.
 
-The skipped tests need PyMuPDF, the real documents or the embedding model, or something that Windows does not have. The other jobs
+An earlier full run had 665 tests passed and 25 skipped on Linux and macOS, and 658 and 32 on Windows (`5dca149`, without context packs, [CI run](https://github.com/rly09/TokenLess/actions/runs/51584934037)).
+
+The skipped tests need PyMuPDF, the real documents, the embedding model or a second tokenizer file, or something that Windows does not have. The other jobs
 check lint, formatting and types, and the built packages (see below). The table and numbers that follow are older.
 
 | Platform | Wheels for all pinned dependencies | Tests |
@@ -26,7 +36,7 @@ check lint, formatting and types, and the built packages (see below). The table 
 | Windows x64, Python 3.11 and 3.15 | Yes | **CI suite passed** on 2026-12-23 (same run) |
 | macOS Intel, Windows arm64, Alpine | Not checked | Never run |
 
-The CI suite is 152 tests; 22 more are skipped there (see below). The first run failed on Linux and Windows, because symbols of fonts that are not installed were lost (`PARSER_VALIDATION.md`, section 8). The 54 real documents have been checked on macOS arm64 only, so passing CI is not a claim of production readiness on Linux or Windows.
+The CI suite was 152 tests then; 22 more were skipped there (see below). The first run failed on Linux and Windows, because symbols of fonts that are not installed were lost (`PARSER_VALIDATION.md`, section 8). The 54 real documents have been checked on macOS arm64 only, so passing CI is not a claim of production readiness on Linux or Windows.
 
 ## Worker isolation (ADR-013)
 
@@ -48,20 +58,45 @@ The macOS memory limit was tested on macOS 26 and 27. Older versions were not te
 
 ## Installed packages
 
-`scripts/clean_install_test.py` builds a new environment outside the checkout and uses the wheels there: `setup`, `doctor`, questions, `optimize`, an MCP client,
+`scripts/clean_install_test.py` builds a new environment outside the checkout and uses the wheels there: `setup`, `doctor`, questions, `optimize`, context packs, an MCP client,
 hybrid search and the desktop service.
 
 | | Result |
 |---|---|
 | macOS arm64, Python 3.15 | **Passed** on 2026-12-24, on the developer computer |
-| Linux x64, Windows x64, macOS arm64; Python 3.11 and 3.15 | **Passed** on 2026-12-24 ([CI run](https://github.com/rly09/TokenLess/actions/runs/51584934037)) |
+| Linux x64, Windows x64, macOS arm64; Python 3.11 and 3.15 | **Passed** on 2026-12-24, with context packs ([CI run](https://github.com/rly09/TokenLess/actions/runs/51619037712)) |
 | Linux arm64 | Not run. Wheels exist for all dependencies |
 
 The PDF is a small generated report, and the MCP client is a script, not an AI application.
 
+## Context packs
+
+| Part | Linux x64 | Linux arm64 | Windows x64 | macOS arm64 |
+|---|---|---|---|---|
+| Format, storage, text within a budget, form, `tokenless pack`, MCP tools | CI | CI | CI, except the test of file permissions | CI |
+| Installed from wheels: create, export, import, verify, render, load through MCP | CI | Not run | CI | CI |
+| Five sample tasks through three MCP sessions, and through files, **played by a script** | CI | CI | CI | CI |
+| The same five tasks with a real model in two agents | **Not done** | **Not done** | **Not done** | **Not done** |
+| Transfer between two live chat websites | **Not done** | **Not done** | **Not done** | **Not done** |
+
+So the program works on all four, and **whether a real AI tool continues well from a pack is not known on any of them**.
+
 ## MCP server
 
-Its tests pass in CI on all platforms of the latest result. AI clients were tried on macOS arm64 only (`MCP_SERVER.md`).
+Its tests pass in CI on all platforms of the latest full run, except that Windows skips the tests for links and Ctrl+C. The client in these tests is a script.
+
+## Trials by hand
+
+All on macOS arm64, on 2026-12-24. None was repeated on Linux or Windows.
+
+| Trial | Result | Record |
+|---|---|---|
+| Codex with a real model (`gpt-6-luna`), questions about one paper | 7 of 8 answers complete and correct; the eighth is correct since a fix. Without context packs | `MCP_PHASE_B_REPORT.md` |
+| Claude Code | Connects and calls the tools, with a scripted stand-in for the model. **No real model** | `MCP_SERVER.md`, section 6 |
+| Antigravity | Accepts the configuration. **Connection not tested** | `MCP_SERVER.md`, section 6 |
+| Claude Desktop, Cursor, VS Code | **Not tested** | |
+| Desktop interface and window | Used with three public documents and one locked file | `DESKTOP_APP.md`, section 6 |
+| Context packs with a real model, an AI application or a chat website | **Not done.** Needed to close M2 (`PRODUCT_ROADMAP.md`, section 6) | |
 
 ## Desktop application
 
@@ -89,6 +124,8 @@ and is not exact there (`SECURITY_PRIVACY.md`, section 11). The test now stays f
 
 ## What CI does not cover
 
+- Language models, AI applications and chat websites. See "Trials by hand".
 - Pull requests run only some of the combinations (ADR-029). A claim in this file needs a full run: a push to `main`, or a manual run with the scope `full`.
+- Very long words in a PDF: they can still make a search very slow. The fix is written, but not committed or merged, and waits for approval (C5 in `PRODUCT_ROADMAP.md`).
 - The comparison with PyMuPDF, which is not installed there (ADR-008). Those tests are skipped.
 - The four real documents behind the accepted exceptions, which are not redistributed. The generated versions run.

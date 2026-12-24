@@ -1,7 +1,7 @@
 # Product Roadmap
 
-Revised on 2026-12-24 at commit `ddc6269`. Status: M1 done, not merged. **M2 built on 2026-12-24**, not
-committed or merged; results in section 6. Nothing after M2 has been started.
+Revised on 2026-12-24 at commit `ddc6269`. Status on 2026-12-24 at `51d2da8`: M1 and M2 are
+**merged into `main`**. M2 is not closed: two trials with real AI tools are missing (section 6). Nothing after M2 has been started.
 The audit behind this plan, with evidence and blockers, is in `IMPLEMENTATION_ASSESSMENT.md`. This version replaces the one of the same day, which
 put agent plugins before context packs and the extension. `DEVELOPMENT_ROADMAP.md` stays as the record of what was done.
 
@@ -179,18 +179,19 @@ before each. Export and deletion of everything at once come with M4.
 Size is relative: S, M or L. Each milestone ends with something a person can use.
 
 ```text
-M1 merge ──> M2 context packs ──> M3 extension ──> M4 conversations ──> M5 more insert adapters
+M1 (merged) ─> M2 packs (merged) ─> M3 extension ──> M4 conversations ──> M5 more insert adapters
                     |                                                          |
                     +──────────────> M6 agent plugins                          v
  E  engine: C4 before M3, the rest alongside                      M7 public release (needs the license)
 ```
 
-### M1. Installable foundation (done, not merged)
+### M1. Installable foundation (done)
 
-[Pull request 3](https://github.com/rly09/TokenLess/pull/3): public API, `setup`, `doctor`, `optimize`, clean installation in CI. All 15 jobs pass; it is a draft and can be merged.
-**Open:** the owner's review and merge.
+[Pull request 3](https://github.com/rly09/TokenLess/pull/3): public API, `setup`, `doctor`, `optimize`, clean installation in CI. All 15 jobs passed. Merged on 2026-12-24.
 
-### M2. Portable context packs (M) - built, not merged
+### M2. Portable context packs (M) - merged, two trials missing
+
+[Pull request 5](https://github.com/rly09/TokenLess/pull/5), merged on 2026-12-24.
 
 | Step | Content | Result |
 |---|---|---|
@@ -201,7 +202,7 @@ M1 merge ──> M2 context packs ──> M3 extension ──> M4 conversations 
 | 2.5 | Document service and job limits move from the MCP package | **Moved to M3.** Only the browser host needs it |
 | 2.6 | `tokenless pack`, three MCP tools, warning for likely secrets, skill updated | Done |
 
-| Accepted when | State on 2026-12-24, macOS arm64, Python 3.15 |
+| Accepted when | State on 2026-12-24 |
 |---|---|
 | Five sample tasks go Claude Code → Codex → Claude Code, with every requirement and decision, and identical code | **Partly.** Five tasks pass through three MCP sessions, and through terminal, file and a second data folder, with every listed statement and the code intact. A script played the agents. **No real model or agent was used** |
 | One pack goes from a chat website to another by copy and paste only | **Not tested on live websites.** Form, parser and text were tested with written replies |
@@ -210,10 +211,14 @@ M1 merge ──> M2 context packs ──> M3 extension ──> M4 conversations 
 | Deleted text is not in the database file; a hostile pack stays inside its delimiters | Passed |
 | All present tests, golden files and evaluation prompts are unchanged | All earlier tests pass. Golden files and benchmark data were not touched, and neither was the code for ranking and selection. The 858 prompts were not generated again |
 
-845 tests pass, 142 of them new. Lint, formatting and types are clean. The built wheels work in a new environment with packs, the MCP server and the desktop service.
-**CI has not run**, so Linux, Windows and Python 3.11 are untested.
+M2 added 142 tests; 845 passed on the developer computer when it was built. The [full CI run](https://github.com/rly09/TokenLess/actions/runs/51619037712) on `main` at `8b94c67` passed: the tests on Linux, Windows and macOS
+with Python 3.11 and 3.15; the built wheels in a new environment with packs, the MCP server and the desktop service, except on Linux arm64; lint, formatting and types.
+Details: `PLATFORM_SUPPORT.md`.
 
-**To close M2:** CI on all systems; the five tasks with a real model in two agents; one transfer between two live chat websites by hand.
+**After M2:** words with thousands of the letter "y" made the search fail with an error. Fixed in [pull request 6](https://github.com/rly09/TokenLess/pull/6), with the same word stems as before. The slow search
+for very long words (C5) is **still open**: a fix is written, but not committed or merged, and waits for approval.
+
+**To close M2:** the five tasks with a real model in two agents; one transfer between two live chat websites by hand.
 
 ### M3. Browser extension (L)
 
@@ -338,17 +343,17 @@ Exports of real people never enter the repository. Fixtures are generated from t
 
 | # | Decision | Suggestion | Needed for |
 |---|---|---|---|
-| 1 | Merge pull request 3 and store conversations and packs on the user's request | Yes | M2 |
+| 1 | Merge pull request 3 (**done**), and store packs (**done**) and conversations on the user's request | Yes | M4 |
 | 2 | What the extension may do on a website | Insert into the message box on a click, and save text that the user selected. **No reading of conversations** without legal advice | M3 |
 | 3 | First insert adapters | ChatGPT and Claude | M3 |
 | 4 | Program for people without Python | Decide after the trial in 3.0. Signing has yearly fees, which "no paid API" does not cover | M7 |
 | 5 | Encryption of the database | Not in M2; rely on disk encryption and say so. Decide again before M7 | M7 |
 | 6 | License | Apache-2.0: open, with a patent grant, and a commercial product stays possible. Cannot be undone for published versions | M7 |
-| 7 | Accept ADR-015 to 017 and 022 to 026, which the code follows. Keep ADR-014 open | Yes | M2 |
+| 7 | Accept ADR-015 to 017 and 022 to 028, which the code follows. Keep ADR-014 open | Yes | M2 |
 
 ## 11. First steps after approval
 
-M2 was built first, on top of pull request 3. Steps 1 to 4 are therefore done, except the merge.
+Steps 1 to 4 are done, with the differences listed in section 6. **Next:** the two trials that close M2, C5, and the trials of 3.0.
 
 1. Merge pull request 3; new branch from `main`.
 2. ADR for the context layer (section 4), pack format (5.1) and stored conversations, with the documents of section 7 corrected.

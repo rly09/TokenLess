@@ -3,7 +3,7 @@
 Audit of the repository against the original vision, on 2026-12-24 at commit `ddc6269` (`feature/installable-foundation`).
 The plan that follows from it is `PRODUCT_ROADMAP.md`. No code, branch, benchmark data or pull request was changed by the audit.
 
-**Update, same day: milestone M2 (context packs) is built.** Section 9 has the results. Sections 1 to 8 show the state before it, except where they say otherwise.
+**Update, same day: milestone M2 (context packs) is built and merged into `main`.** Section 9 has the results. Sections 1 to 8 show the state before it, except where they say otherwise.
 
 ## 1. Result
 
@@ -15,7 +15,7 @@ The plan that follows from it is `PRODUCT_ROADMAP.md`. No code, branch, benchmar
 | Vision | State | Share that exists |
 |---|---|---|
 | 1. Browser extension for four sites | **Missing** | Specification, engine behind it |
-| 2. Portable packs, transfer | Was missing. **Now built**, not tested with real models or live websites | Section 9 |
+| 2. Portable packs, transfer | Was missing. **Now built and merged**, not tested with real models or live websites | Section 9 |
 | 3. Conversation import, management | **Missing** | Nothing. The desktop "conversations" are saved questions about PDFs |
 | 4. Compression, token counts, retrieval | **Done for PDFs**, missing for other text | Most |
 | 5. Agents: plugins, skills, hooks | **Partial** | MCP server and one skill. No plugin, no hook |
@@ -144,7 +144,7 @@ To correct with the milestone that touches them:
 
 ## 9. Results of M2
 
-Built on 2026-12-24 on top of `ddc6269`, not committed. Format, commands and limits: `CONTEXT_PACKS.md`. Decisions: ADR-027, ADR-028.
+Built on 2026-12-24 on top of `ddc6269`. Commit `cfadd47`, merged the same day with [pull request 5](https://github.com/rly09/TokenLess/pull/5). Format, commands and limits: `CONTEXT_PACKS.md`. Decisions: ADR-027, ADR-028.
 
 | Part | Where |
 |---|---|
@@ -158,11 +158,13 @@ Built on 2026-12-24 on top of `ddc6269`, not committed. Format, commands and lim
 
 | Check | Result |
 |---|---|
-| All tests, macOS arm64, Python 3.15 | 845 passed (703 before) |
+| All tests, macOS arm64, Python 3.15, when built | 845 passed (703 before) |
+| The same on `main` at `51d2da8`, with later changes | 869 passed |
 | Lint, formatting, types | Clean, 214 files |
 | Built wheels in a new environment | Passed: create, export, import, verify, render, load through MCP |
 | Digest computed by JavaScript (Node.js) | Equal |
-| CI: Linux, Windows, Python 3.11 | **Not run** |
+| [Full CI run](https://github.com/rly09/TokenLess/actions/runs/51619037712) on `main` at `8b94c67`, Python 3.11 and 3.15 | Passed. Linux x64, Linux arm64 and macOS: 833 tests, 25 skipped. Windows: 825, 33 skipped. Built wheels in a new environment: Linux x64, Windows, macOS |
+| CI of [pull request 6](https://github.com/rly09/TokenLess/pull/6) (`51d2da8` has the same files) | Tests on the four systems, clean installation on Linux and Windows, lint and types passed, each with one Python version. No full run |
 | Real model, real agent, live chat website | **Not tested** |
 
 **What became of the blockers of section 4**
@@ -182,3 +184,6 @@ the core are needed" is still right for the whole product, not for M2.
 - Searching for identifiers (`_identifier_parts` in `retrieval/analysis.py`) takes time that grows with the square of the length of a word: 6 s for 20,000 characters,
   23 s for 40,000. Packs split such words. **PDFs are not protected.** Not changed, because benchmarks depend on this code: change C5 in the roadmap.
 - The form cannot be checked against the chat, so a forgotten requirement stays unnoticed unless the user sees it. Only a trial with real models shows how often it happens.
+- A word with thousands of the letter "y" and certain endings made the word stemmer fail with `RecursionError`, so a hostile PDF could stop indexing or a question. It was found while
+  working on the slow search. **Fixed** in [pull request 6](https://github.com/rly09/TokenLess/pull/6). The new code gives the same stems on the test documents and on generated words.
+- State of the slow search on 2026-12-24: a fix is written, but not committed or merged, and waits for approval.
