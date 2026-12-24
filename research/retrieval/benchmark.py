@@ -45,6 +45,7 @@ from tokenless_core.tokenizers import TiktokenCounter
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / ".cache"
 QUESTIONS = Path(__file__).with_name("questions.jsonl")
+CORRECTIONS = Path(__file__).with_name("evidence_corrections.json")
 RESULTS = Path(__file__).with_name("results")
 BUDGETS = (1000, 2000, 4000)
 CUTOFFS = (1, 3, 5, 10, 20)
@@ -317,12 +318,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--split", choices=("development", "test"), default="development")
     parser.add_argument("--config", type=Path)
+    parser.add_argument(
+        "--original-scoring", action="store_true", help="without evidence_corrections.json"
+    )
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--save", help="name of the result files; nothing is saved without it")
     parser.add_argument("--misses", help="list the questions that this method does not cover")
     options = parser.parse_args()
     config = load_config(options.config) if options.config else EngineConfig()
-    questions = [q for q in load_questions(QUESTIONS) if q.split == options.split]
+    corrections = None if options.original_scoring else CORRECTIONS
+    questions = [q for q in load_questions(QUESTIONS, corrections) if q.split == options.split]
     documents: defaultdict[str, list[Question]] = defaultdict(list)
     for question in questions:
         documents[question.document].append(question)
@@ -336,7 +341,12 @@ def main() -> None:
     if options.save:
         RESULTS.mkdir(exist_ok=True)
         details = {"python": platform.python_version(), "machine": platform.machine()}
-        content = {"environment": details, "split": options.split, "documents": rows}
+        content = {
+            "environment": details,
+            "split": options.split,
+            "scoring": "original" if options.original_scoring else "corrected",
+            "documents": rows,
+        }
         (RESULTS / f"{options.save}.json").write_text(
             json.dumps(content, separators=(",", ":")) + "\n"
         )

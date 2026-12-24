@@ -1,0 +1,30 @@
+{"id": "irs-p15b-u1", "document": "irs-p15b", "question": "What is the federal minimum wage per hour?"}
+{"id": "irs-p15b-u2", "document": "irs-p15b", "question": "How much is the standard deduction for a single employee in 2026?"}
+{"id": "irs-p15b-u3", "document": "irs-p15b", "question": "How many employers offer adoption assistance to their employees?"}
+{"id": "irs-p15b-u4", "document": "irs-p15b", "question": "How many weeks of paternity leave must an employer give?"}
+{"id": "occ-annual-report-2022-u1", "document": "occ-annual-report-2022", "question": "What salary does the Comptroller of the Currency earn?"}
+{"id": "occ-annual-report-2022-u2", "document": "occ-annual-report-2022", "question": "How many bank branches were robbed in 2022?"}
+{"id": "occ-annual-report-2022-u3", "document": "occ-annual-report-2022", "question": "What was the OCC's total budget in fiscal year 2015?"}
+{"id": "occ-annual-report-2022-u4", "document": "occ-annual-report-2022", "question": "Which mortgage rate did national banks charge on average in 2022?"}
+{"id": "fed-h41-2024-03-14-u1", "document": "fed-h41-2024-03-14", "question": "What interest rate does the Federal Reserve pay on reserve balances?"}
+{"id": "fed-h41-2024-03-14-u2", "document": "fed-h41-2024-03-14", "question": "How many banks borrowed from the Bank Term Funding Program?"}
+{"id": "fed-h41-2024-03-14-u3", "document": "fed-h41-2024-03-14", "question": "What was the consumer price inflation rate in February 2024?"}
+{"id": "fed-h41-2024-03-14-u4", "document": "fed-h41-2024-03-14", "question": "Who is the president of the Federal Reserve Bank of Chicago?"}
+{"id": "federal-register-2024-05191-u1", "document": "federal-register-2024-05191", "question": "How many passengers can the Model 328-300 airplane carry?"}
+{"id": "federal-register-2024-05191-u2", "document": "federal-register-2024-05191", "question": "How many people died in accidents caused by a cracked shock strut lower pin?"}
+{"id": "federal-register-2024-05191-u3", "document": "federal-register-2024-05191", "question": "What thrust do the engines of the Model A350 airplane deliver?"}
+{"id": "arxiv-2403.05602v1-u1", "document": "arxiv-2403.05602v1", "question": "How many GPU hours did the training of the relation extraction model take?"}
+{"id": "arxiv-2403.05602v1-u2", "document": "arxiv-2403.05602v1", "question": "What F1 score does GPT-4 reach on the AIMed corpus?"}
+{"id": "arxiv-2403.05602v1-u3", "document": "arxiv-2403.05602v1", "question": "How well does the model extract protein interactions from French articles?"}
+{"id": "arxiv-2405.01582v3-u1", "document": "arxiv-2405.01582v3", "question": "How many dollars did it cost to train the models?"}
+{"id": "arxiv-2405.01582v3-u2", "document": "arxiv-2405.01582v3", "question": "By how much does pruning reduce the energy consumption in kilowatt hours?"}
+{"id": "arxiv-2405.01582v3-u3", "document": "arxiv-2405.01582v3", "question": "What accuracy does a pruned GPT-3 model reach on the downstream tasks?"}
+{"id": "PMC2702415-u1", "document": "PMC2702415", "question": "How many beryllium workers in China have chronic beryllium disease?"}
+{"id": "PMC2702415-u2", "document": "PMC2702415", "question": "How does smoking change the risk of progression to chronic beryllium disease?"}
+{"id": "PMC2702415-u3", "document": "PMC2702415", "question": "What dose of prednisone in milligrams is recommended for chronic beryllium disease?"}
+{"id": "journal.pmed.0020124-u1", "document": "journal.pmed.0020124", "question": "How many research papers were retracted in 2004?"}
+{"id": "journal.pmed.0020124-u2", "document": "journal.pmed.0020124", "question": "What share of psychology studies could be replicated?"}
+{"id": "journal.pmed.0020124-u3", "document": "journal.pmed.0020124", "question": "Which journal publishes the largest number of false research findings?"}
+{"id": "nbs-sp330-u1", "document": "nbs-sp330", "question": "What value of the Planck constant defines the kilogram?"}
+{"id": "nbs-sp330-u2", "document": "nbs-sp330", "question": "In which year did the United States make the metric system legal?"}
+{"id": "nbs-sp330-u3", "document": "nbs-sp330", "question": "Which SI prefix stands for ten to the power of 24?"}

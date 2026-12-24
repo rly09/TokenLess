@@ -114,6 +114,9 @@ These numbers are starting proposals, not results. Results against them: `RETRIE
 
 ## 10. Provider measurement protocol (not yet run)
 
+Answer quality has its own protocol: `ANSWER_QUALITY_EVALUATION.md`. It is prepared and not yet run. It uses a provisional
+margin of 5 points, because 92 questions cannot show the 2 points of section 9.
+
 Requires an API key, a budget and the owner's consent, because documents leave the device. Use only
 synthetic or public documents.
 

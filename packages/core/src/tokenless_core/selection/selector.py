@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import StrEnum
 
 from tokenless_core.chunking import Chunk
@@ -17,7 +17,9 @@ from tokenless_core.tokenizers import TokenCounter
 
 class Status(StrEnum):
     OK = "ok"
-    PARTIAL = "partial"  # relevant chunks did not fit
+    # Chunks above `min_relevance` were left out. This is common, and the answer may still be there:
+    # see `Omission.outranks_selected` and `Selection.coverage`.
+    PARTIAL = "partial"
     BUDGET_INSUFFICIENT = "budget_insufficient"  # not even the best chunk fits
     NO_MATCH = "no_match"
 
@@ -30,6 +32,7 @@ class Omission:
     pages: tuple[int, ...]
     relevance: float
     reason: str  # "budget" or "max_chunks"
+    outranks_selected: bool = False  # a less relevant chunk is in the context, because it fitted
 
 
 @dataclass(frozen=True, slots=True)
@@ -43,6 +46,7 @@ class Selection:
     budget_needed: int | None  # for everything relevant, or for the best chunk if none fits
     coverage: float  # share of the question's terms in the context, weighted by rarity
     whole_document: bool = False
+    missing_terms: tuple[str, ...] = ()  # index terms of the question that the context lacks
 
 
 class _Fitter:
@@ -88,14 +92,18 @@ def select_context(
 
     selected: list[Chunk] = []
     omissions: list[Omission] = []
-    for hit in relevant:
+    last_selected = 0
+    for rank, hit in enumerate(relevant):
         chunk = chunks[hit.chunk]
         if len(selected) >= active.max_chunks:
             omissions.append(_omission(chunk, hit, "max_chunks"))
         elif fitter.fits([*selected, chunk]):
             selected.append(chunk)
+            last_selected = rank
         else:
             omissions.append(_omission(chunk, hit, "budget"))
+    outranking = {hit.chunk for hit in relevant[:last_selected]}
+    omissions = [replace(o, outranks_selected=o.chunk in outranking) for o in omissions]
     if not selected:
         needed = fitter.budget_for([chunks[relevant[0].chunk]])
         return _without_context(Status.BUDGET_INSUFFICIENT, tuple(omissions), needed)
@@ -122,6 +130,7 @@ def select_context(
         budget_needed=needed_for_all if omissions else None,
         coverage=coverage,
         whole_document=whole,
+        missing_terms=_missing_terms(terms, query, selected),
     )
 
 
@@ -151,6 +160,15 @@ def _coverage(terms: TermIndex, query: Query, selected: Sequence[Chunk]) -> floa
         weight for term, weight in weights.items() if present & terms.postings.get(term, {}).keys()
     )
     return found / total if total else 0.0
+
+
+def _missing_terms(terms: TermIndex, query: Query, selected: Sequence[Chunk]) -> tuple[str, ...]:
+    present = {chunk.order for chunk in selected}
+    return tuple(
+        term
+        for term in dict.fromkeys(query_terms(query.text))
+        if not present & terms.postings.get(term, {}).keys()
+    )
 
 
 def _omission(chunk: Chunk, hit: Hit, reason: str) -> Omission:

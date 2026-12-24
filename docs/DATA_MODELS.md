@@ -97,11 +97,12 @@ Implemented as `ContextResult`. `to_dict()` gives:
 - `status`: `ok`, `partial`, `budget_insufficient` or `no_match`
 - `method`, `context`, `pages`
 - `sources`: page, block and character range of every part of the context
-- `omitted`: relevant chunks that are not in the context, with pages, relevance and reason
+- `omitted`: relevant chunks that are not in the context, with pages, relevance, reason and
+  `outranks_selected` (a less relevant chunk is in the context)
 - `duplicates`: repeated text that was left out, and the page where it was kept
 - `tokens`: `tokenizer`, `count_type`, `document`, `context`, `prompt`, `budget`, `budget_needed`,
   `reduction_percent`
-- `term_coverage`, `whole_document`, `warnings`
+- `term_coverage`, `missing_terms` (word stems from the question), `whole_document`, `warnings`
 
 The question is not stored or logged.
 

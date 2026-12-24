@@ -94,6 +94,7 @@ class ContextResult:
                 "reduction_percent": round(self.reduction_percent, 2),
             },
             "term_coverage": round(chosen.coverage, 3),
+            "missing_terms": chosen.missing_terms,
             "whole_document": chosen.whole_document,
             "warnings": [asdict(item) for item in self.warnings],
         }

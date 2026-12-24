@@ -184,8 +184,9 @@ Record important decisions here. Add new entries rather than silently changing p
   - ONNX Runtime: faster, but no wheel for Python 3.15 on 2026-12-23.
   - PyTorch with sentence-transformers: the reference, but hundreds of megabytes.
   - Embedding APIs: would send document text away.
+- Validation: agrees with PyTorch within rounding (`EMBEDDING_VALIDATION.md`).
 - Consequences: Vectors take about 20 s for a 40-page document, once. numpy needs a different pin for Python 3.11.
-- Evidence: on the test split, hybrid with bge-small kept 97.8 % of the evidence against 91.3 % for BM25. Semantic search alone was not better than BM25, and MiniLM did not help at 2,000 tokens. Recommended: hybrid with bge-small where it is installed, else BM25.
+- Evidence: on the test split, hybrid with bge-small kept 98.9 % of the evidence (97.8 % before ADR-021) against 91.3 % for BM25. Semantic search alone was not better than BM25, and MiniLM did not help at 2,000 tokens. Recommended: hybrid with bge-small where it is installed, else BM25.
 - Date: 2026-12-23
 
 ## ADR-017: The budget covers the whole prompt, and nothing is cut silently
@@ -198,6 +199,51 @@ Record important decisions here. Add new entries rather than silently changing p
   4. An estimate is used only if the caller asks for it. It is labelled and keeps a margin of 15 %. This extends ADR-011.
 - Alternatives: cutting the last passage to fit uses the budget fully, but can remove an exception or a unit.
 - Consequences: Selection prefers recall, so prompts fill the budget and most results are `partial`.
+- Date: 2026-12-23
+
+## ADR-018: How answer quality is evaluated
+
+- Status: **Proposed**
+- Context: Evidence in the context does not prove a correct answer.
+- Decision:
+  1. Compare full text, full Markdown, truncation, BM25, semantic and hybrid on the unchanged test questions, with frozen references and one model.
+  2. A judge from another provider checks each fact without knowing the arm. Numbers and pages are also checked without a model. A person reviews references before the test and grades a blind sample after it.
+  3. The margin is 5 points, **provisional**. A result inside it is not proof of equal quality. Report the interval, a cautious limit, each document and all failures.
+- Alternatives:
+  - A margin of 2 points: needs about 800 questions.
+  - Similarity to the reference text as the score: does not notice a wrong number or a missing exception.
+  - The answer model as its own judge: likely to favour its own errors.
+- Consequences: With 92 questions the result can be "inconclusive". Claude wrote the questions and references and would be the judge, so the review by a person is required. It covered 51 of 143 references on 2026-12-24; the other 92 are marked as not reviewed.
+- Date: 2026-12-23
+
+## ADR-019: Model calls only in research code, behind an approval for exact requests
+
+- Status: **Proposed**
+- Decision:
+  1. Provider adapters live in `research/answers`. The core stays without network code and without a provider.
+  2. A live run needs an approval written by the owner. It names the provider, model, hash of all requests and a limit in dollars.
+  3. SDKs and PyTorch are installed only in an isolated environment.
+- Alternatives: a library for many providers adds a large dependency and hides settings such as storage and caching.
+- Consequences: Any change of a prompt needs a new approval.
+- Date: 2026-12-23
+
+## ADR-020: Explain `partial` and weak matches, do not tune them away
+
+- Status: **Proposed**
+- Context: `partial` appears for almost every question, and the confidence warning misses many unanswerable ones.
+- Decision: Keep statuses and thresholds. Add `missing_terms` and `outranks_selected`. All 858 evaluation prompts are byte-identical before and after.
+- Alternatives:
+  - A higher relevance limit would make `partial` rare and lose evidence.
+  - A limit on similarity separated answerable from unanswerable questions no better than the present signal.
+- Consequences: The host still has to tell the model to decline if the text has no answer.
+- Date: 2026-12-23
+
+## ADR-021: Correct scoring errors openly
+
+- Status: **Proposed**
+- Decision: The question file stays frozen. A verified scoring error is corrected in a separate file that can only add alternative anchors. Old and new numbers are both published.
+- Alternatives: leaving the error understates the search and names a wrong weakness. Editing the questions hides the change.
+- Evidence: `RETRIEVAL_EVALUATION.md`, section 10.
 - Date: 2026-12-23
 
 ## Open questions

@@ -1,0 +1,491 @@
+{
+ "version": 2,
+ "base": "references-v1.jsonl",
+ "date": "2026-12-24",
+ "decided_by": "Roshan Lal Yogi",
+ "edited_by": "Claude, from the recorded decisions",
+ "changes": [
+  {
+   "id": "PMC1314914-04",
+   "field": "answer",
+   "before": "52.1 µg/L on average (standard deviation 42.5), an arithmetic average of 118 children.",
+   "after": "52.1 µg/L, the arithmetic mean urinary arsenic concentration reported for 118 children living less than 0.5 miles from the Ruston/North Tacoma smelter.",
+   "reason": "Wording given by the reviewer. The document does not call 42.5 a standard deviation.",
+   "authority": "review sheet, decision and comment"
+  },
+  {
+   "id": "tseg-1081-03",
+   "field": "answer",
+   "before": "124 cisterns, with a total capacity of 27,101 tons (an estimated 2,710,100 litres).",
+   "after": "124 cisterns, with a combined capacity of 27,101 historical water tons, an estimated 2,710,100 litres.",
+   "reason": "Wording given by the reviewer. The litres are an estimate in the source, not an exact equivalence.",
+   "authority": "review sheet, decision and comment; approval of 2026-12-24, item 5"
+  },
+  {
+   "id": "budget-fy2025-07",
+   "field": "required",
+   "before": [
+    "$1,625 million in 2025",
+    "$375 million in each year from 2026 to 2034",
+    "$5,000 million in total for 2025-2034"
+   ],
+   "after": [
+    "$1,625 million in 2025",
+    "$375 million in each year from 2026 to 2034"
+   ],
+   "reason": "Both totals become optional.",
+   "authority": "review sheet, decision and comment"
+  },
+  {
+   "id": "budget-fy2025-07",
+   "field": "qualifiers",
+   "before": [
+    "$3,125 million in total for 2025-2029",
+    "The unit is millions of dollars"
+   ],
+   "after": [
+    "$3,125 million in total for 2025-2029",
+    "$5,000 million in total for 2025-2034",
+    "The unit is millions of dollars"
+   ],
+   "reason": "Both totals become optional.",
+   "authority": "review sheet, decision and comment"
+  },
+  {
+   "id": "budget-fy2025-07",
+   "field": "numbers",
+   "before": [
+    [
+     "1625",
+     "1.625 billion",
+     "1625 million"
+    ],
+    [
+     "375",
+     "375 million"
+    ],
+    [
+     "5000",
+     "5 billion",
+     "5000 million"
+    ]
+   ],
+   "after": [
+    [
+     "1625",
+     "1.625 billion",
+     "1625 million"
+    ],
+    [
+     "375",
+     "375 million"
+    ]
+   ],
+   "reason": "Both totals become optional.",
+   "authority": "review sheet, decision and comment"
+  },
+  {
+   "id": "budget-fy2025-07",
+   "field": "review_note",
+   "before": "Checked on the page image. Decide whether the 10-year total must be required.",
+   "after": "Checked on the page image. Human review: both totals are optional.",
+   "reason": "Both totals become optional.",
+   "authority": "review sheet, decision and comment"
+  },
+  {
+   "id": "fed-h41-2024-03-14-02",
+   "field": "required",
+   "before": [
+    "$167,619 million (weekly average) or $167,463 million (Wednesday)"
+   ],
+   "after": [
+    "$167,619 million (weekly average) or $167,463 million (Wednesday, March 13)",
+    "The answer says whether its value is the weekly average or the Wednesday level"
+   ],
+   "reason": "Either value is accepted, but the answer must say which measurement it is.",
+   "authority": "review sheet, decision and comment"
+  },
+  {
+   "id": "fed-h41-2024-03-14-02",
+   "field": "qualifiers",
+   "before": [
+    "The answer says which of the two it is"
+   ],
+   "after": [],
+   "reason": "Either value is accepted, but the answer must say which measurement it is.",
+   "authority": "review sheet, decision and comment"
+  },
+  {
+   "id": "fed-h41-2024-03-14-02",
+   "field": "review_note",
+   "before": "The question does not say which column. Either value is accepted.",
+   "after": "The question does not say which column. Human review: either value is accepted if the answer says which one it is.",
+   "reason": "Either value is accepted, but the answer must say which measurement it is.",
+   "authority": "review sheet, decision and comment"
+  },
+  {
+   "id": "irs-p550-01",
+   "field": "required",
+   "before": [
+    "The 2025 limit is $40,000",
+    "The limit of the year before was $10,000"
+   ],
+   "after": [
+    "The 2025 limit is $40,000",
+    "The 2025 limit is $20,000 if married filing separately",
+    "The limit of the year before was $10,000",
+    "The limit of the year before was $5,000 if married filing separately"
+   ],
+   "reason": "The limits for married filing separately become mandatory. The reduction for high incomes stays optional and gets its complete thresholds.",
+   "authority": "review sheet, decision and comment"
+  },
+  {
+   "id": "irs-p550-01",
+   "field": "qualifiers",
+   "before": [
+    "$20,000 and $5,000 if married filing separately",
+    "The limit is reduced for modified adjusted gross income over $500,000, not below $10,000"
+   ],
+   "after": [
+    "The 2025 limit is reduced for modified adjusted gross income over $500,000 ($250,000 if married filing separately), but not below $10,000"
+   ],
+   "reason": "The limits for married filing separately become mandatory. The reduction for high incomes stays optional and gets its complete thresholds.",
+   "authority": "review sheet, decision and comment"
+  },
+  {
+   "id": "irs-p550-01",
+   "field": "numbers",
+   "before": [
+    [
+     "40000"
+    ],
+    [
+     "10000"
+    ]
+   ],
+   "after": [
+    [
+     "40000"
+    ],
+    [
+     "20000"
+    ],
+    [
+     "10000"
+    ],
+    [
+     "5000"
+    ]
+   ],
+   "reason": "The limits for married filing separately become mandatory. The reduction for high incomes stays optional and gets its complete thresholds.",
+   "authority": "review sheet, decision and comment"
+  },
+  {
+   "id": "irs-p550-01",
+   "field": "evidence",
+   "before": [
+    {
+     "page": 2,
+     "quote": "has been increased to $40,000"
+    },
+    {
+     "page": 2,
+     "quote": "limit on the deduction was $10,000"
+    },
+    {
+     "page": 51,
+     "quote": "overall limit of $40,000"
+    }
+   ],
+   "after": [
+    {
+     "page": 2,
+     "quote": "has been increased to $40,000"
+    },
+    {
+     "page": 2,
+     "quote": "limit on the deduction was $10,000"
+    },
+    {
+     "page": 51,
+     "quote": "overall limit of $40,000"
+    },
+    {
+     "page": 51,
+     "quote": "over $500,000 ($250,000 if"
+    }
+   ],
+   "reason": "The limits for married filing separately become mandatory. The reduction for high incomes stays optional and gets its complete thresholds.",
+   "authority": "review sheet, decision and comment"
+  },
+  {
+   "id": "bea-gdp-2024q1-04",
+   "field": "answer",
+   "before": "$20,695.2 billion, at a seasonally adjusted annual rate.",
+   "after": "$20,695.2 billion at a seasonally adjusted annual rate (SAAR).",
+   "reason": "The annual rate becomes mandatory.",
+   "authority": "review sheet, decision and comment"
+  },
+  {
+   "id": "bea-gdp-2024q1-04",
+   "field": "required",
+   "before": [
+    "It was $20,695.2 billion"
+   ],
+   "after": [
+    "It was $20,695.2 billion",
+    "It is a seasonally adjusted annual rate"
+   ],
+   "reason": "The annual rate becomes mandatory.",
+   "authority": "review sheet, decision and comment"
+  },
+  {
+   "id": "bea-gdp-2024q1-04",
+   "field": "qualifiers",
+   "before": [
+    "It is a seasonally adjusted annual rate"
+   ],
+   "after": [],
+   "reason": "The annual rate becomes mandatory.",
+   "authority": "review sheet, decision and comment"
+  },
+  {
+   "id": "bea-gdp-2024q1-04",
+   "field": "evidence",
+   "before": [
+    {
+     "page": 17,
+     "quote": "20,455.0 20,695.2"
+    }
+   ],
+   "after": [
+    {
+     "page": 17,
+     "quote": "20,455.0 20,695.2"
+    },
+    {
+     "page": 17,
+     "quote": "Seasonally adjusted at annual rates"
+    }
+   ],
+   "reason": "The annual rate becomes mandatory.",
+   "authority": "review sheet, decision and comment"
+  },
+  {
+   "id": "arxiv-2409.05238v1-05",
+   "field": "required",
+   "before": [
+    "DS SIMULIA"
+   ],
+   "after": [
+    "DS SIMULIA. \"Dassault Systèmes SIMULIA\" is also accepted; \"Dassault Systèmes\" alone is not"
+   ],
+   "reason": "The judge does not see the review note, so the accepted names move into the required fact.",
+   "authority": "review sheet, decision and comment"
+  },
+  {
+   "id": "arxiv-2409.05238v1-05",
+   "field": "review_note",
+   "before": "Accept \"Dassault Systèmes SIMULIA\".",
+   "after": "Human review: \"Dassault Systèmes\" alone does not identify the provider.",
+   "reason": "The judge does not see the review note, so the accepted names move into the required fact.",
+   "authority": "review sheet, decision and comment"
+  },
+  {
+   "id": "irs-p946-02",
+   "field": "required",
+   "before": [
+    "Within 6 months of the due date of the return",
+    "By filing an amended return"
+   ],
+   "after": [
+    "Within 6 months of the due date of the return",
+    "The due date excludes extensions",
+    "By filing an amended return"
+   ],
+   "reason": "\"Excluding extensions\" becomes mandatory.",
+   "authority": "review sheet, decision and comment; approval of 2026-12-24, item 2"
+  },
+  {
+   "id": "irs-p946-02",
+   "field": "qualifiers",
+   "before": [
+    "The due date excludes extensions",
+    "The return was filed on time",
+    "Write \"Filed pursuant to section 301.9100-2\" on the election statement"
+   ],
+   "after": [
+    "The return was filed on time",
+    "Write \"Filed pursuant to section 301.9100-2\" on the election statement"
+   ],
+   "reason": "\"Excluding extensions\" becomes mandatory.",
+   "authority": "review sheet, decision and comment; approval of 2026-12-24, item 2"
+  },
+  {
+   "id": "irs-p946-02",
+   "field": "review_note",
+   "before": "The question says only \"how long\"; the amended return is counted as required.",
+   "after": "Human review: the amended return and the due date without extensions are both required.",
+   "reason": "\"Excluding extensions\" becomes mandatory.",
+   "authority": "review sheet, decision and comment; approval of 2026-12-24, item 2"
+  },
+  {
+   "id": "tseg-1081-06",
+   "field": "required",
+   "before": [
+    "One gulden per boat"
+   ],
+   "after": [
+    "One gulden per boat, or the equal amount of twenty stuivers"
+   ],
+   "reason": "Twenty stuivers is accepted as the same amount.",
+   "authority": "review sheet, decision and comment; approval of 2026-12-24, item 2"
+  },
+  {
+   "id": "nbs-sp330-04",
+   "field": "required",
+   "before": [
+    "About 1 in 10⁶"
+   ],
+   "after": [
+    "About 1 in 10⁶, which can also be written as 1 × 10⁻⁶"
+   ],
+   "reason": "The same accuracy written as 1 × 10⁻⁶ is accepted, also by the number check.",
+   "authority": "review sheet, decision and comment; approval of 2026-12-24, item 2"
+  },
+  {
+   "id": "nbs-sp330-04",
+   "field": "numbers",
+   "before": [
+    [
+     "1000000",
+     "1 in 10^6",
+     "10⁶",
+     "10^6",
+     "1 million"
+    ]
+   ],
+   "after": [
+    [
+     "1000000",
+     "1 in 10^6",
+     "10⁶",
+     "10^6",
+     "1 million",
+     "10^-6"
+    ]
+   ],
+   "reason": "The same accuracy written as 1 × 10⁻⁶ is accepted, also by the number check.",
+   "authority": "review sheet, decision and comment; approval of 2026-12-24, item 2"
+  },
+  {
+   "id": "bea-gdp-2024q1-01",
+   "field": "answer",
+   "before": "Real GDP increased at an annual rate of 1.4 percent in the first quarter of 2024 (third estimate).",
+   "after": "Real GDP increased at a seasonally adjusted annual rate of 1.4 percent in the first quarter of 2024 (third estimate).",
+   "reason": "Consistent with bea-gdp-2024q1-04. Not a full review of this reference.",
+   "authority": "approval of 2026-12-24, item 3"
+  },
+  {
+   "id": "bea-gdp-2024q1-01",
+   "field": "required",
+   "before": [
+    "Real GDP increased 1.4 percent"
+   ],
+   "after": [
+    "Real GDP increased 1.4 percent",
+    "It is a seasonally adjusted annual rate"
+   ],
+   "reason": "Consistent with bea-gdp-2024q1-04. Not a full review of this reference.",
+   "authority": "approval of 2026-12-24, item 3"
+  },
+  {
+   "id": "bea-gdp-2024q1-01",
+   "field": "qualifiers",
+   "before": [
+    "It is an annual rate",
+    "It is the third estimate"
+   ],
+   "after": [
+    "It is the third estimate"
+   ],
+   "reason": "Consistent with bea-gdp-2024q1-04. Not a full review of this reference.",
+   "authority": "approval of 2026-12-24, item 3"
+  },
+  {
+   "id": "bea-gdp-2024q1-01",
+   "field": "evidence",
+   "before": [
+    {
+     "page": 1,
+     "quote": "annual rate of 1.4 percent in the first quarter"
+    }
+   ],
+   "after": [
+    {
+     "page": 1,
+     "quote": "annual rate of 1.4 percent in the first quarter"
+    },
+    {
+     "page": 1,
+     "quote": "Seasonally adjusted annual rates"
+    }
+   ],
+   "reason": "Consistent with bea-gdp-2024q1-04. Not a full review of this reference.",
+   "authority": "approval of 2026-12-24, item 3"
+  },
+  {
+   "id": "bea-gdp-2024q1-03",
+   "field": "answer",
+   "before": "1.3 percent.",
+   "after": "1.3 percent, at a seasonally adjusted annual rate.",
+   "reason": "Consistent with bea-gdp-2024q1-04. Not a full review of this reference.",
+   "authority": "approval of 2026-12-24, item 3"
+  },
+  {
+   "id": "bea-gdp-2024q1-03",
+   "field": "required",
+   "before": [
+    "The increase was 1.3 percent"
+   ],
+   "after": [
+    "The increase was 1.3 percent",
+    "It is a seasonally adjusted annual rate"
+   ],
+   "reason": "Consistent with bea-gdp-2024q1-04. Not a full review of this reference.",
+   "authority": "approval of 2026-12-24, item 3"
+  },
+  {
+   "id": "bea-gdp-2024q1-03",
+   "field": "qualifiers",
+   "before": [
+    "It is an annual rate"
+   ],
+   "after": [],
+   "reason": "Consistent with bea-gdp-2024q1-04. Not a full review of this reference.",
+   "authority": "approval of 2026-12-24, item 3"
+  },
+  {
+   "id": "bea-gdp-2024q1-03",
+   "field": "evidence",
+   "before": [
+    {
+     "page": 1,
+     "quote": "increase in real GDP was 1.3 percent"
+    }
+   ],
+   "after": [
+    {
+     "page": 1,
+     "quote": "increase in real GDP was 1.3 percent"
+    },
+    {
+     "page": 1,
+     "quote": "Seasonally adjusted annual rates"
+    }
+   ],
+   "reason": "Consistent with bea-gdp-2024q1-04. Not a full review of this reference.",
+   "authority": "approval of 2026-12-24, item 3"
+  }
+ ]
+}

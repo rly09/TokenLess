@@ -87,12 +87,20 @@ A chunk that does not fit is left out whole and listed. It is never cut. The res
 | Status | Meaning |
 |---|---|
 | `ok` | Everything judged relevant is included |
-| `partial` | Relevant chunks did not fit. They are listed, with the budget that would hold them |
+| `partial` | Chunks above the low relevance limit did not fit. They are listed, with the budget that would hold them. **This is common and does not mean that the answer is missing** |
 | `budget_insufficient` | Not even the best chunk fits. No context is returned, but the budget needed is |
 | `no_match` | Nothing in the document matches the question |
 
 `LOW_RETRIEVAL_CONFIDENCE` is a separate warning. It appears when important words of the question are
-not in the selected text. With it, the whole document is returned if it fits.
+not in the selected text. With it, the whole document is returned if it fits. It misses about a third of the
+questions that a document does not answer (`RETRIEVAL_EVALUATION.md`, section 11), so no warning is no guarantee.
+
+Two details help to read a result. They change no selection:
+
+- `missing_terms`: search terms of the question (word stems) that are nowhere in the context.
+- `outranks_selected`, for each omitted chunk: true if a less relevant chunk is in the context, because it was
+  shorter. Such an omission matters more than one from the end of the ranking. It is still common: on the development questions
+  it occurred in 19 of 37 hybrid results, and the evidence was complete in all 19.
 
 ## 6. Token counting
 

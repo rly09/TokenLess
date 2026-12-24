@@ -112,6 +112,7 @@ Deleting TokenLess data must not delete the user's original PDF unless explicitl
 | Answers of the worker | JSON with a size limit and strict checks, never pickle. At most 500 drawings and 500 rules per page. Tested with forged answers |
 | Temporary files | Private folder per job with fixed names, deleted after success and failure. Tested |
 | Scripts and actions in a PDF | Not executed: the PDFium build has no JavaScript engine. Tested |
+| Evaluation sends nothing without approval | `research/answers/gate.py`: a written approval for the exact requests, and a spending limit. Tested. Public documents only |
 | Core has no network code | Enforced by an import test. Tokenizer loading is also tested with sockets blocked |
 | No content in logs | Allow-listed log fields, tested. The worker's own output is discarded |
 | Image-pixel limit | Not needed yet: images are not decoded during ingestion |

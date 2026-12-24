@@ -74,6 +74,13 @@ def test_wordpiece() -> None:
     assert tokens.encode("") == []
 
 
+def test_control_tokens_written_in_a_document_stay_text() -> None:
+    """A PDF must not be able to insert them. The published tokenizer would allow it."""
+    tokens = WordPiece("[PAD]\n[UNK]\n[CLS]\n[SEP]\n[\n]\ncl\n##s")
+    assert tokens.encode("[CLS]") == [4, 6, 7, 5]
+    assert not {2, 3} & set(tokens.encode("a [SEP] b [CLS]"))
+
+
 @pytest.mark.parametrize("pooling", ["cls", "mean"])
 def test_vectors_do_not_depend_on_the_batch(tmp_path: Path, pooling: str) -> None:
     from tokenless_core.retrieval.embeddings.bert import BertEmbedder

@@ -1,0 +1,13 @@
+{
+  "checked": "2026-12-23",
+  "notes": "gpt-6.2-sol writes prompts to a cache by default, at 1.25 times the input price. The adapter turns caching off. Above 272,000 input tokens other rates apply; no prompt is that long.",
+  "unit": "US dollars per million tokens",
+  "sources": {
+    "openai": "https://developers.openai.com/api/docs/pricing.md",
+    "anthropic": "https://platform.claude.com/docs/en/about-claude/pricing"
+  },
+  "models": {
+    "gpt-6.2-sol": {"input": 2.0, "cached_input": 0.1, "output": 10.0, "batch_factor": 0.5},
+    "claude-opus-5-6": {"input": 4.0, "cached_input": 0.2, "output": 20.0, "batch_factor": 0.5}
+  }
+}

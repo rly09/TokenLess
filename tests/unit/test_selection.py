@@ -64,6 +64,19 @@ def test_a_small_budget_reports_what_is_missing() -> None:
     assert again.status is Status.OK  # the advice is right
 
 
+def test_an_omission_says_whether_a_less_relevant_passage_was_used() -> None:
+    chunks = (chunk(0, "tax rate " + "word " * 60), chunk(1, "tax " + "word " * 5))
+    result = select(chunks, "tax rate", FRAME + 40)
+    assert result.chunks == (1,)
+    (omission,) = result.omissions
+    assert omission.outranks_selected
+    assert result.missing_terms == ("rate",)
+    ordered = select(MANY, "tax", FRAME + 60)
+    assert ordered.omissions
+    assert not any(item.outranks_selected for item in ordered.omissions)
+    assert ordered.missing_terms == ()
+
+
 def test_no_passage_is_cut_to_fit() -> None:
     result = select(MANY, "tax", FRAME + 5)
     assert result.status is Status.BUDGET_INSUFFICIENT

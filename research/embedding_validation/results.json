@@ -1,0 +1,293 @@
+{
+ "environment": {
+  "python": "3.15.3",
+  "machine": "arm64",
+  "torch": "2.16.0",
+  "transformers": "5.27.1",
+  "tokenizers": "0.23.3",
+  "numpy": "2.5.5"
+ },
+ "tolerances": {
+  "max_component_error": 0.0001,
+  "min_cosine": 0.99999,
+  "max_score_error": 0.0001
+ },
+ "models": {
+  "bge-small-en-v1.5": {
+   "chunks": 3772,
+   "tokens": 1015167,
+   "edge_cases": 21,
+   "published_tokenizer": {
+    "chunks_with_other_token_ids": 7,
+    "tokenizer_failures": [
+     {
+      "document": "arxiv-2403.05602v1",
+      "tokens": 232,
+      "reference_tokens": 229
+     },
+     {
+      "document": "arxiv-2403.05602v1",
+      "tokens": 421,
+      "reference_tokens": 415
+     },
+     {
+      "document": "arxiv-2403.05602v1",
+      "tokens": 379,
+      "reference_tokens": 370
+     },
+     {
+      "document": "arxiv-2403.05602v1",
+      "tokens": 296,
+      "reference_tokens": 293
+     },
+     {
+      "document": "arxiv-2403.05602v1",
+      "tokens": 444,
+      "reference_tokens": 438
+     },
+     {
+      "document": "arxiv-2403.05602v1",
+      "tokens": 232,
+      "reference_tokens": 226
+     },
+     {
+      "document": "arxiv-2403.05602v1",
+      "tokens": 316,
+      "reference_tokens": 311
+     }
+    ],
+    "edge_case_failures": [
+     "Straße İstanbul ΣΊΣΥΦΟΣ",
+     "[CLS] and [MASK] written in a document"
+    ],
+    "passages": {
+     "vectors": 5938,
+     "max_component_error": 0.05271211639046669,
+     "mean_component_error": 1.1347924452358145e-05,
+     "min_cosine": 0.9601834428527695
+    },
+    "passages_with_equal_ids": {
+     "vectors": 5926,
+     "max_component_error": 6.556510925292969e-07,
+     "mean_component_error": 4.226199726273672e-08,
+     "min_cosine": 0.9999999259020951
+    },
+    "queries": {
+     "vectors": 143,
+     "max_component_error": 3.5762786865234375e-07,
+     "mean_component_error": 4.049348273269987e-08,
+     "min_cosine": 0.9999999620997174
+    },
+    "edge_queries_with_equal_ids": {
+     "vectors": 19,
+     "max_component_error": 4.87547367811203e-07,
+     "mean_component_error": 5.719426996726023e-08,
+     "min_cosine": 0.9999999672970896
+    },
+    "ranking": {
+     "questions": 143,
+     "max_score_error": 0.02022830001536602,
+     "same_first_chunk": 143,
+     "same_top_20_set": 142,
+     "same_top_20_order": 139
+    },
+    "within_tolerance": false
+   },
+   "control_tokens_read_as_text": {
+    "chunks_with_other_token_ids": 0,
+    "tokenizer_failures": [],
+    "edge_case_failures": [
+     "Straße İstanbul ΣΊΣΥΦΟΣ"
+    ],
+    "passages": {
+     "vectors": 5938,
+     "max_component_error": 6.556510925292969e-07,
+     "mean_component_error": 4.2256596196013154e-08,
+     "min_cosine": 0.9999999259020951
+    },
+    "passages_with_equal_ids": {
+     "vectors": 5938,
+     "max_component_error": 6.556510925292969e-07,
+     "mean_component_error": 4.2256596196013154e-08,
+     "min_cosine": 0.9999999259020951
+    },
+    "queries": {
+     "vectors": 143,
+     "max_component_error": 3.5762786865234375e-07,
+     "mean_component_error": 4.049348273269987e-08,
+     "min_cosine": 0.9999999620997174
+    },
+    "edge_queries_with_equal_ids": {
+     "vectors": 20,
+     "max_component_error": 4.87547367811203e-07,
+     "mean_component_error": 5.609852943659159e-08,
+     "min_cosine": 0.9999999672970896
+    },
+    "ranking": {
+     "questions": 143,
+     "max_score_error": 3.8081972786319085e-07,
+     "same_first_chunk": 143,
+     "same_top_20_set": 143,
+     "same_top_20_order": 143
+    },
+    "within_tolerance": true
+   },
+   "against_64_bit": {
+    "numpy_32_bit": {
+     "vectors": 205,
+     "max_component_error": 4.1168968950566764e-07,
+     "mean_component_error": 3.4716642038927104e-08,
+     "min_cosine": 0.9999999851148766
+    },
+    "pytorch_32_bit": {
+     "vectors": 205,
+     "max_component_error": 2.5332877440220614e-07,
+     "mean_component_error": 2.4976808917238242e-08,
+     "min_cosine": 0.999999942775187
+    }
+   },
+   "reference_files": {
+    "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+    "1_Pooling/config.json": "d1caf60c96f5fba2157c0c26b76d80818fad6cf0b8eb5e73ec372ff9818eba5c"
+   }
+  },
+  "all-MiniLM-L6-v2": {
+   "chunks": 3772,
+   "tokens": 1015167,
+   "edge_cases": 21,
+   "published_tokenizer": {
+    "chunks_with_other_token_ids": 7,
+    "tokenizer_failures": [
+     {
+      "document": "arxiv-2403.05602v1",
+      "tokens": 232,
+      "reference_tokens": 229
+     },
+     {
+      "document": "arxiv-2403.05602v1",
+      "tokens": 421,
+      "reference_tokens": 415
+     },
+     {
+      "document": "arxiv-2403.05602v1",
+      "tokens": 379,
+      "reference_tokens": 370
+     },
+     {
+      "document": "arxiv-2403.05602v1",
+      "tokens": 296,
+      "reference_tokens": 293
+     },
+     {
+      "document": "arxiv-2403.05602v1",
+      "tokens": 444,
+      "reference_tokens": 438
+     },
+     {
+      "document": "arxiv-2403.05602v1",
+      "tokens": 232,
+      "reference_tokens": 226
+     },
+     {
+      "document": "arxiv-2403.05602v1",
+      "tokens": 316,
+      "reference_tokens": 311
+     }
+    ],
+    "edge_case_failures": [
+     "Straße İstanbul ΣΊΣΥΦΟΣ",
+     "[CLS] and [MASK] written in a document"
+    ],
+    "passages": {
+     "vectors": 5938,
+     "max_component_error": 0.05221314914524555,
+     "mean_component_error": 1.6227065766511532e-05,
+     "min_cosine": 0.929347101639646
+    },
+    "passages_with_equal_ids": {
+     "vectors": 5926,
+     "max_component_error": 4.5821070671081543e-07,
+     "mean_component_error": 5.0987242605601826e-08,
+     "min_cosine": 0.9999999234505952
+    },
+    "queries": {
+     "vectors": 143,
+     "max_component_error": 2.2910535335540771e-07,
+     "mean_component_error": 3.8689952664209305e-08,
+     "min_cosine": 0.999999933131835
+    },
+    "edge_queries_with_equal_ids": {
+     "vectors": 19,
+     "max_component_error": 2.905726432800293e-07,
+     "mean_component_error": 5.311433441545372e-08,
+     "min_cosine": 0.9999999656576382
+    },
+    "ranking": {
+     "questions": 143,
+     "max_score_error": 0.051417372262306194,
+     "same_first_chunk": 142,
+     "same_top_20_set": 141,
+     "same_top_20_order": 139
+    },
+    "within_tolerance": false
+   },
+   "control_tokens_read_as_text": {
+    "chunks_with_other_token_ids": 0,
+    "tokenizer_failures": [],
+    "edge_case_failures": [
+     "Straße İstanbul ΣΊΣΥΦΟΣ"
+    ],
+    "passages": {
+     "vectors": 5938,
+     "max_component_error": 4.5821070671081543e-07,
+     "mean_component_error": 5.098638315839539e-08,
+     "min_cosine": 0.9999999234505952
+    },
+    "passages_with_equal_ids": {
+     "vectors": 5938,
+     "max_component_error": 4.5821070671081543e-07,
+     "mean_component_error": 5.098638315839539e-08,
+     "min_cosine": 0.9999999234505952
+    },
+    "queries": {
+     "vectors": 143,
+     "max_component_error": 2.2910535335540771e-07,
+     "mean_component_error": 3.8689952664209305e-08,
+     "min_cosine": 0.999999933131835
+    },
+    "edge_queries_with_equal_ids": {
+     "vectors": 20,
+     "max_component_error": 2.905726432800293e-07,
+     "mean_component_error": 5.295879589248727e-08,
+     "min_cosine": 0.9999999656576382
+    },
+    "ranking": {
+     "questions": 143,
+     "max_score_error": 6.134322327877584e-07,
+     "same_first_chunk": 143,
+     "same_top_20_set": 143,
+     "same_top_20_order": 143
+    },
+    "within_tolerance": true
+   },
+   "against_64_bit": {
+    "numpy_32_bit": {
+     "vectors": 205,
+     "max_component_error": 3.136610555211361e-07,
+     "mean_component_error": 4.679333961208867e-08,
+     "min_cosine": 0.999999993567673
+    },
+    "pytorch_32_bit": {
+     "vectors": 205,
+     "max_component_error": 1.6219380022386432e-07,
+     "mean_component_error": 2.4369265061451496e-08,
+     "min_cosine": 0.999999951299235
+    }
+   },
+   "reference_files": {
+    "tokenizer.json": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+    "1_Pooling/config.json": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23"
+   }
+  }
+ }
+}

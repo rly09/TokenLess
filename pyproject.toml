@@ -30,6 +30,11 @@ files = ["packages/core/src", "research", "scripts", "tests"]
 module = ["reportlab.*", "pymupdf.*", "pypdfium2.*", "pypdfium2_raw.*", "fontTools.*"]
 ignore_missing_imports = true
 
+# Installed only in the isolated evaluation environment, requirements-evaluation.lock.
+[[tool.mypy.overrides]]
+module = ["openai.*", "anthropic.*", "torch.*", "transformers.*", "tokenizers.*"]
+ignore_missing_imports = true
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["research", "tests"]

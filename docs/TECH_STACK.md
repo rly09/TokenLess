@@ -20,6 +20,7 @@ Adopted in Phase 0: Python 3.11+, pypdfium2 5.16.0, tiktoken 0.14.0, pytest, Hyp
 | Exact deduplication | Hashing | Safe for identical blocks |
 | Near-duplicate detection | MinHash/SimHash optional | Candidate detection, not automatic deletion |
 | Lexical search | Own BM25 and Porter stemmer | No dependency (ADR-015) |
+| Evaluation only | PyTorch, Transformers, OpenAI and Anthropic SDKs | Isolated environment, never shipped: `requirements-evaluation.lock` |
 | Embeddings | Optional: bge-small-en-v1.5 (MIT) or all-MiniLM-L6-v2 (Apache-2.0), run with numpy | ONNX Runtime has no wheel for Python 3.15 (ADR-016) |
 | Vector search | Exact comparison in memory | One document has at most some thousand vectors |
 | Metadata storage | SQLite | Local-first |

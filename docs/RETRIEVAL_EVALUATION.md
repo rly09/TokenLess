@@ -11,13 +11,17 @@ Measured on 2026-12-23 on an Apple silicon Mac, Python 3.15. Tokens: `tiktoken` 
 | A. Full extracted text | 100 % | 48,988 | |
 | B. Truncation | 13 % | 1,984 | 91.7 % |
 | C. BM25 | 91.3 % [87, 96] | 1,906 | 92.0 % |
-| D. Semantic (bge-small) | 88.0 % [82, 94] | 1,923 | 91.9 % |
-| E. Hybrid (BM25 + bge-small) | **97.8 % [95, 100]** | 1,927 | 91.9 % |
+| D. Semantic (bge-small) | 89.1 % [82, 95] (first published: 88.0 %) | 1,923 | 91.9 % |
+| E. Hybrid (BM25 + bge-small) | **98.9 % [97, 100]** (first published: 97.8 %) | 1,927 | 91.9 % |
+
+**Scoring correction.** One of the 92 questions was scored wrongly. The passages did not change. Section 10 explains it.
+Sections 4 to 7 keep the numbers as first published.
 
 - Reductions are means over questions. They depend on length: 80 % for a paper of 9,700 tokens, 99 % for a tax guide
   of 143,000.
-- Hybrid was better than BM25 on 6 questions and worse on none: +6.5 points [+2, +11].
-- **Not measured: answers.** No language model was called. "Evidence in the context" means that the passage with the
+- Hybrid was better than BM25 on 7 questions and worse on none: +7.6 points [+3, +12]. First published: 6 questions, +6.5
+  points [+2, +11].
+- **Not measured: answers.** No language model was called. The evaluation is prepared (`ANSWER_QUALITY_EVALUATION.md`). "Evidence in the context" means that the passage with the
   answer is there, not that a model answers correctly.
 - **Not measured: provider bills.** The full text is our extraction, not what a platform makes of an uploaded PDF.
   Prompt caching can make a repeated full document much cheaper, and it is not included.
@@ -120,12 +124,12 @@ The gate in `TOKEN_BENCHMARKING.md`, section 9, is a proposal that nobody has ap
 1. `partial` is reported for 91 of 92 test questions. The low relevance cut, chosen for recall, counts many weak chunks
    as relevant. The status is honest but tells the user little.
 2. Prompts fill the budget. Only 18 % of the selected chunks contain marked evidence. A better cut could save more.
-3. Large numeric tables are hard: "year 1 for a 5-year recovery period" in an IRS rate table was not in the first 20
-   chunks of any lexical or hybrid ranking.
+3. Corrected: this said that an IRS rate table was never found. That was an error of the scoring, not of the search
+   (section 10). Large numeric tables remain a small sample: 12 questions.
 4. English only: the stemmer, stop words and both models. Other languages are untested.
 5. Questions about a whole document ("summarize", "how many times") do not suit passage retrieval. None was tested.
-6. The numpy encoder was not compared with a reference implementation. Its use is supported by the results above and by
-   tests of its properties.
+6. The numpy encoder agrees with PyTorch within rounding. The tokenizer differs in two rare cases
+   (`EMBEDDING_VALIDATION.md`).
 7. A chunk with several long footnotes can exceed `max_chars` (up to about 5,100 characters seen).
 8. Scanned pages without text are not searched. The result names them.
 9. Measured on one computer with one tokenizer.
@@ -138,4 +142,42 @@ cd research && ../.venv/bin/python -m retrieval.benchmark --split test
 
 It needs the corpus, both models, the tokenizer and PyMuPDF (`requirements-comparison.lock`). Six of the test papers
 come from the separate layout evaluation corpus (`research/layout/evaluation_corpus.json`). Complete results:
-`research/retrieval/results/`. Paired differences: `python -m retrieval.analyze test`.
+`research/retrieval/results/`. Paired differences: `python -m retrieval.analyze test`. The corrected scoring is the default and
+writes `test-corrected`. `--original-scoring` gives the first published numbers.
+
+## 10. Scoring correction
+
+**The error.** Question `irs-p946-04` asks for the rate in year 1 with a 5-year recovery period. Its anchor was the text of the
+table row as one parser reads it. The engine writes the same table as Markdown with other columns in the row, so the
+right passage counted as a miss.
+
+**The check.** The positions of the words in the PDF, read with PyMuPDF, put 10.0 % in the row of year 1 under the column 5. The
+page image shows the same.
+
+**The correction.** `evidence_corrections.json` adds one alternative anchor. It needs the row *and* the table header in the same
+passage, so a number without its column does not count. Corrections can only add alternatives, and
+`questions.jsonl` is unchanged. No other question was changed, and nothing in the search was changed.
+
+| Evidence in the context, first published → corrected | 1,000 | 2,000 | 4,000 |
+|---|---|---|---|
+| BM25 | 81.5 % | 91.3 % | 94.6 → 95.7 % |
+| Semantic, bge-small | 78.3 % | 88.0 → 89.1 % | 92.4 → 93.5 % |
+| Semantic, MiniLM | 68.5 % | 88.0 % | 91.3 % |
+| Hybrid, bge-small | 83.7 → 84.8 % | 97.8 → 98.9 % | 97.8 → 98.9 % |
+| Hybrid, MiniLM | 84.8 % | 91.3 → 92.4 % | 95.7 → 96.7 % |
+
+The correction was made after the test results were known, and it helps. That is why both numbers are given.
+
+## 11. Can the engine tell that there is no answer?
+
+Not reliably. Measured on development questions only, with 30 new unanswerable ones that are close to the topic of their
+document (`python -m retrieval.confidence`):
+
+| Method | Old unanswerable, warned | New unanswerable, warned | Answerable, warned |
+|---|---|---|---|
+| BM25 | 4 of 6 | 14 of 30 | 4 of 37 |
+| Semantic | 6 of 6 | 24 of 30 | 5 of 37 |
+| Hybrid | 6 of 6 | 19 of 30 | 4 of 37 |
+
+The best similarity of a chunk separates the two groups no better than the present signal (0.77 against 0.81 for hybrid, where
+0.5 is chance). So the threshold was not changed. The result now also names the words of the question that are missing from the context.

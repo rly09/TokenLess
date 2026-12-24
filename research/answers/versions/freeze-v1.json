@@ -1,0 +1,13 @@
+{
+  "reviewed_by": null,
+  "sha256": {
+    "questions": "f75a15c4c7676131118f572d6f77829f428ee9cba3c12a348c50ddac7ac8da3e",
+    "references": "2041749a04469d103ee92b7d9fc0568f245aa7122eff2e3a60858c7cef9dac5f",
+    "experiment": "4e0468d57a8b7e4ae885e4c772427d7df1fae6a4c8c3291bdf50efdafbcaf50b",
+    "instructions": "60345ad8a456a13b220f25d60cdefabfd0539adb4fb3d30b0f71c240ddd17ad0",
+    "prompts-development": "e695392a56837dcf8a79d7cb2df33916a422a5ad0916d15d45468cb5aed4b30a",
+    "judge-pages-development": "fe8365342f5ff8327358e30c870911127eff7728128c4d1b67aad48e542ce641",
+    "prompts-test": "f049889d635a94a57e8ae9540c1d76cc9cd5beadb48ce84b26f9928d2be4f250",
+    "judge-pages-test": "284a8022b526470528d02bbe9d4337098088cfa6842c09f8b0c518b7825346d8"
+  }
+}

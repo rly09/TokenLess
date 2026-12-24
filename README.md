@@ -101,7 +101,8 @@ removes it. No question or document leaves the computer, and no AI model is call
 ```
 
 How it works: [docs/CONTEXT_ENGINE.md](docs/CONTEXT_ENGINE.md). How well:
-[docs/RETRIEVAL_EVALUATION.md](docs/RETRIEVAL_EVALUATION.md).
+[docs/RETRIEVAL_EVALUATION.md](docs/RETRIEVAL_EVALUATION.md). Whether a model answers equally well from the shorter
+context is not measured yet: [docs/ANSWER_QUALITY_EVALUATION.md](docs/ANSWER_QUALITY_EVALUATION.md).
 
 ## Using the engine
 

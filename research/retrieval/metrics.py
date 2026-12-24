@@ -24,10 +24,12 @@ def normalize(text: str) -> str:
 class Anchor:
     page: int
     text: str
+    also: tuple[str, ...] = ()  # more text that is needed on the page, such as a table header
 
     def found(self, pages: Mapping[int, str]) -> bool:
         """`pages`: normalized text by page number."""
-        return normalize(self.text) in pages.get(self.page, "")
+        page = pages.get(self.page, "")
+        return all(normalize(text) in page for text in (self.text, *self.also))
 
 
 @dataclass(frozen=True)
@@ -51,12 +53,19 @@ class Question:
         )
 
 
-def load_questions(path: Path) -> list[Question]:
+def load_questions(path: Path, corrections: Path | None = None) -> list[Question]:
+    """`corrections` adds alternative anchors. It cannot remove or change an anchor."""
+    added = json.loads(corrections.read_text(encoding="utf-8")) if corrections else {}
     result = []
     for line in path.read_text(encoding="utf-8").splitlines():
         item = json.loads(line)
+        extra = {entry["group"]: entry["anchors"] for entry in added.pop(item["id"], ())}
         groups = tuple(
-            tuple(Anchor(a["page"], a["anchor"]) for a in group) for group in item["evidence"]
+            tuple(
+                Anchor(a["page"], a["anchor"], tuple(a.get("also", ())))
+                for a in (*group, *extra.get(number, ()))
+            )
+            for number, group in enumerate(item["evidence"])
         )
         result.append(
             Question(
@@ -68,6 +77,8 @@ def load_questions(path: Path) -> list[Question]:
                 groups,
             )
         )
+    if added:
+        raise ValueError(f"corrections for unknown questions: {', '.join(added)}")
     return result
 
 

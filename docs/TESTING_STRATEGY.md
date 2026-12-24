@@ -58,6 +58,11 @@ Maintain fixtures with expected extracted blocks and page references:
 Not a test that passes or fails. It runs by hand on real documents: `RETRIEVAL_EVALUATION.md`. Its scoring and the
 rules for its questions have unit tests.
 
+### Answer quality evaluation
+Also run by hand (`ANSWER_QUALITY_EVALUATION.md`). Unit tests cover the grading, the statistics, the approval gate, the spending
+limit and the translation for each provider, without a network. `answers.loopback_check` tests the real SDKs against a
+local stub. `EMBEDDING_VALIDATION.md` compares the encoder with PyTorch.
+
 ## 3. Regression policy
 
 Every discovered extraction or optimization bug should become a fixture or regression test when legally possible.
