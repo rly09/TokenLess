@@ -3,7 +3,7 @@
 A local PDF library, reader, search and evidence workspace. It is an adapter in `packages/desktop` around the core engine.
 Reasons for the design: ADR-023 and ADR-024.
 
-**Status:** works on macOS arm64 from a checkout. There is no installer. The service behind the interface passes its tests on Linux,
+**Status:** works on macOS arm64. It installs as a Python package, which is not published. There is no installer. The service behind the interface passes its tests on Linux,
 Windows and macOS with Python 3.11 and 3.15; the interface and the window have been used on macOS only (`PLATFORM_SUPPORT.md`).
 
 ## 1. Start
@@ -64,7 +64,8 @@ tokenless_core                       parsing, index, retrieval, token budget: un
 
 Imports point downwards only, and tests enforce it. `application.py` joins the parts, `cli.py` starts them.
 
-The core got one new module: `tokenless_core.isolation` makes the existing worker limits available to adapters.
+The core got one new module: `tokenless_core.isolation` makes the existing worker limits available to adapters. They use it through
+`tokenless_core.integration` (`PYTHON_API.md`).
 
 **Several documents:** the retrievers rank the passages of one document. `services/corpus.py` numbers the passages of all
 documents in scope through and joins their term statistics, so the same retrievers rank them together. A test compares

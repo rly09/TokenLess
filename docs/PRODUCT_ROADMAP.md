@@ -1,6 +1,7 @@
 # Unified Product Roadmap
 
 Written on 2026-12-24 at commit `138179a`, after an audit of the code, the documents and the official documentation of the platforms.
+Section 2 and the reasons in section 9 describe the state at that commit, before M1. What M1 changed is in section 5.
 Status: **proposed**. Once the owner approves it, it replaces the order of phases 3 to 6 in `DEVELOPMENT_ROADMAP.md`. That file stays as the
 record of what was done.
 
@@ -181,7 +182,6 @@ State on 2026-12-24: implemented on `feature/installable-foundation`. The tests 
 installation pass on Linux, Windows and macOS with Python 3.11 and 3.15 ([CI run](https://github.com/rly09/TokenLess/actions/runs/51584934037)). The release workflow is left out until
 the license is chosen.
 
-
 - Public API: a documented list of names, a test that fails when it changes, and rules for deprecation. MCP and desktop use only these names.
 - `tokenless setup`: downloads the tokenizer and, if wanted, the search model. It shows source and size first and checks hashes. Replaces the two scripts.
 - `tokenless doctor`: shows what is installed, what is missing and how to fix it.
@@ -303,8 +303,11 @@ building all three at once, on websites that change. M2 and M3 also deliver tran
 
 **First steps**
 
-1. Merge the open work. Draft pull request 2 goes from `feature/mcp-server` into **`feature/layout-intelligence`**, not into `main`: 194 files. Against `main` there are 261.
-   So `feature/layout-intelligence` has to be merged as well, or the pull request needs `main` as its base.
+1. Merge the open work into `main`, in this order:
+   1. [Pull request 2](https://github.com/rly09/TokenLess/pull/2), `feature/mcp-server` into `main`. It contains all of `feature/layout-intelligence`, which needs no pull
+      request of its own. Use a merge commit: a squash or rebase would give its commits new identities, and pull request 3 would conflict.
+   2. [Pull request 3](https://github.com/rly09/TokenLess/pull/3), `feature/installable-foundation`, which is M1. It builds on pull request 2 and has `feature/mcp-server` as its
+      base until that is merged. Then its base becomes `main`, and CI has to pass again.
 2. List the names that MCP and desktop use, decide which become public, and add the test.
 3. `setup`, `doctor` and `optimize`.
 4. Version ranges, notices, wheels in CI.

@@ -172,7 +172,7 @@ answers equally well from the excerpts has not been measured.
 | Codex CLI 0.179.0-alpha.5.1 (in ChatGPT 26.1215) | **Tested with a real model**, `gpt-6-luna`, on one paper: 7 of 8 answers complete and correct. The eighth was incomplete under a budget of 500 and is correct since a fix. See `MCP_PHASE_B_REPORT.md` |
 | Antigravity CLI 1.5.28 | Accepts the configuration. **Connection not tested** |
 | Claude Desktop, Cursor, VS Code | **Not tested** |
-| Linux x64 and arm64, Windows x64, macOS; Python 3.11 and 3.15 | The automated tests pass in CI (`bcb5f93`, all 11 jobs), without an AI client. On Windows, the tests for links and Ctrl+C are skipped. Semantic search with the real model is not tested in CI |
+| Linux x64 and arm64, Windows x64, macOS; Python 3.11 and 3.15 | The automated tests pass in CI, without an AI client. On Windows, the tests for links and Ctrl+C are skipped. On x64 and macOS arm64, CI also installs the package and asks one question with hybrid search and the real search model (`PLATFORM_SUPPORT.md`) |
 
 Checked on 2026-12-24, macOS arm64. Only the Codex test involved an AI model. It was one paper with few runs, so it shows
 that the tools work, not how good the answers are in general. Versions change; check again before you rely on this table.
