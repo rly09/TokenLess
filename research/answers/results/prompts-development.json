@@ -1,0 +1,1565 @@
+{
+ "split": "development",
+ "tokenizer": "tiktoken-0.14.0/o200k_base (model gpt-5)",
+ "system_tokens": 97,
+ "documents": 9,
+ "questions": 43,
+ "prompt_tokens": {
+  "full_text": 816251,
+  "full_markdown": 792472,
+  "truncation": 85308,
+  "bm25": 77516,
+  "semantic": 79353,
+  "hybrid": 81923
+ },
+ "prompts": [
+  {
+   "question": "irs-p15b-01",
+   "arm": "full_text",
+   "tokens": 43549,
+   "sha256": "07097047b9e943709f2ce0c2a1fadf0d40185aef2cc6994bd8aae9240c3a0b87"
+  },
+  {
+   "question": "irs-p15b-01",
+   "arm": "full_markdown",
+   "tokens": 40539,
+   "sha256": "27bc1ece91cea45be6bfd0c8c04d1713a1bec6846c09662aaa177e005cf0513f"
+  },
+  {
+   "question": "irs-p15b-01",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "a409613bcacfda2d618306ba26eb47d662eca389d429c201d1bd47f2eb8438c2"
+  },
+  {
+   "question": "irs-p15b-01",
+   "arm": "bm25",
+   "tokens": 1897,
+   "sha256": "de26bc1009f60fc630505c6988a200e5911b92bc7b26cc06c099c99d89c8e974"
+  },
+  {
+   "question": "irs-p15b-01",
+   "arm": "semantic",
+   "tokens": 1968,
+   "sha256": "2f36fdee36b81f165aef9fc449888c3f636c62b342d1e96a5e1bd549bdb4eeb5"
+  },
+  {
+   "question": "irs-p15b-01",
+   "arm": "hybrid",
+   "tokens": 1972,
+   "sha256": "6f52342d1f53346562ac624461782d38fb054a06199c337cf479f272080c0da4"
+  },
+  {
+   "question": "irs-p15b-02",
+   "arm": "full_text",
+   "tokens": 43542,
+   "sha256": "bcaea548e834a115a0ae217779ca2edc9a6a54454644a579601deee37110410d"
+  },
+  {
+   "question": "irs-p15b-02",
+   "arm": "full_markdown",
+   "tokens": 40532,
+   "sha256": "3fe94de0fad0798a7b52dd73d5c1c9ccded66df4ad804f6c622415dee8d674c2"
+  },
+  {
+   "question": "irs-p15b-02",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "415dc015c8f96c46e135eb46fc766b9c96771990fbdec94e93457e54257c5b9f"
+  },
+  {
+   "question": "irs-p15b-02",
+   "arm": "bm25",
+   "tokens": 1900,
+   "sha256": "8cdbc1aad0951d7a5c2671e244e923cdd7ccf8baf78ce7b4594f00cf6241b52d"
+  },
+  {
+   "question": "irs-p15b-02",
+   "arm": "semantic",
+   "tokens": 1984,
+   "sha256": "306b33ace9208679bcb6012405db512b6272d775625fe26db29be63e337d0685"
+  },
+  {
+   "question": "irs-p15b-02",
+   "arm": "hybrid",
+   "tokens": 1886,
+   "sha256": "e604e90daad328a3eb4660a72039e4601a839bafecc3ce1c572867d9148f87c5"
+  },
+  {
+   "question": "irs-p15b-03",
+   "arm": "full_text",
+   "tokens": 43547,
+   "sha256": "cd6b63db3378f734b2eb2f51518bd46b0ff902d7ba1345a54a200a704fbd63d9"
+  },
+  {
+   "question": "irs-p15b-03",
+   "arm": "full_markdown",
+   "tokens": 40537,
+   "sha256": "07f7bd7da79f7d62a58c4c27b2c16c297eff78d7e0141f038c2065eae86db685"
+  },
+  {
+   "question": "irs-p15b-03",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "a992d85a3b2c73651efb47cab49781e8c729af5dffa9bba5cf0c4912ce371ded"
+  },
+  {
+   "question": "irs-p15b-03",
+   "arm": "bm25",
+   "tokens": 1919,
+   "sha256": "33d66abd19bf4ffca2384c4d09f7a43fe855355a9e9aaf8f7e083b9470568ff6"
+  },
+  {
+   "question": "irs-p15b-03",
+   "arm": "semantic",
+   "tokens": 1983,
+   "sha256": "3e7a0403c94bdbdd52652b0273f470a0e906909bc88605d9887238aa4d3f2e54"
+  },
+  {
+   "question": "irs-p15b-03",
+   "arm": "hybrid",
+   "tokens": 1864,
+   "sha256": "d2be1df6d9109730748231c0cc999b476da173732f1ffe4cb2a8293eaa87e526"
+  },
+  {
+   "question": "irs-p15b-04",
+   "arm": "full_text",
+   "tokens": 43549,
+   "sha256": "b804e12c68d39bf004bf765478b35c39489177103843822d57523bd2c4c042f5"
+  },
+  {
+   "question": "irs-p15b-04",
+   "arm": "full_markdown",
+   "tokens": 40539,
+   "sha256": "c6ef1785a5fbaa24787af69c8fa2f3cb910460df0b1d0a37a43288cd3a07240a"
+  },
+  {
+   "question": "irs-p15b-04",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "2561ab58a9b8de8d0327d29c8be9ef4fe1532d1553fff23c6116dfb4a1c80dac"
+  },
+  {
+   "question": "irs-p15b-04",
+   "arm": "bm25",
+   "tokens": 1964,
+   "sha256": "38a0ee241c2160ba3498ddc211169081b7f42b7600370a472fef4ea14ddd2127"
+  },
+  {
+   "question": "irs-p15b-04",
+   "arm": "semantic",
+   "tokens": 1911,
+   "sha256": "12bd288d6745e8c5b8a9404b3143936e7a29ac8207730baa20c8ca8f5389637b"
+  },
+  {
+   "question": "irs-p15b-04",
+   "arm": "hybrid",
+   "tokens": 1958,
+   "sha256": "6d5d003554f62351589c3a34291a8b9edd3f92f235c031fc1ed1358cded74ec5"
+  },
+  {
+   "question": "irs-p15b-05",
+   "arm": "full_text",
+   "tokens": 43549,
+   "sha256": "c1331c55db6531e0d805e350561234b7c3a1787502d4857acfb17b68802c069b"
+  },
+  {
+   "question": "irs-p15b-05",
+   "arm": "full_markdown",
+   "tokens": 40539,
+   "sha256": "203ffec9c351bf942f96fe3e44470f1afd38deb40d77ff5b4238e1aac110bd31"
+  },
+  {
+   "question": "irs-p15b-05",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "01385f1abef9442c0c7f19e4b0345938e049c892004912eafe42c88125573efe"
+  },
+  {
+   "question": "irs-p15b-05",
+   "arm": "bm25",
+   "tokens": 1915,
+   "sha256": "4443318f44ce3d1765ea5291e875b315898fc1d9724281c7b41926267ccde880"
+  },
+  {
+   "question": "irs-p15b-05",
+   "arm": "semantic",
+   "tokens": 1976,
+   "sha256": "dbafac16644706825ec7079992a6e791d99a3b332d55bb19d47a9ea173e8065d"
+  },
+  {
+   "question": "irs-p15b-05",
+   "arm": "hybrid",
+   "tokens": 1953,
+   "sha256": "5a911f71f3083214937eaa238643fd2d7c186226b603a93a7863d8c4ab3f97e5"
+  },
+  {
+   "question": "irs-p15b-06",
+   "arm": "full_text",
+   "tokens": 43542,
+   "sha256": "6fcee91c1ef625fa0836cab8c584c685fef315f25e8e5ace46b8dbedd32cbfcc"
+  },
+  {
+   "question": "irs-p15b-06",
+   "arm": "full_markdown",
+   "tokens": 40532,
+   "sha256": "a70cb84de47033d9e947bb38c65d98afbb41de96f185cb84b8ff6ebf6b76d465"
+  },
+  {
+   "question": "irs-p15b-06",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "f339afea6dd62dfa9b8df0d136aab385aa4050cfecff6cf507595962b46f5048"
+  },
+  {
+   "question": "irs-p15b-06",
+   "arm": "bm25",
+   "tokens": 1861,
+   "sha256": "71336350b806625b2b2be5742833e429986512ff6f606233bf37704f344abce4"
+  },
+  {
+   "question": "irs-p15b-06",
+   "arm": "semantic",
+   "tokens": 1937,
+   "sha256": "f6a3b004e42fd96ceee13cc87650607407aa29f50985b9f2a408c8c1cdbf531f"
+  },
+  {
+   "question": "irs-p15b-06",
+   "arm": "hybrid",
+   "tokens": 1927,
+   "sha256": "b6ab21ad3fc46aef40cf35529454627058f4ba91b0c828279d38613502eb5eb1"
+  },
+  {
+   "question": "occ-annual-report-2022-01",
+   "arm": "full_text",
+   "tokens": 39562,
+   "sha256": "d14f74b5444580141edf268b7f7a030d7275270f25738c3b13ed41b0928d256c"
+  },
+  {
+   "question": "occ-annual-report-2022-01",
+   "arm": "full_markdown",
+   "tokens": 39942,
+   "sha256": "86ba9108c455b275b9f48be4e6cb7331397fe22ba34cf49610b66729e7390787"
+  },
+  {
+   "question": "occ-annual-report-2022-01",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "b354dd3ec39a36f65dc3ee40488d8fa7b1fd3ee7352840f6f22fb4d975c67e95"
+  },
+  {
+   "question": "occ-annual-report-2022-01",
+   "arm": "bm25",
+   "tokens": 1972,
+   "sha256": "83998a6e2585f4157ae4572aa61e8bfd8c965b70bae24d8e328e6e17e171176a"
+  },
+  {
+   "question": "occ-annual-report-2022-01",
+   "arm": "semantic",
+   "tokens": 1942,
+   "sha256": "3d3740479547071d82114a6b12402f832b62f3a53c038a5c4f46efdfd59719c0"
+  },
+  {
+   "question": "occ-annual-report-2022-01",
+   "arm": "hybrid",
+   "tokens": 1889,
+   "sha256": "0cb7bfa2b16d4ea6e3c1664022dc62591bfd3925e02f09d19b9eccb1eb3ed20e"
+  },
+  {
+   "question": "occ-annual-report-2022-02",
+   "arm": "full_text",
+   "tokens": 39556,
+   "sha256": "31f2fcd79e321423d5689cb3f7c87a3e2d80a2b2a38929000b3bc2a9dbb2ae40"
+  },
+  {
+   "question": "occ-annual-report-2022-02",
+   "arm": "full_markdown",
+   "tokens": 39936,
+   "sha256": "0bae692f09e1d45bf9a6932d77f44c0e9e304745bd39a7ae9d9d3ac019eca5e4"
+  },
+  {
+   "question": "occ-annual-report-2022-02",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "f72d2f5df0d111e2355d22864a84d8cf16788cee72f96416a37398dddd44d189"
+  },
+  {
+   "question": "occ-annual-report-2022-02",
+   "arm": "bm25",
+   "tokens": 1849,
+   "sha256": "625580380ccb4f6b6dc7c339d1170b4f674f29db35d214371fbf21d2c853b113"
+  },
+  {
+   "question": "occ-annual-report-2022-02",
+   "arm": "semantic",
+   "tokens": 1899,
+   "sha256": "b04d3c43c599df39c7c46a0e5c1e428e13f43d737524f413dae53baac23a1814"
+  },
+  {
+   "question": "occ-annual-report-2022-02",
+   "arm": "hybrid",
+   "tokens": 1977,
+   "sha256": "2dd5b28317284fbf2aae8ee4c2d57e32be47659f0b7f458875f36a6b01121b14"
+  },
+  {
+   "question": "occ-annual-report-2022-03",
+   "arm": "full_text",
+   "tokens": 39558,
+   "sha256": "afb4dce1f5b6acc102a36c9b7e6ab52880e89fd2989a3c2862a2cd8c0071039e"
+  },
+  {
+   "question": "occ-annual-report-2022-03",
+   "arm": "full_markdown",
+   "tokens": 39938,
+   "sha256": "5a4a980fdf7cf9b19f66c3d402a21462caf1737a59e78c25c41b7ae71ad3b5a6"
+  },
+  {
+   "question": "occ-annual-report-2022-03",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "9bc1f0a116536dc00e365bc2ec76160586380cc09b868007355d66f8ef6322a1"
+  },
+  {
+   "question": "occ-annual-report-2022-03",
+   "arm": "bm25",
+   "tokens": 1980,
+   "sha256": "02d78420a73ca758afea973f5cc62125eda4070b9ed211b84122c03adbac1d60"
+  },
+  {
+   "question": "occ-annual-report-2022-03",
+   "arm": "semantic",
+   "tokens": 1942,
+   "sha256": "dee5fcdf6ac0f61f19fc77fc71f236d4d29ce1ead9a54d22be93bf56b3847a3b"
+  },
+  {
+   "question": "occ-annual-report-2022-03",
+   "arm": "hybrid",
+   "tokens": 1926,
+   "sha256": "f3efab1a855ad97ef7cc773a5423e06dfdec2872c045500348a0bfc57b12e7d7"
+  },
+  {
+   "question": "occ-annual-report-2022-04",
+   "arm": "full_text",
+   "tokens": 39558,
+   "sha256": "e90343d637d91554b3e84d580e98e75b8dffad3694450a3967588b05bb71ed58"
+  },
+  {
+   "question": "occ-annual-report-2022-04",
+   "arm": "full_markdown",
+   "tokens": 39938,
+   "sha256": "79c5e26652ad1c9919982ddba5f51ecae0fb9f915ebefe4829f698ff7232a091"
+  },
+  {
+   "question": "occ-annual-report-2022-04",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "604bcb4209595ad67144fdd27748b010ca4e61dbedab471458c7dfc33eb86109"
+  },
+  {
+   "question": "occ-annual-report-2022-04",
+   "arm": "bm25",
+   "tokens": 1968,
+   "sha256": "bec0328636d2fa1cf8f1f99ae7a71f31c6b90d326c8acc3d44fccdae2d7a02c6"
+  },
+  {
+   "question": "occ-annual-report-2022-04",
+   "arm": "semantic",
+   "tokens": 1956,
+   "sha256": "cb9980beb6b31d20306aef48fc6fd97f35a2711376ad5ee4edea80d53af1273a"
+  },
+  {
+   "question": "occ-annual-report-2022-04",
+   "arm": "hybrid",
+   "tokens": 1970,
+   "sha256": "01dd6a99b1d0a64cdc4af4304c292e3a1711b4b8d1443f51346a64003b03aa0c"
+  },
+  {
+   "question": "occ-annual-report-2022-05",
+   "arm": "full_text",
+   "tokens": 39556,
+   "sha256": "9d61a0f7ca4c37587545fcf0867f3d0cd73652982bef614068ff1b85a1f15434"
+  },
+  {
+   "question": "occ-annual-report-2022-05",
+   "arm": "full_markdown",
+   "tokens": 39936,
+   "sha256": "cd4ad1329cc36ae3d97c1a6627652ec6a8d323ec33c13cc278c4f8fef9cd4f83"
+  },
+  {
+   "question": "occ-annual-report-2022-05",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "7f3e48fbf0f5bb1d1377535096a7d770ed03dab4e9d4d6a9cd280dc19da05676"
+  },
+  {
+   "question": "occ-annual-report-2022-05",
+   "arm": "bm25",
+   "tokens": 1865,
+   "sha256": "f731f66fa87bd32e6b302707a36fc36b6b07cef9159323af64dfcd4a3de19dc0"
+  },
+  {
+   "question": "occ-annual-report-2022-05",
+   "arm": "semantic",
+   "tokens": 1964,
+   "sha256": "ab25c3bcb583cd4430d6482a238d0b51f06cd5b587e8dbcd8b8e19ea408956d9"
+  },
+  {
+   "question": "occ-annual-report-2022-05",
+   "arm": "hybrid",
+   "tokens": 1936,
+   "sha256": "2c737f34fbaf721c6c90b9d915b2529f984f8b03e924855af1e9b013e1921b51"
+  },
+  {
+   "question": "fed-h41-2024-03-14-01",
+   "arm": "full_text",
+   "tokens": 7710,
+   "sha256": "92c466827281052aecb6a63cb890a5835d0129511172c8a63fafb9abc783e2d2"
+  },
+  {
+   "question": "fed-h41-2024-03-14-01",
+   "arm": "full_markdown",
+   "tokens": 8181,
+   "sha256": "42b5282c6ff89b5cb2ff7c55186a64908cf0953ff46bcd357001ae5916761b20"
+  },
+  {
+   "question": "fed-h41-2024-03-14-01",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "4b16e2624df41a047e2ad0f28423bfda1be00d54a9c1ed46062b26573c2047ce"
+  },
+  {
+   "question": "fed-h41-2024-03-14-01",
+   "arm": "bm25",
+   "tokens": 1977,
+   "sha256": "171deb1e24d49f046e407b11d46cd5930b4caf56b20ae7eccd4c3f5731b50af5"
+  },
+  {
+   "question": "fed-h41-2024-03-14-01",
+   "arm": "semantic",
+   "tokens": 1957,
+   "sha256": "5153c3c5ff1e5dc5f6702865371b82c002cde31412559453b8284c2f7f009873"
+  },
+  {
+   "question": "fed-h41-2024-03-14-01",
+   "arm": "hybrid",
+   "tokens": 1933,
+   "sha256": "297c205c2311e16ade781fc998d619315e9fb94594379514a68053b073ae13c8"
+  },
+  {
+   "question": "fed-h41-2024-03-14-02",
+   "arm": "full_text",
+   "tokens": 7702,
+   "sha256": "a441480ffd6f345388c661ef424510a6f5179ebe15464eb94f7899d71e9277f7"
+  },
+  {
+   "question": "fed-h41-2024-03-14-02",
+   "arm": "full_markdown",
+   "tokens": 8173,
+   "sha256": "edacd325bd8b9fdf9b7a240a77aa80ea75432605b960ee171685d9187b172d7c"
+  },
+  {
+   "question": "fed-h41-2024-03-14-02",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "d4d9be5313dce6420c84abb6d63c066c695b18d546dcd3ae416a2c99c98ac3dc"
+  },
+  {
+   "question": "fed-h41-2024-03-14-02",
+   "arm": "bm25",
+   "tokens": 1951,
+   "sha256": "32eeca17a05be43faf89af68cb704d66beb4f1f13aa58918dd38156030bee56b"
+  },
+  {
+   "question": "fed-h41-2024-03-14-02",
+   "arm": "semantic",
+   "tokens": 1980,
+   "sha256": "e8e3eb3630d61bf68282473418b71cf2b9439d6d704ef9d60b0160f58f7c8604"
+  },
+  {
+   "question": "fed-h41-2024-03-14-02",
+   "arm": "hybrid",
+   "tokens": 1972,
+   "sha256": "1d65277377e709a90b6041353f467cc08c6b8e884979f2cf4f490b7e90c17145"
+  },
+  {
+   "question": "fed-h41-2024-03-14-03",
+   "arm": "full_text",
+   "tokens": 7702,
+   "sha256": "ef52cb5c5881753e60b3ca895f67b5ef981d602d72fb9ac877c0df00442c8360"
+  },
+  {
+   "question": "fed-h41-2024-03-14-03",
+   "arm": "full_markdown",
+   "tokens": 8173,
+   "sha256": "5e510424ca7bf1ca7c0e988a8e88c8c61e44d7b11f6863c62e41d03eb0d47f27"
+  },
+  {
+   "question": "fed-h41-2024-03-14-03",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "1b65fd138379eea94550b022bb0f731705b2067270fc4eb8c11fc73165a0f696"
+  },
+  {
+   "question": "fed-h41-2024-03-14-03",
+   "arm": "bm25",
+   "tokens": 1978,
+   "sha256": "48751ca8173c89270d45379316d5a6b720ef8b9068b3598c0449f64b3a6efe7e"
+  },
+  {
+   "question": "fed-h41-2024-03-14-03",
+   "arm": "semantic",
+   "tokens": 1983,
+   "sha256": "b9188cf5c65b291827aa780190be2a528b4ba87c8387d0bfecfc651edf64a5a6"
+  },
+  {
+   "question": "fed-h41-2024-03-14-03",
+   "arm": "hybrid",
+   "tokens": 1978,
+   "sha256": "48751ca8173c89270d45379316d5a6b720ef8b9068b3598c0449f64b3a6efe7e"
+  },
+  {
+   "question": "fed-h41-2024-03-14-04",
+   "arm": "full_text",
+   "tokens": 7700,
+   "sha256": "512a39b3906045f3f274e3dd0512bdbd2b96e8012a2a451614a3260394fafe3e"
+  },
+  {
+   "question": "fed-h41-2024-03-14-04",
+   "arm": "full_markdown",
+   "tokens": 8171,
+   "sha256": "490cc5d8aa0d7528627b93756332a6ef69db9c33f17cbd2cf85e084f1734ec67"
+  },
+  {
+   "question": "fed-h41-2024-03-14-04",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "3b4e4cc22f126863d1909bc6a9e64ce25bb90e718c7c8c4c339c09726a023ae0"
+  },
+  {
+   "question": "fed-h41-2024-03-14-04",
+   "arm": "bm25",
+   "tokens": 1670,
+   "sha256": "039c80037d07a1c41ab043ac3b6b930357bfdb5f7ba9dadb3894bcceb20ee635"
+  },
+  {
+   "question": "fed-h41-2024-03-14-04",
+   "arm": "semantic",
+   "tokens": 1834,
+   "sha256": "7a293dbc88030ffe6a873af80cfd82072883843d981dad2d76cb76fb5233e6f2"
+  },
+  {
+   "question": "fed-h41-2024-03-14-04",
+   "arm": "hybrid",
+   "tokens": 1891,
+   "sha256": "f8890b8ab9e9c22f08248824dd6055aea2a2507256d82f80c17ccb4220be0ae5"
+  },
+  {
+   "question": "federal-register-2024-05191-01",
+   "arm": "full_text",
+   "tokens": 9545,
+   "sha256": "4a1ce1ded853c03ba19650c6626a373f6e4635c63248f99ef64b326b5c185ed9"
+  },
+  {
+   "question": "federal-register-2024-05191-01",
+   "arm": "full_markdown",
+   "tokens": 8849,
+   "sha256": "fdcd1bad45555e820b7eab08d56c64eaf029bf7a916dff915fad9bdd202cf34d"
+  },
+  {
+   "question": "federal-register-2024-05191-01",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "9bf977201535e52073a30f3a91c99b3478e18e3266502c3c12bbb951c714ad9b"
+  },
+  {
+   "question": "federal-register-2024-05191-01",
+   "arm": "bm25",
+   "tokens": 1813,
+   "sha256": "f10266b1b90fb9d5131f66e816b8967def004f5065d9f8f1a803aefe36818bde"
+  },
+  {
+   "question": "federal-register-2024-05191-01",
+   "arm": "semantic",
+   "tokens": 1805,
+   "sha256": "b3a963c5f28d4d099652de40dc97ea64e3fa36f960b59b27842a188a29d167fc"
+  },
+  {
+   "question": "federal-register-2024-05191-01",
+   "arm": "hybrid",
+   "tokens": 1973,
+   "sha256": "957140bb2bff2bd304b982888f9b735e664e491f6c94f0d5e8a75e9a2fe23b49"
+  },
+  {
+   "question": "federal-register-2024-05191-02",
+   "arm": "full_text",
+   "tokens": 9546,
+   "sha256": "4d580a15eefaab4b9e18b002e5b783363ff1412efea3f93249c03f4fca2ab8b6"
+  },
+  {
+   "question": "federal-register-2024-05191-02",
+   "arm": "full_markdown",
+   "tokens": 8850,
+   "sha256": "b7afc82885528c916808fc1556349b73c8d4cc90c228a3eca7eec40032e72c85"
+  },
+  {
+   "question": "federal-register-2024-05191-02",
+   "arm": "truncation",
+   "tokens": 1983,
+   "sha256": "26a8c7267058ca07a69e060b08bb4da59f0e9d0f5bacd189248d31f939c7cb89"
+  },
+  {
+   "question": "federal-register-2024-05191-02",
+   "arm": "bm25",
+   "tokens": 1906,
+   "sha256": "7e8ffb7fca343f8bfc1d00378598162679db4d7058900ad03bd48f4041224818"
+  },
+  {
+   "question": "federal-register-2024-05191-02",
+   "arm": "semantic",
+   "tokens": 1756,
+   "sha256": "7387ae9a85d0e94f37cbc71cc744807f05018e9396e70aa292fd4cd8115b15cc"
+  },
+  {
+   "question": "federal-register-2024-05191-02",
+   "arm": "hybrid",
+   "tokens": 1912,
+   "sha256": "02e6b6d0c5280d883756f6a02657d13e0d0d0ca90b07b4aced7154d3c41677a8"
+  },
+  {
+   "question": "federal-register-2024-05191-03",
+   "arm": "full_text",
+   "tokens": 9545,
+   "sha256": "7dc9d1e57eea02e7b8f8ae0273cb764f97b4783d7d89b4213a95f89b5c518040"
+  },
+  {
+   "question": "federal-register-2024-05191-03",
+   "arm": "full_markdown",
+   "tokens": 8849,
+   "sha256": "e5a8b07e2318e3adf9fe56982ed62ada77a3e321335da3718a591f2f5aeee641"
+  },
+  {
+   "question": "federal-register-2024-05191-03",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "27697d96de33ae37269640d0765f79732c04443b49d454d890a461e85898ad56"
+  },
+  {
+   "question": "federal-register-2024-05191-03",
+   "arm": "bm25",
+   "tokens": 1514,
+   "sha256": "0c25e8795447d77bc77bc6578802b122860d045c4ca5dec72c2757bfe0d0c50a"
+  },
+  {
+   "question": "federal-register-2024-05191-03",
+   "arm": "semantic",
+   "tokens": 1941,
+   "sha256": "2031d04227ca2c7cef90a0ae4537f87e771838d9171955344bd1bac7e25d2d5d"
+  },
+  {
+   "question": "federal-register-2024-05191-03",
+   "arm": "hybrid",
+   "tokens": 1959,
+   "sha256": "87ce74b31547d12f4915f23d694740562394ce7afa8106a8a3eb121229360726"
+  },
+  {
+   "question": "federal-register-2024-05191-04",
+   "arm": "full_text",
+   "tokens": 9550,
+   "sha256": "dc29c8fd0b18d7d5f4354255ded2cb34ac4c2ab3849c51a4f8229ba62dc84473"
+  },
+  {
+   "question": "federal-register-2024-05191-04",
+   "arm": "full_markdown",
+   "tokens": 8854,
+   "sha256": "ac009852d45d01eae9ddf4daa51453e96dbaf78b5c364e822e25e6454cb7b7dd"
+  },
+  {
+   "question": "federal-register-2024-05191-04",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "828b4a62528840f6b77085817db4783ff8812da7a856f8f50ff100f6bdaff01e"
+  },
+  {
+   "question": "federal-register-2024-05191-04",
+   "arm": "bm25",
+   "tokens": 728,
+   "sha256": "b688ca6f8c7da451dbdd5c670a0fbf7eeff39b46edb0d73a6182be266986751c"
+  },
+  {
+   "question": "federal-register-2024-05191-04",
+   "arm": "semantic",
+   "tokens": 1819,
+   "sha256": "178bf7f7e24941995ca7af8dbb6dde1a2de84834ba17eb97f9da59b7544493ea"
+  },
+  {
+   "question": "federal-register-2024-05191-04",
+   "arm": "hybrid",
+   "tokens": 1942,
+   "sha256": "5da7191ed405e15d53c666788aac9c50935dd0f61979b1ec37288613760dfc24"
+  },
+  {
+   "question": "federal-register-2024-05191-05",
+   "arm": "full_text",
+   "tokens": 9545,
+   "sha256": "33caa7a086c6b57a9c04dbf0291dbae96a3eab3476a0df9df0be441127362785"
+  },
+  {
+   "question": "federal-register-2024-05191-05",
+   "arm": "full_markdown",
+   "tokens": 8849,
+   "sha256": "4333e5503b29d8b7db802cfb7d10e474eac65c22116b25fe3fedd7e1fd716bf1"
+  },
+  {
+   "question": "federal-register-2024-05191-05",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "cdab3a39e957e0c0c14f21836424eeb2ad7689db7b319ea223d5455958dc3fe1"
+  },
+  {
+   "question": "federal-register-2024-05191-05",
+   "arm": "bm25",
+   "tokens": 1978,
+   "sha256": "41c228d1275be9e6f7644aef6247babb7a72994792a04730cbfc300f03eac2df"
+  },
+  {
+   "question": "federal-register-2024-05191-05",
+   "arm": "semantic",
+   "tokens": 1647,
+   "sha256": "90e463c5141aa507fc5c5072cec8461e32bd713aff7eb9049c78f5b741224d31"
+  },
+  {
+   "question": "federal-register-2024-05191-05",
+   "arm": "hybrid",
+   "tokens": 1944,
+   "sha256": "64eb4feb23d431d56a9676fd88c83fc2f4a402e456e4577c0e82211a84bd6f98"
+  },
+  {
+   "question": "arxiv-2403.05602v1-01",
+   "arm": "full_text",
+   "tokens": 11968,
+   "sha256": "07042dc2f196ed6a7c9d4f70e6291cf0c58283d60553d5452c3642a9387c6668"
+  },
+  {
+   "question": "arxiv-2403.05602v1-01",
+   "arm": "full_markdown",
+   "tokens": 11620,
+   "sha256": "ca0f5aa0746ae71e03e589a77122916d0ca73a1c6ebc492a790c0cc06964ba5f"
+  },
+  {
+   "question": "arxiv-2403.05602v1-01",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "2585b7ceaa87f003675c65bbb1e87ff1997c9e7a792890923ec9ff05c377211d"
+  },
+  {
+   "question": "arxiv-2403.05602v1-01",
+   "arm": "bm25",
+   "tokens": 1928,
+   "sha256": "8918d3c75b73d3328a1a33fd13ffc4912e3f165610490d5e2f8c15475fbb36bc"
+  },
+  {
+   "question": "arxiv-2403.05602v1-01",
+   "arm": "semantic",
+   "tokens": 1927,
+   "sha256": "07e82b893e4659d469566c079f668377da9c133a12b04a4f482c8907d7c17815"
+  },
+  {
+   "question": "arxiv-2403.05602v1-01",
+   "arm": "hybrid",
+   "tokens": 1968,
+   "sha256": "b9f3f629af1d4263d34b099634d84b50cdbe77eb2ce2c4794ca6e2bfed1c6569"
+  },
+  {
+   "question": "arxiv-2403.05602v1-02",
+   "arm": "full_text",
+   "tokens": 11972,
+   "sha256": "5e3c5548ea9e1f37c5d1744c259bad366b0a7bccee6849f0e1139aeb8d4b65b5"
+  },
+  {
+   "question": "arxiv-2403.05602v1-02",
+   "arm": "full_markdown",
+   "tokens": 11624,
+   "sha256": "8d261f2c12f89ce8637ad27bd5a62ceafe5e183f3f62140190c209d3618f8837"
+  },
+  {
+   "question": "arxiv-2403.05602v1-02",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "96f5f121597bb38c0165842251aa683753f5638814ecb4d72fa941bdef74627f"
+  },
+  {
+   "question": "arxiv-2403.05602v1-02",
+   "arm": "bm25",
+   "tokens": 1873,
+   "sha256": "439cd9874cfc82b2a0a100ff82575a957c8a91c4262d175714b16872f75cf240"
+  },
+  {
+   "question": "arxiv-2403.05602v1-02",
+   "arm": "semantic",
+   "tokens": 1946,
+   "sha256": "58bb6fa127312b37d1a275014ac37c729dd85a5b2e08ad8bae2a1f76afc32447"
+  },
+  {
+   "question": "arxiv-2403.05602v1-02",
+   "arm": "hybrid",
+   "tokens": 1873,
+   "sha256": "439cd9874cfc82b2a0a100ff82575a957c8a91c4262d175714b16872f75cf240"
+  },
+  {
+   "question": "arxiv-2403.05602v1-03",
+   "arm": "full_text",
+   "tokens": 11977,
+   "sha256": "c4f0593d7c9275e20b4ebda0f4c724570d0f0c40f88d1f9e5206c2783f7b04cc"
+  },
+  {
+   "question": "arxiv-2403.05602v1-03",
+   "arm": "full_markdown",
+   "tokens": 11629,
+   "sha256": "a1b8402c9ae73e7327ee172bf41dc78e5b986e41526f0ff9f418941794d009ca"
+  },
+  {
+   "question": "arxiv-2403.05602v1-03",
+   "arm": "truncation",
+   "tokens": 1983,
+   "sha256": "7cf2cd259a8171516d02d640d375833701b97c647b57b0c8497b10fc0fdbaa24"
+  },
+  {
+   "question": "arxiv-2403.05602v1-03",
+   "arm": "bm25",
+   "tokens": 1938,
+   "sha256": "5a296817acb26351b457e214aad48cb9ed7974d5b602cb4266d4d4620ca9c56c"
+  },
+  {
+   "question": "arxiv-2403.05602v1-03",
+   "arm": "semantic",
+   "tokens": 1919,
+   "sha256": "5bd636db8a6c16eb8f53ce1ac83409513213f410c5113961964e025d012bdf8f"
+  },
+  {
+   "question": "arxiv-2403.05602v1-03",
+   "arm": "hybrid",
+   "tokens": 1983,
+   "sha256": "4ce2c6380daa4f231a3999944c139917d3cda70c0916c9a9ed357e529222cd32"
+  },
+  {
+   "question": "arxiv-2403.05602v1-04",
+   "arm": "full_text",
+   "tokens": 11968,
+   "sha256": "0461b778304d49816d3026d33421cc46256d1d7fd7c2b6153c5b8d04cf81adef"
+  },
+  {
+   "question": "arxiv-2403.05602v1-04",
+   "arm": "full_markdown",
+   "tokens": 11620,
+   "sha256": "75b20f85ae61aed152039d0c2ab366e88999a78856d35c8dba32bbcb5ff459e6"
+  },
+  {
+   "question": "arxiv-2403.05602v1-04",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "e0a445d768d4ee3908451a489b76d9902f49c873110f81f8cd7e72675dd8c910"
+  },
+  {
+   "question": "arxiv-2403.05602v1-04",
+   "arm": "bm25",
+   "tokens": 1874,
+   "sha256": "91719794c17e80794cccc9e4e6490596c1ec2fdd4708fb3ba7d9a10fe44e02f9"
+  },
+  {
+   "question": "arxiv-2403.05602v1-04",
+   "arm": "semantic",
+   "tokens": 1896,
+   "sha256": "d9aba8df12a9a55a0422d833b0ce89534bd2bdf760baf2b7bc1be3148b4f08d1"
+  },
+  {
+   "question": "arxiv-2403.05602v1-04",
+   "arm": "hybrid",
+   "tokens": 1961,
+   "sha256": "e07df8e721fdea499c9eaaad3a1f9aa6c1a923ae29ff08c699f33f87eb75d422"
+  },
+  {
+   "question": "arxiv-2405.01582v3-01",
+   "arm": "full_text",
+   "tokens": 6720,
+   "sha256": "a6d01ea90a81ece65858f701d2f7dd9ce74874ae3bb35710e5addf7a742b6a26"
+  },
+  {
+   "question": "arxiv-2405.01582v3-01",
+   "arm": "full_markdown",
+   "tokens": 6357,
+   "sha256": "4850781f2f8949560ef5db6567f3e44f75b412121068e2803cb446c6c45164f7"
+  },
+  {
+   "question": "arxiv-2405.01582v3-01",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "378b4ab0492b8efcac864b8bdacceef4ac949b89227bdda7a3246703dd358561"
+  },
+  {
+   "question": "arxiv-2405.01582v3-01",
+   "arm": "bm25",
+   "tokens": 1963,
+   "sha256": "484f7cbf0f19ebb275ac2454b13027137c680f83bb8e0ae24f88bcb123dcfe23"
+  },
+  {
+   "question": "arxiv-2405.01582v3-01",
+   "arm": "semantic",
+   "tokens": 1967,
+   "sha256": "5413df3ac1dacdfe208773ae3106ac9a9eb9d21459beded87370e41852fd9182"
+  },
+  {
+   "question": "arxiv-2405.01582v3-01",
+   "arm": "hybrid",
+   "tokens": 1967,
+   "sha256": "5413df3ac1dacdfe208773ae3106ac9a9eb9d21459beded87370e41852fd9182"
+  },
+  {
+   "question": "arxiv-2405.01582v3-02",
+   "arm": "full_text",
+   "tokens": 6716,
+   "sha256": "f2cead2ce301f923aadf1860242e7315a923ae0a67a59db40d92a9d77002612d"
+  },
+  {
+   "question": "arxiv-2405.01582v3-02",
+   "arm": "full_markdown",
+   "tokens": 6353,
+   "sha256": "402b073cd0e87e62bcc83f0ab2391d31c9c5c70ded3906c174485a78cee04fba"
+  },
+  {
+   "question": "arxiv-2405.01582v3-02",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "edd9b47b7e0b48eef6616028f3171a25adadb61e61af8a9ec042d29de864a9c9"
+  },
+  {
+   "question": "arxiv-2405.01582v3-02",
+   "arm": "bm25",
+   "tokens": 1925,
+   "sha256": "9df48fcfa75e3507f6b80c3d2be8badacade16559591b97621f6cd7bd82f02e9"
+  },
+  {
+   "question": "arxiv-2405.01582v3-02",
+   "arm": "semantic",
+   "tokens": 826,
+   "sha256": "8f44f90b70a94904fdb0258566fba5890c612a78760b9dab73bdb7fd354e75fe"
+  },
+  {
+   "question": "arxiv-2405.01582v3-02",
+   "arm": "hybrid",
+   "tokens": 1916,
+   "sha256": "ceabe44a472d74832d3e875a069e5da759886ac9f3d04479816d6870a60d0f81"
+  },
+  {
+   "question": "arxiv-2405.01582v3-03",
+   "arm": "full_text",
+   "tokens": 6715,
+   "sha256": "1f684c5f2342d5f76edf4b9c580d4d69b0410b1c1c7bbdaa00afeafa9d63775f"
+  },
+  {
+   "question": "arxiv-2405.01582v3-03",
+   "arm": "full_markdown",
+   "tokens": 6352,
+   "sha256": "3e07cedf7040b6e89bb94367891482a83e1c52d5fcccd891d75ba942b69a6887"
+  },
+  {
+   "question": "arxiv-2405.01582v3-03",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "aee028d13e68fe76add843ef4c577e54aab0c873752a281d6809b20550006c80"
+  },
+  {
+   "question": "arxiv-2405.01582v3-03",
+   "arm": "bm25",
+   "tokens": 825,
+   "sha256": "722aae4dcdbfaf31570e80df01f7eb8b293f592fa57373b1d45964c42124149f"
+  },
+  {
+   "question": "arxiv-2405.01582v3-03",
+   "arm": "semantic",
+   "tokens": 1384,
+   "sha256": "eed71fa4006f5850673fda56780f3a81158e2a6ce6911c361a0c06a4a3cb05cd"
+  },
+  {
+   "question": "arxiv-2405.01582v3-03",
+   "arm": "hybrid",
+   "tokens": 1384,
+   "sha256": "eed71fa4006f5850673fda56780f3a81158e2a6ce6911c361a0c06a4a3cb05cd"
+  },
+  {
+   "question": "arxiv-2405.01582v3-04",
+   "arm": "full_text",
+   "tokens": 6716,
+   "sha256": "d007b6682761aa2dbf6d8da3309c725ae9a7be1cf15b1bab1b215d34e41df549"
+  },
+  {
+   "question": "arxiv-2405.01582v3-04",
+   "arm": "full_markdown",
+   "tokens": 6353,
+   "sha256": "2f5aff99629cd91fdd54f5f4aa1d4d39482b6134a2ced27f834cc0dcc0764a9b"
+  },
+  {
+   "question": "arxiv-2405.01582v3-04",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "156f74b110055d2bf6c4fa661895b93b5f0ccd557d6f7e7f8bbc9e192a0c8536"
+  },
+  {
+   "question": "arxiv-2405.01582v3-04",
+   "arm": "bm25",
+   "tokens": 1937,
+   "sha256": "6eebdd2f857dc40626490cf69071d0047a761e7c64483388259b3f3d5d07eb19"
+  },
+  {
+   "question": "arxiv-2405.01582v3-04",
+   "arm": "semantic",
+   "tokens": 1977,
+   "sha256": "00b79c67129253e82de463c5a28e2f85f9e0fc2c91c39bcbfda9986e05d47bcb"
+  },
+  {
+   "question": "arxiv-2405.01582v3-04",
+   "arm": "hybrid",
+   "tokens": 1969,
+   "sha256": "c0b18202124c69a06af68365e05ad62cbbbf978d5a1f1e4045703a8ee7b39e6c"
+  },
+  {
+   "question": "arxiv-2405.01582v3-05",
+   "arm": "full_text",
+   "tokens": 6714,
+   "sha256": "7cdb47d30342914ed8e9fc65382611719cf2e9408c0a6bf8f342e5e77ab974b9"
+  },
+  {
+   "question": "arxiv-2405.01582v3-05",
+   "arm": "full_markdown",
+   "tokens": 6351,
+   "sha256": "0ca54c5463d469be887d6bbc987644b7d057d9f2604c2512395ce3ccd1e7839d"
+  },
+  {
+   "question": "arxiv-2405.01582v3-05",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "5f2792a40ec6f0c0d2b3b296f480f5837a0cfc9b33a254c7743f5838290a22db"
+  },
+  {
+   "question": "arxiv-2405.01582v3-05",
+   "arm": "bm25",
+   "tokens": 1975,
+   "sha256": "94eb20562041b4dbe0bf57cdb81f6d73a60eb76bdf6a1b406df38eb06491998b"
+  },
+  {
+   "question": "arxiv-2405.01582v3-05",
+   "arm": "semantic",
+   "tokens": 1776,
+   "sha256": "59352e161aa8f614f5367570e80db84f2722d470ba4207009031b9fe5c07ccae"
+  },
+  {
+   "question": "arxiv-2405.01582v3-05",
+   "arm": "hybrid",
+   "tokens": 1939,
+   "sha256": "21a73b7edae24248ca58d0f68bcae50ee9bcdc6c77dc4388fc3c3bee008a8835"
+  },
+  {
+   "question": "PMC2702415-01",
+   "arm": "full_text",
+   "tokens": 9621,
+   "sha256": "09a64428c7a279a235cc423e89e32bf0e1e527dd373768689bfb8b2d8a28dfb0"
+  },
+  {
+   "question": "PMC2702415-01",
+   "arm": "full_markdown",
+   "tokens": 9366,
+   "sha256": "2ec32cb926cd5e895a78be99af487cb130f898aa7915346dfe9f684b917829b3"
+  },
+  {
+   "question": "PMC2702415-01",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "7c2cad1f7b6099a3ef0cec9fd02459722e61d900bb7e6356d062a9cf918fa990"
+  },
+  {
+   "question": "PMC2702415-01",
+   "arm": "bm25",
+   "tokens": 1981,
+   "sha256": "6f5d4bedfd08f122b57f0077af2e7bbbdf8e95740dce76365b41baf03640a132"
+  },
+  {
+   "question": "PMC2702415-01",
+   "arm": "semantic",
+   "tokens": 1865,
+   "sha256": "668d63669285d8f0e5528a9dd22edc537221b5501cfcfc66799c48eed775007c"
+  },
+  {
+   "question": "PMC2702415-01",
+   "arm": "hybrid",
+   "tokens": 1919,
+   "sha256": "8c510d0d9e8d1156db4fb7495d8231be948fc7469e6e6014e65e474423984277"
+  },
+  {
+   "question": "PMC2702415-02",
+   "arm": "full_text",
+   "tokens": 9626,
+   "sha256": "cef3407ca08d6293417fa38a47bc691a51eca2a8e1628ec6e62e86a657cc4cb2"
+  },
+  {
+   "question": "PMC2702415-02",
+   "arm": "full_markdown",
+   "tokens": 9371,
+   "sha256": "a055d5e1d211b2662c4f28914796701ea1eba01f2250fdeb00e688dd2a761ffe"
+  },
+  {
+   "question": "PMC2702415-02",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "a77808529a27b149ed2ed9d16127277dfccbd0f4a7d487578e1bf42473b280d1"
+  },
+  {
+   "question": "PMC2702415-02",
+   "arm": "bm25",
+   "tokens": 1983,
+   "sha256": "3e6d6812c22fd74146d7c2dde7d42ad5eea0b27b49cd85f96cf8e78fc3580908"
+  },
+  {
+   "question": "PMC2702415-02",
+   "arm": "semantic",
+   "tokens": 1922,
+   "sha256": "54403e91a77b61f2874616944ef937e69bc4c9d22cf9cd4a7b5f6b51c3ed5d03"
+  },
+  {
+   "question": "PMC2702415-02",
+   "arm": "hybrid",
+   "tokens": 1956,
+   "sha256": "fec1dee69d5505441213fad3790265acbabb1b71db11df6b9db35bb096f73d11"
+  },
+  {
+   "question": "PMC2702415-03",
+   "arm": "full_text",
+   "tokens": 9627,
+   "sha256": "35a74d03ba3ec0c3facc6da548bf582d93946d8c6fc43aa924bb00c5e9860692"
+  },
+  {
+   "question": "PMC2702415-03",
+   "arm": "full_markdown",
+   "tokens": 9372,
+   "sha256": "ce94c60fa5596760112a7e49a9c78078d6cd26ca0fa7603dfada9d3a61b8c3b0"
+  },
+  {
+   "question": "PMC2702415-03",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "d1d2bdd9a4831ff4422c20a461536a201c4e4b3ccabbb82fa4a0107bc88be0e4"
+  },
+  {
+   "question": "PMC2702415-03",
+   "arm": "bm25",
+   "tokens": 1800,
+   "sha256": "01821e91feca40d04d3159b53d7352fd8aa5536cf413db92752b64ac5c0d5cc3"
+  },
+  {
+   "question": "PMC2702415-03",
+   "arm": "semantic",
+   "tokens": 1915,
+   "sha256": "5fc44c2b6d9f7dca388bbe516f618bb92d866c559b37d736ba6ada7daf42e5de"
+  },
+  {
+   "question": "PMC2702415-03",
+   "arm": "hybrid",
+   "tokens": 1970,
+   "sha256": "380f59832b194efb00b559cfcc1c9d674210bad00b5e5183d6f9b53ab1e24697"
+  },
+  {
+   "question": "PMC2702415-04",
+   "arm": "full_text",
+   "tokens": 9630,
+   "sha256": "c5e466b1994befe2c6fecad3105f34ec9c72f0bd514e57d5ab2d77b361663ae0"
+  },
+  {
+   "question": "PMC2702415-04",
+   "arm": "full_markdown",
+   "tokens": 9375,
+   "sha256": "3d7b42bf4ea5eae8e92d3969b9557eb05faa106ec237a5779b4f6a4b295b9bfa"
+  },
+  {
+   "question": "PMC2702415-04",
+   "arm": "truncation",
+   "tokens": 1983,
+   "sha256": "288562866a23fbf6d2d06930143ed1d6e9a3b5ea921abef36639fc70134d7126"
+  },
+  {
+   "question": "PMC2702415-04",
+   "arm": "bm25",
+   "tokens": 1926,
+   "sha256": "9130b2e7cb516f39ba3851675a046cdddb01eaf3bc9658924c3b0977f02c8fcb"
+  },
+  {
+   "question": "PMC2702415-04",
+   "arm": "semantic",
+   "tokens": 1978,
+   "sha256": "8a92e78d1cc2771d1ab81afb6eaba6b46d57fd59f8e22aaa5af94dc41f38ebaa"
+  },
+  {
+   "question": "PMC2702415-04",
+   "arm": "hybrid",
+   "tokens": 1968,
+   "sha256": "537fe3670e11bda04ca56397cec1abc55e8cf3e527e3e18d5d1cc71da512503f"
+  },
+  {
+   "question": "PMC2702415-05",
+   "arm": "full_text",
+   "tokens": 9622,
+   "sha256": "b854186b06f72ffdbb8e479b255d5b54f203b910eb950b6d4db0c77aa878f29b"
+  },
+  {
+   "question": "PMC2702415-05",
+   "arm": "full_markdown",
+   "tokens": 9367,
+   "sha256": "be7c7287cb7b0e6a008e09ebf366c1bfac0cd060c59ab059fd57185d88ca8736"
+  },
+  {
+   "question": "PMC2702415-05",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "593fe3814604e88962e867c8073fc1b8bda710830430c86ec20890ec922858d5"
+  },
+  {
+   "question": "PMC2702415-05",
+   "arm": "bm25",
+   "tokens": 986,
+   "sha256": "4a7f410c335a8ea986d96b795cc1c94596313c45091d035b589cf6565378fb54"
+  },
+  {
+   "question": "PMC2702415-05",
+   "arm": "semantic",
+   "tokens": 1981,
+   "sha256": "0da535e282c7bab855a60e923b37b55f52b3e5e44d0ccf8736f35e2fb9a7b18b"
+  },
+  {
+   "question": "PMC2702415-05",
+   "arm": "hybrid",
+   "tokens": 1842,
+   "sha256": "36a9e650f5998495744eb8c15aebd049d549430f830772cd3afc9bf9a83aedf8"
+  },
+  {
+   "question": "journal.pmed.0020124-01",
+   "arm": "full_text",
+   "tokens": 9806,
+   "sha256": "0e790be6e9781b7ae1c7b20609cf9ac1d41f69e21a80744f098ca6a39e04b164"
+  },
+  {
+   "question": "journal.pmed.0020124-01",
+   "arm": "full_markdown",
+   "tokens": 8977,
+   "sha256": "a79b67685d3ddff18a31cd53229efdde5c26b6b3c6a69630d93a72766c8e0669"
+  },
+  {
+   "question": "journal.pmed.0020124-01",
+   "arm": "truncation",
+   "tokens": 1983,
+   "sha256": "77a3962392d19a13926c13a2c7e54e158042ee03878656950bac2650219a16dc"
+  },
+  {
+   "question": "journal.pmed.0020124-01",
+   "arm": "bm25",
+   "tokens": 1803,
+   "sha256": "fe5be3af19b5e082e1bc5c08921a62f15707562512e86d8e101bd89831047c23"
+  },
+  {
+   "question": "journal.pmed.0020124-01",
+   "arm": "semantic",
+   "tokens": 1566,
+   "sha256": "936ad024915860eb68c761dec5b40d637dc695015025a47e5c5d5e4aa2693cc6"
+  },
+  {
+   "question": "journal.pmed.0020124-01",
+   "arm": "hybrid",
+   "tokens": 1767,
+   "sha256": "8aaa13c65e58f82e1d09e752f3e5a0e9c2c910b03a36b6baf7de64d9e2aecae6"
+  },
+  {
+   "question": "journal.pmed.0020124-02",
+   "arm": "full_text",
+   "tokens": 9805,
+   "sha256": "50b722bf2987e90d9a290fa531d672aac696adfa4e4220f616ecfc344167987a"
+  },
+  {
+   "question": "journal.pmed.0020124-02",
+   "arm": "full_markdown",
+   "tokens": 8976,
+   "sha256": "1e6266ad60abee8bfed7fb15b6de1995d584088ad470be4eb40dc0f778d3c7d0"
+  },
+  {
+   "question": "journal.pmed.0020124-02",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "aae119c97f6dd3ad2e35e517a2cfac8114e731f2bd803880d310a9a0a074e529"
+  },
+  {
+   "question": "journal.pmed.0020124-02",
+   "arm": "bm25",
+   "tokens": 1205,
+   "sha256": "90b7a94eeeb09a6c5a9ba2466a7684058ec76a937d71a68eb7afd516b6899696"
+  },
+  {
+   "question": "journal.pmed.0020124-02",
+   "arm": "semantic",
+   "tokens": 1205,
+   "sha256": "90b7a94eeeb09a6c5a9ba2466a7684058ec76a937d71a68eb7afd516b6899696"
+  },
+  {
+   "question": "journal.pmed.0020124-02",
+   "arm": "hybrid",
+   "tokens": 1205,
+   "sha256": "90b7a94eeeb09a6c5a9ba2466a7684058ec76a937d71a68eb7afd516b6899696"
+  },
+  {
+   "question": "journal.pmed.0020124-03",
+   "arm": "full_text",
+   "tokens": 9810,
+   "sha256": "559fb8b3ffccf85d0d868fc194a2a5bae5447bf431d1fa170f9dab9b300ae351"
+  },
+  {
+   "question": "journal.pmed.0020124-03",
+   "arm": "full_markdown",
+   "tokens": 8981,
+   "sha256": "84fb6a5b45c1fd0bafa2d2d29d68de16be669271b89c91b4b06cc9bcb1178c3d"
+  },
+  {
+   "question": "journal.pmed.0020124-03",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "292be7c0c79120f36307fc504487a9313ceb60271b0c0d9fe87c916328bcb47a"
+  },
+  {
+   "question": "journal.pmed.0020124-03",
+   "arm": "bm25",
+   "tokens": 1797,
+   "sha256": "04c6f3182464dfa101aab970461f1f50d43addf1e9a896421b026f92bab6ff94"
+  },
+  {
+   "question": "journal.pmed.0020124-03",
+   "arm": "semantic",
+   "tokens": 1863,
+   "sha256": "f504801beb546d9c2d3ff65a6018e1fb6a836739634c361e3fe83ef71f53b76b"
+  },
+  {
+   "question": "journal.pmed.0020124-03",
+   "arm": "hybrid",
+   "tokens": 1933,
+   "sha256": "59c78faee84dee4c1ce078b4d0dfea67854ed46cdd3a97ebba769bceadf5a4d7"
+  },
+  {
+   "question": "journal.pmed.0020124-04",
+   "arm": "full_text",
+   "tokens": 9811,
+   "sha256": "b37391fb7a0f165c3b5142bf47a90f254ad740a667b09f48176aec1290e0dba1"
+  },
+  {
+   "question": "journal.pmed.0020124-04",
+   "arm": "full_markdown",
+   "tokens": 8982,
+   "sha256": "d2467e19ba334ab34556fa8912ef8e6300ac8a04f2e84dd08f9e6120c5feb7fe"
+  },
+  {
+   "question": "journal.pmed.0020124-04",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "24ebbfdd1680bf9bcfccdef1f7a516df41cd285d3c12d995f4efb1c9d0308fff"
+  },
+  {
+   "question": "journal.pmed.0020124-04",
+   "arm": "bm25",
+   "tokens": 1955,
+   "sha256": "d7b4a7e7b81029b0a7b53536e9496f40bcd02792dce38b522b02d3d4c899d40a"
+  },
+  {
+   "question": "journal.pmed.0020124-04",
+   "arm": "semantic",
+   "tokens": 1963,
+   "sha256": "dd4688fe1c881dd84840a42e9ce2e20eddfa84d012034098d426078da8461f73"
+  },
+  {
+   "question": "journal.pmed.0020124-04",
+   "arm": "hybrid",
+   "tokens": 1955,
+   "sha256": "d7b4a7e7b81029b0a7b53536e9496f40bcd02792dce38b522b02d3d4c899d40a"
+  },
+  {
+   "question": "nbs-sp330-01",
+   "arm": "full_text",
+   "tokens": 21958,
+   "sha256": "55342a478dbeed904454dd18061d1a54ebc6016f2fc566ff86deb89cee268c47"
+  },
+  {
+   "question": "nbs-sp330-01",
+   "arm": "full_markdown",
+   "tokens": 22313,
+   "sha256": "cc43809f86654cc5ae31cb8c4e8aae46f486099cb377961b9ce4281fad1a555a"
+  },
+  {
+   "question": "nbs-sp330-01",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "608d0a3fdd6fff5cba52571ca76ed9f887c6a46a957a1c06be12e3439251210f"
+  },
+  {
+   "question": "nbs-sp330-01",
+   "arm": "bm25",
+   "tokens": 1818,
+   "sha256": "173a68c4b9527c8fee7fda2c4c702017f93ba73269fa7cf1bc75144f3ddc66e6"
+  },
+  {
+   "question": "nbs-sp330-01",
+   "arm": "semantic",
+   "tokens": 1922,
+   "sha256": "bc2f51f6a4902334da77a8bbac91dab60347042f93131d2a9e70b64e2ff1043d"
+  },
+  {
+   "question": "nbs-sp330-01",
+   "arm": "hybrid",
+   "tokens": 1930,
+   "sha256": "e5857395b234bf7ba187d89639972ed2c16831661e4a1f7a516dfdaa2fa79302"
+  },
+  {
+   "question": "nbs-sp330-02",
+   "arm": "full_text",
+   "tokens": 21963,
+   "sha256": "5829975c425072c51e11defb96eca6d4519ed825fe60762b976c1bf9c5180411"
+  },
+  {
+   "question": "nbs-sp330-02",
+   "arm": "full_markdown",
+   "tokens": 22318,
+   "sha256": "ae1b05c22983e1bff1426c6ec89285d57c0c667185a72dc7919c22726d2b160f"
+  },
+  {
+   "question": "nbs-sp330-02",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "e8e0eec3284bd1f1a477119cd2289de7c1de24cad1ff68b7e9146b45801ab9c3"
+  },
+  {
+   "question": "nbs-sp330-02",
+   "arm": "bm25",
+   "tokens": 1829,
+   "sha256": "9760ececd0b05c3ffecb241c5f5a96932239c668afdd440e2648dc16e3e89cee"
+  },
+  {
+   "question": "nbs-sp330-02",
+   "arm": "semantic",
+   "tokens": 1870,
+   "sha256": "973bc56760c7c43799e2e2c63c36fe6047c6e68a91c87b3890c26196863757ce"
+  },
+  {
+   "question": "nbs-sp330-02",
+   "arm": "hybrid",
+   "tokens": 1978,
+   "sha256": "201413b6954fcf0fc6fa8acf928154a97708cc300b417456d468dd47302caeba"
+  },
+  {
+   "question": "nbs-sp330-03",
+   "arm": "full_text",
+   "tokens": 21966,
+   "sha256": "9fccc99e3ffea784bd5c1f42a5a5defa2477a2fdaa5bf3830fc9aa44993df14a"
+  },
+  {
+   "question": "nbs-sp330-03",
+   "arm": "full_markdown",
+   "tokens": 22321,
+   "sha256": "170acc99b805feb4cdb4415dfdeec06e2102653d46af27ea85e727784eccb086"
+  },
+  {
+   "question": "nbs-sp330-03",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "b0a7be80497e63475481032bde0cfe4e48e0456cffb83e826e6294a602123ac7"
+  },
+  {
+   "question": "nbs-sp330-03",
+   "arm": "bm25",
+   "tokens": 1848,
+   "sha256": "f8d2ca79a10dbf1660a4729493721a72d56702622090e84519116f1f263aacd7"
+  },
+  {
+   "question": "nbs-sp330-03",
+   "arm": "semantic",
+   "tokens": 1711,
+   "sha256": "2aa04139dbf1c2b40dc71fa67132158d35d5564f7d7a826178eb6c459ef7a4fa"
+  },
+  {
+   "question": "nbs-sp330-03",
+   "arm": "hybrid",
+   "tokens": 1932,
+   "sha256": "ca7ba969dbe0edc262dbce2658d9c877138d6650acc31dd456e8686c80b04f85"
+  },
+  {
+   "question": "nbs-sp330-04",
+   "arm": "full_text",
+   "tokens": 21967,
+   "sha256": "2c309f4ad24f329dd5149b3db1442eeee31b2412b0820f858b1ad411ce432778"
+  },
+  {
+   "question": "nbs-sp330-04",
+   "arm": "full_markdown",
+   "tokens": 22322,
+   "sha256": "ba46c883c3e8b6fa4bf88eefad6b0b54a3cc2fd1828f276a81dcedd3ae83ff80"
+  },
+  {
+   "question": "nbs-sp330-04",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "891ee8d89dd03bc03a52d2eb9bc09f7cf6d286519dbdd8df90fbca6ea68557d9"
+  },
+  {
+   "question": "nbs-sp330-04",
+   "arm": "bm25",
+   "tokens": 1948,
+   "sha256": "8ae13cb546766c574b806448896a16e0516e7bf9f6e0dd2149926fb13f7ab3ad"
+  },
+  {
+   "question": "nbs-sp330-04",
+   "arm": "semantic",
+   "tokens": 1909,
+   "sha256": "576b041861f3565bdb7a56bfe331b3cb7e8ee4585ea5da12d0322de8137061b7"
+  },
+  {
+   "question": "nbs-sp330-04",
+   "arm": "hybrid",
+   "tokens": 1967,
+   "sha256": "6bda6c60832e40198fa6bf415a9a561ffa63e938965000e0f83d9fb17c9511b9"
+  },
+  {
+   "question": "nbs-sp330-05",
+   "arm": "full_text",
+   "tokens": 21960,
+   "sha256": "bdd102c96ce5f3d805f8a7392032b6173fb9ff8f8d9e7e6a33ec373ab4d6a7c8"
+  },
+  {
+   "question": "nbs-sp330-05",
+   "arm": "full_markdown",
+   "tokens": 22315,
+   "sha256": "d52ed4340837f758c2ce4c898bbb818b645002fc98c7f743d411a3397cfe08f3"
+  },
+  {
+   "question": "nbs-sp330-05",
+   "arm": "truncation",
+   "tokens": 1984,
+   "sha256": "0b4f31dc3bdf66a6ae2ccb0fe74583fb96b7377d5e2c491e4720bf8df13401bb"
+  },
+  {
+   "question": "nbs-sp330-05",
+   "arm": "bm25",
+   "tokens": 1794,
+   "sha256": "54a8ae7a333a352cd7603b4d2cd70086b7fc598182422e7e7eb6a4f2c7e4fb0a"
+  },
+  {
+   "question": "nbs-sp330-05",
+   "arm": "semantic",
+   "tokens": 1881,
+   "sha256": "5005f3794c47f21907015a19a551fe2e01fd03ae40c0f6fa5bab4eebaddd1007"
+  },
+  {
+   "question": "nbs-sp330-05",
+   "arm": "hybrid",
+   "tokens": 1879,
+   "sha256": "e782c3b212dcfc10b16fe9f6e67e754112884493bee31286a9492d85c4c72ec1"
+  }
+ ]
+}

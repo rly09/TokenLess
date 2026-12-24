@@ -6,6 +6,7 @@ from tokenless_core import build_token_report, optimize, raw_text, to_markdown
 
 class WordCounter:
     tokenizer_id = "test-words"
+    count_type = "local_tokenizer_text_only"
 
     def count(self, text: str) -> int:
         return len(text.split())

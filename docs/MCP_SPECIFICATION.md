@@ -1,5 +1,12 @@
 # MCP Server Specification
 
+> **Status:** the first version exists. `MCP_SERVER.md` describes what it does; this file is the original proposal. Differences:
+>
+> - Tool names have no `tokenless.` prefix, because clients add the name of the server. `search_document` is new.
+> - No `profile` and no `delete_original_copy` (`DOCUMENTATION_AUDIT.md`, items 7 and 8), and no `ocr_mode`, because there is no OCR.
+> - The report is part of the reply of `ingest_document`. There is no separate tool, and no page range yet.
+> - The tokenizer is a setting of the server, not an input: a model does not know it.
+
 ## 1. Purpose
 
 Expose the local TokenLess core engine to compatible AI agents through the Model Context Protocol (MCP).

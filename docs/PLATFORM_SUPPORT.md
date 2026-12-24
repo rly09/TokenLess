@@ -2,6 +2,19 @@
 
 A platform is supported only after the full test suite has passed on it. Wheels being available is not support.
 
+**Latest result:** on 2026-12-24 all 15 CI jobs passed for commit `46b990a` ([CI run](https://github.com/rly09/TokenLess/actions/runs/51575649535)), with the engine, command line, MCP server
+and desktop service:
+
+| | Python | Passed | Skipped |
+|---|---|--:|--:|
+| Linux x64 and arm64 (Ubuntu) | 3.11 and 3.15 | 588 | 25 |
+| macOS arm64 | 3.11 and 3.15 | 588 | 25 |
+| Windows x64 | 3.11 and 3.15 | 581 | 32 |
+| macOS arm64, developer computer | 3.15 | 613 | 0 |
+
+The skipped tests need PyMuPDF, the real documents or the embedding model, or something that Windows does not have. The other jobs
+check lint, formatting and types, and the built packages (see below). The table and numbers that follow are older.
+
 | Platform | Wheels for all pinned dependencies | Tests |
 |---|---|---|
 | macOS arm64, Python 3.15 | Yes | **Passed** on 2026-12-23: the full suite locally, and the CI suite ([CI run](https://github.com/rly09/TokenLess/actions/runs/51280806817)) |
@@ -17,7 +30,7 @@ The CI suite is 152 tests; 22 more are skipped there (see below). The first run 
 
 The table above lists the CI run before this feature. On 2026-12-23 the suite passed again with it, on all eight
 combinations of Linux x64, Linux arm64, Windows x64 and macOS arm64 with Python 3.11 and 3.15 ([CI run](https://github.com/rly09/TokenLess/actions/runs/51295147767)).
-It now has 232 tests:
+It had 232 tests then:
 
 | | Passed | Skipped | Skipped because |
 |---|--:|--:|---|
@@ -25,8 +38,33 @@ It now has 232 tests:
 | Linux and macOS in CI | 210 | 22 | 18 need PyMuPDF, 4 need the real documents |
 | Windows in CI | 206 | 26 | Also four for what Windows does not offer: limits on file size and processor time, the check of the Unix resource limits, and clean-up after the application is killed |
 
+The layout work (`LAYOUT_REPORT.md`) raised the suite to 309 tests. All pass locally on macOS arm64 with Python 3.15.
+In CI they pass on all eight combinations above, except for 22 to 26 tests that are skipped there ([CI run](https://github.com/rly09/TokenLess/actions/runs/51313060316), `LAYOUT_VALIDATION.md`).
+
 The macOS memory limit was tested on macOS 26 and 27. Older versions were not tested. Section 11 of
 `SECURITY_PRIVACY.md` lists what each platform enforces. The cost of isolation was measured on macOS only.
+
+## MCP server
+
+Its tests pass in CI on all platforms of the latest result. AI clients were tried on macOS arm64 only (`MCP_SERVER.md`).
+
+## Desktop application
+
+| Part | Linux x64 | Linux arm64 | Windows x64 | macOS arm64 |
+|---|---|---|---|---|
+| Service: import, index, search, evidence, drawing, deletion, access check | CI | CI | CI | CI and by hand |
+| Built package installs with wheels only, starts, imports, searches and draws | CI | Not run | CI | CI |
+| Interface in a browser | Not run | Not run | Not run | By hand, Python 3.15 |
+| Native window | Not run | Not run | Not run | By hand, macOS 27, Python 3.15 |
+
+"CI" means Python 3.11 and 3.15. So the service is confirmed on all four, and **the application as a user sees it on macOS only**.
+CI searches by meaning with a stand-in for the embedding model.
+
+pywebview is not installed in CI, because `proxy_tools` has no wheel. For Windows, wheels of its other part, pythonnet, exist for both
+Python versions; whether the window works there is not known. On Linux it needs GTK or Qt.
+
+One test of the memory limit failed in two early runs on macOS, first by too little memory, then by too much. The limit counts addresses
+and is not exact there (`SECURITY_PRIVACY.md`, section 11). The test now stays far from the edge.
 
 ## Windows details
 

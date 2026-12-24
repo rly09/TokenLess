@@ -1,0 +1,2089 @@
+{
+ "note": "Fourth set, for validation only. Pages were drawn by select_pages.py: two from each accepted paper of evaluation_corpus.json, none replaced. Every page was transcribed by eye from its image. Phrases were then looked up in the text that PyMuPDF reads, only to find typing errors and phrases that occur twice. The engine was not run on any of these papers before this file was committed. Never tune rules on these pages.",
+ "frozen_engine": {
+  "code": "174643f120794f87",
+  "commit": "980d920"
+ },
+ "pages": [
+  {
+   "name": "PMC1314914",
+   "page": 1,
+   "set": "papers",
+   "layout": "three columns, title over the full width, abstract box over two columns",
+   "order": [
+    "Evaluation of Exposure to Arsenic",
+    "In response to concerns regarding",
+    "Arsenic occurs naturally in the",
+    "In a small U.S. community in New York",
+    "Health risks from soil were of concern",
+    "Materials and Methods",
+    "In the summer and fall of 2003",
+    "produce, but not drinking water",
+    "Study population. Recruitment focused",
+    "Participants provided",
+    "Participants received urine collection kits",
+    "Sciences Laboratory (Sequim, WA) and",
+    "Battelle Marine Sciences Laboratory ana",
+    "In addition to analysis of standard",
+    "Address correspondence to J. Tsuji",
+    "The study was funded by the FMC",
+    "Received 5 April 2005"
+   ],
+   "joins": [
+    [
+     "house dust, and homegrown",
+     "produce, but not drinking water"
+    ],
+    [
+     "by courier to Battelle Marine",
+     "Sciences Laboratory (Sequim"
+    ]
+   ],
+   "paragraphs": [
+    [
+     "Arsenic occurs naturally",
+     "background (ATSDR 2000)."
+    ],
+    [
+     "In a small U.S. community",
+     "level of 20 mg/kg."
+    ],
+    [
+     "Health risks from soil",
+     "U.S. EPA 2002a)."
+    ],
+    [
+     "Study population. Recruitment",
+     "related to arsenic exposure."
+    ],
+    [
+     "Battelle Marine Sciences Laboratory",
+     "method reporting limit)."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "PMC1314914",
+   "page": 4,
+   "set": "papers",
+   "layout": "three columns, three tables over two columns",
+   "order": [
+    "When corrected for creatinine",
+    "The only significant associa",
+    "or a home undergoing renovation",
+    "Age-adjusted regression models failed",
+    "result in a significant association",
+    "Results for children younger than 13",
+    "For all participants, speciated urinary",
+    "Discussion",
+    "Comparison with other sites",
+    "Speciated urinary arsenic levels of young",
+    "Middleport urinary arsenic levels for all",
+    "Biomarker-based measures of arsenic"
+   ],
+   "joins": [
+    [
+     "were visiting a local orchard",
+     "(p = 0.002) or a home"
+    ],
+    [
+     "house dust concentration) did not",
+     "result in a significant association"
+    ]
+   ],
+   "paragraphs": [
+    [
+     "Results for children younger",
+     "renovations were not significant."
+    ],
+    [
+     "For all participants, speciated",
+     "p = 0.029)."
+    ],
+    [
+     "Comparison with other sites",
+     "1 mg/kg (ATSDR 2000)."
+    ],
+    [
+     "Speciated urinary arsenic levels of young",
+     "1988; Table 6]."
+    ],
+    [
+     "Middleport urinary arsenic levels",
+     "1987, 1990)."
+    ]
+   ],
+   "footnotes": [
+    {
+     "marker": "a",
+     "start": "GM (GSD).",
+     "end": "< 0.01.",
+     "reference": "18.8 (1.6)"
+    },
+    {
+     "marker": "*",
+     "start": "Significant difference in urinary",
+     "end": "speciated arsenic.",
+     "reference": "7.93 (1.62)"
+    }
+   ],
+   "captions": [
+    {
+     "start": "Table 3. Summary of arsenic",
+     "end": "soil and house dust.",
+     "cell": "4.6–340"
+    },
+    {
+     "start": "Table 4. Correlation of urinary",
+     "end": "7 years of age.",
+     "cell": "Washed hands (times/day)"
+    },
+    {
+     "start": "Table 5. Summary of categorical",
+     "end": "7 years of age.",
+     "cell": "Play near creeks?"
+    }
+   ],
+   "not_captions": []
+  },
+  {
+   "name": "PMC1310905",
+   "page": 4,
+   "set": "papers",
+   "layout": "three columns of text",
+   "order": [
+    "Where feasible, the model esti",
+    "Road traffic noise assessment is less",
+    "Countries preferring to use another",
+    "For the study of short-term effects",
+    "Air pollution exposure assessment.",
+    "In APMoSPHERE, 1-km-resolution",
+    "population density) to redistribute",
+    "Road transport represents a major",
+    "For airports, data on location",
+    "For each participant in the HYENA air",
+    "Study power and statistical analysis.",
+    "to detect small differences in BP",
+    "We will analyze BP in relation to noise",
+    "Discussion",
+    "Previous studies that have indicated",
+    "Selection of study areas.",
+    "Noise modeling. Although the INM",
+    "The study areas vary among HYENA"
+   ],
+   "joins": [
+    [
+     "together with other proxies",
+     "(e.g., population density)"
+    ],
+    [
+     "our study has sufficient power",
+     "to detect small differences"
+    ]
+   ],
+   "paragraphs": [
+    [
+     "Road traffic noise assessment",
+     "included in the GPG."
+    ],
+    [
+     "Countries preferring to use",
+     "likely to be much more significant."
+    ],
+    [
+     "For the study of short-term",
+     "aircraft, traffic, indoor)."
+    ],
+    [
+     "Air pollution exposure assessment.",
+     "validated by monitored data."
+    ],
+    [
+     "Road transport represents a major",
+     "vehicle types across all roads."
+    ],
+    [
+     "For airports, data on location",
+     "using activity-weighted areas."
+    ],
+    [
+     "For each participant in the HYENA",
+     "address, and exposure data."
+    ],
+    [
+     "We will analyze BP in relation",
+     "account by stratified analysis."
+    ],
+    [
+     "Previous studies that have",
+     "resolution in the analysis."
+    ],
+    [
+     "Selection of study areas.",
+     "controlled for in the analyses."
+    ],
+    [
+     "Noise modeling. Although",
+     "available (Jopson et al. 2002)."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "PMC1310905",
+   "page": 5,
+   "set": "papers",
+   "layout": "three columns, references in the third",
+   "order": [
+    "more rural areas (Greece and Italy)",
+    "Before the adoption of Directive",
+    "The quality of the noise modeling",
+    "Air pollution. Airports generate",
+    "Exposure misclassification. As in",
+    "Blood pressure measurements.",
+    "through the day may reflect",
+    "Stress hormones. Three aspects",
+    "Saliva sampling has the advantage",
+    "Short-term effects of night noise",
+    "We will compare day and night",
+    "Conclusion",
+    "To our knowledge, the HYENA study",
+    "References",
+    "Babisch W. 2000. Traffic noise",
+    "Berglund B, Lindvall T",
+    "Dockery DW. 2001.",
+    "European Commission WG-AEN"
+   ],
+   "joins": [
+    [
+     "at one or even several times",
+     "through the day may reflect"
+    ]
+   ],
+   "paragraphs": [
+    [
+     "Before the adoption",
+     "eligible study participants."
+    ],
+    [
+     "The quality of the noise",
+     "tool kits in the GPG."
+    ],
+    [
+     "Air pollution. Airports",
+     "independent and interactive effects."
+    ],
+    [
+     "Exposure misclassification. As",
+     "in the final data analysis."
+    ],
+    [
+     "Stress hormones. Three",
+     "levels at night before bedtime."
+    ],
+    [
+     "Saliva sampling has",
+     "in cortisol regulation."
+    ],
+    [
+     "Short-term effects of night",
+     "noise sources separately."
+    ],
+    [
+     "To our knowledge, the HYENA",
+     "can be expected in 2007."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "PMC2790512",
+   "page": 5,
+   "set": "papers",
+   "layout": "three columns of text",
+   "order": [
+    "The model that correlates PE with home microenvironment (model 1) generates",
+    "The time-weighted model that uses",
+    "Model 6, which does not require",
+    "Model 7, which predicts PE using",
+    "Some of the models presented in this",
+    "xylenes, whereas predicted values",
+    "To test the uncertainty associated",
+    "All the models were tested with data",
+    "Discussion",
+    "The PE and microenvironment",
+    "This study presents seven different",
+    "conditions predicted are similar",
+    "The information extracted from the per",
+    "Two model approaches were based"
+   ],
+   "joins": [
+    [
+     "benzene, ethylbenzene, and the",
+     "xylenes, whereas predicted"
+    ],
+    [
+     "for predictions as long as the",
+     "conditions predicted are similar"
+    ]
+   ],
+   "paragraphs": [
+    [
+     "The model that correlates PE",
+     "at the 0.10 level."
+    ],
+    [
+     "The time-weighted model",
+     "from 0.01 to 0.31."
+    ],
+    [
+     "Model 6, which does not",
+     "variance inflation factor > 10."
+    ],
+    [
+     "Model 7, which predicts",
+     "from 0.01 to 0.27."
+    ],
+    [
+     "To test the uncertainty",
+     "to other random combinations."
+    ],
+    [
+     "All the models were tested",
+     "all models except model 7."
+    ],
+    [
+     "The PE and microenvironment",
+     "Loh et al. 2006)."
+    ],
+    [
+     "The information extracted",
+     "Kim et al. 2002)."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "PMC2790512",
+   "page": 9,
+   "set": "papers",
+   "layout": "three columns, mostly references",
+   "order": [
+    "contributions. It has been observed",
+    "Finally, although the proposed models",
+    "References",
+    "Adgate JL, Church TR",
+    "Austin CC, Wang D",
+    "Batterman S, Jia CR",
+    "Briggs DJ, de Hoogh C",
+    "Caprino L, Tonga G.",
+    "Dodson RE, Houseman EA",
+    "Edwards RD, Schweizer C, Llacqu V",
+    "Heavner DL, Morgan WT",
+    "Leung PL, Harrison PM.",
+    "to monoaromatic hydrocarbons",
+    "Loh MM, Houseman EA",
+    "Serrano-Trespalacios PI",
+    "Turpin BJ, Weisel CP",
+    "Zuraimi MS, Roulet CA"
+   ],
+   "joins": [
+    [
+     "Evaluation of personal exposure",
+     "to monoaromatic hydrocarbons"
+    ]
+   ],
+   "paragraphs": [
+    [
+     "Finally, although the proposed",
+     "models for different locations."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "PMC2702415",
+   "page": 1,
+   "set": "papers",
+   "layout": "three columns, title over the full width, abstract box over two columns",
+   "order": [
+    "Exposure to Chronic Beryllium Disease",
+    "Background: Understanding the",
+    "Methods: We developed an analytic",
+    "Results: No combination of",
+    "Conclusions: To optimize use",
+    "Chronic beryllium disease (CBD) is an",
+    "The large population of workers",
+    "and epidemiologic data are not adequate",
+    "We used the following stepwise",
+    "A Markov analytic model was employed",
+    "transitions are unidirectional and",
+    "For each year over a 20-year span",
+    "Various combinations of",
+    "Address correspondence to P. Harber",
+    "P.H. received funding from the",
+    "Received 1 December 2008"
+   ],
+   "joins": [
+    [
+     "The available clinical",
+     "and epidemiologic data are not"
+    ],
+    [
+     "We assumed that",
+     "transitions are unidirectional"
+    ]
+   ],
+   "paragraphs": [
+    [
+     "Background: Understanding",
+     "intervention to prevent CBD."
+    ],
+    [
+     "Results: No combination",
+     "not been previously screened."
+    ],
+    [
+     "Chronic beryllium disease",
+     "Rossman 1996)."
+    ],
+    [
+     "We used the following",
+     "cost-effectiveness of screening."
+    ],
+    [
+     "For each year over",
+     "the three states over time."
+    ],
+    [
+     "P.H. received funding",
+     "competing financial interests."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "PMC2702415",
+   "page": 3,
+   "set": "papers",
+   "layout": "three columns, one figure over two and one over three columns",
+   "order": [
+    "Incorporation of time-dependent latency",
+    "More complex models. The model that",
+    "Screening cost-effectiveness. For cost",
+    "Table 3 shows the impact of screening",
+    "than incident cases. Furthermore",
+    "Discussion",
+    "To optimize screening and early",
+    "Empirical studies of occupational cohorts",
+    "the likelihood and time course of",
+    "We applied a Markov simulation model",
+    "It is unlikely that the annual risk"
+   ],
+   "joins": [
+    [
+     "because it detects prevalent rather",
+     "than incident cases."
+    ],
+    [
+     "it adds information about",
+     "the likelihood and time course"
+    ]
+   ],
+   "paragraphs": [
+    [
+     "Incorporation of time-dependent",
+     "the course of progression."
+    ],
+    [
+     "More complex models.",
+     "population assumption (Figure 2C)."
+    ],
+    [
+     "Screening cost-effectiveness.",
+     "per case increase with latency."
+    ],
+    [
+     "To optimize screening and early",
+     "for BeS and CBD?"
+    ],
+    [
+     "We applied a Markov simulation",
+     "in the published literature."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [
+    {
+     "start": "Figure 3. Incidence by year.",
+     "end": "in the BeE state.",
+     "figure": [
+      0.365,
+      0.58,
+      0.93,
+      0.698
+     ]
+    },
+    {
+     "start": "Figure 2. Progression over time:",
+     "end": "see Table 2.",
+     "figure": [
+      0.073,
+      0.768,
+      0.932,
+      0.905
+     ]
+    }
+   ],
+   "not_captions": [
+    "Table 3 shows the impact",
+    "Figure 3 shows the annual"
+   ]
+  },
+  {
+   "name": "PMC2661921",
+   "page": 1,
+   "set": "papers",
+   "layout": "three columns, title over the full width, abstract box over two columns",
+   "order": [
+    "A Physiologically Based Pharmacokinetic",
+    "Background: It has been suggested",
+    "Objectives: We aimed to build",
+    "Methods: The PBPK model developed",
+    "Results: Predictions were highly",
+    "Conclusion: This is the first study",
+    "Many epidemiologic studies suggest",
+    "Prenatal and early postnatal periods",
+    "investigate relationships between",
+    "Several studies have attempted",
+    "Single-compartment first-order",
+    "Physiologically based pharmacokinetic (PBPK) modeling enables",
+    "Address correspondence to S. Haddad",
+    "We thank R. McDougall",
+    "Received 28 July 2008"
+   ],
+   "joins": [
+    [
+     "at birth, or postnatally to",
+     "investigate relationships between"
+    ],
+    [
+     "genetic and life habit differences.",
+     "Single-compartment first-order"
+    ]
+   ],
+   "paragraphs": [
+    [
+     "Background: It has been",
+     "toxicokinetics of POPs."
+    ],
+    [
+     "Objectives: We aimed",
+     "Inuit population."
+    ],
+    [
+     "Results: Predictions were",
+     "near the limits of detection."
+    ],
+    [
+     "Many epidemiologic studies",
+     "still produced and widely used."
+    ],
+    [
+     "Several studies have attempted",
+     "genetic and life habit differences."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "PMC2661921",
+   "page": 3,
+   "set": "papers",
+   "layout": "three columns, equations, one table over two columns and one inside a column",
+   "order": [
+    "The hepatic extraction ratio was",
+    "Intrinsic clearance values were assumed",
+    "Excretion. Excretion of POPs through",
+    "Model parameterization. Maternal",
+    "and postpartum period was modeled",
+    "Breast milk volume and lipid content",
+    "is the infant age in years and",
+    "Given this equation, the fraction of",
+    "Infant parameters. Equations and",
+    "is the tissue:blood or milk:blood",
+    "Metabolism was parameterized from half",
+    "Model simulation and validation."
+   ],
+   "joins": [
+    [
+     "lipid profile throughout pregnancy",
+     "and postpartum period was modeled"
+    ]
+   ],
+   "paragraphs": [
+    [
+     "Intrinsic clearance values",
+     "implemented in the future."
+    ],
+    [
+     "Excretion. Excretion of",
+     "lipid-adjusted POP concentration."
+    ],
+    [
+     "Breast milk volume and",
+     "was modified as follows:"
+    ],
+    [
+     "Infant parameters. Equations",
+     "in tissues and blood:"
+    ],
+    [
+     "Metabolism was parameterized",
+     "hepatic extraction ratios."
+    ]
+   ],
+   "footnotes": [
+    {
+     "marker": "a",
+     "start": "Modified from Haddad et al. (2006).",
+     "end": "Price et al. (2003)",
+     "reference": "BS"
+    },
+    {
+     "marker": "a",
+     "start": "Data from White et al. (1991).",
+     "end": "“Methods.”",
+     "reference": "Blood"
+    }
+   ],
+   "captions": [
+    {
+     "start": "Table 1. Physiologic parameters",
+     "end": "12 months of age.",
+     "cell": "Cardiac output (Qc)"
+    },
+    {
+     "start": "Table 2. Fraction of lipids",
+     "end": "in infant tissues.",
+     "cell": "Richly perfused"
+    }
+   ],
+   "not_captions": []
+  },
+  {
+   "name": "PMC2679608",
+   "page": 1,
+   "set": "papers",
+   "layout": "three columns, title over the full width, abstract box over two columns, bullets",
+   "order": [
+    "Exposed to a Model Aromatase Inhibitor",
+    "Background: Several chemicals",
+    "Objectives: The objective of this",
+    "Methods: Fish were exposed via",
+    "Conclusions: Results of this research",
+    "In a recent report, Toxicity Testing",
+    "Previous studies with the fathead minnow",
+    "chemicals whose primary mode of action",
+    "Villeneuve et al. (2006) observed",
+    "proliferation of steroid-producing",
+    "Aromatase is a key steroidogenic enzyme",
+    "FAD would elicit direct effects",
+    "Over time, there would be compensatory",
+    "Compensatory effects at the molecular",
+    "Address correspondence to D.L.",
+    "This document has been subjected",
+    "Received 3 July 2008"
+   ],
+   "joins": [
+    [
+     "responses to the direct effects of",
+     "chemicals whose primary mode"
+    ],
+    [
+     "and concentration-dependent",
+     "proliferation of steroid-producing"
+    ]
+   ],
+   "paragraphs": [
+    [
+     "Background: Several",
+     "critical to estrogen synthesis."
+    ],
+    [
+     "Objectives: The objective",
+     "inhibitor, fadrozole (FAD)."
+    ],
+    [
+     "In a recent report",
+     "biological pathways and processes."
+    ],
+    [
+     "Aromatase is a key",
+     "to test several hypotheses:"
+    ],
+    [
+     "This document has been",
+     "or recommendation for use."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "PMC2679608",
+   "page": 2,
+   "set": "papers",
+   "layout": "three columns of text",
+   "order": [
+    "Effects would be time and concentration",
+    "There would be recovery after cessation",
+    "Although FAD is a drug with no direct",
+    "Materials and Methods",
+    "Chemical and test organisms.",
+    "FAD exposure. We conducted exposures",
+    "Fathead minnows are a",
+    "After 24, 48, 96, and 192 hr of exposure",
+    "During each sampling period, the fish",
+    "We quantified FAD concentrations in all",
+    "samples collected from the tanks",
+    "Biochemical analyses. We conducted",
+    "Steroids were extracted from medium",
+    "Quantitative real-time PCR analyses."
+   ],
+   "joins": [
+    [
+     "aggressive behavior among males.",
+     "After 24, 48, 96"
+    ],
+    [
+     "(days 1, 2, 4, 8). Water",
+     "samples collected from the tanks"
+    ]
+   ],
+   "paragraphs": [
+    [
+     "Although FAD is a drug",
+     "estradiol synthesis inhibitors."
+    ],
+    [
+     "Chemical and test organisms.",
+     "Animal Committee guidelines."
+    ],
+    [
+     "FAD exposure. We conducted",
+     "aggressive behavior among males."
+    ],
+    [
+     "After 24, 48, 96",
+     "as the “recovery” period."
+    ],
+    [
+     "During each sampling period",
+     "or degradation by RNAses."
+    ],
+    [
+     "Biochemical analyses. We",
+     "to serve as assay blanks."
+    ],
+    [
+     "Steroids were extracted",
+     "standard (U.S. EPA 2002)."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "journal.pmed.0020124",
+   "page": 1,
+   "set": "papers",
+   "layout": "three columns, title over the full width, summary box, pull quote",
+   "order": [
+    "Why Most Published Research Findings",
+    "There is increasing concern that most",
+    "sometimes refuted by subsequent",
+    "Modeling the Framework for False",
+    "Several methodologists have",
+    "As has been shown previously",
+    "is characteristic of the field and can",
+    "The PPV is also the complementary",
+    "Citation: Ioannidis JPA",
+    "Abbreviation: PPV",
+    "Competing Interests: The author"
+   ],
+   "joins": [
+    [
+     "Here I will examine the key",
+     "factors that influence this problem"
+    ],
+    [
+     "widespread notion that medical research articles",
+     "should be interpreted based only"
+    ],
+    [
+     "tested in the field. R",
+     "is characteristic of the field"
+    ]
+   ],
+   "paragraphs": [
+    [
+     "There is increasing concern",
+     "interpretation of research."
+    ],
+    [
+     "Citation: Ioannidis JPA",
+     "2(8): e124."
+    ],
+    [
+     "Copyright: © 2005",
+     "is properly cited."
+    ],
+    [
+     "John P. A. Ioannidis is in",
+     "jioannid@cc.uoi.gr"
+    ],
+    [
+     "Competing Interests: The",
+     "competing interests exist."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "journal.pmed.0020124",
+   "page": 2,
+   "set": "papers",
+   "layout": "three columns, two tables over two columns",
+   "order": [
+    "Since usually the vast majority of",
+    "What is less well appreciated is",
+    "First, let us define bias as the",
+    "Selective or distorted reporting",
+    "Conversely, true research findings",
+    "are lost in noise [12], or",
+    "Testing by Several Independent",
+    "Several independent teams may be",
+    "same question, claims a statistically",
+    "A practical example is shown in Box",
+    "Corollary 1: The smaller the studies",
+    "Corollary 2: The smaller the effect"
+   ],
+   "joins": [
+    [
+     "large measurement errors relationships",
+     "are lost in noise [12]"
+    ],
+    [
+     "among several done on the",
+     "same question, claims"
+    ]
+   ],
+   "paragraphs": [
+    [
+     "What is less well appreciated",
+     "similar 2 × 2 tables."
+    ],
+    [
+     "First, let us define bias",
+     "pre-study odds in Figure 1."
+    ],
+    [
+     "A practical example is",
+     "finding is indeed true."
+    ],
+    [
+     "Corollary 1: The smaller",
+     "fold smaller) [15]."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [
+    {
+     "start": "Table 1. Research Findings and",
+     "end": "True Relationships",
+     "cell": "cR/(R + 1)"
+    },
+    {
+     "start": "Table 2. Research Findings and",
+     "end": "Presence of Bias",
+     "cell": "ucβR"
+    }
+   ],
+   "not_captions": []
+  },
+  {
+   "name": "journal.pmed.0020104",
+   "page": 1,
+   "set": "papers",
+   "layout": "three columns, title over the full width, photo in the third column",
+   "order": [
+    "Why We Need to Rethink the Diseases",
+    "higher levels of cardiovascular disease",
+    "From Intuition to Data",
+    "In a study in this month’s",
+    "The overall results suggest that",
+    "urban lifestyle (in the US, BMI and",
+    "Urbanization is associated with higher average",
+    "Looking Ahead",
+    "Despite the limitations of multinational",
+    "This shift is already having an effect",
+    "Planning for the Future",
+    "To target these interventions",
+    "Citation: Novotny TE",
+    "Competing Interests: TEN"
+   ],
+   "joins": [
+    [
+     "leading practitioners of the sedentary",
+     "urban lifestyle (in the US"
+    ]
+   ],
+   "paragraphs": [
+    [
+     "In a study in this month’s",
+     "economic/demographic status."
+    ],
+    [
+     "Urbanization is associated",
+     "or national income."
+    ],
+    [
+     "Despite the limitations",
+     "communicable disease burdens."
+    ],
+    [
+     "This shift is already",
+     "planning such interventions."
+    ],
+    [
+     "Citation: Novotny TE",
+     "2(5): e104."
+    ],
+    [
+     "Abbreviations: BMI",
+     "noncommunicable disease"
+    ]
+   ],
+   "footnotes": [],
+   "captions": [
+    {
+     "start": "A shift towards “Western diets”",
+     "end": "National Cancer Institute)",
+     "figure": [
+      0.656,
+      0.196,
+      0.913,
+      0.348
+     ]
+    }
+   ],
+   "not_captions": []
+  },
+  {
+   "name": "journal.pmed.0020104",
+   "page": 2,
+   "set": "papers",
+   "layout": "three short columns above a notice in a circle",
+   "order": [
+    "on Tobacco Control (www.who",
+    "As populations assume more of an",
+    "become a part of good clinical",
+    "Getting the Balance Right",
+    "This is not to say that the big",
+    "the same illnesses regardless of the",
+    "Increased attention should be",
+    "References",
+    "Ezzati M, Vander Hoorn S"
+   ],
+   "joins": [
+    [
+     "and nicotine addiction need to",
+     "become a part of good clinical"
+    ],
+    [
+     "socioeconomic boundaries, causing",
+     "the same illnesses regardless"
+    ]
+   ],
+   "paragraphs": [],
+   "footnotes": [],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "mfr7741",
+   "page": 4,
+   "set": "papers",
+   "layout": "three columns, one figure over two columns",
+   "order": [
+    "at northeast U.S. fishing ports",
+    "Materials and Methods",
+    "Skate wings were sampled at ports",
+    "Totes of unsorted skate wings were",
+    "of the wings in each tote were identi",
+    "The frequency of each species in the",
+    "For comparison, the species codes",
+    "Seafood Dealer Reporting",
+    "The most common species code re",
+    "During the study period (2005–12)"
+   ],
+   "joins": [
+    [
+     "68 kg of skate wings. All",
+     "of the wings in each tote"
+    ]
+   ],
+   "paragraphs": [
+    [
+     "Skate wings were sampled",
+     "guides were readily available."
+    ],
+    [
+     "The frequency of each",
+     "GB/SNE skate species assemblage."
+    ],
+    [
+     "For comparison, the species",
+     "trawl survey (NMFS, 2011)."
+    ],
+    [
+     "The most common species",
+     "remaining 0.5% of landings."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [
+    {
+     "start": "Figure 3.—Species composition",
+     "end": "seafood dealers, 2005–12.",
+     "figure": [
+      0.104,
+      0.109,
+      0.622,
+      0.308
+     ]
+    }
+   ],
+   "not_captions": []
+  },
+  {
+   "name": "mfr7741",
+   "page": 7,
+   "set": "papers",
+   "layout": "three columns, references in the third",
+   "order": [
+    "more research is needed to investigate",
+    "Since the sharp decline in thorny",
+    "The estimated composition of skate",
+    "It is possible that the 2005 and 2006",
+    "landing compositions more closely re",
+    "This improved characterization of",
+    "Acknowledgments",
+    "We gratefully acknowledge the hard",
+    "Power, G. Shepherd, and two",
+    "Literature Cited",
+    "Azarovitz, T. S., S. H. Clark",
+    "Collette, B. B., and G. Klein-MacPhee",
+    "Figueiredo, I., T. Moura",
+    "Frisk, M. G., T. J. Miller"
+   ],
+   "joins": [
+    [
+     "possible that the 2005 and 2006",
+     "landing compositions more closely"
+    ],
+    [
+     "analytical assistance. M. Pentony, G.",
+     "Power, G. Shepherd"
+    ]
+   ],
+   "paragraphs": [
+    [
+     "Since the sharp decline",
+     "discarded them when captured."
+    ],
+    [
+     "The estimated composition",
+     "vulnerable stocks to rebuild."
+    ],
+    [
+     "This improved characterization",
+     "efficient stock complex management."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "PMC10681350",
+   "page": 20,
+   "set": "papers",
+   "layout": "one column, nine footnotes",
+   "order": [
+    "Similarly, in London Borough",
+    "Russell J went on to rule that",
+    "Several years later, in Re B",
+    "I am satisfied that influence is",
+    "In justifying his focus on the",
+    "Mixing influence and impairment",
+    "However, some judges explicitly",
+    "ibid [76]",
+    "Authors of other CoP reviews",
+    "In Section V.C below",
+    "Newcastle Upon Tyne City Council v TP [2016]"
+   ],
+   "joins": [],
+   "paragraphs": [
+    [
+     "Similarly, in London Borough",
+     "relevant in this case."
+    ],
+    [
+     "Several years later, in",
+     "in very clear terms, that:"
+    ],
+    [
+     "I am satisfied that",
+     "impairment of the mind.98"
+    ],
+    [
+     "In justifying his focus",
+     "to her learning disability."
+    ]
+   ],
+   "footnotes": [
+    {
+     "marker": "92",
+     "start": "(n 48).",
+     "end": "(n 48).",
+     "reference": "London Borough of Redbridge v G,"
+    },
+    {
+     "marker": "93",
+     "start": "ibid [76]",
+     "end": "[81].",
+     "reference": "taking the relevant decisions."
+    },
+    {
+     "marker": "94",
+     "start": "Authors of other CoP reviews",
+     "end": "accepted by the courts.",
+     "reference": "the MCA 2005 should apply."
+    },
+    {
+     "marker": "95",
+     "start": "In Section V.C below",
+     "end": "capacity and relationships.",
+     "reference": "jurisdiction under the MCA 2005."
+    },
+    {
+     "marker": "96",
+     "start": "PC v NC (n 4), [58].",
+     "end": "[58].",
+     "reference": "‘watering down’"
+    },
+    {
+     "marker": "97",
+     "start": "See n 72.",
+     "end": "n 72.",
+     "reference": "Social Media: Care and Contact),"
+    },
+    {
+     "marker": "98",
+     "start": "ibid [19].",
+     "end": "[19].",
+     "reference": "impairment of the mind."
+    },
+    {
+     "marker": "99",
+     "start": "See n 79.",
+     "end": "n 79.",
+     "reference": "set by Parker J above."
+    },
+    {
+     "marker": "100",
+     "start": "Newcastle Upon Tyne City",
+     "end": "EWCOP B4.",
+     "reference": "City Council v TP,"
+    }
+   ],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "PMC10681350",
+   "page": 21,
+   "set": "papers",
+   "layout": "one column, seven footnotes",
+   "order": [
+    "intervened with men she had befriended",
+    "Moir J ultimately ruled that the",
+    "In the proceedings reported as",
+    "Following delays, MB received four",
+    "V. Discussion",
+    "Overview of main findings",
+    "The role of influence, and when it",
+    "ibid [32]",
+    "See relevant references to",
+    "Craigie (n 18), [70] cited"
+   ],
+   "joins": [],
+   "paragraphs": [
+    [
+     "In the proceedings reported",
+     "targeting the impairments themselves."
+    ],
+    [
+     "Following delays, MB received",
+     "and learning disability.107"
+    ]
+   ],
+   "footnotes": [
+    {
+     "marker": "101",
+     "start": "ibid [32].",
+     "end": "[32].",
+     "reference": "influencing TP’s decision making’."
+    },
+    {
+     "marker": "102",
+     "start": "ibid [37].",
+     "end": "[37].",
+     "reference": "Both exist together’."
+    },
+    {
+     "marker": "103",
+     "start": "See relevant references to",
+     "end": "Section IV.B.4 above.",
+     "reference": "functioning when FW was absent."
+    },
+    {
+     "marker": "104",
+     "start": "PC v NC (n 4), [58].",
+     "end": "for the background.",
+     "reference": "London Borough of Brent v NB,"
+    },
+    {
+     "marker": "105",
+     "start": "PC v NC (n 4).",
+     "end": "(n 4).",
+     "reference": "Senior Judge Hilder cited PC,"
+    },
+    {
+     "marker": "106",
+     "start": "ibid [75].",
+     "end": "[75].",
+     "reference": "achievable in a few short weeks’."
+    },
+    {
+     "marker": "107",
+     "start": "Craigie (n 18), [70] cited",
+     "end": "in a capacity context.",
+     "reference": "injury and learning disability."
+    }
+   ],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "PMC13553206",
+   "page": 8,
+   "set": "papers",
+   "layout": "one column, three footnotes",
+   "order": [
+    "abroad—then perhaps the home nations",
+    "The most influential theory of the",
+    "Dicey develops an account of the",
+    "Lino describes this as a",
+    "Dicey’s answer to the",
+    "This suggests that Bryce’s account",
+    "AV Dicey, Introduction to the",
+    "Herbert Kaufman, The Forest Ranger",
+    "Lino, ‘Albert Venn Dicey’"
+   ],
+   "joins": [],
+   "paragraphs": [
+    [
+     "The most influential theory",
+     "majority of imperial subjects.36"
+    ],
+    [
+     "Dicey develops an account",
+     "in those general principles."
+    ],
+    [
+     "Dicey’s answer to the",
+     "intimate operations of empire."
+    ]
+   ],
+   "footnotes": [
+    {
+     "marker": "36",
+     "start": "AV Dicey, Introduction to",
+     "end": "(John Murray 1886) ch 3.",
+     "reference": "vast majority of imperial subjects."
+    },
+    {
+     "marker": "37",
+     "start": "Herbert Kaufman, The Forest",
+     "end": "Johns Hopkins Press 2006).",
+     "reference": "many days’ journey from headquarters."
+    },
+    {
+     "marker": "38",
+     "start": "Lino, ‘Albert Venn Dicey’",
+     "end": "(n 33) 759.",
+     "reference": "constitution’s territorial bounds’."
+    }
+   ],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "PMC13553206",
+   "page": 18,
+   "set": "papers",
+   "layout": "one column, seven footnotes",
+   "order": [
+    "It is worth underlining that this",
+    "MacCormick’s argument is that the UK",
+    "In a recent article, Martin Loughlin",
+    "Loughlin’s focus is Ireland",
+    "It is easy to agree with this",
+    "For one thing, we might ask",
+    "RK Murray, ‘The Anglo Scottish",
+    "See especially Reference by the",
+    "Martin Loughlin, ‘The British",
+    "ibid 399"
+   ],
+   "joins": [],
+   "paragraphs": [
+    [
+     "It is worth underlining",
+     "that of Thomas Cooper.100"
+    ],
+    [
+     "In a recent article",
+     "he gives is ‘no’."
+    ],
+    [
+     "Loughlin’s focus is Ireland",
+     "Dominion in practice’.103"
+    ],
+    [
+     "It is easy to agree",
+     "with the Irish exception."
+    ]
+   ],
+   "footnotes": [
+    {
+     "marker": "98",
+     "start": "RK Murray, ‘The Anglo",
+     "end": "(n 15) ch 4.",
+     "reference": "UK constitution start there."
+    },
+    {
+     "marker": "99",
+     "start": "MacCormick (n 15) 58.",
+     "end": "(n 15) 58.",
+     "reference": "essentially unitary constitution’."
+    },
+    {
+     "marker": "100",
+     "start": "See especially Reference by",
+     "end": "[2023] UKSC 5.",
+     "reference": "than to that of Thomas Cooper."
+    },
+    {
+     "marker": "101",
+     "start": "Martin Loughlin, ‘The British",
+     "end": "KLJ 395, 395.",
+     "reference": "coherent constitutional foundation’?"
+    },
+    {
+     "marker": "102",
+     "start": "ibid 400.",
+     "end": "400.",
+     "reference": "such as Australia or Canada’."
+    },
+    {
+     "marker": "103",
+     "start": "ibid 415.",
+     "end": "415.",
+     "reference": "but Dominion in practice’."
+    },
+    {
+     "marker": "104",
+     "start": "ibid 399.",
+     "end": "399.",
+     "reference": "law courts remained in Dublin’."
+    }
+   ],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "PMC6945217",
+   "page": 5,
+   "set": "papers",
+   "layout": "one column, eight footnotes",
+   "order": [
+    "and could be used to enhance",
+    "There was some collaboration between",
+    "In the last decade of the nineteenth",
+    "In the Port of London, Gravesend",
+    "Quarantine avoided the trouble",
+    "Fiscal Year 1902",
+    "Fiscal Year 1904",
+    "Fiscal Year 1903",
+    "Alan M. Kraut, Silent Travelers",
+    "Port of London Sanitary Committee",
+    "The Lancet, editorial, 1 (1880)"
+   ],
+   "joins": [],
+   "paragraphs": [
+    [
+     "There was some collaboration",
+     "epidemic in his report."
+    ],
+    [
+     "In the last decade of the",
+     "deter international trade."
+    ]
+   ],
+   "footnotes": [
+    {
+     "marker": "18",
+     "start": "Annual Report of the Surgeon",
+     "end": "1903), 303–3.",
+     "reference": "in both countries,"
+    },
+    {
+     "marker": "19",
+     "start": "Annual Report of the Surgeon",
+     "end": "1905), 100.",
+     "reference": "in both countries,18,"
+    },
+    {
+     "marker": "20",
+     "start": "Annual Report of the Surgeon",
+     "end": "2019), 210–11.",
+     "reference": "of smallpox and typhus cases."
+    },
+    {
+     "marker": "21",
+     "start": "Barnes, op. cit.",
+     "end": "(note 15).",
+     "reference": "a focus for quarantine policies."
+    },
+    {
+     "marker": "22",
+     "start": "Alan M. Kraut, Silent",
+     "end": "1995), 50–77.",
+     "reference": "for quarantine policies.21,"
+    },
+    {
+     "marker": "23",
+     "start": "Port of London Sanitary",
+     "end": "May 1903, 23–5.",
+     "reference": "or preferably before embarkation."
+    },
+    {
+     "marker": "24",
+     "start": "Ibid., Appendix H",
+     "end": "77–91.",
+     "reference": "to proceed, if considered ill."
+    },
+    {
+     "marker": "25",
+     "start": "The Lancet, editorial",
+     "end": "(1880), 687–9.",
+     "reference": "hideously farcical detrimental proceedings’."
+    }
+   ],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "PMC6945217",
+   "page": 24,
+   "set": "papers",
+   "layout": "one column, thirteen footnotes and the end of an earlier one",
+   "order": [
+    "neighbourhood smallpox transmission in",
+    "This concern was also expressed by",
+    "Modern understanding has improved",
+    "A recent meta-analysis calculated",
+    "In the Liverpool epidemic, a crude",
+    "Smallpox Hospitals at Liverpool 1902",
+    "Smallpox Case Renews",
+    "New Ferry Smallpox Hospital to Be",
+    "P.F. Wehrle, J. Posch",
+    "Donald K. Milton",
+    "Vibha Bhatnagar, Michael A. Stoto",
+    "F. Fenner, D.A. Henderson"
+   ],
+   "joins": [],
+   "paragraphs": [
+    [
+     "Modern understanding has",
+     "prolonged the Liverpool epidemic."
+    ]
+   ],
+   "footnotes": [
+    {
+     "marker": "129",
+     "start": "‘Smallpox Case Renews",
+     "end": "April (1958), 1.",
+     "reference": "mile radius of the hospital."
+    },
+    {
+     "marker": "130",
+     "start": "‘Disease Spread by Flies",
+     "end": "May (1958), 5.",
+     "reference": "radius of the hospital.129,"
+    },
+    {
+     "marker": "131",
+     "start": "‘Residents Irate at Hospital",
+     "end": "July (1958), 1.",
+     "reference": "of the hospital.129,130,"
+    },
+    {
+     "marker": "132",
+     "start": "‘New Ferry Smallpox Hospital",
+     "end": "September (1958), 1.",
+     "reference": "of the hospital.129,130,131,"
+    },
+    {
+     "marker": "133",
+     "start": "Bebington News and Advertiser",
+     "end": "(note 130).",
+     "reference": "who implicated fly transmission."
+    },
+    {
+     "marker": "134",
+     "start": "P.F. Wehrle, J. Posch",
+     "end": "(1970), 669–79.",
+     "reference": "unusual pattern of transmission."
+    },
+    {
+     "marker": "135",
+     "start": "David H. Henderson",
+     "end": "(2013), 73–4.",
+     "reference": "inhale to become infected."
+    },
+    {
+     "marker": "136",
+     "start": "Donald K. Milton",
+     "end": "2 (2012), 151.",
+     "reference": "the risk of fomite transmission."
+    },
+    {
+     "marker": "137",
+     "start": "Mark Pallen, The Last",
+     "end": "2018), 230.",
+     "reference": "laboratory was dismissed as improbable."
+    },
+    {
+     "marker": "138",
+     "start": "Vibha Bhatnagar, Michael",
+     "end": "1471-2458-6-126.",
+     "reference": "initial reproduction rate occurred."
+    },
+    {
+     "marker": "139",
+     "start": "J. Bincer, H. Wysoczynska",
+     "end": "(1965), 421–31.",
+     "reference": "reproduction rate occurred.138,"
+    },
+    {
+     "marker": "140",
+     "start": "Martin Eichner, ‘Case",
+     "end": "(2003), 118–28.",
+     "reference": "with a high reproduction rate."
+    },
+    {
+     "marker": "141",
+     "start": "F. Fenner, D.A. Henderson",
+     "end": "1988), 208.",
+     "reference": "as many as five persons."
+    }
+   ],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "tseg-1081",
+   "page": 11,
+   "set": "papers",
+   "layout": "one column, seven footnotes with old-style figures",
+   "order": [
+    "Moreover, the brewers regularly",
+    "When they did send ships, their",
+    "However, the winter of 1781",
+    "Unfortunately, due to a lack of archival",
+    "What was the share of this imported",
+    "Entry of 03-02-1755",
+    "Rekeningen en kwitanties",
+    "Van Eeghen, ‘De ijsbreker’",
+    "A number of receipts for other years",
+    "E.g. J. Gawronski, R. Jayasena"
+   ],
+   "joins": [],
+   "paragraphs": [
+    [
+     "Moreover, the brewers",
+     "importers sent no boats.25"
+    ],
+    [
+     "When they did send ships",
+     "into the minute books.29"
+    ]
+   ],
+   "footnotes": [
+    {
+     "marker": "24",
+     "start": "Minutes Brouwerscollege, 1661.",
+     "end": "03-02-1755.",
+     "reference": "particularly among the poor."
+    },
+    {
+     "marker": "25",
+     "start": "Minutes Brouwerscollege, 1661-1662",
+     "end": "1777 and 1785.",
+     "reference": "private importers sent no boats."
+    },
+    {
+     "marker": "26",
+     "start": "Stadsarchief Amsterdam, Archief",
+     "end": "‘Receipts Brouwerscollege’].",
+     "reference": "private importers brought five."
+    },
+    {
+     "marker": "27",
+     "start": "Van Eeghen, ‘De ijsbreker’",
+     "end": "70.",
+     "reference": "as some historians suggest,"
+    },
+    {
+     "marker": "28",
+     "start": "Receipts Brouwerscollege",
+     "end": "1689.",
+     "reference": "numbers remained limited."
+    },
+    {
+     "marker": "29",
+     "start": "A number of receipts",
+     "end": "a lack of detail.",
+     "reference": "entered into the minute books."
+    },
+    {
+     "marker": "30",
+     "start": "E.g. J. Gawronski",
+     "end": "stadsschuitenmakerswerf",
+     "reference": "those of richer occupants."
+    }
+   ],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "tseg-1081",
+   "page": 14,
+   "set": "papers",
+   "layout": "one column, three footnotes with old-style figures",
+   "order": [
+    "A crisis brewing",
+    "As we have seen, it is precisely",
+    "The brewers themselves were",
+    "The effects of these various factors",
+    "The brewers collected their own used",
+    "Unger, A history of brewing",
+    "A.E.C. McCants, ‘Poor consumers",
+    "Source of ships: Stadsarchief"
+   ],
+   "joins": [],
+   "paragraphs": [
+    [
+     "As we have seen",
+     "tea paraphernalia.41"
+    ]
+   ],
+   "footnotes": [
+    {
+     "marker": "40",
+     "start": "Unger, A history of brewing",
+     "end": "245-284.",
+     "reference": "such as wine and jenever."
+    },
+    {
+     "marker": "41",
+     "start": "A.E.C. McCants, ‘Poor",
+     "end": "(2008) 172-200.",
+     "reference": "and/or tea paraphernalia."
+    },
+    {
+     "marker": "42",
+     "start": "Source of ships: Stadsarchief",
+     "end": "en Amstelland, 27.",
+     "reference": "relative to their level in 1740"
+    }
+   ],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "arxiv-2409.04806v1",
+   "page": 3,
+   "set": "papers",
+   "layout": "two columns with display equations",
+   "order": [
+    "where the temperature prefactor",
+    "The primary challenge in determining",
+    "B. Formation time",
+    "Due to the uncertainty principle",
+    "Multiple elastic scatterings with the",
+    "Let us define the Bethe-Heitler scale",
+    "On the other hand for hard radiation",
+    "Leading order in opacity expansion",
+    "In the BH regime, a finite number",
+    "the opacity expansion (OE) or the",
+    "Since we have absorbed the collision",
+    "In contrast with the static case",
+    "D. Deep LPM regime",
+    "As the formation time is proportional",
+    "In this regime of a hard parton",
+    "For a Bjorken expanding medium"
+   ],
+   "joins": [
+    [
+     "This expansion is known as",
+     "the opacity expansion (OE)"
+    ]
+   ],
+   "paragraphs": [
+    [
+     "The primary challenge",
+     "briefly in Appendix A 1."
+    ],
+    [
+     "Since we have absorbed",
+     "in Eq. (15), leading to"
+    ],
+    [
+     "In contrast with the static",
+     "point before integrations."
+    ],
+    [
+     "As the formation time is",
+     "undergo multiple scatterings."
+    ],
+    [
+     "In this regime of a hard",
+     "coefficients [6, 19, 21]"
+    ]
+   ],
+   "footnotes": [],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "arxiv-2409.04806v1",
+   "page": 6,
+   "set": "papers",
+   "layout": "two columns, figure with two panels inside a column, display equations",
+   "order": [
+    "Acknowledgments",
+    "The author is indebted to K. Eskola",
+    "ter of Excellence in Quark Matter",
+    "Appendix A: Numerical Implementation",
+    "While the evolution of the wave function",
+    "We first devise a quadrature rule",
+    "The angular integral of Eq. (1)",
+    "The collision integral becomes a simple",
+    "The time integrals present in the phase",
+    "The wave function is evolved using",
+    "Initial condition",
+    "The integral in Eq. (14) can be"
+   ],
+   "joins": [
+    [
+     "and as a part of the Cen",
+     "ter of Excellence in Quark"
+    ]
+   ],
+   "paragraphs": [
+    [
+     "While the evolution of the",
+     "in the expanding medium."
+    ],
+    [
+     "The angular integral of",
+     "following expression [30]"
+    ],
+    [
+     "The time integrals present",
+     "analytically to obtain"
+    ]
+   ],
+   "footnotes": [],
+   "captions": [
+    {
+     "start": "FIG. 4. Splitting rate as a",
+     "end": "results in dotted lines.",
+     "figure": [
+      0.116,
+      0.089,
+      0.453,
+      0.63
+     ]
+    }
+   ],
+   "not_captions": []
+  },
+  {
+   "name": "arxiv-2409.04538v1",
+   "page": 5,
+   "set": "papers",
+   "layout": "one column",
+   "order": [
+    "of Green’s function. Their network",
+    "To build more flexible neural operators",
+    "Operator-valued Kernels: Functional",
+    "GP Regression: The mapping in",
+    "Once these values are estimated",
+    "Contributions and Article Outline",
+    "We summarize our main contributions",
+    "We introduce a hybrid GP/NN-based"
+   ],
+   "joins": [],
+   "paragraphs": [
+    [
+     "To build more flexible",
+     "of neural operators [34–36]."
+    ],
+    [
+     "Operator-valued Kernels:",
+     "provided in Section 2.4."
+    ],
+    [
+     "GP Regression: The mapping",
+     "for the current article."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "arxiv-2409.04538v1",
+   "page": 15,
+   "set": "papers",
+   "layout": "one column with display equations",
+   "order": [
+    "Our rationale for initializing",
+    "are one-dimensional functions and",
+    "is the discretization step",
+    "We observe that for function inputs",
+    "Once again, these findings are also",
+    "To examine the interaction between",
+    "Parameter Optimization in NN-mean GPs",
+    "Non-zero mean functions have the",
+    "We again consider the function"
+   ],
+   "joins": [],
+   "paragraphs": [
+    [
+     "We observe that for function",
+     "finely discretizing a function."
+    ],
+    [
+     "Once again, these findings",
+     "without requiring any training."
+    ],
+    [
+     "To examine the interaction",
+     "optimization iterations, respectively."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "arxiv-2409.05238v1",
+   "page": 5,
+   "set": "papers",
+   "layout": "two columns, three figures inside columns",
+   "order": [
+    "one uniform interaction section",
+    "another serpentine WG is shown",
+    "Figure 8 shows the DC-RF conversion",
+    "Figure 9 shows the gain performance",
+    "The data is shown for three frequen",
+    "The Pierce gain parameter can also",
+    "IV. Conclusion",
+    "We have introduced the GSDC-GW that"
+   ],
+   "joins": [
+    [
+     "structure, represented by various",
+     "numbers of unit cells"
+    ]
+   ],
+   "paragraphs": [],
+   "footnotes": [],
+   "captions": [
+    {
+     "start": "Figure 7: Gain of the TWT",
+     "end": "enabled by glide symmetry.",
+     "figure": [
+      0.089,
+      0.071,
+      0.479,
+      0.257
+     ]
+    },
+    {
+     "start": "Figure 8: Output power and",
+     "end": "25 mA.",
+     "figure": [
+      0.081,
+      0.343,
+      0.49,
+      0.543
+     ]
+    },
+    {
+     "start": "Figure 9: Gain versus numbers",
+     "end": "Pierce model (dashed).",
+     "figure": [
+      0.524,
+      0.435,
+      0.91,
+      0.644
+     ]
+    }
+   ],
+   "not_captions": [
+    "Figure 8 shows the DC-RF",
+    "Figure 9 shows the gain"
+   ]
+  },
+  {
+   "name": "arxiv-2409.05238v1",
+   "page": 7,
+   "set": "papers",
+   "layout": "two columns of references",
+   "order": [
+    "S. Liu, J. Cai, J. Feng",
+    "M. Liao, Y. Wei, H. Wang",
+    "C. Paoloni, D. Gamzina",
+    "A. Di Carlo, F. Bouamrane",
+    "E. Rajo-Iglesias and P.-S. Kildal",
+    "E. I. Smirnova, C. Chen",
+    "R. Mittra and S. R. Laxpati",
+    "A. Monje-Real, N. J. G. Fonseca",
+    "U.S. Patent",
+    "N. Castro, M. Saavedra-Melo",
+    "R. Basu, L. R. Billa",
+    "G. Branch and T. Mihran",
+    "A. Gilmour",
+    "K. Rouhi, R. Marosi",
+    "Small-signal model for inhomogeneous"
+   ],
+   "joins": [],
+   "paragraphs": [],
+   "footnotes": [],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "arxiv-2409.04705v1",
+   "page": 1,
+   "set": "papers",
+   "layout": "one column with display equations, unnumbered notes",
+   "order": [
+    "Primes in tuples of linear forms",
+    "Habibur Rahaman",
+    "Abstract. Following the work of",
+    "Introduction",
+    "of distinct integers is called admissible",
+    "Conjecture (Prime k-tuples conjecture)",
+    "In particular, the above conjecture",
+    "i.e., the gaps between consecutive",
+    "Maynard [10], Tao and the Polymath",
+    "Theorem A (Maynard-Tao)",
+    "In 2015, Castillo, Hall, Lemke Oliver",
+    "Mathematics Subject Classification",
+    "Key words and phrases."
+   ],
+   "joins": [],
+   "paragraphs": [
+    [
+     "Abstract. Following the",
+     "applications of our results."
+    ],
+    [
+     "In particular, the above",
+     "Yildirim proved the following"
+    ],
+    [
+     "i.e., the gaps between",
+     "More precisely, he proved"
+    ],
+    [
+     "Maynard [10], Tao",
+     "More precisely, they proved:"
+    ]
+   ],
+   "footnotes": [],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "arxiv-2409.04705v1",
+   "page": 10,
+   "set": "papers",
+   "layout": "one column, mostly display equations",
+   "order": [
+    "Then using Cauchy-Schwarz inequality",
+    "and so, we are done with the error",
+    "For the main term on the right hand side",
+    "Thus, instead of",
+    "in the main term yields the main term",
+    "in the sum means that",
+    "By the change of variables",
+    "we see that there is no contribution",
+    "contribution of the above main term is"
+   ],
+   "joins": [],
+   "paragraphs": [],
+   "footnotes": [],
+   "captions": [],
+   "not_captions": []
+  }
+ ]
+}

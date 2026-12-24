@@ -57,13 +57,14 @@ tokenless/
 ├── requirements-dev.lock      # exact development environment
 ├── docs/
 ├── packages/core/             # the installable engine (tokenless_core)
+├── integrations/skills/       # instructions for AI agents
+├── packages/mcp/              # the MCP server (tokenless_mcp), an adapter for the engine
 ├── research/phase0/           # fixture generator, scorer, benchmark, results
 ├── scripts/fetch_tokenizer.py # explicit vocabulary download
 └── tests/                     # unit, integration, fixtures, golden
 ```
 
-Added only when their phase starts: `services/` (local API, MCP server), `integrations/`
-(agent skills) and `apps/` (browser extension, desktop). The core stays one package with internal
+Added only when their phase starts: `services/` (local API) and `apps/` (browser extension, desktop). The core stays one package with internal
 module boundaries; see ADR-009.
 
 ## MVP definition

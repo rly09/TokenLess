@@ -110,9 +110,12 @@ Declare before running Phase 2 experiments:
 - Overall answer score within 2 percentage points of the full-text baseline.
 - At least 100 questions across at least 5 document categories.
 
-These numbers are starting proposals, not results.
+These numbers are starting proposals, not results. Results against them: `RETRIEVAL_EVALUATION.md`, section 7.
 
 ## 10. Provider measurement protocol (not yet run)
+
+Answer quality has its own protocol: `ANSWER_QUALITY_EVALUATION.md`. It is prepared and not yet run. It uses a provisional
+margin of 5 points, because 92 questions cannot show the 2 points of section 9.
 
 Requires an API key, a budget and the owner's consent, because documents leave the device. Use only
 synthetic or public documents.

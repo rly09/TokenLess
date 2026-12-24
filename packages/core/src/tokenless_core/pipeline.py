@@ -8,7 +8,7 @@ from collections.abc import Iterable
 from pathlib import Path
 
 from tokenless_core.config import EngineConfig, Limits
-from tokenless_core.intake import read_source
+from tokenless_core.intake import SourceFile, read_source
 from tokenless_core.log import log_event
 from tokenless_core.models import (
     BBox,
@@ -23,9 +23,10 @@ from tokenless_core.models import (
 from tokenless_core.normalization.blocks import DocumentStyle, analyse_style, normalize_page
 from tokenless_core.normalization.furniture import detect_furniture
 from tokenless_core.normalization.reading_order import order_blocks
+from tokenless_core.normalization.structure import analyse_structure
 from tokenless_core.parsers import IsolatedParser, Parser
 
-OPTIMIZER_VERSION = "0.0.1"
+OPTIMIZER_VERSION = "0.0.4"
 
 
 def ingest(path: Path, limits: Limits | None = None, parser: Parser | None = None) -> Document:
@@ -35,9 +36,14 @@ def ingest(path: Path, limits: Limits | None = None, parser: Parser | None = Non
     runs as it is: pass `PdfiumParser()` only for files you trust, because it runs in this process.
     """
     active_limits = limits or Limits()
+    return ingest_source(read_source(path, active_limits), active_limits, parser)
+
+
+def ingest_source(source: SourceFile, limits: Limits, parser: Parser | None = None) -> Document:
+    """Extract a file that was already read, so that its hash and content cannot differ."""
     active_parser = parser or IsolatedParser()
     started = time.monotonic()
-    document = active_parser.parse(read_source(path, active_limits), active_limits)
+    document = active_parser.parse(source, limits)
     log_event(
         "document_ingested",
         page_count=len(document.pages),
@@ -73,10 +79,15 @@ def optimize(document: Document, config: EngineConfig | None = None) -> Optimize
 def _optimize_page(
     page: Page, skip: frozenset[str], removed: list[Transformation], style: DocumentStyle
 ) -> tuple[OptimizedPage, list[Transformation]]:
-    blocks, edits = normalize_page(page, order_blocks(page), skip, style)
+    structure = analyse_structure(page, order_blocks(page, skip), skip, style)
+    blocks, edits = normalize_page(page, structure.pieces, skip, style, structure.kinds)
     audit = [*removed, *edits]
     if is_accounted_for(page.raw_text, (block.text for block in blocks), audit):
-        return OptimizedPage(page.number, tuple(blocks), page.warnings), audit
+        footnotes, captions = structure.links(blocks)
+        return (
+            OptimizedPage(page.number, tuple(blocks), page.warnings, footnotes, captions),
+            audit,
+        )
     log_event("integrity_fallback", page=page.number)
     raw_block = Block(
         id=f"p{page.number}-raw",

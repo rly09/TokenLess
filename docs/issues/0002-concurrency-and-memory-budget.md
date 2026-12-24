@@ -2,6 +2,7 @@
 
 - Status: open. Requested by the project owner on 2026-12-23; nothing has been implemented.
 - Type: known limitation, accepted in ADR-013
+- The MCP server bounds its own parsers with a pool (ADR-022), so it does not need this. Other callers with threads still do.
 - Blocks: any service or integration that accepts several documents at once, at the latest the local service of Phase 3
 
 ## Problem

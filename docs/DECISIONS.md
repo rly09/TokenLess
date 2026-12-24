@@ -140,6 +140,166 @@ Record important decisions here. Add new entries rather than silently changing p
 - Evidence: the tests pass on Linux, Windows and macOS (`PLATFORM_SUPPORT.md`). Not covered: the speed on Linux and Windows, macOS before version 26, and frozen programs.
 - Date: 2026-12-23
 
+## ADR-014: Layout from positions and rules, without a model
+
+- Status: **Proposed**
+- Context: Real documents showed mixed columns, footnotes in the middle of paragraphs, and captions without a relation to their figure.
+- Decision:
+  1. Columns, footnotes and captions are found by fixed rules on positions, fonts and drawing order. The result is the same every time.
+  2. A rule acts only on clear evidence. Otherwise the order of the PDF is kept and nothing is linked. Unresolved links are reported as empty.
+  3. Footnotes move to the end of their page. Captions and notes appear once in the text. Links are data next to the blocks.
+  4. The parser also reports regions of drawings and short rules. The `Parser` interface is unchanged. The worker format is now version 2.
+- Alternatives:
+  - Layout models, such as Docling or PyMuPDF 2.x: likely better on unusual pages, but large, slower and harder to explain. They can still be added behind the `Parser` interface.
+  - Notes directly behind their reference: closer to the text, but it interrupts sentences.
+- Consequences: Parsing and optimizing take 13 to 28 % longer. On held-out pages, paragraphs, notes and captions improved, and reading order stayed the same after one regression was fixed. Limitations are in `LAYOUT_REPORT.md`, section 7.
+- Evidence: 309 tests, CI on Linux, Windows and macOS, and 70 real pages read by eye.
+- Review on 2026-12-23: **not recommended for acceptance as written.** On 18 new pages, links and paragraphs improved, but the column step made the order of two pages worse and none better. See `LAYOUT_VALIDATION.md`, section 7.
+- Second review on 2026-12-23: **still Proposed.** On 34 pages of new papers the column step helped clearly, but 3 of 5 conditions were missed. The column cut and the merged paragraphs were fixed afterwards, and that needs new pages to judge. See section 8 there.
+- Date: 2026-12-23
+
+## ADR-015: Structural chunks, own BM25 and an SQLite index
+
+- Status: **Proposed**
+- Decision:
+  1. Chunks follow sections, paragraphs, tables and sentences. Sizes are in characters, so one index serves every tokenizer.
+  2. BM25 with a Porter stemmer is written in the core and is the default method.
+  3. The index is one SQLite file. Its key covers the PDF content, parser, rules and index settings. The PDF is parsed once.
+- Alternatives:
+  - Fixed token windows: simpler, but they cut sentences and tables and tie the index to a tokenizer.
+  - SQLite FTS5: has BM25, but less control over compounds, scores and phrases, and it is not in every SQLite build.
+  - A search library or vector database: a large dependency for one document at a time.
+- Consequences: The index holds the text of the PDF and needs the same protection. English only for now.
+- Evidence: `RETRIEVAL_EVALUATION.md`. BM25 kept 91 % of the evidence in 2,000 tokens.
+- Date: 2026-12-23
+
+## ADR-016: Optional local embeddings, run with numpy
+
+- Status: **Proposed**
+- Decision:
+  1. Semantic and hybrid search are optional (`tokenless-core[semantic]`). Without them nothing changes.
+  2. Models are used through `EmbeddingProvider`. Two are reviewed, pinned by revision and SHA-256, and fetched only by an explicit script: bge-small-en-v1.5 (MIT) and all-MiniLM-L6-v2 (Apache-2.0).
+  3. A small encoder in numpy runs them. Rankings are joined by reciprocal rank.
+- Alternatives:
+  - ONNX Runtime: faster, but no wheel for Python 3.15 on 2026-12-23.
+  - PyTorch with sentence-transformers: the reference, but hundreds of megabytes.
+  - Embedding APIs: would send document text away.
+- Validation: agrees with PyTorch within rounding (`EMBEDDING_VALIDATION.md`).
+- Consequences: Vectors take about 20 s for a 40-page document, once. numpy needs a different pin for Python 3.11.
+- Evidence: on the test split, hybrid with bge-small kept 98.9 % of the evidence (97.8 % before ADR-021) against 91.3 % for BM25. Semantic search alone was not better than BM25, and MiniLM did not help at 2,000 tokens. Recommended: hybrid with bge-small where it is installed, else BM25.
+- Date: 2026-12-23
+
+## ADR-017: The budget covers the whole prompt, and nothing is cut silently
+
+- Status: **Proposed**
+- Decision:
+  1. The finished prompt is counted: instructions, question, page marks and text, with the tokenizer of the target model.
+  2. A passage is included whole or left out and listed. If not even the best one fits, no context is returned, only the budget that is needed.
+  3. Only exact repeats are removed. Similar passages stay.
+  4. An estimate is used only if the caller asks for it. It is labelled and keeps a margin of 15 %. This extends ADR-011.
+- Alternatives: cutting the last passage to fit uses the budget fully, but can remove an exception or a unit.
+- Consequences: Selection prefers recall, so prompts fill the budget and most results are `partial`.
+- Date: 2026-12-23
+
+## ADR-018: How answer quality is evaluated
+
+- Status: **Proposed**
+- Context: Evidence in the context does not prove a correct answer.
+- Decision:
+  1. Compare full text, full Markdown, truncation, BM25, semantic and hybrid on the unchanged test questions, with frozen references and one model.
+  2. A judge from another provider checks each fact without knowing the arm. Numbers and pages are also checked without a model. A person reviews references before the test and grades a blind sample after it.
+  3. The margin is 5 points, **provisional**. A result inside it is not proof of equal quality. Report the interval, a cautious limit, each document and all failures.
+- Alternatives:
+  - A margin of 2 points: needs about 800 questions.
+  - Similarity to the reference text as the score: does not notice a wrong number or a missing exception.
+  - The answer model as its own judge: likely to favour its own errors.
+- Consequences: With 92 questions the result can be "inconclusive". Claude wrote the questions and references and would be the judge, so the review by a person is required. It covered 51 of 143 references on 2026-12-24; the other 92 are marked as not reviewed.
+- Date: 2026-12-23
+
+## ADR-019: Model calls only in research code, behind an approval for exact requests
+
+- Status: **Proposed**
+- Decision:
+  1. Provider adapters live in `research/answers`. The core stays without network code and without a provider.
+  2. A live run needs an approval written by the owner. It names the provider, model, hash of all requests and a limit in dollars.
+  3. SDKs and PyTorch are installed only in an isolated environment.
+- Alternatives: a library for many providers adds a large dependency and hides settings such as storage and caching.
+- Consequences: Any change of a prompt needs a new approval.
+- Date: 2026-12-23
+
+## ADR-020: Explain `partial` and weak matches, do not tune them away
+
+- Status: **Proposed**
+- Context: `partial` appears for almost every question, and the confidence warning misses many unanswerable ones.
+- Decision: Keep statuses and thresholds. Add `missing_terms` and `outranks_selected`. All 858 evaluation prompts are byte-identical before and after.
+- Alternatives:
+  - A higher relevance limit would make `partial` rare and lose evidence.
+  - A limit on similarity separated answerable from unanswerable questions no better than the present signal.
+- Consequences: The host still has to tell the model to decline if the text has no answer.
+- Date: 2026-12-23
+
+## ADR-021: Correct scoring errors openly
+
+- Status: **Proposed**
+- Decision: The question file stays frozen. A verified scoring error is corrected in a separate file that can only add alternative anchors. Old and new numbers are both published.
+- Alternatives: leaving the error understates the search and names a wrong weakness. Editing the questions hides the change.
+- Evidence: `RETRIEVAL_EVALUATION.md`, section 10.
+- Date: 2026-12-23
+
+## ADR-022: A separate MCP server package on stdio
+
+- Status: **Proposed**
+- Context: AI clients need the engine as tools. A model chooses the paths and may send many calls at once.
+- Decision:
+  1. `packages/mcp` uses the official Python SDK, pinned (2.4.1, MIT; its dependencies are MIT, BSD, Apache-2.0 or PSF). The core does not change and does not know it.
+  2. stdio only. The client starts the server, so there is no port and no authentication.
+  3. No file is readable until the user names a folder. Links are followed first and checked afterwards. Only documents ingested in the session can be asked about, because the index may contain others.
+  4. Parsing and embedding run in a pool of two workers with a short queue, questions in another. Work goes on when a client gives up, and a repeated call joins it.
+  5. The token budget covers the finished reply. Document text is sent as text only: a structured copy could reach the model twice.
+  6. `auto` search is hybrid if the document is prepared for it, which happens unasked up to 200 passages. The reply names the method.
+- Alternatives:
+  - Writing the protocol ourselves: no dependency, but the protocol changes and has versions.
+  - The SDK in the core: would give every user of the engine a web stack.
+  - The current folder as the default: some clients start servers in `/`.
+  - Semantic search always: about 0.1 s per passage, so minutes for a long PDF.
+- Consequences: The SDK brings HTTP libraries that stdio does not use. IDs do not survive a restart. A cancelled parser runs to its limit.
+- Evidence: `MCP_SERVER.md`, sections 5 and 6.
+- Date: 2026-12-24
+
+## ADR-023: The desktop application is a loopback service with a web interface
+
+- Status: **Proposed**
+- Context: Users need a library, reader and search. The engine is Python, dependencies should be permissive, and Python 3.11 and 3.15 must work.
+- Decision:
+  1. A separate package `packages/desktop`. The core does not know it.
+  2. A local Starlette service with plain JavaScript modules and no build step. Both server packages are already pinned for the MCP server.
+  3. pywebview (BSD-3-Clause) shows it in the web view of the system. It is optional; without it the browser is used.
+  4. The service needs a random key per start, an exact host name and the same origin.
+  5. Pages are drawn by PDFium in one persistent process with the limits of ADR-013. The application never loads PDFium.
+  6. The library keeps its own copy of each PDF and its own index.
+- Alternatives:
+  - PySide6: one language and native controls, but LGPL, and a large download.
+  - Tauri: small installers, but Rust, a second language and a bundled Python process. It could later show the same service.
+  - Electron: the same web view everywhere, but large, and a second runtime.
+  - PDF.js: would parse untrusted PDFs in the window without our limits, and differ from the engine's text.
+  - Linking to originals: saves space, but citations break when a file changes.
+- Consequences: The disk holds each PDF twice. pywebview is only distributed as source for one dependency (`proxy_tools`), so CI does not
+  install it, and the window is tested by hand. Whether it can be packaged on Windows and Linux is not known.
+- Evidence: `DESKTOP_APP.md`, section 6. CI confirms the service, not the window, on Linux and Windows (`PLATFORM_SUPPORT.md`).
+- Date: 2026-12-24
+
+## ADR-024: The workspace shows evidence; answers need a local model
+
+- Status: **Proposed**
+- Context: A chat is wanted, without paid services or keys. The quality of answers from selected context is not measured.
+- Decision: Every question returns quoted passages. An `AnswerProvider` can add a generated answer, which is stored and shown apart from
+  the evidence with the name of its model. None is included. Deleting a document deletes answers that used it.
+- Alternatives:
+  - Shipping a small model now: gigabytes to download, and an unmeasured quality.
+  - Joining sentences to something that looks like an answer: would present extraction as understanding.
+- Consequences: Until a model is chosen and evaluated, the workspace is a search with a token budget, not a chat.
+- Date: 2026-12-24
+
 ## Open questions
 
 Question 4 is answered for Phase 1 by ADR-011. A threshold for question 9 is proposed in `TOKEN_BENCHMARKING.md`, section 9.

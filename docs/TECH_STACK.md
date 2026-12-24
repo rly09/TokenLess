@@ -11,7 +11,7 @@ Adopted in Phase 0: Python 3.11+, pypdfium2 5.16.0, tiktoken 0.14.0, pytest, Hyp
 | Layer | Initial choice | Notes |
 |---|---|---|
 | Core engine | Python | Strong PDF/OCR/ML ecosystem |
-| Local API | FastAPI | Typed API and local service |
+| Local API for other clients | FastAPI | Planned. The desktop application has its own private service |
 | PDF extraction | pypdfium2 5.16.0, with pypdf 7.4.2 and fontTools 4.69.1 for glyph names | Permissive licenses; notices must be shipped. See ADR-008 |
 | Parser comparison | PyMuPDF 1.28.2 | Development only, never shipped: AGPL or commercial license |
 | Layout parsing | Docling, evaluated behind adapter | Use where layout fidelity is needed |
@@ -19,13 +19,15 @@ Adopted in Phase 0: Python 3.11+, pypdfium2 5.16.0, tiktoken 0.14.0, pytest, Hyp
 | Chunking | Custom deterministic logic | Preserve page/block boundaries |
 | Exact deduplication | Hashing | Safe for identical blocks |
 | Near-duplicate detection | MinHash/SimHash optional | Candidate detection, not automatic deletion |
-| Embeddings | Optional local ONNX model | Do not require for first MVP |
-| Vector search | FAISS or SQLite-based alternative | Add only when justified |
+| Lexical search | Own BM25 and Porter stemmer | No dependency (ADR-015) |
+| Evaluation only | PyTorch, Transformers, OpenAI and Anthropic SDKs | Isolated environment, never shipped: `requirements-evaluation.lock` |
+| Embeddings | Optional: bge-small-en-v1.5 (MIT) or all-MiniLM-L6-v2 (Apache-2.0), run with numpy | ONNX Runtime has no wheel for Python 3.15 (ADR-016) |
+| Vector search | Exact comparison in memory | One document has at most some thousand vectors |
 | Metadata storage | SQLite | Local-first |
-| Token counting | tiktoken `o200k_base` first | No offline tokenizer is documented for Claude; see ADR-011 |
+| Token counting | tiktoken `o200k_base` and `cl100k_base` | No offline tokenizer is documented for Claude; see ADR-011 |
 | Browser extension | TypeScript + WebExtensions | Chromium first; prefer native messaging over a loopback HTTP port |
-| Desktop app | Tauri candidate | Decide after core API stabilizes |
-| MCP server | Python MCP SDK | Verify current SDK and protocol version |
+| Desktop app | Starlette 1.11.2, uvicorn 0.58.0 (BSD-3-Clause), plain JavaScript; optional pywebview 6.2.1 (BSD-3-Clause; needs bottle, proxy_tools and, on macOS, pyobjc, all MIT) | Separate package `packages/desktop` (ADR-023) |
+| MCP server | Python MCP SDK 2.4.1 (MIT), stdio | Separate package `packages/mcp` (ADR-022) |
 | Testing | pytest + browser integration tests | Include golden PDFs |
 
 ## 3. Technology decision cautions

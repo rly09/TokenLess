@@ -16,6 +16,10 @@ Use a restrained neutral palette, clear typography, compact data visualization a
 - Integration status.
 - Privacy and storage settings.
 
+The application in `packages/desktop` starts with library, reader, search and workspace (`DESKTOP_APP.md`). Token reports, integration
+status and the document detail below are not built. Its rules: monochrome, light and dark, quoted document text in a serif face and
+the words of the application in a sans-serif one, generated text always labelled.
+
 ### Document detail
 - File name and page count.
 - Extraction status.

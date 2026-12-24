@@ -77,6 +77,11 @@ Provide clear controls to delete:
 - Processing reports.
 - Temporary OCR images.
 
+The document index (`CONTEXT_ENGINE.md`, section 2) contains the complete text of a PDF, without encryption. On Linux
+and macOS only the owner can read it. On Windows it has the permissions of its folder. `delete` removes the text,
+chunks, vectors and counts of one document and overwrites them in the file. Copies in backups, snapshots or freed
+disk blocks are outside its control.
+
 Deleting TokenLess data must not delete the user's original PDF unless explicitly requested.
 
 ## 9. Security release checklist
@@ -97,16 +102,29 @@ Deleting TokenLess data must not delete the user's original PDF unless explicitl
 |---|---|
 | Originals opened read-only and never changed | Implemented, tested |
 | Parsing in a separate process | Implemented, tested. The application process does not load the PDF libraries |
+| Index readable by its owner only; deletion overwrites | Implemented, tested (permissions: not on Windows) |
+| Document text marked as quoted data in prompts | Implemented. Reduces prompt injection, does not prevent it |
+| Embedding models pinned by revision and SHA-256, never downloaded by the core | Implemented, tested |
 | File-size, page-count and text-size limits | Implemented, tested |
 | Processing-time limit | Implemented, tested. The worker is killed, also inside a hanging library call |
 | Memory limit | Implemented by the operating system, see below |
 | Encrypted, corrupt and truncated files; crashed workers | Structured errors, tested. No path, content or worker message appears in them |
-| Answers of the worker | JSON with a size limit and strict checks, never pickle. Tested with forged answers |
+| Answers of the worker | JSON with a size limit and strict checks, never pickle. At most 500 drawings and 500 rules per page. Tested with forged answers |
 | Temporary files | Private folder per job with fixed names, deleted after success and failure. Tested |
 | Scripts and actions in a PDF | Not executed: the PDFium build has no JavaScript engine. Tested |
+| Evaluation sends nothing without approval | `research/answers/gate.py`: a written approval for the exact requests, and a spending limit. Tested. Public documents only |
 | Core has no network code | Enforced by an import test. Tokenizer loading is also tested with sockets blocked |
 | No content in logs | Allow-listed log fields, tested. The worker's own output is discarded |
 | Image-pixel limit | Not needed yet: images are not decoded during ingestion |
+| MCP server reads only PDFs in folders that the user named | Implemented, tested with `..`, links and look-alike names. A file that is swapped for a link between check and reading is not covered |
+| MCP server reaches only documents of its session | Implemented, tested. The index itself is shared with the command line |
+| MCP server uses no network and opens no port | Tested with connections blocked. The excerpts do go to the model of the AI client |
+| Failures and logs of the MCP server have no content | Tested. An unexpected failure is logged by its type only |
+| Desktop service | Loopback only. Exact host name, own origin and a random key per start are required. Tested |
+| Desktop interface loads and contacts nothing else | Content security policy, tested. Document text is never inserted as markup, tested |
+| Desktop page images | Drawn in a separate process with memory and time limits. Tested. At most about 24 million pixels |
+| Deletion in the desktop application | Copy, text, vectors, evidence and answers. Tested by searching the files. PDF copies are not overwritten |
+| Desktop data at rest | **Not encrypted** |
 | Fuzzing | Short runs only: 1,276 damaged files, no crash (`PARSER_EVALUATION.md`, `PARSER_VALIDATION.md`) |
 
 ## 11. Worker limits by platform
@@ -127,7 +145,8 @@ in force inside the worker, and that `RLIMIT_CPU` ends a process without help fr
 If a limit cannot be set, the worker does not read the PDF and the result is `WORKER_START_FAILED`.
 
 On Linux and macOS the memory limit counts reserved addresses beyond the size of the worker at its start. It can
-therefore stop a document slightly before that much memory is really in use.
+therefore stop a document slightly before that much memory is really in use. On macOS it can also stop it later: with a limit of 256 MiB,
+a picture that needs about 275 MiB was drawn once in CI.
 
 ## 12. What isolation does not do
 
@@ -142,7 +161,7 @@ Also not covered:
 - **The number of simultaneous workers is not limited, and neither is their total memory.** The memory limit holds for
   each worker alone: 20 documents at once may use 20 GiB with the default settings. A caller that uses threads must
   bound them, so that jobs × `max_memory_bytes` stays well below the free memory. Follow-up:
-  `issues/0002-concurrency-and-memory-budget.md`. No service may accept several documents at once before it is done.
+  `issues/0002-concurrency-and-memory-budget.md`. The MCP server bounds itself: two parsers at once by default, eight waiting, the rest refused. The desktop application parses two documents at once and has one process for drawing.
 - A copy of the PDF and the extracted text are on the disk for a short time, in the user's temporary folder. They are
   deleted, not overwritten. If the computer stops at that moment, or the application is killed just after the worker has
   ended, they stay.
@@ -151,5 +170,5 @@ Also not covered:
   macOS below 96 MiB, so smaller limits are rejected.
 
 **Until the worker is sandboxed, do not process PDFs from untrusted senders automatically.** Nothing in TokenLess does so
-today: there is no service, folder watcher, scheduler, command or integration. A PDF is read only when a program calls
-`ingest` with its path.
+by itself: there is no folder watcher or scheduler. But the MCP server lets **an AI model** choose any PDF in the allowed folders. Do not
+allow a folder that receives files from strangers, such as a downloads folder.

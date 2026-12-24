@@ -1,0 +1,893 @@
+{
+ "note": "Third set, for validation only. Pages were drawn at random (seed 20261223) from documents of the corpus, one per document, without pages of the other sets. Every drawn page with several columns, footnotes or labelled figures or tables was transcribed by eye from its image, before the engine was run on it for this purpose. Never tune rules on these pages.",
+ "pages": [
+  {
+   "name": "fed-financial-statements-2023",
+   "page": 33,
+   "set": "evaluation",
+   "layout": "one column, tables with a note",
+   "order": [
+    "Within 15",
+    "Federal agency and GSE MBS are reported",
+    "Estimated weighted-average life of",
+    "The amortized cost and par value",
+    "Total SOMA",
+    "Securities pledged as collateral"
+   ],
+   "joins": [],
+   "paragraphs": [
+    [
+     "Federal agency and GSE MBS are",
+     "were as follows (in years):"
+    ],
+    [
+     "The amortized cost and par",
+     "follows (in millions):"
+    ],
+    [
+     "Securities pledged as collateral",
+     "matured on January 2, 2024."
+    ]
+   ],
+   "footnotes": [
+    {
+     "marker": "1",
+     "start": "The par amount shown for",
+     "end": "balance of the securities.",
+     "reference": "commercial MBS (par value)"
+    }
+   ],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "occ-annual-report-2022",
+   "page": 8,
+   "set": "evaluation",
+   "layout": "spread of two pages with two columns each, photo, footnotes",
+   "order": [
+    "present both risks",
+    "In April, the OCC hosted",
+    "Continuing this narrative",
+    "the role and potential",
+    "These discussions and explorations",
+    "High School Scholars",
+    "For the fourth consecutive year",
+    "workforce. The paid summer",
+    "Additionally, the OCC has provided",
+    "Expanding Diversity and Inclusion",
+    "Reflecting the diversity",
+    "At the OCC, we are working",
+    "The OCC took two public",
+    "OCC workforce: joining",
+    "Spouse Employment Partnership is a targeted",
+    "The Hispanic barrier analysis stemmed",
+    "ADAPTING TO DIGITALIZATION",
+    "Like many industries, banking"
+   ],
+   "joins": [
+    [
+     "digital assets, as well as",
+     "the role and potential for"
+    ],
+    [
+     "opportunities for the future",
+     "workforce. The paid summer"
+    ],
+    [
+     "diversity and inclusion in the",
+     "OCC workforce: joining"
+    ]
+   ],
+   "paragraphs": [
+    [
+     "In April, the OCC hosted",
+     "knowledge of blockchain technology."
+    ],
+    [
+     "Continuing this narrative",
+     "and protect consumers."
+    ],
+    [
+     "These discussions and explorations",
+     "empowerment and health."
+    ],
+    [
+     "For the fourth consecutive year",
+     "Securities and Exchange Commission."
+    ],
+    [
+     "Additionally, the OCC has provided",
+     "National Diversity Internship Program."
+    ],
+    [
+     "Reflecting the diversity",
+     "risk of groupthink."
+    ],
+    [
+     "At the OCC, we are working",
+     "culture and sovereignty."
+    ],
+    [
+     "The OCC took two public",
+     "employee network groups."
+    ],
+    [
+     "The Hispanic barrier analysis stemmed",
+     "next 12–18 months."
+    ]
+   ],
+   "footnotes": [
+    {
+     "marker": "21",
+     "start": "See OCC News Release 2022-42",
+     "end": "Series on Financial Health.”",
+     "reference": "Signs initiative."
+    },
+    {
+     "marker": "22",
+     "start": "See OCC News Release 2022-83",
+     "end": "Health for Consumers.”",
+     "reference": "efforts to advance financial health."
+    },
+    {
+     "marker": "23",
+     "start": "The eight employee network groups",
+     "end": "Employee Network (V.E.N.).",
+     "reference": "newsletters, and meetings."
+    },
+    {
+     "marker": "24",
+     "start": "See OCC News Release 2022-131",
+     "end": "Spouse Employment Partnership.”",
+     "reference": "federal and civilian employers."
+    }
+   ],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "arxiv-2405.01582v3",
+   "page": 8,
+   "set": "evaluation",
+   "layout": "figure across the page",
+   "order": [],
+   "joins": [],
+   "paragraphs": [],
+   "footnotes": [],
+   "captions": [
+    {
+     "start": "Figure 3: Change in accuracy",
+     "end": "14 tasks on OpenWebText",
+     "figure": [
+      0.118,
+      0.13,
+      0.882,
+      0.828
+     ]
+    }
+   ],
+   "not_captions": []
+  },
+  {
+   "name": "arxiv-2405.07525v1",
+   "page": 5,
+   "set": "evaluation",
+   "layout": "one column, figures with panels",
+   "order": [
+    "FIG. 1: Behaviors of the Gibbs",
+    "FIG. 2: Phase diagram for the dyonic",
+    "The critical points for this case",
+    "Obviously, the temperature and pressure",
+    "The detailed behaviors of the Gibbs"
+   ],
+   "joins": [],
+   "paragraphs": [
+    [
+     "Obviously, the temperature",
+     "beyond the first one."
+    ],
+    [
+     "The detailed behaviors of the Gibbs",
+     "for the same pressure."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [
+    {
+     "start": "FIG. 1: Behaviors of the Gibbs",
+     "end": "0.03.",
+     "figure": [
+      0.147,
+      0.07,
+      0.862,
+      0.38
+     ]
+    },
+    {
+     "start": "FIG. 2: Phase diagram for the dyonic",
+     "end": ").",
+     "figure": [
+      0.163,
+      0.467,
+      0.845,
+      0.658
+     ]
+    }
+   ],
+   "not_captions": []
+  },
+  {
+   "name": "arxiv-2312.02543v2",
+   "page": 1,
+   "set": "evaluation",
+   "layout": "full-width title and abstract, then two columns",
+   "order": [
+    "Stress inside the pion",
+    "University of Science and Technology",
+    "In this work, we propose",
+    "The hadronic energy-momentum tensor",
+    "Light-front QCD (LFQCD) provides",
+    "One of the most remarkable features",
+    "teracting gravity theory",
+    "One of the leading examples",
+    "In this note, we compute",
+    "can be obtained from two EMT"
+   ],
+   "joins": [
+    [
+     "coupled gauge theory with weakly in-",
+     "teracting gravity theory, and paves"
+    ]
+   ],
+   "paragraphs": [
+    [
+     "In this work, we propose",
+     "recent lattice simulations."
+    ],
+    [
+     "Introduction The hadronic energy-momentum",
+     "experimental communities [3]."
+    ],
+    [
+     "Light-front QCD (LFQCD) provides",
+     "momentum distributions [26–28]."
+    ],
+    [
+     "One of the most remarkable features",
+     "the analytic power [31–34]."
+    ],
+    [
+     "One of the leading examples",
+     "in holographic QCD [49–52]."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "irs-p946",
+   "page": 99,
+   "set": "evaluation",
+   "layout": "table across the page",
+   "order": [
+    "Table B-1.",
+    "Asset",
+    "Office Furniture, Fixtures",
+    "Data Handling Equipment",
+    "Automobiles, Taxis",
+    "Railroad Cars and Locomotives",
+    "Land Improvements:",
+    "Industrial Steam and Electric"
+   ],
+   "joins": [],
+   "paragraphs": [],
+   "footnotes": [],
+   "captions": [
+    {
+     "start": "Table B-1.",
+     "end": "Class Lives and Recovery Periods",
+     "cell": "Automobiles, Taxis"
+    }
+   ],
+   "not_captions": []
+  },
+  {
+   "name": "arxiv-2310.04568v3",
+   "page": 20,
+   "set": "evaluation",
+   "layout": "one column, figures with panels",
+   "order": [
+    "FIG. 7: Results for",
+    "Looking at Figure 7a, we note",
+    "Varying N",
+    "FIG. 8: Results for",
+    "Next we look at the effect"
+   ],
+   "joins": [],
+   "paragraphs": [
+    [
+     "Looking at Figure 7a, we note",
+     "for the other results."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [
+    {
+     "start": "FIG. 7: Results for",
+     "end": "1.0.",
+     "figure": [
+      0.153,
+      0.093,
+      0.843,
+      0.296
+     ]
+    },
+    {
+     "start": "FIG. 8: Results for",
+     "end": "1.0.",
+     "figure": [
+      0.153,
+      0.557,
+      0.843,
+      0.759
+     ]
+    }
+   ],
+   "not_captions": []
+  },
+  {
+   "name": "irs-p527",
+   "page": 8,
+   "set": "evaluation",
+   "layout": "two columns, table across the page",
+   "order": [
+    "Depreciation of Rental",
+    "You recover the cost",
+    "Three factors determine",
+    "You can deduct depreciation only",
+    "You may have to use Form 4562",
+    "Section 179 deduction.",
+    "Alternative minimum tax (AMT).",
+    "The prescribed depreciation methods",
+    "To find out if you are subject",
+    "The Basics",
+    "The following section discusses",
+    "What Rental Property Can Be",
+    "You can depreciate your property if",
+    "You own the property.",
+    "Property you own.",
+    "Rented property.",
+    "Cooperative apartments.",
+    "Property having a determinable",
+    "Table 1-1.",
+    "Storm windows, doors"
+   ],
+   "joins": [],
+   "paragraphs": [
+    [
+     "You recover the cost",
+     "on your tax return."
+    ],
+    [
+     "Three factors determine",
+     "as an expense."
+    ],
+    [
+     "You can deduct depreciation only",
+     "later sale or exchange."
+    ],
+    [
+     "Section 179 deduction.",
+     "claiming this deduction."
+    ],
+    [
+     "To find out if you are subject",
+     "for Form 6251."
+    ],
+    [
+     "Property you own.",
+     "subject to a debt."
+    ],
+    [
+     "Rented property.",
+     "Periods Under GDS."
+    ],
+    [
+     "Property having a determinable",
+     "value from natural causes."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [
+    {
+     "start": "Table 1-1.",
+     "end": "Examples of Improvements",
+     "cell": "Storm windows, doors"
+    }
+   ],
+   "not_captions": []
+  },
+  {
+   "name": "arxiv-2405.06791v1",
+   "page": 3,
+   "set": "evaluation",
+   "layout": "two columns, caption runs into the next column",
+   "order": [
+    "and spike on the right chamber",
+    "FIG. 3. Initial weight operation",
+    "Figure 4 shows the LTP",
+    "This location dependence arises",
+    "STDP ranges from 0-100 ns"
+   ],
+   "joins": [
+    [
+     "(a-c) Magnetization simulation",
+     "snapshots of Pre, W, and Post"
+    ]
+   ],
+   "paragraphs": [
+    [
+     "This location dependence arises",
+     "for LTD were used."
+    ],
+    [
+     "STDP ranges from 0-100 ns",
+     "versatility."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [
+    {
+     "start": "FIG. 3. Initial weight operation",
+     "end": "between SL and SR.",
+     "figure": [
+      0.09,
+      0.247,
+      0.475,
+      0.885
+     ]
+    }
+   ],
+   "not_captions": [
+    "Figure 4 shows the LTP"
+   ]
+  },
+  {
+   "name": "arxiv-2302.07677v2",
+   "page": 16,
+   "set": "evaluation",
+   "layout": "one column, table",
+   "order": [
+    "Table 3: Estimates of the regression",
+    "estimates from the different subsets",
+    "5 Discussion",
+    "In this paper we have discussed",
+    "In this study we have performed",
+    "In the proposed BFI strategy",
+    "If, in one of the local centers"
+   ],
+   "joins": [],
+   "paragraphs": [
+    [
+     "In this paper we have discussed",
+     "the estimation results."
+    ],
+    [
+     "In this study we have performed",
+     "combine the data sets."
+    ],
+    [
+     "In the proposed BFI strategy",
+     "high dimensional models."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [
+    {
+     "start": "Table 3: Estimates of the regression",
+     "end": "subset specific intercepts.",
+     "cell": "1.45 (0.52)"
+    }
+   ],
+   "not_captions": []
+  },
+  {
+   "name": "irs-p550",
+   "page": 50,
+   "set": "evaluation",
+   "layout": "two columns",
+   "order": [
+    "This choice is binding",
+    "You can change your decision",
+    "How To Report Amortization",
+    "Subtract the bond premium",
+    "Report the bond’s interest",
+    "Bond premium amortization more than",
+    "But your deduction is limited",
+    "Pre-1998 election to amortize",
+    "Bonds acquired before October 23",
+    "Bonds acquired after October 22",
+    "Nondeductible Interest",
+    "Some interest expenses that",
+    "Single-premium life insurance",
+    "Used as collateral.",
+    "Borrowing on insurance.",
+    "Tax-exempt income.",
+    "Short-sale expenses.",
+    "Expenses for both tax-exempt",
+    "One accepted method for",
+    "Example. You received $6,000"
+   ],
+   "joins": [],
+   "paragraphs": [
+    [
+     "This choice is binding",
+     "acquire in later years."
+    ],
+    [
+     "Report the bond’s interest",
+     "result on line 2."
+    ],
+    [
+     "Pre-1998 election to amortize",
+     "acquired before 1988."
+    ],
+    [
+     "Bonds acquired before October 23",
+     "gross-income limit."
+    ],
+    [
+     "Some interest expenses that",
+     "are not deductible."
+    ],
+    [
+     "Single-premium life insurance",
+     "or annuity contract."
+    ],
+    [
+     "Used as collateral.",
+     "amount of the loan."
+    ],
+    [
+     "Borrowing on insurance.",
+     "in the cash value."
+    ],
+    [
+     "Tax-exempt income.",
+     "exempt-interest dividends."
+    ],
+    [
+     "Short-sale expenses.",
+     "Short Sales in chapter 4."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "arxiv-2405.05394v1",
+   "page": 5,
+   "set": "evaluation",
+   "layout": "two columns, equations, figure",
+   "order": [
+    "the impact velocity",
+    "Note that the absolute value",
+    "in our experiments. To do so",
+    "We observe a discrepancy",
+    "The resolution of Eq. (8)",
+    "FIG. 6. Nondimensional",
+    "V. CONCLUSION",
+    "In this study, we have shown",
+    "Despite the progress achieved",
+    "ACKNOWLEDGMENTS",
+    "The authors thank B. Darbois"
+   ],
+   "joins": [],
+   "paragraphs": [
+    [
+     "Note that the absolute value",
+     "rotation of the projectile."
+    ],
+    [
+     "We observe a discrepancy",
+     "ensuring energy dissipation."
+    ],
+    [
+     "The resolution of Eq. (8)",
+     "observed scaling law."
+    ],
+    [
+     "In this study, we have shown",
+     "new scaling law."
+    ],
+    [
+     "Despite the progress achieved",
+     "in granular media."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [
+    {
+     "start": "FIG. 6. Nondimensional",
+     "end": "scaling law (5).",
+     "figure": [
+      0.522,
+      0.065,
+      0.918,
+      0.265
+     ]
+    }
+   ],
+   "not_captions": []
+  },
+  {
+   "name": "arxiv-2403.05602v1",
+   "page": 9,
+   "set": "evaluation",
+   "layout": "two columns, references, diagram, table",
+   "order": [
+    "[11] D. Tikk",
+    "[14] W. A. Baumgartner",
+    "[20] L. B. Soares",
+    "[25] Y. Gu",
+    "[29] H. Zhang",
+    "ANNOTATION PROCESS DIAGRAM",
+    "Manually curated heuristic",
+    "INTER-ANNOTATOR AGREEMENT We measured",
+    "TABLE VII",
+    "Relation type",
+    "ANNOTATION RULE EXAMPLES",
+    "Proteins/Genes ending in",
+    "Calreticulin"
+   ],
+   "joins": [],
+   "paragraphs": [
+    [
+     "We measured the inter-annotator",
+     "inter-annotator agreement."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [
+    {
+     "start": "TABLE VII",
+     "end": "THREE PPI TYPES.",
+     "cell": "Relation type"
+    }
+   ],
+   "not_captions": []
+  },
+  {
+   "name": "arxiv-2405.07084v1",
+   "page": 22,
+   "set": "evaluation",
+   "layout": "one column, algorithm as a table",
+   "order": [
+    "Extension to the many-to-one model",
+    "In what follows, we introduce",
+    "Algorithm:",
+    "A reduced profile",
+    "continue to Stage",
+    "Table 5: Re-stabilization",
+    "The following example illustrates"
+   ],
+   "joins": [],
+   "paragraphs": [
+    [
+     "In what follows, we introduce",
+     "in preferences is not true."
+    ],
+    [
+     "The following example illustrates",
+     "on counting steps fails."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [
+    {
+     "start": "Table 5: Re-stabilization",
+     "end": "many-to-one markets",
+     "cell": "continue to Stage"
+    }
+   ],
+   "not_captions": []
+  },
+  {
+   "name": "budget-fy2025",
+   "page": 43,
+   "set": "evaluation",
+   "layout": "two columns",
+   "order": [
+    "risk of recidivism. Specific",
+    "Prioritizes Efforts to End",
+    "Reforms the Federal Criminal",
+    "implementation, including continuing",
+    "Securing the Border and",
+    "Reiterates the Administration’s"
+   ],
+   "joins": [
+    [
+     "in First Step Act (FSA)",
+     "implementation, including continuing"
+    ]
+   ],
+   "paragraphs": [
+    [
+     "risk of recidivism. Specific",
+     "over the next 10 years."
+    ],
+    [
+     "Prioritizes Efforts to End",
+     "the rape kit backlog."
+    ],
+    [
+     "Reforms the Federal Criminal",
+     "FSA-dedicated staff."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "fed-h41-2024-03-14",
+   "page": 7,
+   "set": "evaluation",
+   "layout": "table with numbered notes",
+   "order": [
+    "Consolidated Statement of Condition",
+    "Federal Reserve notes, net",
+    "Total liabilities",
+    "Total capital",
+    "Note: Components may not",
+    "Includes securities lent to dealers",
+    "Revalued daily at current",
+    "Includes the liability for earnings"
+   ],
+   "joins": [],
+   "paragraphs": [],
+   "footnotes": [
+    {
+     "marker": "12",
+     "start": ". Cash value of agreements",
+     "end": "mortgage-backed securities.",
+     "reference": "Reverse repurchase agreements"
+    },
+    {
+     "marker": "13",
+     "start": ". Includes deposits held at",
+     "end": "agents of the United States.",
+     "reference": "Other"
+    },
+    {
+     "marker": "14",
+     "start": ". Book value. Amount",
+     "end": "LLC of $7.4 billion.",
+     "reference": "Treasury contributions to credit facilities"
+    },
+    {
+     "marker": "15",
+     "start": ". Includes the liability",
+     "end": "due to the U.S. Treasury.",
+     "reference": "Other liabilities and accrued dividends"
+    }
+   ],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "irs-p15b",
+   "page": 21,
+   "set": "evaluation",
+   "layout": "two columns, lists",
+   "order": [
+    "telephone services provided free",
+    "Substantial additional costs.",
+    "Example. A commercial airline",
+    "Reciprocal agreements.",
+    "The service is the same type",
+    "You and the employer providing",
+    "Neither you nor the other",
+    "Employee. For this exclusion",
+    "A current employee.",
+    "A leased employee who has",
+    "A partner who performs",
+    "Treat services you provide",
+    "Treat any use of air",
+    "Exclusion from wages.",
+    "Exception for highly compensated",
+    "All of your employees.",
+    "For this exclusion, a highly",
+    "The employee was a 5% owner",
+    "You can choose to ignore",
+    "Retirement Planning Services",
+    "You may exclude from an",
+    "Transportation (Commuting) Benefits",
+    "This section discusses exclusion"
+   ],
+   "joins": [],
+   "paragraphs": [
+    [
+     "Substantial additional costs.",
+     "normal business hours."
+    ],
+    [
+     "Example. A commercial airline",
+     "additional-cost exclusion."
+    ],
+    [
+     "Reciprocal agreements.",
+     "tests are met."
+    ],
+    [
+     "Treat any use of air",
+     "(3) or (4) above."
+    ],
+    [
+     "Exclusion from wages.",
+     "from the employee’s wages."
+    ],
+    [
+     "You can choose to ignore",
+     "the preceding year."
+    ],
+    [
+     "You may exclude from an",
+     "qualified retirement plan."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [],
+   "not_captions": []
+  },
+  {
+   "name": "arxiv-2405.06528v2",
+   "page": 5,
+   "set": "evaluation",
+   "layout": "two columns, equations, references",
+   "order": [
+    "is achieved by a Gaussian noise",
+    "The result follows from [37",
+    "Consider the compound capacity",
+    "We now apply Theorem 2.3",
+    "Naturally, increasing the radius",
+    "PROOF OF THEOREM 2.1 A. Useful",
+    "If the source distribution",
+    "The next lemma brings to light",
+    "Lemma 3.1 (Gaussian is the hardest",
+    "This result is due to Kolmogorov",
+    "we rewrite the dual formulation",
+    "B. Proof of Theorem 2.1: upper",
+    "Consider two distributions",
+    "Applying (29) to (27)",
+    "C. Proof of Theorem 2.1: lower",
+    "By Lemma 3.1, equality",
+    "IV. CONCLUSION",
+    "In this paper, we studied Sakrison",
+    "REFERENCES [1]",
+    "[6] E. H. Yang"
+   ],
+   "joins": [],
+   "paragraphs": [
+    [
+     "Naturally, increasing the radius",
+     "observed in Fig 1."
+    ],
+    [
+     "The next lemma brings to light",
+     "same covariance matrix."
+    ],
+    [
+     "In this paper, we studied Sakrison",
+     "and channel coding."
+    ]
+   ],
+   "footnotes": [],
+   "captions": [],
+   "not_captions": []
+  }
+ ]
+}

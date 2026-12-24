@@ -93,14 +93,15 @@ ChatGPT / Claude / Gemini / Codex / Claude Code / Antigravity / SDK client
 - MCP is an interface, not the business logic.
 - Skills are instructions, not the optimization engine.
 
-### Implemented core modules (Phase 0)
+### Implemented core modules
 
 ```text
 intake         read once, size limit, type check, SHA-256
   -> parsers        IsolatedParser: one worker process per document (ADR-013)
                       worker: pypdfium2 adapter (ADR-008)
-                    -> Document / Page / SourceBlock / Line
-  -> normalization  furniture detection, reading order, line joining, block typing
+                    -> Document / Page / SourceBlock / Line / Drawing
+  -> normalization  furniture detection, reading order, page structure (notes, captions,
+                      interrupted paragraphs), block typing
   -> pipeline       per-page integrity check, audit trail, raw-text fallback
   -> serialization  plain text, Markdown
   -> reporting      token report, through the tokenizers interface
@@ -108,6 +109,21 @@ intake         read once, size limit, type check, SHA-256
 
 Dependencies point one way. Tests enforce that each PDF library is imported by its own adapter only, only
 the tokenizer adapter imports tiktoken, and no core module imports a network library.
+
+### Layout stages
+
+`normalization` works on positions and fonts that the parser reports. It never opens the PDF.
+
+| Module | Task |
+|---|---|
+| `reading_order.py` | Finds gutters, divides the page recursively, orders the parts |
+| `footnotes.py` | Finds notes and their references, moves notes to the end of their page |
+| `captions.py` | Finds captions and gives each figure or table to one caption at most |
+| `paragraphs.py` | Divides paragraphs at small indents; joins those that a column break, float or note interrupts |
+| `structure.py` | Runs the last three in this order and maps their links to output blocks |
+
+The stages divide, order and join blocks. They cannot add or remove text, and the integrity check in `pipeline`
+runs after them. Without clear evidence they leave a page as the PDF orders it. Results: `LAYOUT_REPORT.md`.
 
 ### Worker process
 
@@ -128,7 +144,8 @@ application                                  worker (one per document)
 
 - The PDF and the result go through files, not pipes. The application reads only after the worker has ended,
   so a hanging worker cannot block it.
-- The result is JSON, never pickle. Every value is checked (`parsers/_wire.py`). File hash, size, parser name
+- The result is JSON, never pickle. Every value is checked (`parsers/_wire.py`, format version 2), and
+  a page may report at most 500 drawings and 500 rules. File hash, size, parser name
   and all error texts come from the application, not from the worker.
 - Each job has its own process and folder. `ingest` can be called from several threads. The caller decides
   how many jobs run at once; each may use up to `max_memory_bytes`, and there is no common limit yet
@@ -149,7 +166,7 @@ Initial recommended model:
 - One local process exposes a loopback-only API.
 - Browser extension communicates with it using a narrowly scoped native messaging bridge or another secure, supported mechanism.
 - MCP server invokes the same core package.
-- Desktop UI calls the local API.
+- Desktop UI calls the local API. Today it has a private service of its own (`DESKTOP_APP.md`), which is not meant for other clients.
 - The service binds only to loopback, uses an ephemeral authentication token, validates origins and rejects arbitrary remote hosts.
 
 Do not expose an unauthenticated local HTTP service to the network.
@@ -172,7 +189,9 @@ Query retrieval results should additionally include query and index version meta
 - Parser failure: preserve original and provide no optimized replacement.
 - Worker failure (crash, time, memory, invalid answer): stop the worker, delete its files and return a structured error. There is no automatic retry and no fallback to parsing in the application.
 - Low-confidence cleanup: retain original block.
-- Retrieval confidence low: expand context or return full extracted text if budget permits.
+- Retrieval confidence low: warn, and return the full extracted text if the budget permits.
+- Budget too small for the best passage: return no context, and the budget that is needed. Text is never cut.
+- Index damaged: return a structured error. Deleting the index is safe, because the PDF contains everything.
 - Host integration failure: leave original upload workflow intact.
 - Local service unavailable: explain how to start/reconnect; do not silently upload elsewhere.
 

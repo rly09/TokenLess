@@ -1,0 +1,35 @@
+{
+  "budget_tokens": 2000,
+  "embedding_model": "bge-small-en-v1.5",
+  "counting_tokenizer": "gpt-5",
+  "order_seed": 20261223,
+  "margin": 0.05,
+  "arms": {
+    "full_text": "All extracted text, with page marks",
+    "full_markdown": "All extracted text as structured Markdown, with page marks",
+    "truncation": "The start of the extracted text, with page marks, within the budget",
+    "bm25": "TokenLess, BM25, within the budget",
+    "semantic": "TokenLess, semantic, within the budget",
+    "hybrid": "TokenLess, hybrid, within the budget"
+  },
+  "runs": {
+    "full_text": 2,
+    "full_markdown": 1,
+    "truncation": 2,
+    "bm25": 2,
+    "semantic": 2,
+    "hybrid": 2
+  },
+  "answer_model": {
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "max_output_tokens": 8000
+  },
+  "judge_model": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-6",
+    "effort": "medium",
+    "max_output_tokens": 8000
+  }
+}

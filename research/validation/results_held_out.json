@@ -1,6 +1,6 @@
 {
  "set": "held-out",
- "adapter_sha256": "cd1ffe4bdd3ec4dc6928aa8f97b59fe0c167643c7e0f769a1ab52abbcad8f7c0",
+ "adapter_sha256": "f32ae6d15e02de62e2051df3d98294fe0dee19b28ee76764f4f711578c9b0033",
  "documents": {
   "arxiv-2405.06528v2": {
    "group": "latex",
@@ -8,8 +8,8 @@
     "parser": "pymupdf-1.28.2",
     "sha256": "227e6766fc6277d677d91b6bfbfdfc4abe08fa6d6a3695faa58cb055c9c0cfe0",
     "pages": 8,
-    "extract_seconds": 0.4,
-    "markdown_tokens": 11420,
+    "extract_seconds": 0.38,
+    "markdown_tokens": 11390,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 30105,
@@ -21,13 +21,14 @@
     "pages_without_text": 0,
     "blocks": {
      "heading": 2,
-     "paragraph": 314,
+     "paragraph": 310,
      "list": 15,
-     "rows": 1
+     "rows": 1,
+     "caption": 1
     },
     "reference": {
-     "word_recall": 97.59,
-     "bigram_recall": 92.67,
+     "word_recall": 97.61,
+     "bigram_recall": 92.74,
      "symbol_recall": 66.11,
      "symbols_in_reference": 540,
      "symbols_missing": {
@@ -50,7 +51,7 @@
     "sha256": "227e6766fc6277d677d91b6bfbfdfc4abe08fa6d6a3695faa58cb055c9c0cfe0",
     "pages": 8,
     "extract_seconds": 0.55,
-    "markdown_tokens": 11557,
+    "markdown_tokens": 11527,
     "unknown_characters": 7,
     "private_use_characters": 0,
     "visible_characters": 30190,
@@ -63,13 +64,14 @@
     "pages_without_text": 0,
     "blocks": {
      "heading": 2,
-     "paragraph": 370,
+     "paragraph": 366,
      "list": 10,
-     "rows": 3
+     "rows": 3,
+     "caption": 1
     },
     "reference": {
-     "word_recall": 97.77,
-     "bigram_recall": 93.64,
+     "word_recall": 97.79,
+     "bigram_recall": 93.72,
      "symbol_recall": 73.52,
      "symbols_in_reference": 540,
      "symbols_missing": {
@@ -104,8 +106,8 @@
     "parser": "pymupdf-1.28.2",
     "sha256": "0b20d6d06383d8b62f21deac7770714da10cd875b6eb37813ed5f5c320f8e891",
     "pages": 10,
-    "extract_seconds": 0.81,
-    "markdown_tokens": 10544,
+    "extract_seconds": 0.88,
+    "markdown_tokens": 10543,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 29926,
@@ -117,8 +119,10 @@
     "pages_without_text": 0,
     "blocks": {
      "heading": 3,
-     "paragraph": 261,
+     "paragraph": 248,
      "list": 28,
+     "footnote": 8,
+     "caption": 8,
      "table": 3
     },
     "reference": {
@@ -139,8 +143,8 @@
     "parser": "pypdfium2-5.16.0",
     "sha256": "0b20d6d06383d8b62f21deac7770714da10cd875b6eb37813ed5f5c320f8e891",
     "pages": 10,
-    "extract_seconds": 0.56,
-    "markdown_tokens": 10647,
+    "extract_seconds": 0.58,
+    "markdown_tokens": 10643,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 29928,
@@ -152,13 +156,15 @@
     "pages_without_text": 0,
     "blocks": {
      "heading": 2,
-     "paragraph": 228,
+     "paragraph": 208,
      "list": 28,
+     "footnote": 9,
+     "caption": 8,
      "table": 3
     },
     "reference": {
      "word_recall": 97.99,
-     "bigram_recall": 93.05,
+     "bigram_recall": 93.04,
      "symbol_recall": 94.9,
      "symbols_in_reference": 314,
      "symbols_missing": {
@@ -187,7 +193,7 @@
     "parser": "pymupdf-1.28.2",
     "sha256": "11014a20f6571d039a2f6ff946843e25e7552523593804d08cabfa5d66f50602",
     "pages": 38,
-    "extract_seconds": 3.51,
+    "extract_seconds": 3.42,
     "markdown_tokens": 36402,
     "unknown_characters": 0,
     "private_use_characters": 0,
@@ -200,7 +206,8 @@
     "pages_without_text": 0,
     "blocks": {
      "heading": 21,
-     "paragraph": 819,
+     "paragraph": 810,
+     "caption": 4,
      "rows": 5,
      "list": 12,
      "table": 1
@@ -224,7 +231,7 @@
     "sha256": "11014a20f6571d039a2f6ff946843e25e7552523593804d08cabfa5d66f50602",
     "pages": 38,
     "extract_seconds": 1.83,
-    "markdown_tokens": 36731,
+    "markdown_tokens": 36722,
     "unknown_characters": 4,
     "private_use_characters": 0,
     "visible_characters": 92839,
@@ -236,7 +243,9 @@
     "pages_without_text": 0,
     "blocks": {
      "heading": 21,
-     "paragraph": 832,
+     "paragraph": 809,
+     "caption": 4,
+     "footnote": 10,
      "list": 12,
      "rows": 4
     },
@@ -271,8 +280,8 @@
     "parser": "pymupdf-1.28.2",
     "sha256": "e74355f85be25486016812b3980c99e41cad6e2be8f7de878dd9e0c8e4f0a946",
     "pages": 15,
-    "extract_seconds": 2.48,
-    "markdown_tokens": 15851,
+    "extract_seconds": 2.35,
+    "markdown_tokens": 15840,
     "unknown_characters": 0,
     "private_use_characters": 3,
     "visible_characters": 39872,
@@ -285,9 +294,11 @@
     "pages_without_text": 0,
     "blocks": {
      "heading": 2,
-     "paragraph": 722,
+     "paragraph": 697,
      "list": 11,
-     "rows": 28
+     "footnote": 1,
+     "rows": 28,
+     "caption": 12
     },
     "reference": {
      "word_recall": 99.14,
@@ -307,8 +318,8 @@
     "parser": "pypdfium2-5.16.0",
     "sha256": "e74355f85be25486016812b3980c99e41cad6e2be8f7de878dd9e0c8e4f0a946",
     "pages": 15,
-    "extract_seconds": 1.53,
-    "markdown_tokens": 15962,
+    "extract_seconds": 1.56,
+    "markdown_tokens": 15951,
     "unknown_characters": 0,
     "private_use_characters": 3,
     "visible_characters": 39872,
@@ -320,9 +331,11 @@
     "pages_without_text": 0,
     "blocks": {
      "heading": 2,
-     "paragraph": 803,
+     "paragraph": 778,
      "list": 10,
-     "rows": 25
+     "footnote": 1,
+     "rows": 25,
+     "caption": 12
     },
     "reference": {
      "word_recall": 99.06,
@@ -353,8 +366,8 @@
     "parser": "pymupdf-1.28.2",
     "sha256": "ff46f732d831c743373af17dd39a913551623d0a299e0215aa45b15807106a1c",
     "pages": 15,
-    "extract_seconds": 0.23,
-    "markdown_tokens": 8658,
+    "extract_seconds": 0.21,
+    "markdown_tokens": 8656,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 21111,
@@ -364,7 +377,8 @@
     "pages_without_text": 0,
     "blocks": {
      "heading": 15,
-     "paragraph": 424,
+     "paragraph": 421,
+     "footnote": 4,
      "rows": 6,
      "list": 6
     },
@@ -386,8 +400,8 @@
     "parser": "pypdfium2-5.16.0",
     "sha256": "ff46f732d831c743373af17dd39a913551623d0a299e0215aa45b15807106a1c",
     "pages": 15,
-    "extract_seconds": 0.41,
-    "markdown_tokens": 8822,
+    "extract_seconds": 0.48,
+    "markdown_tokens": 8818,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 21194,
@@ -400,7 +414,8 @@
     "pages_without_text": 0,
     "blocks": {
      "heading": 10,
-     "paragraph": 479,
+     "paragraph": 473,
+     "footnote": 4,
      "list": 6,
      "rows": 2
     },
@@ -435,8 +450,8 @@
     "parser": "pymupdf-1.28.2",
     "sha256": "0c1c1fbd1a6511f159c3efbd1f3cebb9ab92e9e27f74fa50b98e4bd8b66100e0",
     "pages": 100,
-    "extract_seconds": 9.21,
-    "markdown_tokens": 70646,
+    "extract_seconds": 9.37,
+    "markdown_tokens": 70647,
     "unknown_characters": 0,
     "private_use_characters": 71,
     "visible_characters": 214816,
@@ -449,8 +464,9 @@
     "pages_without_text": 0,
     "blocks": {
      "heading": 49,
-     "paragraph": 1652,
+     "paragraph": 1624,
      "list": 143,
+     "caption": 28,
      "code": 61,
      "rows": 49,
      "table": 1
@@ -479,8 +495,8 @@
     "parser": "pypdfium2-5.16.0",
     "sha256": "0c1c1fbd1a6511f159c3efbd1f3cebb9ab92e9e27f74fa50b98e4bd8b66100e0",
     "pages": 100,
-    "extract_seconds": 5.37,
-    "markdown_tokens": 71078,
+    "extract_seconds": 4.78,
+    "markdown_tokens": 71079,
     "unknown_characters": 2,
     "private_use_characters": 71,
     "visible_characters": 214835,
@@ -494,8 +510,9 @@
     "pages_without_text": 0,
     "blocks": {
      "heading": 49,
-     "paragraph": 1695,
+     "paragraph": 1667,
      "list": 145,
+     "caption": 28,
      "code": 46,
      "rows": 47,
      "table": 1
@@ -537,8 +554,8 @@
     "parser": "pymupdf-1.28.2",
     "sha256": "eaf962b2d82715c1191777f0e9ae8e78a492d7fe73b6b9825a631afe08a8a8bc",
     "pages": 57,
-    "extract_seconds": 5.31,
-    "markdown_tokens": 42470,
+    "extract_seconds": 5.61,
+    "markdown_tokens": 42469,
     "unknown_characters": 0,
     "private_use_characters": 237,
     "visible_characters": 88632,
@@ -552,9 +569,10 @@
     "pages_without_text": 0,
     "blocks": {
      "heading": 25,
-     "paragraph": 1988,
+     "paragraph": 1969,
      "rows": 41,
      "table": 13,
+     "caption": 18,
      "list": 72
     },
     "reference": {
@@ -576,8 +594,8 @@
     "parser": "pypdfium2-5.16.0",
     "sha256": "eaf962b2d82715c1191777f0e9ae8e78a492d7fe73b6b9825a631afe08a8a8bc",
     "pages": 57,
-    "extract_seconds": 2.97,
-    "markdown_tokens": 43447,
+    "extract_seconds": 2.94,
+    "markdown_tokens": 43137,
     "unknown_characters": 0,
     "private_use_characters": 237,
     "visible_characters": 88887,
@@ -590,13 +608,14 @@
     "pages_without_text": 0,
     "blocks": {
      "heading": 28,
-     "paragraph": 2675,
+     "paragraph": 2383,
      "list": 76,
+     "caption": 18,
      "rows": 36
     },
     "reference": {
-     "word_recall": 98.93,
-     "bigram_recall": 97.39,
+     "word_recall": 99.0,
+     "bigram_recall": 97.51,
      "symbol_recall": 96.9,
      "symbols_in_reference": 1483,
      "symbols_missing": {
@@ -609,11 +628,11 @@
    },
    "letters_only_in_pymupdf": 96,
    "letters_only_in_pypdfium2": 2,
-   "words_of_pymupdf_kept": 98.37,
-   "words_of_pypdfium2_kept": 97.87,
+   "words_of_pymupdf_kept": 98.47,
+   "words_of_pypdfium2_kept": 98.06,
    "verdict": {
     "recall_basis": "reference",
-    "recall_loss": -1.63,
+    "recall_loss": -1.7,
     "condition_1": true,
     "condition_3": true,
     "pages_to_review": 0
@@ -626,7 +645,7 @@
     "sha256": "702aac6e251ee4b24e0530b62ce461bcbe720aa689fc734a9b45b64c73df9828",
     "pages": 9,
     "extract_seconds": 0.42,
-    "markdown_tokens": 6324,
+    "markdown_tokens": 6312,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 22345,
@@ -638,13 +657,14 @@
     "pages_without_text": 0,
     "blocks": {
      "heading": 19,
-     "paragraph": 116,
-     "list": 5,
+     "paragraph": 110,
+     "list": 4,
+     "caption": 6,
      "table": 2
     },
     "reference": {
      "word_recall": 93.63,
-     "bigram_recall": 90.56,
+     "bigram_recall": 90.58,
      "symbol_recall": 20.0,
      "symbols_in_reference": 5,
      "symbols_missing": {
@@ -656,8 +676,8 @@
     "parser": "pypdfium2-5.16.0",
     "sha256": "702aac6e251ee4b24e0530b62ce461bcbe720aa689fc734a9b45b64c73df9828",
     "pages": 9,
-    "extract_seconds": 0.41,
-    "markdown_tokens": 6274,
+    "extract_seconds": 0.44,
+    "markdown_tokens": 6262,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 22345,
@@ -669,13 +689,14 @@
     "pages_without_text": 0,
     "blocks": {
      "heading": 2,
-     "paragraph": 118,
-     "list": 6,
+     "paragraph": 115,
+     "list": 4,
+     "caption": 6,
      "table": 2
     },
     "reference": {
      "word_recall": 93.93,
-     "bigram_recall": 91.21,
+     "bigram_recall": 91.29,
      "symbol_recall": 100.0,
      "symbols_in_reference": 5,
      "symbols_missing": {}
@@ -699,8 +720,8 @@
     "parser": "pymupdf-1.28.2",
     "sha256": "6dbea8ffb225a54e83967d1d7170ad4479da1b8b7d2505ad355242ef9a04bb6f",
     "pages": 49,
-    "extract_seconds": 1.58,
-    "markdown_tokens": 30224,
+    "extract_seconds": 1.68,
+    "markdown_tokens": 30226,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 81868,
@@ -712,7 +733,9 @@
     "pages_without_text": 0,
     "blocks": {
      "heading": 31,
-     "paragraph": 307,
+     "paragraph": 251,
+     "footnote": 7,
+     "caption": 46,
      "rows": 157
     },
     "reference": {
@@ -729,8 +752,8 @@
     "parser": "pypdfium2-5.16.0",
     "sha256": "6dbea8ffb225a54e83967d1d7170ad4479da1b8b7d2505ad355242ef9a04bb6f",
     "pages": 49,
-    "extract_seconds": 1.18,
-    "markdown_tokens": 30807,
+    "extract_seconds": 1.36,
+    "markdown_tokens": 30346,
     "unknown_characters": 1,
     "private_use_characters": 0,
     "visible_characters": 81869,
@@ -743,13 +766,15 @@
     "pages_without_text": 0,
     "blocks": {
      "heading": 32,
-     "paragraph": 749,
+     "paragraph": 282,
+     "footnote": 8,
+     "caption": 46,
      "list": 1,
      "rows": 104
     },
     "reference": {
-     "word_recall": 94.2,
-     "bigram_recall": 89.91,
+     "word_recall": 94.47,
+     "bigram_recall": 90.37,
      "symbol_recall": 100.0,
      "symbols_in_reference": 735,
      "symbols_missing": {}
@@ -757,11 +782,11 @@
    },
    "letters_only_in_pymupdf": 3,
    "letters_only_in_pypdfium2": 0,
-   "words_of_pymupdf_kept": 99.56,
-   "words_of_pypdfium2_kept": 99.17,
+   "words_of_pymupdf_kept": 99.92,
+   "words_of_pypdfium2_kept": 99.88,
    "verdict": {
     "recall_basis": "reference",
-    "recall_loss": 0.24,
+    "recall_loss": -0.03,
     "condition_1": true,
     "condition_3": true,
     "pages_to_review": 1
@@ -773,7 +798,7 @@
     "parser": "pymupdf-1.28.2",
     "sha256": "cfb0fcdc33cef652108b4ff7e77ce2ca28079fbd0e44458b305893227a96140e",
     "pages": 23,
-    "extract_seconds": 0.42,
+    "extract_seconds": 0.33,
     "markdown_tokens": 20285,
     "unknown_characters": 0,
     "private_use_characters": 15,
@@ -787,8 +812,10 @@
     "blocks": {
      "heading": 18,
      "rows": 14,
-     "paragraph": 559,
-     "list": 11
+     "paragraph": 543,
+     "footnote": 11,
+     "list": 11,
+     "caption": 5
     },
     "reference": {
      "word_recall": 98.34,
@@ -806,8 +833,8 @@
     "parser": "pypdfium2-5.16.0",
     "sha256": "cfb0fcdc33cef652108b4ff7e77ce2ca28079fbd0e44458b305893227a96140e",
     "pages": 23,
-    "extract_seconds": 0.86,
-    "markdown_tokens": 20795,
+    "extract_seconds": 0.74,
+    "markdown_tokens": 20775,
     "unknown_characters": 0,
     "private_use_characters": 15,
     "visible_characters": 42156,
@@ -821,12 +848,14 @@
     "blocks": {
      "heading": 18,
      "rows": 6,
-     "paragraph": 847,
-     "list": 10
+     "paragraph": 812,
+     "footnote": 11,
+     "list": 10,
+     "caption": 5
     },
     "reference": {
-     "word_recall": 98.4,
-     "bigram_recall": 96.59,
+     "word_recall": 98.41,
+     "bigram_recall": 96.61,
      "symbol_recall": 94.49,
      "symbols_in_reference": 1633,
      "symbols_missing": {
@@ -838,11 +867,11 @@
    },
    "letters_only_in_pymupdf": 68,
    "letters_only_in_pypdfium2": 2,
-   "words_of_pymupdf_kept": 98.75,
-   "words_of_pypdfium2_kept": 98.66,
+   "words_of_pymupdf_kept": 98.77,
+   "words_of_pypdfium2_kept": 98.7,
    "verdict": {
     "recall_basis": "reference",
-    "recall_loss": -0.06,
+    "recall_loss": -0.07,
     "condition_1": true,
     "condition_3": true,
     "pages_to_review": 0
@@ -854,8 +883,8 @@
     "parser": "pymupdf-1.28.2",
     "sha256": "2ee5fbd6c3bee8f1e8a0c0329e61d453d0255efe92c058d638e624acef56c4a8",
     "pages": 6,
-    "extract_seconds": 1.01,
-    "markdown_tokens": 7196,
+    "extract_seconds": 0.65,
+    "markdown_tokens": 7152,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 21079,
@@ -866,13 +895,14 @@
     "blocks": {
      "heading": 2,
      "list": 7,
-     "paragraph": 127,
+     "paragraph": 120,
      "table": 4,
+     "caption": 6,
      "rows": 9
     },
     "reference": {
-     "word_recall": 98.18,
-     "bigram_recall": 96.25,
+     "word_recall": 98.24,
+     "bigram_recall": 96.36,
      "symbol_recall": 97.51,
      "symbols_in_reference": 241,
      "symbols_missing": {
@@ -887,8 +917,8 @@
     "parser": "pypdfium2-5.16.0",
     "sha256": "2ee5fbd6c3bee8f1e8a0c0329e61d453d0255efe92c058d638e624acef56c4a8",
     "pages": 6,
-    "extract_seconds": 0.59,
-    "markdown_tokens": 7207,
+    "extract_seconds": 0.55,
+    "markdown_tokens": 7161,
     "unknown_characters": 21,
     "private_use_characters": 0,
     "visible_characters": 21184,
@@ -902,12 +932,13 @@
     "blocks": {
      "heading": 2,
      "list": 8,
-     "paragraph": 161,
+     "paragraph": 150,
+     "caption": 6,
      "rows": 12
     },
     "reference": {
-     "word_recall": 97.67,
-     "bigram_recall": 95.64,
+     "word_recall": 97.72,
+     "bigram_recall": 95.77,
      "symbol_recall": 97.51,
      "symbols_in_reference": 241,
      "symbols_missing": {
@@ -924,7 +955,7 @@
    "words_of_pypdfium2_kept": 99.69,
    "verdict": {
     "recall_basis": "reference",
-    "recall_loss": 0.51,
+    "recall_loss": 0.52,
     "condition_1": false,
     "condition_3": true,
     "pages_to_review": 4
@@ -936,8 +967,8 @@
     "parser": "pymupdf-1.28.2",
     "sha256": "f906eeeb7a84d00d0e15cbc3d1ae1be8be7537dc1d205e279ad79febae8a5ad8",
     "pages": 5,
-    "extract_seconds": 0.56,
-    "markdown_tokens": 7114,
+    "extract_seconds": 0.41,
+    "markdown_tokens": 7112,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 20683,
@@ -948,17 +979,18 @@
     "pages_needing_ocr": [],
     "pages_without_text": 0,
     "blocks": {
-     "heading": 3,
-     "paragraph": 21,
-     "rows": 4
+     "heading": 2,
+     "paragraph": 16,
+     "rows": 4,
+     "caption": 5
     }
    },
    "pypdfium2": {
     "parser": "pypdfium2-5.16.0",
     "sha256": "f906eeeb7a84d00d0e15cbc3d1ae1be8be7537dc1d205e279ad79febae8a5ad8",
     "pages": 5,
-    "extract_seconds": 0.33,
-    "markdown_tokens": 7142,
+    "extract_seconds": 0.32,
+    "markdown_tokens": 7139,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 20683,
@@ -969,8 +1001,9 @@
     "pages_needing_ocr": [],
     "pages_without_text": 0,
     "blocks": {
-     "heading": 6,
-     "paragraph": 88,
+     "heading": 5,
+     "paragraph": 63,
+     "caption": 7,
      "rows": 3,
      "list": 1
     }
@@ -993,8 +1026,8 @@
     "parser": "pymupdf-1.28.2",
     "sha256": "a0af8513d6f45e65620bfd3eaa564cde7a6912781b9cb1c5b03dcd77b639ec46",
     "pages": 36,
-    "extract_seconds": 5.68,
-    "markdown_tokens": 39875,
+    "extract_seconds": 4.75,
+    "markdown_tokens": 39870,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 153341,
@@ -1005,10 +1038,11 @@
     "pages_needing_ocr": [],
     "pages_without_text": 0,
     "blocks": {
-     "paragraph": 521,
-     "heading": 117,
-     "list": 136,
+     "paragraph": 510,
+     "heading": 106,
+     "list": 144,
      "rows": 4,
+     "caption": 3,
      "table": 1
     }
    },
@@ -1016,7 +1050,7 @@
     "parser": "pypdfium2-5.16.0",
     "sha256": "a0af8513d6f45e65620bfd3eaa564cde7a6912781b9cb1c5b03dcd77b639ec46",
     "pages": 36,
-    "extract_seconds": 2.69,
+    "extract_seconds": 2.14,
     "markdown_tokens": 40272,
     "unknown_characters": 0,
     "private_use_characters": 0,
@@ -1029,10 +1063,11 @@
     "pages_needing_ocr": [],
     "pages_without_text": 0,
     "blocks": {
-     "heading": 278,
-     "paragraph": 709,
+     "heading": 275,
+     "paragraph": 700,
      "list": 67,
      "rows": 5,
+     "caption": 3,
      "table": 1
     }
    },
@@ -1054,8 +1089,8 @@
     "parser": "pymupdf-1.28.2",
     "sha256": "83552968a07e63d1c81e5b4f311fc0e54728b5ff9654b5a0d2ba6292c5574317",
     "pages": 117,
-    "extract_seconds": 20.0,
-    "markdown_tokens": 132274,
+    "extract_seconds": 15.89,
+    "markdown_tokens": 132281,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 491804,
@@ -1067,19 +1102,21 @@
     "pages_needing_ocr": [],
     "pages_without_text": 0,
     "blocks": {
-     "paragraph": 2395,
-     "heading": 295,
-     "list": 372,
-     "rows": 38,
-     "table": 8
+     "paragraph": 2103,
+     "heading": 206,
+     "list": 387,
+     "rows": 131,
+     "table": 8,
+     "caption": 6,
+     "footnote": 2
     }
    },
    "pypdfium2": {
     "parser": "pypdfium2-5.16.0",
     "sha256": "83552968a07e63d1c81e5b4f311fc0e54728b5ff9654b5a0d2ba6292c5574317",
     "pages": 117,
-    "extract_seconds": 8.03,
-    "markdown_tokens": 133286,
+    "extract_seconds": 7.01,
+    "markdown_tokens": 133296,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 491795,
@@ -1091,20 +1128,21 @@
     "pages_needing_ocr": [],
     "pages_without_text": 0,
     "blocks": {
-     "heading": 708,
-     "paragraph": 2905,
-     "list": 242,
-     "rows": 42,
-     "table": 6
+     "heading": 655,
+     "paragraph": 2574,
+     "list": 240,
+     "rows": 134,
+     "table": 6,
+     "caption": 7
     }
    },
    "letters_only_in_pymupdf": 9,
    "letters_only_in_pypdfium2": 0,
-   "words_of_pymupdf_kept": 99.86,
+   "words_of_pymupdf_kept": 99.87,
    "words_of_pypdfium2_kept": 99.74,
    "verdict": {
     "recall_basis": "pymupdf",
-    "recall_loss": 0.14,
+    "recall_loss": 0.13,
     "condition_1": true,
     "condition_3": true,
     "pages_to_review": 0
@@ -1116,8 +1154,8 @@
     "parser": "pymupdf-1.28.2",
     "sha256": "20c826e98dce23d20f80ab89da7e668a8ee7162a2194f480ce417cff651201d6",
     "pages": 37,
-    "extract_seconds": 6.21,
-    "markdown_tokens": 41587,
+    "extract_seconds": 4.79,
+    "markdown_tokens": 41581,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 143747,
@@ -1128,10 +1166,12 @@
     "pages_needing_ocr": [],
     "pages_without_text": 0,
     "blocks": {
-     "paragraph": 802,
-     "heading": 111,
-     "list": 101,
-     "rows": 18,
+     "paragraph": 740,
+     "heading": 91,
+     "list": 107,
+     "rows": 31,
+     "caption": 2,
+     "footnote": 1,
      "table": 4
     }
    },
@@ -1139,8 +1179,8 @@
     "parser": "pypdfium2-5.16.0",
     "sha256": "20c826e98dce23d20f80ab89da7e668a8ee7162a2194f480ce417cff651201d6",
     "pages": 37,
-    "extract_seconds": 3.05,
-    "markdown_tokens": 41875,
+    "extract_seconds": 2.07,
+    "markdown_tokens": 41877,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 143747,
@@ -1152,10 +1192,12 @@
     "pages_needing_ocr": [],
     "pages_without_text": 0,
     "blocks": {
-     "heading": 221,
-     "paragraph": 938,
-     "list": 68,
-     "rows": 21,
+     "heading": 213,
+     "paragraph": 861,
+     "list": 69,
+     "rows": 34,
+     "caption": 3,
+     "footnote": 1,
      "table": 4
     }
    },
@@ -1177,8 +1219,8 @@
     "parser": "pymupdf-1.28.2",
     "sha256": "50546a2e31a2897936e976fa10f993c6f7159815bb8ddc41c1868093e99e239f",
     "pages": 70,
-    "extract_seconds": 6.3,
-    "markdown_tokens": 37958,
+    "extract_seconds": 4.13,
+    "markdown_tokens": 37160,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 138404,
@@ -1191,18 +1233,19 @@
     "pages_without_text": 0,
     "blocks": {
      "heading": 72,
-     "paragraph": 1210,
+     "paragraph": 519,
      "list": 18,
      "rows": 10,
-     "table": 55
+     "table": 55,
+     "footnote": 14
     }
    },
    "pypdfium2": {
     "parser": "pypdfium2-5.16.0",
     "sha256": "50546a2e31a2897936e976fa10f993c6f7159815bb8ddc41c1868093e99e239f",
     "pages": 70,
-    "extract_seconds": 3.73,
-    "markdown_tokens": 39758,
+    "extract_seconds": 3.05,
+    "markdown_tokens": 38789,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 138404,
@@ -1214,16 +1257,17 @@
     "pages_without_text": 0,
     "blocks": {
      "heading": 62,
-     "paragraph": 1359,
+     "paragraph": 477,
      "list": 18,
      "table": 52,
-     "rows": 47
+     "rows": 47,
+     "footnote": 37
     }
    },
    "letters_only_in_pymupdf": 0,
    "letters_only_in_pypdfium2": 0,
    "words_of_pymupdf_kept": 99.99,
-   "words_of_pypdfium2_kept": 99.98,
+   "words_of_pypdfium2_kept": 99.99,
    "verdict": {
     "recall_basis": "pymupdf",
     "recall_loss": 0.01,
@@ -1238,8 +1282,8 @@
     "parser": "pymupdf-1.28.2",
     "sha256": "e34ff86e16ba8011950624d277220c88e59a4cd58f326574a541b6851f54e21b",
     "pages": 208,
-    "extract_seconds": 30.12,
-    "markdown_tokens": 495437,
+    "extract_seconds": 24.05,
+    "markdown_tokens": 495484,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 740807,
@@ -1251,8 +1295,8 @@
     "pages_needing_ocr": [],
     "pages_without_text": 1,
     "blocks": {
-     "heading": 745,
-     "paragraph": 431,
+     "heading": 742,
+     "paragraph": 430,
      "rows": 2812,
      "list": 171,
      "table": 7
@@ -1262,8 +1306,8 @@
     "parser": "pypdfium2-5.16.0",
     "sha256": "e34ff86e16ba8011950624d277220c88e59a4cd58f326574a541b6851f54e21b",
     "pages": 208,
-    "extract_seconds": 11.73,
-    "markdown_tokens": 514887,
+    "extract_seconds": 11.32,
+    "markdown_tokens": 514835,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 740807,
@@ -1274,8 +1318,8 @@
     "pages_needing_ocr": [],
     "pages_without_text": 1,
     "blocks": {
-     "heading": 881,
-     "paragraph": 224,
+     "heading": 792,
+     "paragraph": 307,
      "rows": 3266,
      "list": 170
     }
@@ -1298,8 +1342,8 @@
     "parser": "pymupdf-1.28.2",
     "sha256": "e2bfc6922dfc00522306313fdfc1452c4ba2a2e9e0087718e45a400931e607b3",
     "pages": 29,
-    "extract_seconds": 5.51,
-    "markdown_tokens": 65134,
+    "extract_seconds": 4.44,
+    "markdown_tokens": 65129,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 97126,
@@ -1311,19 +1355,20 @@
     "pages_needing_ocr": [],
     "pages_without_text": 0,
     "blocks": {
-     "heading": 24,
+     "paragraph": 132,
      "rows": 13,
-     "paragraph": 142,
-     "list": 39,
-     "table": 21
+     "heading": 10,
+     "list": 40,
+     "table": 21,
+     "caption": 19
     }
    },
    "pypdfium2": {
     "parser": "pypdfium2-5.16.0",
     "sha256": "e2bfc6922dfc00522306313fdfc1452c4ba2a2e9e0087718e45a400931e607b3",
     "pages": 29,
-    "extract_seconds": 3.81,
-    "markdown_tokens": 63243,
+    "extract_seconds": 3.35,
+    "markdown_tokens": 63241,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 97126,
@@ -1334,11 +1379,12 @@
     "pages_needing_ocr": [],
     "pages_without_text": 0,
     "blocks": {
-     "heading": 21,
+     "paragraph": 205,
      "rows": 8,
-     "paragraph": 221,
-     "list": 42,
-     "table": 22
+     "heading": 17,
+     "list": 43,
+     "table": 22,
+     "caption": 19
     }
    },
    "letters_only_in_pymupdf": 0,
@@ -1359,8 +1405,8 @@
     "parser": "pymupdf-1.28.2",
     "sha256": "ca95532b67f55906af4b16956ecb3be4b1773ed2c66ea41adea51bce4dbba8bf",
     "pages": 41,
-    "extract_seconds": 6.81,
-    "markdown_tokens": 38211,
+    "extract_seconds": 5.26,
+    "markdown_tokens": 38101,
     "unknown_characters": 0,
     "private_use_characters": 8,
     "visible_characters": 146849,
@@ -1377,18 +1423,20 @@
     "pages_without_text": 1,
     "blocks": {
      "table": 31,
-     "paragraph": 786,
-     "heading": 173,
-     "list": 11,
-     "rows": 105
+     "paragraph": 724,
+     "heading": 117,
+     "footnote": 42,
+     "list": 12,
+     "rows": 105,
+     "caption": 36
     }
    },
    "pypdfium2": {
     "parser": "pypdfium2-5.16.0",
     "sha256": "ca95532b67f55906af4b16956ecb3be4b1773ed2c66ea41adea51bce4dbba8bf",
     "pages": 41,
-    "extract_seconds": 3.66,
-    "markdown_tokens": 38278,
+    "extract_seconds": 2.88,
+    "markdown_tokens": 38160,
     "unknown_characters": 0,
     "private_use_characters": 8,
     "visible_characters": 146849,
@@ -1403,9 +1451,11 @@
     ],
     "pages_without_text": 1,
     "blocks": {
-     "paragraph": 818,
-     "heading": 159,
+     "paragraph": 718,
+     "heading": 107,
      "rows": 113,
+     "footnote": 44,
+     "caption": 36,
      "list": 10,
      "table": 30
     }
@@ -1428,7 +1478,7 @@
     "parser": "pymupdf-1.28.2",
     "sha256": "9071e0eadd822d2fb742b4db5565d6ffb64e6f944a00cc004b5f88da596b99ff",
     "pages": 8,
-    "extract_seconds": 0.32,
+    "extract_seconds": 0.25,
     "markdown_tokens": 6179,
     "unknown_characters": 0,
     "private_use_characters": 0,
@@ -1440,17 +1490,16 @@
     "pages_needing_ocr": [],
     "pages_without_text": 0,
     "blocks": {
-     "paragraph": 61,
+     "paragraph": 62,
      "list": 38,
-     "rows": 4,
-     "heading": 1
+     "rows": 4
     }
    },
    "pypdfium2": {
     "parser": "pypdfium2-5.16.0",
     "sha256": "9071e0eadd822d2fb742b4db5565d6ffb64e6f944a00cc004b5f88da596b99ff",
     "pages": 8,
-    "extract_seconds": 0.59,
+    "extract_seconds": 0.52,
     "markdown_tokens": 6183,
     "unknown_characters": 0,
     "private_use_characters": 0,
@@ -1485,8 +1534,8 @@
     "parser": "pymupdf-1.28.2",
     "sha256": "0b5d99551f4aa0a960d85a8b699d7c669d91aeff0a312470bdf531d64e755262",
     "pages": 28,
-    "extract_seconds": 3.26,
-    "markdown_tokens": 33831,
+    "extract_seconds": 2.38,
+    "markdown_tokens": 33702,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 84879,
@@ -1497,18 +1546,19 @@
     "pages_needing_ocr": [],
     "pages_without_text": 0,
     "blocks": {
-     "paragraph": 1166,
-     "heading": 73,
-     "list": 48,
-     "rows": 112
+     "rows": 114,
+     "heading": 18,
+     "paragraph": 1150,
+     "list": 53,
+     "caption": 4
     }
    },
    "pypdfium2": {
     "parser": "pypdfium2-5.16.0",
     "sha256": "0b5d99551f4aa0a960d85a8b699d7c669d91aeff0a312470bdf531d64e755262",
     "pages": 28,
-    "extract_seconds": 2.7,
-    "markdown_tokens": 32967,
+    "extract_seconds": 2.01,
+    "markdown_tokens": 32939,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 84880,
@@ -1520,19 +1570,20 @@
     "pages_needing_ocr": [],
     "pages_without_text": 0,
     "blocks": {
-     "paragraph": 1114,
-     "heading": 68,
+     "rows": 142,
+     "heading": 49,
+     "paragraph": 1101,
      "list": 51,
-     "rows": 141
+     "caption": 4
     }
    },
    "letters_only_in_pymupdf": 0,
    "letters_only_in_pypdfium2": 1,
-   "words_of_pymupdf_kept": 94.86,
+   "words_of_pymupdf_kept": 94.87,
    "words_of_pypdfium2_kept": 97.49,
    "verdict": {
     "recall_basis": "pymupdf",
-    "recall_loss": 5.14,
+    "recall_loss": 5.13,
     "condition_1": false,
     "condition_3": true,
     "pages_to_review": 0
@@ -1544,8 +1595,8 @@
     "parser": "pymupdf-1.28.2",
     "sha256": "12c41abb62ad343fba95f5aa5e66e4f1fb27d71d2a062f371e20508e6871690d",
     "pages": 64,
-    "extract_seconds": 1.11,
-    "markdown_tokens": 88937,
+    "extract_seconds": 0.86,
+    "markdown_tokens": 88909,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 127233,
@@ -1561,15 +1612,17 @@
     ],
     "pages_without_text": 3,
     "blocks": {
-     "code": 2165
+     "code": 2161,
+     "footnote": 2,
+     "caption": 1
     }
    },
    "pypdfium2": {
     "parser": "pypdfium2-5.16.0",
     "sha256": "12c41abb62ad343fba95f5aa5e66e4f1fb27d71d2a062f371e20508e6871690d",
     "pages": 64,
-    "extract_seconds": 2.32,
-    "markdown_tokens": 96371,
+    "extract_seconds": 2.1,
+    "markdown_tokens": 96334,
     "unknown_characters": 0,
     "private_use_characters": 0,
     "visible_characters": 127234,
@@ -1585,7 +1638,9 @@
     ],
     "pages_without_text": 3,
     "blocks": {
-     "code": 4731
+     "code": 4717,
+     "footnote": 9,
+     "caption": 1
     }
    },
    "letters_only_in_pymupdf": 1,
@@ -1606,7 +1661,7 @@
     "parser": "pymupdf-1.28.2",
     "sha256": "5600d31da93ebed0a2d73379654693ec2ca809a1a0c0f58e8ab4df361fdaf437",
     "pages": 11,
-    "extract_seconds": 0.02,
+    "extract_seconds": 0.01,
     "markdown_tokens": 209,
     "unknown_characters": 0,
     "private_use_characters": 0,
@@ -1635,7 +1690,7 @@
     "parser": "pypdfium2-5.16.0",
     "sha256": "5600d31da93ebed0a2d73379654693ec2ca809a1a0c0f58e8ab4df361fdaf437",
     "pages": 11,
-    "extract_seconds": 0.01,
+    "extract_seconds": 0.05,
     "markdown_tokens": 209,
     "unknown_characters": 0,
     "private_use_characters": 0,

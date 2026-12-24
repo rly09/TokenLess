@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tokenless-desktop"
+version = "0.0.1"
+description = "Local PDF library, reader, search and evidence workspace on the TokenLess engine"
+readme = "README.md"
+requires-python = ">=3.11"
+# No license has been chosen for TokenLess itself yet: see docs/RELEASE_CHECKLIST.md.
+classifiers = ["Private :: Do Not Upload"]
+dependencies = [
+    "starlette==1.11.2", # BSD-3-Clause
+    "tokenless-core==0.0.1",
+    "uvicorn==0.58.0", # BSD-3-Clause
+]
+
+[project.optional-dependencies]
+# The native window. Without it the same interface opens in the default browser.
+window = [
+    "pywebview==6.2.1", # BSD-3-Clause; uses the web view of the operating system
+]
+
+[project.scripts]
+tokenless-desktop = "tokenless_desktop.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tokenless_desktop"]

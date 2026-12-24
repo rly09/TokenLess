@@ -132,3 +132,5 @@ def test_module_boundaries() -> None:
             assert not imports & {"pypdf", "fontTools"}, path
         if path.name != "tiktoken_adapter.py":
             assert "tiktoken" not in imports, path
+        if path.name != "bert.py":
+            assert "numpy" not in imports, path  # optional: BM25 works without it

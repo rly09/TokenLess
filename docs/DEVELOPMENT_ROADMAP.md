@@ -46,8 +46,8 @@ Phase 0 already provides the package, extraction, blocks, normalization, header/
 2. Done: a corpus of 54 real PDFs with recorded licenses, and a comparison of both parsers. Still to add: company 10-K filings, manuals and poor scans.
 3. Done: the CI workflow passes on Linux, Windows and macOS (`PLATFORM_SUPPORT.md`).
 4. Done: parsing in a worker process with hard time and memory limits (ADR-013), tested on Linux, Windows and macOS.
-5. **Next:** fix what the real corpus shows, likely three-column pages, footnotes and captions.
-6. Add the CLI: `tokenless optimize FILE --out FILE.md --report FILE.json`, refusing to overwrite the source.
+5. Built and passing CI, under review: columns, footnotes and captions (ADR-014, `LAYOUT_VALIDATION.md`). Still open: a test on real three-column papers, and the column step.
+6. **Next:** add the CLI: `tokenless optimize FILE --out FILE.md --report FILE.json`, refusing to overwrite the source.
 
 Before PDFs from untrusted senders are processed automatically, at the latest with the local service in Phase 3: sandbox the worker, so that it can neither read other files nor use the network. By then also limit simultaneous workers and their total memory (`issues/0002-concurrency-and-memory-budget.md`).
 
@@ -55,7 +55,14 @@ Separate from this list: OCR, including bitmap maths letters (`issues/0001-bitma
 
 ## Phase 2 — Query-aware retrieval
 
-Start here for savings: Phase 0 measured only single-digit reductions from cleanup on real documents. Include prompt-caching costs in the comparison.
+**Status:** working prototype (`CONTEXT_ENGINE.md`), called "Phase 3" in the task that ordered it. On 92 test questions hybrid search kept 98.9 % of the evidence (97.8 % before a scoring correction) with 92 % fewer tokens than the extracted text (`RETRIEVAL_EVALUATION.md`). Open: ADR-015 to ADR-017 are proposed, the threshold is not approved, and **answers have not been evaluated**. That is the next step, before Phase 3:
+
+1. Done: reference answers, evaluation framework, embedding validation, cost estimate (`ANSWER_QUALITY_EVALUATION.md`). No model has been called.
+2. Done in part: a person reviewed 51 of the 143 references. The other 92, with 55 test questions, are not reviewed.
+3. Open: the owner approves the pilot on the development questions, and then, separately, the test run.
+4. Open: decide with the result whether the quality is sufficient, or whether more questions are needed.
+
+Start here for savings: Phase 0 measured only single-digit reductions from cleanup on real documents, and the layout work changed token counts by less than 1 %. Keep notes and captions with the text they are linked to. Include prompt-caching costs in the comparison.
 
 Deliverables:
 - Chunking.
@@ -71,6 +78,10 @@ Exit criteria:
 - Low-confidence fallback works.
 
 ## Phase 3 — Local service and MCP
+
+**Status:** the MCP server works over stdio (`MCP_SERVER.md`, ADR-022). On 2026-12-24 the owner put product development before the
+evaluation of answers and excluded paid model calls, so items 3 and 4 of Phase 2 are on hold and answer quality stays unmeasured.
+Next: `MCP_IMPLEMENTATION_PLAN.md`, Phase B. The skill for agents is written. Not started: the HTTP service.
 
 Deliverables:
 - FastAPI local service.
@@ -114,6 +125,17 @@ Exit criteria for each:
 - Clear automatic/manual behavior documented.
 
 ## Phase 6 — Desktop product and SDK
+
+**Status:** started early, because the owner put the product first (2026-12-24). The application works on macOS from a checkout:
+library, reader, search and evidence workspace (`DESKTOP_APP.md`, ADR-023, ADR-024).
+
+Next, in this order:
+1. Done: the tests of the service and the built package pass in CI on Linux, Windows and macOS with Python 3.11 and 3.15
+   (2026-12-24, `PLATFORM_SUPPORT.md`).
+2. Build an installer for macOS, and let some people use it with their own documents.
+3. Automatic tests of the interface in a browser, in CI. They would also cover Linux and Windows, where it has never been used.
+4. Check the window on Windows, then on Linux.
+5. Choose and evaluate a local language model for answers.
 
 Potential deliverables:
 - Desktop packaging.

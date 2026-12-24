@@ -1,0 +1,249 @@
+{
+ "prices_checked": "2026-12-23",
+ "price_sources": {
+  "openai": "https://developers.openai.com/api/docs/pricing.md",
+  "anthropic": "https://platform.claude.com/docs/en/about-claude/pricing"
+ },
+ "assumptions": {
+  "low": {
+   "answer_output": 500,
+   "judge_output": 400,
+   "claude_factor": 1.0,
+   "gpt_factor": 1.0
+  },
+  "expected": {
+   "answer_output": 1200,
+   "judge_output": 800,
+   "claude_factor": 1.2,
+   "gpt_factor": 1.0
+  },
+  "high": {
+   "answer_output": 3000,
+   "judge_output": 2000,
+   "claude_factor": 1.5,
+   "gpt_factor": 1.15
+  }
+ },
+ "stages": {
+  "development": {
+   "answers": {
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "requests": 473,
+    "input_tokens_local_count": 3119055,
+    "input_tokens_by_arm": {
+     "hybrid": 163846,
+     "semantic": 158706,
+     "truncation": 170616,
+     "bm25": 155032,
+     "full_markdown": 792472,
+     "full_text": 1632502
+    },
+    "smallest_characters_per_token": 2.66,
+    "sends": "The complete extracted text of every document, the questions, and the instructions. Not the reference answers."
+   },
+   "judge": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-6",
+    "requests": 473,
+    "input_tokens_local_count": 827475,
+    "sends": "The questions, the reference answers and their facts, the answers of the first model, and the text of up to 6 pages for each answer."
+   },
+   "questions": 43,
+   "documents": [
+    {
+     "document": "PMC2702415",
+     "license": "Public domain",
+     "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC2702415.1/PMC2702415.1.pdf"
+    },
+    {
+     "document": "arxiv-2403.05602v1",
+     "license": "CC-BY-4.0",
+     "source": "https://arxiv.org/pdf/2403.05602v1"
+    },
+    {
+     "document": "arxiv-2405.01582v3",
+     "license": "CC-BY-4.0",
+     "source": "https://arxiv.org/pdf/2405.01582v3"
+    },
+    {
+     "document": "fed-h41-2024-03-14",
+     "license": "US government work (17 U.S.C. 105)",
+     "source": "https://www.federalreserve.gov/releases/h41/20240314/h41.pdf"
+    },
+    {
+     "document": "federal-register-2024-05191",
+     "license": "US government work (17 U.S.C. 105)",
+     "source": "https://www.govinfo.gov/content/pkg/FR-2024-03-12/pdf/2024-05191.pdf"
+    },
+    {
+     "document": "irs-p15b",
+     "license": "US government work (17 U.S.C. 105)",
+     "source": "https://www.irs.gov/pub/irs-pdf/p15b.pdf"
+    },
+    {
+     "document": "journal.pmed.0020124",
+     "license": "CC-BY-4.0",
+     "source": "https://journals.plos.org/plosmedicine/article/file?id=10.1371/journal.pmed.0020124&type=printable"
+    },
+    {
+     "document": "nbs-sp330",
+     "license": "US government work (17 U.S.C. 105)",
+     "source": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nbsspecialpublication330.pdf"
+    },
+    {
+     "document": "occ-annual-report-2022",
+     "license": "US government work (17 U.S.C. 105)",
+     "source": "https://www.occ.treas.gov/publications-and-resources/publications/annual-report/files/2022-annual-report.pdf"
+    }
+   ],
+   "usd": {
+    "low": {
+     "answers": 8.6,
+     "judge": 3.55,
+     "total": 12.15
+    },
+    "expected": {
+     "answers": 11.91,
+     "judge": 5.77,
+     "total": 17.68
+    },
+    "high": {
+     "answers": 21.36,
+     "judge": 11.94,
+     "total": 33.31
+    }
+   }
+  },
+  "test": {
+   "answers": {
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "requests": 1100,
+    "input_tokens_local_count": 16192437,
+    "input_tokens_by_arm": {
+     "semantic": 384550,
+     "hybrid": 385650,
+     "truncation": 396770,
+     "bm25": 382004,
+     "full_markdown": 4785427,
+     "full_text": 9751336
+    },
+    "smallest_characters_per_token": 1.82,
+    "sends": "The complete extracted text of every document, the questions, and the instructions. Not the reference answers."
+   },
+   "judge": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-6",
+    "requests": 1100,
+    "input_tokens_local_count": 1568853,
+    "sends": "The questions, the reference answers and their facts, the answers of the first model, and the text of up to 6 pages for each answer."
+   },
+   "questions": 100,
+   "documents": [
+    {
+     "document": "PMC1314914",
+     "license": "Public domain",
+     "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC1314914.1/PMC1314914.1.pdf"
+    },
+    {
+     "document": "PMC13553206",
+     "license": "CC-BY-4.0",
+     "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13553206.1/PMC13553206.1.pdf"
+    },
+    {
+     "document": "PMC6945217",
+     "license": "CC-BY-4.0",
+     "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6945217.1/PMC6945217.1.pdf"
+    },
+    {
+     "document": "arxiv-2306.07473v2",
+     "license": "CC-BY-4.0",
+     "source": "https://arxiv.org/pdf/2306.07473v2"
+    },
+    {
+     "document": "arxiv-2405.07071v1",
+     "license": "CC-BY-4.0",
+     "source": "https://arxiv.org/pdf/2405.07071v1"
+    },
+    {
+     "document": "arxiv-2409.04538v1",
+     "license": "CC-BY-4.0",
+     "source": "https://arxiv.org/pdf/2409.04538v1"
+    },
+    {
+     "document": "arxiv-2409.05238v1",
+     "license": "CC-BY-4.0",
+     "source": "https://arxiv.org/pdf/2409.05238v1"
+    },
+    {
+     "document": "bea-gdp-2024q1",
+     "license": "US government work (17 U.S.C. 105)",
+     "source": "https://www.bea.gov/sites/default/files/2024-06/gdp1q24-3rd.pdf"
+    },
+    {
+     "document": "budget-fy2025",
+     "license": "US government work (17 U.S.C. 105)",
+     "source": "https://www.govinfo.gov/content/pkg/BUDGET-2025-BUD/pdf/BUDGET-2025-BUD.pdf"
+    },
+    {
+     "document": "fed-financial-statements-2023",
+     "license": "US government work (17 U.S.C. 105)",
+     "source": "https://www.federalreserve.gov/aboutthefed/files/combinedfinstmt2023.pdf"
+    },
+    {
+     "document": "irs-p527",
+     "license": "US government work (17 U.S.C. 105)",
+     "source": "https://www.irs.gov/pub/irs-pdf/p527.pdf"
+    },
+    {
+     "document": "irs-p550",
+     "license": "US government work (17 U.S.C. 105)",
+     "source": "https://www.irs.gov/pub/irs-pdf/p550.pdf"
+    },
+    {
+     "document": "irs-p946",
+     "license": "US government work (17 U.S.C. 105)",
+     "source": "https://www.irs.gov/pub/irs-pdf/p946.pdf"
+    },
+    {
+     "document": "nbs-jres-45-255-1950",
+     "license": "US government work (17 U.S.C. 105)",
+     "source": "https://nvlpubs.nist.gov/nistpubs/jres/045/jresv45n4p255_A1b.pdf"
+    },
+    {
+     "document": "statutes-61-495-1947",
+     "license": "US government work (17 U.S.C. 105)",
+     "source": "https://www.govinfo.gov/content/pkg/STATUTE-61/pdf/STATUTE-61-Pg495.pdf"
+    },
+    {
+     "document": "tseg-1081",
+     "license": "CC-BY-4.0",
+     "source": "https://tseg.nl/article/download/8348/8986"
+    }
+   ],
+   "usd": {
+    "low": {
+     "answers": 37.88,
+     "judge": 7.54,
+     "total": 45.42
+    },
+    "expected": {
+     "answers": 45.58,
+     "judge": 12.57,
+     "total": 58.15
+    },
+    "high": {
+     "answers": 70.24,
+     "judge": 26.71,
+     "total": 96.95
+    }
+   }
+  }
+ },
+ "total_usd": {
+  "low": 57.57,
+  "expected": 75.83,
+  "high": 130.26
+ }
+}

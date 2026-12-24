@@ -45,20 +45,37 @@ Fields:
 - `provenance`
 - `transformations`
 
+Implemented block types are heading, paragraph, list, table, rows (aligned text without rules), code, caption and footnote (`BlockType` in `models.py`).
+
+### Links between blocks (implemented)
+
+`OptimizedPage.footnotes`, one per note:
+- `marker`: as printed, for example `12` or `*`
+- `block_id`: the note
+- `reference_ids`: blocks that refer to it. Empty if no reference was found
+- `reference_line_ids`: source lines of the references
+
+`OptimizedPage.captions`, one per caption:
+- `label`: as printed, for example `Fig. 3`
+- `kind`: `figure` or `table`
+- `block_id`: the caption
+- `target_bbox`: region of the figure or table, or nothing if none was found. Approximate for figures
+- `target_ids`: blocks inside the region, such as the table or axis labels
+
+Links stay on one page. Source pages also carry `drawings` (regions of images and shapes) and `separators` (short
+horizontal rules). They are positions only, without image data.
+
 ## 4. Chunk
 
-Fields:
-- `id`
-- `document_id`
-- `text`
-- `block_ids`
-- `page_start`
-- `page_end`
-- `heading_path`
-- `token_count`
-- `tokenizer_id`
-- optional embedding reference
-- retrieval metadata
+Implemented in `tokenless_core.chunking`. Fields:
+- `order`: position in the document. `id` is derived from it and is valid for one index only
+- `heading_path`: section titles, outermost first
+- `spans`: parts of blocks, each with `block_id`, `page_number`, `kind`, `start`, `end`, `text` and `repeated`
+  (a caption or table header that another chunk also has)
+- `notes`: footnotes that the text refers to, as spans
+- derived: `text`, `pages`, `search_text`
+
+A chunk has no token count, because one index serves every tokenizer.
 
 ## 5. Transformation
 
@@ -76,17 +93,18 @@ Fields:
 
 ## 6. Retrieval result
 
-Fields:
-- `document_id`
-- `query_hash` or optional query
-- `selected_chunk_ids`
-- `context`
-- `token_count`
-- `tokenizer_id`
-- `count_type`
-- `confidence`
-- `source_pages`
-- `omitted_content_notice`
+Implemented as `ContextResult`. `to_dict()` gives:
+- `status`: `ok`, `partial`, `budget_insufficient` or `no_match`
+- `method`, `context`, `pages`
+- `sources`: page, block and character range of every part of the context
+- `omitted`: relevant chunks that are not in the context, with pages, relevance, reason and
+  `outranks_selected` (a less relevant chunk is in the context)
+- `duplicates`: repeated text that was left out, and the page where it was kept
+- `tokens`: `tokenizer`, `count_type`, `document`, `context`, `prompt`, `budget`, `budget_needed`,
+  `reduction_percent`
+- `term_coverage`, `missing_terms` (word stems from the question), `whole_document`, `warnings`
+
+The question is not stored or logged.
 
 ## 7. Token report
 

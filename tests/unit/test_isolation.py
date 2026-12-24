@@ -24,11 +24,14 @@ from reportlab.pdfgen.canvas import Canvas
 import worker_fakes as fakes
 from helpers import FIXTURE_NAMES, FIXTURES, pdf_from_objects, pdf_with_text, stream
 from tokenless_core import Document, ErrorCode, Limits, TokenlessError, ingest
+from tokenless_core.models import Page
 from tokenless_core.parsers import IsolatedParser, Parser, PdfiumParser, _worker, isolated
+from tokenless_core.parsers._drawings import MAX_DRAWINGS
 from tokenless_core.parsers._wire import InvalidResponseError, decode, encode_pages
 
 WINDOWS = sys.platform == "win32"
-GOOD_PAGE = [1, 10.0, 10.0, "text", [], True, False, []]
+GOOD_DRAWING = [[[0, 0, 5, 5], True]]
+GOOD_PAGE = [1, 10.0, 10.0, "text", [], True, False, [], [[[0, 0, 5, 5], True]], [[0, 5, 9, 5]]]
 
 
 @pytest.fixture(autouse=True)
@@ -197,27 +200,40 @@ def test_worker_failures(
     assert fakes.SECRET not in "".join(capfd.readouterr())
 
 
+def test_the_model_for_malformed_answers_is_itself_accepted() -> None:
+    """Otherwise the next test would pass for the wrong reason."""
+    answer = {"version": 2, "pages": [GOOD_PAGE]}
+    page = decode(json.dumps(answer).encode(), Limits(max_pages=3, max_text_chars=100))[0]
+    assert isinstance(page, Page)
+    assert (len(page.drawings), len(page.separators)) == (1, 1)
+
+
 @pytest.mark.parametrize(
     "answer",
     [
         [],
         {},
-        {"version": 2, "pages": [GOOD_PAGE]},
-        {"version": 1, "pages": []},
-        {"version": 1, "pages": [GOOD_PAGE], "extra": 1},
-        {"version": 1, "pages": [GOOD_PAGE[:-1]]},
-        {"version": 1, "pages": [[2, *GOOD_PAGE[1:]]]},
-        {"version": 1, "pages": [[True, *GOOD_PAGE[1:]]]},
-        {"version": 1, "pages": [[1, float("nan"), *GOOD_PAGE[2:]]]},
-        {"version": 1, "pages": [[1, 10.0, 10.0, 5, *GOOD_PAGE[4:]]]},
-        {"version": 1, "pages": [[*GOOD_PAGE[:-1], ["free text"]]]},
-        {"version": 1, "pages": [[1, 10.0, 10.0, "x" * 101, *GOOD_PAGE[4:]]]},
-        {"version": 1, "pages": [[n, *GOOD_PAGE[1:]] for n in range(1, 5)]},
-        {"version": 1, "pages": [[*GOOD_PAGE[:4], [["b", [0, 0, 1], [], None]], *GOOD_PAGE[5:]]]},
-        {"version": 1, "error": ["PDF_CORRUPT", "page"]},
-        {"version": 1, "error": ["PDF_CORRUPT", 99]},
-        {"version": 1, "error": ["WORKER_CRASHED", None]},
-        {"version": 1, "error": ["no such code", None]},
+        {"version": 1, "pages": [GOOD_PAGE]},
+        {"version": 2, "pages": []},
+        {"version": 2, "pages": [GOOD_PAGE], "extra": 1},
+        {"version": 2, "pages": [GOOD_PAGE[:-1]]},
+        {"version": 2, "pages": [[2, *GOOD_PAGE[1:]]]},
+        {"version": 2, "pages": [[True, *GOOD_PAGE[1:]]]},
+        {"version": 2, "pages": [[1, float("nan"), *GOOD_PAGE[2:]]]},
+        {"version": 2, "pages": [[1, 10.0, 10.0, 5, *GOOD_PAGE[4:]]]},
+        {"version": 2, "pages": [[*GOOD_PAGE[:7], ["free text"], *GOOD_PAGE[8:]]]},
+        {"version": 2, "pages": [[1, 10.0, 10.0, "x" * 101, *GOOD_PAGE[4:]]]},
+        {"version": 2, "pages": [[n, *GOOD_PAGE[1:]] for n in range(1, 5)]},
+        {"version": 2, "pages": [[*GOOD_PAGE[:4], [["b", [0, 0, 1], [], None]], *GOOD_PAGE[5:]]]},
+        {"version": 2, "pages": [[*GOOD_PAGE[:8], [[[0, 0, 5], True]], []]]},
+        {"version": 2, "pages": [[*GOOD_PAGE[:8], [[[0, 0, 5, 5], 1]], []]]},
+        {"version": 2, "pages": [[*GOOD_PAGE[:8], GOOD_DRAWING * (MAX_DRAWINGS + 1), []]]},
+        {"version": 2, "pages": [[*GOOD_PAGE[:9], [[0, 5, "9", 5]]]]},
+        {"version": 2, "pages": [[*GOOD_PAGE[:9], [[0, 5, 9, 5]] * (MAX_DRAWINGS + 1)]]},
+        {"version": 2, "error": ["PDF_CORRUPT", "page"]},
+        {"version": 2, "error": ["PDF_CORRUPT", 99]},
+        {"version": 2, "error": ["WORKER_CRASHED", None]},
+        {"version": 2, "error": ["no such code", None]},
     ],
 )
 def test_malformed_answers_are_rejected(answer: object) -> None:
@@ -231,8 +247,9 @@ def test_unreadable_answers_are_rejected(data: bytes) -> None:
         decode(data, Limits())
 
 
-def test_answers_keep_every_value() -> None:
-    document = ingest(FIXTURES / "financial_tables.pdf", parser=PdfiumParser())
+@pytest.mark.parametrize("name", ["phase0/financial_tables", "layout/several_figures"])
+def test_answers_keep_every_value(name: str) -> None:
+    document = ingest(FIXTURES.parent / f"{name}.pdf", parser=PdfiumParser())
     assert decode(encode_pages(document.pages), Limits()) == document.pages
 
 

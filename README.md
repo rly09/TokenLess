@@ -3,7 +3,9 @@
 Local-first document optimization engine. It prepares PDFs for AI tools with less noise, keeps
 page references, and reports measured token counts.
 
-**Status:** Phase 0 (feasibility) complete. There is no CLI, API, MCP server or extension yet.
+**Status:** working local prototype: it indexes a PDF and selects the passages for a question within a
+token budget, on the command line, as a local MCP server for AI clients, or in a desktop application.
+There is no installer, public HTTP API or browser extension yet.
 Product overview: [docs/README.md](docs/README.md). Findings:
 [docs/PHASE0_REPORT.md](docs/PHASE0_REPORT.md).
 
@@ -77,8 +79,61 @@ To repeat the comparison on 54 real documents, run `scripts/fetch_corpus.py` (do
 200 MB), then `python -m validation.run_validation` from `research/`. See
 [docs/PARSER_VALIDATION.md](docs/PARSER_VALIDATION.md).
 
+To compare the page layout with an older version on real pages, see section 9 of
+[LAYOUT_REPORT.md](docs/LAYOUT_REPORT.md).
+
 To measure what the separate parser process costs, run `python -m isolation.run_benchmark` from
 `research/`. Results: [isolation.md](research/isolation/results/isolation.md).
+
+## Desktop application
+
+```bash
+.venv/bin/python -m pip install --no-deps -e packages/desktop
+```
+
+```bash
+.venv/bin/tokenless-desktop
+```
+
+A library, reader, search and evidence workspace for your PDFs. Everything stays on this computer. It quotes passages with their
+pages; it writes no answers, because no language model is included. The interface was tested on macOS only, the service behind
+it also on Linux and Windows. Window, options, data and
+limits: [docs/DESKTOP_APP.md](docs/DESKTOP_APP.md).
+
+## Ask a question about a PDF
+
+```bash
+.venv/bin/python -m tokenless_core ask paper.pdf "What was the sample size?" --budget 2000 --data-dir .cache
+```
+
+It prints the selected passages with page marks, the token counts of the document and the prompt, and what
+was left out. The PDF is parsed only once. The index in `--data-dir` contains its text; `tokenless delete`
+removes it. No question or document leaves the computer, and no AI model is called.
+
+`--method hybrid` also searches by meaning. It needs numpy and a model of about 130 MB:
+
+```bash
+.venv/bin/python scripts/fetch_embedding_model.py
+```
+
+How it works: [docs/CONTEXT_ENGINE.md](docs/CONTEXT_ENGINE.md). How well:
+[docs/RETRIEVAL_EVALUATION.md](docs/RETRIEVAL_EVALUATION.md). Whether a model answers equally well from the shorter
+context is not measured yet: [docs/ANSWER_QUALITY_EVALUATION.md](docs/ANSWER_QUALITY_EVALUATION.md).
+
+## Use it from an AI client (MCP)
+
+```bash
+.venv/bin/python -m pip install --no-deps -e packages/mcp
+```
+
+```bash
+claude mcp add tokenless -- "$PWD/.venv/bin/tokenless-mcp" --allow "$HOME/Documents"
+```
+
+The client can then read PDFs in the allowed folder, search them and fetch passages with page numbers within a
+token budget. The server itself uses no network, API key or AI model. Other clients, tools and limits:
+[docs/MCP_SERVER.md](docs/MCP_SERVER.md). Claude Code and Codex connect and call the tools; only Codex
+has been tested with a real model, on one paper: [docs/MCP_PHASE_B_REPORT.md](docs/MCP_PHASE_B_REPORT.md).
 
 ## Using the engine
 
