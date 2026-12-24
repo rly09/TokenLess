@@ -107,9 +107,14 @@ class IndexStore:
             ).fetchone()
         if row is None:
             return None
-        counts: list[int] = json.loads(row[0])
         values = array("f")
-        values.frombytes(row[1])
+        try:
+            counts: list[int] = json.loads(row[0])
+            values.frombytes(row[1])
+        except (ValueError, TypeError) as error:
+            raise _unavailable("Stored vectors are damaged. Delete the index and try again.") from (
+                error
+            )
         if sys.byteorder == "big":
             values.byteswap()
         total = sum(counts)

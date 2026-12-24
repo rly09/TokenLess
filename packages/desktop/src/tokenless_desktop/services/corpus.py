@@ -93,10 +93,15 @@ class CorpusRanker:
         notes = []
         if len(ready) < len(scope):
             notes.append(f"{_documents(len(scope) - len(ready))} not indexed, so not searched.")
+        # The marks on the documents are from an earlier run. The model may be gone since.
+        if method != "bm25" and self._library.semantic_problem() is not None:
+            ready = [replace(document, semantic=False) for document in ready]
         method, ready, note = _choose(method, ready)
         if note:
             notes.append(note)
         corpus = self._corpus(ready, semantic=method != "bm25")
+        if skipped := len(ready) - len(corpus.documents):
+            notes.append(f"{_documents(skipped)} being read again, so not searched.")
         ranking = self._retriever(corpus, method).retrieve(Query.parse(question), top_k)
         if ranking.missing_phrases:
             notes.append("A phrase in quotation marks does not occur in the text.")
@@ -121,7 +126,7 @@ class CorpusRanker:
                 index = self._library.load_index(document)
                 vectors = self._library.load_vectors(document) if semantic else None
             except AppError:
-                continue  # deleted or replaced a moment ago
+                continue  # deleted or replaced a moment ago, or its damaged index is rebuilt
             parts.append((document, index, vectors))
         corpus = join(parts)
         with self._lock:

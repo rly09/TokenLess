@@ -65,7 +65,7 @@ Together the chunks contain every character of every block. A property test chec
 ## 4. Retrieval
 
 - **BM25** is the default and always available. Terms are stemmed. Compounds such as `input-output` and `604-32-031`
-  are found as a whole and by their parts. Text in quotation marks must match exactly: chunks that contain it rank
+  are found as a whole and by their parts, and so are identifiers such as `max_tokens`. Text in quotation marks must match exactly: chunks that contain it rank
   first, and a missing phrase is reported.
 - **Semantic** uses any `EmbeddingProvider`. The supplied one runs small BERT models with numpy on the CPU. Long
   chunks are embedded in several windows, never cut.

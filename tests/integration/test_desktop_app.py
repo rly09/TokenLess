@@ -7,11 +7,13 @@ import json
 import logging
 import shutil
 import signal
+import sqlite3
 import struct
 import subprocess
 import sys
 import time
 from collections.abc import Callable, Iterator, Sequence
+from contextlib import closing
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
@@ -581,3 +583,130 @@ def test_a_damaged_library_is_explained(tmp_path: Path, capsys: pytest.CaptureFi
     (tmp_path / "desktop" / "library.sqlite3").write_bytes(b"damaged" * 500)
     assert main(["--no-window", "--data-dir", str(tmp_path)]) == 1
     assert capsys.readouterr().err.startswith("STORAGE_FAILED: ")
+
+
+# Failures and repairs
+
+
+def test_a_library_without_its_model_still_finds_words(start: Start, tmp_path: Path) -> None:
+    app = start()
+    add(app, pdf_with_text(tmp_path / "cats.pdf", CATS))
+    app.close()
+    again = start(_no_model)
+    assert again.search.search("cat").method == "bm25"
+    assert again.search.search("cat").passages
+    assert again.workspace.ask("Where does the cat sleep?")[1].evidence
+    asked = again.search.search("cat", None, "hybrid")
+    assert asked.method == "bm25"
+    assert "not available" in asked.notes[0]
+
+
+@pytest.mark.parametrize(
+    "damage",
+    [
+        "UPDATE documents SET body = '{' WHERE key = ?",
+        "UPDATE vectors SET data = x'00' WHERE key = ?",
+        "UPDATE vectors SET windows = '[' WHERE key = ?",
+    ],
+)
+def test_a_damaged_index_is_replaced(start: Start, tmp_path: Path, damage: str) -> None:
+    app = start()
+    cats, taxes = two_documents(app, tmp_path)
+    with closing(sqlite3.connect(app.settings.index_path)) as db, db:
+        db.execute(damage, (cats.index_key,))
+    found = app.search.search("tax")
+    assert found.passages[0].document_id == taxes.id
+    assert any("being read again" in note for note in found.notes)
+    wait(lambda: app.library.document(cats.id).semantic)
+    assert app.search.search("windowsill").passages[0].document_id == cats.id
+
+
+def test_an_unreadable_index_file_is_an_error(start: Start, tmp_path: Path) -> None:
+    app = start()
+    document = add(app, pdf_with_text(tmp_path / "cats.pdf", CATS))
+    app.settings.index_path.write_bytes(b"damaged" * 500)
+    with pytest.raises(TokenlessError) as caught:
+        app.search.search("cat", None, "bm25")
+    assert caught.value.code is ErrorCode.INDEX_UNAVAILABLE
+    assert app.library.document(document.id).state is DocumentState.READY
+
+
+def test_only_one_application_uses_a_library(start: Start, tmp_path: Path) -> None:
+    app = start()
+    incoming = app.library.incoming_file()
+    incoming.write_bytes(b"half of an upload")
+    command = [sys.executable, "-m", "tokenless_desktop", "--no-window", "--keywords-only"]
+    second = subprocess.run(  # noqa: S603 - our own program
+        [*command, "--data-dir", str(app.settings.home)],
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
+    )
+    assert second.returncode == 1
+    assert second.stderr.startswith("ALREADY_RUNNING: ")
+    with pytest.raises(AppError):
+        start()
+    assert incoming.exists()
+    app.close()
+    start()
+
+
+@pytest.mark.parametrize("failed", [True, False])
+def test_adding_a_file_again_restores_its_copy(
+    start: Start, tmp_path: Path, *, failed: bool
+) -> None:
+    app = start()
+    source = pdf_with_text(tmp_path / "cats.pdf", CATS)
+    document = add(app, source)
+    app.library.path(document).unlink()
+    if failed:
+        app.library.store.update_document(document.id, state="failed", semantic=False)
+    again = add(app, source)
+    assert again.id == document.id
+    assert again.state is DocumentState.READY
+    assert app.library.path(document).read_bytes() == source.read_bytes()
+    assert app.search.search("cat").passages
+
+
+def test_a_failed_preparation_can_be_repeated(start: Start, tmp_path: Path) -> None:
+    class Once(FakeEmbedder):
+        failed = False
+
+        def embed_passages(self, texts: Sequence[str]) -> list[list[Vector]]:
+            if not Once.failed:
+                Once.failed = True
+                raise OSError("no space")
+            return super().embed_passages(texts)
+
+    app = start(Once)
+    document = add(app, pdf_with_text(tmp_path / "cats.pdf", CATS), semantic=False)
+
+    def failed() -> bool:
+        activity = app.library.activity(document.id)
+        return activity is not None and activity.stage == "embedding_failed"
+
+    wait(failed)
+    assert app.search.search("cat").method == "bm25"
+    app.library.retry(document.id)
+    wait(lambda: app.library.document(document.id).semantic)
+    assert app.library.activity(document.id) is None
+    assert app.search.search("cat").method == "hybrid"
+
+
+def test_an_unexpected_error_is_logged_without_its_text(
+    served: tuple[Client, Application],
+    caplog: pytest.LogCaptureFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def fail(*_: object) -> None:
+        raise ValueError("windowsill")
+
+    client, app = served
+    monkeypatch.setattr(type(app.reader), "layout", fail)
+    with caplog.at_level(logging.DEBUG):
+        status, reply = client.json("GET", "/api/documents/x/layout")
+    assert (status, reply["error"]["code"]) == (500, "UNEXPECTED")
+    assert "ValueError" in caplog.text
+    assert "windowsill" not in caplog.text
+    assert client.json("GET", "/api/state")[0] == 200

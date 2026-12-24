@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import os
 import sys
@@ -23,6 +24,9 @@ _EXIT_CODES = {Status.OK: 0, Status.PARTIAL: 0, Status.NO_MATCH: 3, Status.BUDGE
 
 def main(arguments: Sequence[str] | None = None) -> int:
     options = _parser().parse_args(arguments)
+    # Windows uses an old code page for files and pipes, which lacks many characters of PDFs.
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        sys.stdout.reconfigure(encoding="utf-8")
     try:
         return int(options.run(options))
     except TokenlessError as error:

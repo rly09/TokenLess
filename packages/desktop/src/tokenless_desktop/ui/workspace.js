@@ -4,7 +4,7 @@ import * as reader from "./reader.js";
 import { scopeIds, scopeOptions } from "./search.js";
 import { documentById, onChange, state } from "./store.js";
 
-const memory = { conversation: null, scope: "all", selection: null, draft: "" };
+const memory = { conversation: null, scope: "all", selection: null, draft: "", opened: 0 }; // opened: changes with the thread that is shown
 const METHOD = { bm25: "keywords", semantic: "meaning", hybrid: "keywords and meaning" };
 
 export function workspaceView(root, app, { documents = null }) {
@@ -32,8 +32,11 @@ export function workspaceView(root, app, { documents = null }) {
 
   function drawScope() {
     if (document.activeElement === scope) return;
-    scopeOptions(scope, memory.scope);
     memory.selection = memory.selection?.filter(documentById) ?? null;
+    if (memory.scope === "selection" && !(memory.selection?.length > 1)) {
+      memory.scope = memory.selection?.length ? `d:${memory.selection[0]}` : "all";
+    }
+    scopeOptions(scope, memory.scope);
     if (memory.selection?.length > 1) {
       scope.prepend(h("option", { value: "selection" }, `${memory.selection.length} selected documents`));
       scope.value = memory.scope;
@@ -52,12 +55,15 @@ export function workspaceView(root, app, { documents = null }) {
   }
 
   async function load() {
+    const mine = ++memory.opened;
     if (!memory.conversation) return welcome();
     try {
       const { turns } = await api.get(`/api/conversations/${memory.conversation}`);
+      if (mine !== memory.opened) return;
       thread.replaceChildren(h("div", { class: "thread" }, turns.map(turnNode)));
       thread.scrollTop = thread.scrollHeight;
     } catch (error) {
+      if (mine !== memory.opened) return;
       memory.conversation = null;
       toast(error.message);
       welcome();
@@ -68,6 +74,7 @@ export function workspaceView(root, app, { documents = null }) {
     const question = field.value.trim();
     if (!question || busy) return;
     busy = send.disabled = true;
+    const mine = memory.opened;
     if (!thread.querySelector(".thread")) thread.replaceChildren(h("div", { class: "thread" }));
     const waiting = h("div", { class: "turn" }, h("h2", {}, question), h("p", { class: "note" }, "Searching your documents…"));
     thread.firstChild.append(waiting);
@@ -75,15 +82,17 @@ export function workspaceView(root, app, { documents = null }) {
     const ids = memory.scope === "selection" ? memory.selection : scopeIds(memory.scope);
     try {
       const reply = await api.post("/api/questions", { question, document_ids: ids, conversation_id: memory.conversation ?? "" });
-      memory.conversation = reply.conversation_id;
-      const node = turnNode(reply.turn);
-      waiting.replaceWith(node);
-      node.scrollIntoView({ block: "start" });
-      field.value = "";
-      grow();
+      if (mine === memory.opened) { // otherwise the reply is in the history
+        memory.conversation = reply.conversation_id;
+        const node = turnNode(reply.turn);
+        waiting.replaceWith(node);
+        node.scrollIntoView({ block: "start" });
+      }
+      if (memory.draft.trim() === question) memory.draft = "";
+      if (field.value.trim() === question) { field.value = ""; field.style.height = "auto"; }
     } catch (error) {
       waiting.remove();
-      if (!thread.querySelector(".turn")) welcome();
+      if (mine === memory.opened && !thread.querySelector(".turn")) welcome();
       toast(error.message);
     }
     busy = send.disabled = false;

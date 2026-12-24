@@ -10,7 +10,10 @@ const memory = { query: "", method: "auto", scope: "all", reply: null };
 // Fills a select with the library, its collections and its documents.
 export function scopeOptions(select, value) {
   const documents = state.documents.filter((item) => item.state === "ready");
+  // A document that is still being read stays chosen. Another choice would search other texts.
+  const waiting = state.documents.find((item) => `d:${item.id}` === value && item.state !== "ready");
   select.replaceChildren(
+    waiting ? h("option", { value }, `${waiting.name} (not ready)`) : "",
     h("option", { value: "all" }, "Whole library"),
     state.collections.length ? h("optgroup", { label: "Collections" }, state.collections.map((item) => h("option", { value: `c:${item.id}` }, item.name))) : "",
     documents.length ? h("optgroup", { label: "Documents" }, documents.map((item) => h("option", { value: `d:${item.id}` }, item.name))) : "");
@@ -22,6 +25,13 @@ export function scopeIds(value) {
   if (value.startsWith("d:")) return [value.slice(2)];
   if (value.startsWith("c:")) return state.documents.filter((item) => item.collections.includes(value.slice(2))).map((item) => item.id);
   return null;
+}
+
+// Forget results with text of deleted documents, also if they were deleted in another view.
+function forgetDeleted() {
+  const gone = memory.reply?.passages.some((item) => !state.documents.some((found) => found.id === item.document_id));
+  if (gone) memory.reply = null;
+  return gone;
 }
 
 export function searchView(root) {
@@ -90,10 +100,11 @@ export function searchView(root) {
   const stop = onChange(() => {
     drawMethods();
     if (document.activeElement !== scope) scopeOptions(scope, memory.scope);
-    if (memory.reply?.passages.some((item) => !state.documents.some((found) => found.id === item.document_id))) { memory.reply = null; results.replaceChildren(); }
+    if (forgetDeleted()) results.replaceChildren();
   });
   drawMethods();
   scopeOptions(scope, memory.scope);
+  forgetDeleted();
   draw();
   field.focus();
   field.select();

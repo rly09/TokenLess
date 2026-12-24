@@ -33,6 +33,7 @@ _STATUS = {
     AppErrorCode.INVALID_REQUEST: 400,
     AppErrorCode.NAME_TAKEN: 409,
     AppErrorCode.NOT_READY: 409,
+    AppErrorCode.ALREADY_RUNNING: 409,
     AppErrorCode.PAGE_UNAVAILABLE: 422,
     AppErrorCode.STORAGE_FAILED: 500,
     AppErrorCode.ANSWER_FAILED: 500,

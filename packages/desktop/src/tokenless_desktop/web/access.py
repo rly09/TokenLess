@@ -11,6 +11,8 @@ from starlette.datastructures import Headers, MutableHeaders
 from starlette.responses import JSONResponse, RedirectResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
+from tokenless_core.log import log_event
+
 HOST = "127.0.0.1"
 _POLICY = (
     "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
@@ -64,7 +66,15 @@ class SessionGuard:
         elif not self._is_own_origin(headers) or not self._is_key(self._cookie_value(headers)):
             await _refuse()(scope, receive, guarded_send)
         else:
-            await self._app(scope, receive, guarded_send)
+            await self._run(scope, receive, guarded_send)
+
+    async def _run(self, scope: Scope, receive: Receive, send: Send) -> None:
+        """Starlette replies to an unexpected error and raises it again. The server would log it
+        with its text, which can hold document content. The handler in `api.py` logs its type."""
+        try:
+            await self._app(scope, receive, send)
+        except Exception as error:
+            log_event("request_ended_early", code=type(error).__name__)
 
     def _is_key(self, value: str) -> bool:
         return hmac.compare_digest(value.encode(), self.key.encode())

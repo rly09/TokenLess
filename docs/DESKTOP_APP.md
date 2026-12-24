@@ -84,6 +84,7 @@ Everything is in `<data folder>/desktop`:
 | `documents/` | A private copy of each PDF, so that citations stay correct if the original changes |
 | `index.sqlite3` | Text, passages and vectors. Separate from the index of the command line and the MCP server |
 | `library.sqlite3` | Names, collections, questions, evidence, answers, settings |
+| `running.lock` | Empty. Locked while the application runs, so that a second one with the same folder does not start |
 
 - Nothing is uploaded, and there is no telemetry. The interface may only connect to its own service (content security policy).
 - **The files are not encrypted.** On Linux and macOS only the owner can read them.
@@ -91,9 +92,14 @@ Everything is in `<data folder>/desktop`:
   copy is deleted, not overwritten. The question itself stays until its conversation is deleted. Originals are never touched.
 - "Delete everything" also removes collections and conversations. The database files keep their size.
 - Page images are kept in memory only.
+- Logs have codes and types of errors, never their text.
 
 The service listens on 127.0.0.1 only. Every request needs the exact host name and a cookie that is given out for a random key at the start,
 and requests from other pages are refused. Another program that runs as the same user is not kept out: it could read the files anyway.
+
+**Repairs.** If the index of one document is damaged, it is built again, and searches leave that document out until then and
+say so. If a stored copy is missing, adding the same PDF restores it. If preparing search by meaning fails, the document
+stays searchable by keyword and the library offers "Retry". Without the model, automatic search uses keywords.
 
 ## 5. Connect a local model
 

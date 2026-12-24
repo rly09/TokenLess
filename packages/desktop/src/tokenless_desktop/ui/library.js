@@ -171,6 +171,10 @@ function status(item) {
     parts[0] = "Searchable by keyword";
     parts.push(h("div", { class: "sub num" }, `Preparing meaning: ${Math.round((100 * done) / total)}%`),
       h("div", { class: "meter" }, h("i", { style: { width: `${(100 * done) / total}%` } })));
+  } else if (item.activity?.stage === "embedding_failed") {
+    parts[0] = "Searchable by keyword";
+    parts.push(h("div", { class: "failed sub" }, h("span", {}, "Preparing meaning failed"),
+      h("button", { class: "link", type: "button", onclick: () => act(() => api.post(`/api/documents/${item.id}/retry`)) }, "Retry")));
   } else if (!item.semantic) parts[0] = "Searchable by keyword";
   return parts;
 }
