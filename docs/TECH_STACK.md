@@ -27,7 +27,7 @@ Adopted in Phase 0: Python 3.11+, pypdfium2 5.16.0, tiktoken 0.14.0, pytest, Hyp
 | Token counting | tiktoken `o200k_base` and `cl100k_base` | No offline tokenizer is documented for Claude; see ADR-011 |
 | Browser extension | TypeScript + WebExtensions | Chromium first; prefer native messaging over a loopback HTTP port |
 | Desktop app | Tauri candidate | Decide after core API stabilizes |
-| MCP server | Python MCP SDK | Verify current SDK and protocol version |
+| MCP server | Python MCP SDK 2.4.1 (MIT), stdio | Separate package `packages/mcp` (ADR-022) |
 | Testing | pytest + browser integration tests | Include golden PDFs |
 
 ## 3. Technology decision cautions

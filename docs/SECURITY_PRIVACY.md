@@ -116,6 +116,10 @@ Deleting TokenLess data must not delete the user's original PDF unless explicitl
 | Core has no network code | Enforced by an import test. Tokenizer loading is also tested with sockets blocked |
 | No content in logs | Allow-listed log fields, tested. The worker's own output is discarded |
 | Image-pixel limit | Not needed yet: images are not decoded during ingestion |
+| MCP server reads only PDFs in folders that the user named | Implemented, tested with `..`, links and look-alike names. A file that is swapped for a link between check and reading is not covered |
+| MCP server reaches only documents of its session | Implemented, tested. The index itself is shared with the command line |
+| MCP server uses no network and opens no port | Tested with connections blocked. The excerpts do go to the model of the AI client |
+| Failures and logs of the MCP server have no content | Tested. An unexpected failure is logged by its type only |
 | Fuzzing | Short runs only: 1,276 damaged files, no crash (`PARSER_EVALUATION.md`, `PARSER_VALIDATION.md`) |
 
 ## 11. Worker limits by platform
@@ -151,7 +155,7 @@ Also not covered:
 - **The number of simultaneous workers is not limited, and neither is their total memory.** The memory limit holds for
   each worker alone: 20 documents at once may use 20 GiB with the default settings. A caller that uses threads must
   bound them, so that jobs × `max_memory_bytes` stays well below the free memory. Follow-up:
-  `issues/0002-concurrency-and-memory-budget.md`. No service may accept several documents at once before it is done.
+  `issues/0002-concurrency-and-memory-budget.md`. The MCP server bounds itself: two parsers at once by default, eight waiting, the rest refused.
 - A copy of the PDF and the extracted text are on the disk for a short time, in the user's temporary folder. They are
   deleted, not overwritten. If the computer stops at that moment, or the application is killed just after the worker has
   ended, they stay.
@@ -160,5 +164,5 @@ Also not covered:
   macOS below 96 MiB, so smaller limits are rejected.
 
 **Until the worker is sandboxed, do not process PDFs from untrusted senders automatically.** Nothing in TokenLess does so
-today: there is no service, folder watcher, scheduler, command or integration. A PDF is read only when a program calls
-`ingest` with its path.
+by itself: there is no folder watcher or scheduler. But the MCP server lets **an AI model** choose any PDF in the allowed folders. Do not
+allow a folder that receives files from strangers, such as a downloads folder.

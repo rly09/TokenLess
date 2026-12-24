@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tokenless-mcp"
+version = "0.0.1"
+description = "Local MCP server for the TokenLess document engine"
+readme = "README.md"
+requires-python = ">=3.11"
+# No license has been chosen for TokenLess itself yet: see docs/RELEASE_CHECKLIST.md.
+classifiers = ["Private :: Do Not Upload"]
+dependencies = [
+    "mcp==2.4.1", # MIT; the official SDK (ADR-022)
+    "tokenless-core==0.0.1",
+]
+
+[project.scripts]
+tokenless-mcp = "tokenless_mcp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tokenless_mcp"]

@@ -246,6 +246,26 @@ Record important decisions here. Add new entries rather than silently changing p
 - Evidence: `RETRIEVAL_EVALUATION.md`, section 10.
 - Date: 2026-12-23
 
+## ADR-022: A separate MCP server package on stdio
+
+- Status: **Proposed**
+- Context: AI clients need the engine as tools. A model chooses the paths and may send many calls at once.
+- Decision:
+  1. `packages/mcp` uses the official Python SDK, pinned (2.4.1, MIT; its dependencies are MIT, BSD, Apache-2.0 or PSF). The core does not change and does not know it.
+  2. stdio only. The client starts the server, so there is no port and no authentication.
+  3. No file is readable until the user names a folder. Links are followed first and checked afterwards. Only documents ingested in the session can be asked about, because the index may contain others.
+  4. Parsing and embedding run in a pool of two workers with a short queue, questions in another. Work goes on when a client gives up, and a repeated call joins it.
+  5. The token budget covers the finished reply. Document text is sent as text only: a structured copy could reach the model twice.
+  6. `auto` search is hybrid if the document is prepared for it, which happens unasked up to 200 passages. The reply names the method.
+- Alternatives:
+  - Writing the protocol ourselves: no dependency, but the protocol changes and has versions.
+  - The SDK in the core: would give every user of the engine a web stack.
+  - The current folder as the default: some clients start servers in `/`.
+  - Semantic search always: about 0.1 s per passage, so minutes for a long PDF.
+- Consequences: The SDK brings HTTP libraries that stdio does not use. IDs do not survive a restart. A cancelled parser runs to its limit.
+- Evidence: `MCP_SERVER.md`, sections 5 and 6.
+- Date: 2026-12-24
+
 ## Open questions
 
 Question 4 is answered for Phase 1 by ADR-011. A threshold for question 9 is proposed in `TOKEN_BENCHMARKING.md`, section 9.

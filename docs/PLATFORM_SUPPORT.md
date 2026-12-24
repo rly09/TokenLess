@@ -31,6 +31,11 @@ In CI they pass on all eight combinations above, except for 22 to 26 tests that 
 The macOS memory limit was tested on macOS 26 and 27. Older versions were not tested. Section 11 of
 `SECURITY_PRIVACY.md` lists what each platform enforces. The cost of isolation was measured on macOS only.
 
+## MCP server
+
+Tested on macOS arm64 with Python 3.15 only. Wheels of all its dependencies exist for the platforms in CI. The CI workflow
+includes its tests, but has not run with them yet.
+
 ## Windows details
 
 - `.gitattributes` keeps line endings as LF and PDFs binary, because goldens and hashes are compared exactly.

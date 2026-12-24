@@ -1,8 +1,8 @@
-# Workspace-level developer tooling. The distributable package is packages/core.
+# Workspace-level developer tooling. The distributable packages are packages/core and packages/mcp.
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-src = ["packages/core/src", "research", "tests"]
+src = ["packages/core/src", "packages/mcp/src", "research", "tests"]
 extend-exclude = [".venv", ".cache"]
 
 [tool.ruff.lint]
@@ -21,10 +21,10 @@ ignore = [
 [tool.mypy]
 python_version = "3.11"
 strict = true
-mypy_path = ["packages/core/src", "research", "tests"]
+mypy_path = ["packages/core/src", "packages/mcp/src", "research", "tests"]
 explicit_package_bases = true
 untyped_calls_exclude = ["pymupdf", "pypdfium2", "pypdfium2_raw", "fontTools"]
-files = ["packages/core/src", "research", "scripts", "tests"]
+files = ["packages/core/src", "packages/mcp/src", "research", "scripts", "tests"]
 
 [[tool.mypy.overrides]]
 module = ["reportlab.*", "pymupdf.*", "pypdfium2.*", "pypdfium2_raw.*", "fontTools.*"]

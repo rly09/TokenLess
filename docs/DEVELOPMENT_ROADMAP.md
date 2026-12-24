@@ -79,6 +79,10 @@ Exit criteria:
 
 ## Phase 3 — Local service and MCP
 
+**Status:** the MCP server works over stdio (`MCP_SERVER.md`, ADR-022). On 2026-12-24 the owner put product development before the
+evaluation of answers and excluded paid model calls, so items 3 and 4 of Phase 2 are on hold and answer quality stays unmeasured.
+Next: `MCP_IMPLEMENTATION_PLAN.md`, Phase B. The skill for agents is written. Not started: the HTTP service.
+
 Deliverables:
 - FastAPI local service.
 - Authentication and allowed paths.

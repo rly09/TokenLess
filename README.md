@@ -4,7 +4,8 @@ Local-first document optimization engine. It prepares PDFs for AI tools with les
 page references, and reports measured token counts.
 
 **Status:** working local prototype: it indexes a PDF and selects the passages for a question within a
-token budget. There is no API, MCP server or extension yet.
+token budget, on the command line or as a local MCP server for AI clients. There is no HTTP API or
+extension yet.
 Product overview: [docs/README.md](docs/README.md). Findings:
 [docs/PHASE0_REPORT.md](docs/PHASE0_REPORT.md).
 
@@ -103,6 +104,21 @@ removes it. No question or document leaves the computer, and no AI model is call
 How it works: [docs/CONTEXT_ENGINE.md](docs/CONTEXT_ENGINE.md). How well:
 [docs/RETRIEVAL_EVALUATION.md](docs/RETRIEVAL_EVALUATION.md). Whether a model answers equally well from the shorter
 context is not measured yet: [docs/ANSWER_QUALITY_EVALUATION.md](docs/ANSWER_QUALITY_EVALUATION.md).
+
+## Use it from an AI client (MCP)
+
+```bash
+.venv/bin/python -m pip install --no-deps -e packages/mcp
+```
+
+```bash
+claude mcp add tokenless -- "$PWD/.venv/bin/tokenless-mcp" --allow "$HOME/Documents"
+```
+
+The client can then read PDFs in the allowed folder, search them and fetch passages with page numbers within a
+token budget. The server itself uses no network, API key or AI model. Other clients, tools and limits:
+[docs/MCP_SERVER.md](docs/MCP_SERVER.md). Claude Code and Codex connect and call the tools; a session
+with a real model has not been tested yet.
 
 ## Using the engine
 

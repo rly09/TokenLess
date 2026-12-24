@@ -103,6 +103,8 @@ Commands are in the root `README.md`.
 - `tests/integration/test_layout_fixtures.py`: eight generated documents with columns, columns beside figures, small indents, notes, captions and rotation, against known truth and goldens. Create them with `python -m layout.fixtures` from `research/`.
 - `tests/unit/test_layout.py` and `test_drawings.py`: layout rules, counterexamples, hostile input.
 - `tests/unit/test_isolation.py`: worker limits, crashes, forged answers, clean-up, simultaneous jobs and hostile PDFs. The misbehaving parsers are in `tests/worker_fakes.py`. Jobs meet at a barrier instead of sleeping. Only the test that kills an application polls, because its worker is not a child of the test.
+- `tests/unit/test_mcp_parts.py`: allowed folders, background jobs, reply texts and settings of the MCP server.
+- `tests/integration/test_mcp_server.py`: the tools as a client sees them, in memory and as a process on stdio. Budgets, errors, many calls at once, clients that give up, network and logs.
 - `research/isolation/run_benchmark.py`: cost of isolation, about 80 seconds. Run it on an idle computer.
 - `tests/unit/test_packaging.py`: reviewed dependencies, license notices, and a run without PyMuPDF.
 - `research/phase0/compare_parsers.py` and `parser_probes.py`: head-to-head parser comparison (`PARSER_EVALUATION.md`).
