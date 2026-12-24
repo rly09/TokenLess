@@ -86,6 +86,21 @@ saving**, because the same questions were not asked with the whole PDF.
 - Without a person to approve calls (`codex exec`), the server needs `default_tools_approval_mode = "approve"`, best together with
   `enabled_tools` without `delete_document`.
 
+## Automated tests of the final code
+
+Commit `bcb5f93`, CI run 51551028074 on 2026-12-24: all 11 jobs passed. They use no AI model.
+
+| Platform | Python 3.11 | Python 3.15 |
+|---|---|---|
+| Linux x64 | 532 passed, 25 skipped | 532 passed, 25 skipped |
+| Linux arm64 | 532 passed, 25 skipped | 532 passed, 25 skipped |
+| macOS | 532 passed, 25 skipped | 532 passed, 25 skipped |
+| Windows x64 | 525 passed, 32 skipped | 525 passed, 32 skipped |
+
+The other three jobs are lint, format and types, and the wheel on Linux and Windows. On a Mac with the downloaded models, tokenizers and test documents and the PyMuPDF comparison package, all 557
+tests passed. In CI the tests that need those are skipped, among them semantic search with the real model. Windows also skips the tests for links
+and Ctrl+C.
+
 ## Not tested
 
 Claude models, the ChatGPT chat window, other clients, the skill, scanned or very long PDFs with a model, repeated runs of the other questions.
