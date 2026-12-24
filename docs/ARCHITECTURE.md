@@ -28,7 +28,7 @@ ChatGPT / Claude / Gemini / Codex / Claude Code / Antigravity / SDK client
    Parser layer            Optimizer layer            Retrieval layer
        |                        |                         |
  PDF text/layout         Cleanup/deduplication       Chunk search
- OCR adapter             Structure reconstruction    Token-budget selection
+ OCR adapter (planned)   Structure reconstruction    Token-budget selection
  Table extraction        Provenance mapping           Context assembly
        |                        |                         |
        +------------------------+-------------------------+
@@ -108,7 +108,9 @@ intake         read once, size limit, type check, SHA-256
 ```
 
 Dependencies point one way. Tests enforce that each PDF library is imported by its own adapter only, only
-the tokenizer adapter imports tiktoken, and no core module imports a network library.
+the tokenizer adapter imports tiktoken, and no core module imports a network library. Downloads are in a separate module,
+`tokenless_setup`, which only the command `tokenless setup` loads (ADR-025). The MCP server and the desktop application import only
+`tokenless_core` and `tokenless_core.integration` (`PYTHON_API.md`).
 
 ### Layout stages
 

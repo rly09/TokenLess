@@ -12,17 +12,17 @@ import math
 from collections.abc import Callable, Mapping
 from dataclasses import replace
 
-from tokenless_core import ContextResult, DocumentIndex
-from tokenless_core.chunking import Chunk, Span
-from tokenless_core.chunking.sentences import sentence_starts
-from tokenless_core.models import BlockType
-from tokenless_core.retrieval.analysis import query_terms, terms
-from tokenless_core.selection import (
+from tokenless_core import ContextResult, DocumentIndex, Status, TokenBudget
+from tokenless_core.integration import (
+    BlockType,
+    Chunk,
     Omission,
-    Status,
-    TokenBudget,
+    Span,
+    query_terms,
     render_context,
     render_prompt,
+    sentence_starts,
+    terms,
 )
 
 STATUS_ROOM = 250  # tokens for the lines around the excerpts, when a budget is suggested

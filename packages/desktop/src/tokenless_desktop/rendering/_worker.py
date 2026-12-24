@@ -17,7 +17,7 @@ import zlib
 from multiprocessing.connection import Connection
 from typing import Any
 
-from tokenless_core.isolation import limit_this_process
+from tokenless_core.integration import limit_this_process
 
 GRID = 10_000  # positions are integers from 0 to this, relative to the page
 MAX_PAGE_CHARS = 200_000

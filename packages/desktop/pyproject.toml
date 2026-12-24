@@ -4,23 +4,42 @@ build-backend = "hatchling.build"
 
 [project]
 name = "tokenless-desktop"
-version = "0.0.1"
+version = "0.1.0"
 description = "Local PDF library, reader, search and evidence workspace on the TokenLess engine"
 readme = "README.md"
 requires-python = ">=3.11"
 # No license has been chosen for TokenLess itself yet: see docs/RELEASE_CHECKLIST.md.
-classifiers = ["Private :: Do Not Upload"]
+license-files = ["THIRD_PARTY_NOTICES.txt"]
+keywords = ["pdf", "reader", "search", "local-first"]
+classifiers = [
+    # Stops an accidental upload. Remove it only for an approved release (docs/RELEASE_CHECKLIST.md).
+    "Private :: Do Not Upload",
+    "Development Status :: 3 - Alpha",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.15",
+    "Typing :: Typed",
+]
 dependencies = [
-    "starlette==1.11.2", # BSD-3-Clause
-    "tokenless-core==0.0.1",
-    "uvicorn==0.58.0", # BSD-3-Clause
+    "starlette>=1.11.2,<2", # BSD-3-Clause
+    "tokenless-core>=0.1.0,<0.2",
+    "uvicorn>=0.58.0,<1", # BSD-3-Clause
 ]
 
 [project.optional-dependencies]
+# Search by meaning. The model itself is installed with `tokenless setup`.
+semantic = ["tokenless-core[semantic]>=0.1.0,<0.2"]
 # The native window. Without it the same interface opens in the default browser.
 window = [
-    "pywebview==6.2.1", # BSD-3-Clause; uses the web view of the operating system
+    "pywebview>=6.2.1,<7", # BSD-3-Clause; uses the web view of the operating system
 ]
+
+[project.urls]
+Repository = "https://github.com/rly09/TokenLess"
+Issues = "https://github.com/rly09/TokenLess/issues"
 
 [project.scripts]
 tokenless-desktop = "tokenless_desktop.cli:main"

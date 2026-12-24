@@ -20,11 +20,10 @@
 
 ## Licenses
 - [ ] A license for TokenLess itself is chosen.
-- [ ] `scripts/build_notices.py` rerun for the shipped versions, and the difference reviewed.
+- [ ] `scripts/build_notices.py` rerun for the shipped versions, and the difference reviewed. It covers what each package installs. A test fails if something is missing.
 - [ ] License review and notices for the numpy wheels (extra `semantic`). They bundle libraries that differ by platform. Also for the embedding models, if they are shipped: bge-small-en-v1.5 (MIT), all-MiniLM-L6-v2 (Apache-2.0).
-- [ ] Notices added for the MCP SDK and its dependencies, if `tokenless-mcp` is shipped. All are permissive (ADR-022).
-- [ ] Notices added for Starlette, uvicorn, pywebview and their dependencies, if the desktop application is shipped. All are permissive (ADR-023).
-- [ ] Notices added for tiktoken and its dependencies (regex, requests, certifi, urllib3, idna, charset-normalizer). certifi is MPL-2.0.
+- [ ] If an installer bundles the dependencies: notices of colorama, pywin32 and pywebview added, which differ by platform. certifi is MPL-2.0, so its source must be offered.
+- [ ] The terms of the tokenizer vocabulary checked. Its publisher states no license for the file. TokenLess does not distribute it: the user downloads it.
 - [ ] FreeType and Independent JPEG Group credits appear in the product documentation.
 - [ ] PyMuPDF is absent from every package, installer and image (`scripts/smoke_test.py`).
 - [ ] A lawyer has reviewed the notices and the development-only use of PyMuPDF.
@@ -38,7 +37,8 @@
 - [ ] User can disable integration.
 
 ## Documentation and claims
-- [ ] Setup instructions tested on a clean machine.
+- [ ] Setup instructions tested on a clean machine. `scripts/clean_install_test.py` does it in CI.
+- [ ] The classifier `Private :: Do Not Upload` removed from the packages to publish, after approval.
 - [ ] Limitations documented, including that no 10-K filing was tested.
 - [ ] Every platform named as supported has passed CI (`PLATFORM_SUPPORT.md`).
 - [ ] Token savings claims supported by reproducible results.

@@ -303,11 +303,15 @@ def test_dependencies_are_the_reviewed_ones() -> None:
     """All are permissive: see TECH_STACK.md. A new one needs a license review."""
     text = (PACKAGE / "pyproject.toml").read_text(encoding="utf-8")
     project = tomllib.loads(text)["project"]
-    assert {item.split("==")[0] for item in project["dependencies"]} == {
+    assert {item.split(">=")[0] for item in project["dependencies"]} == {
         "starlette",
         "tokenless-core",
         "uvicorn",
     }
-    assert project["optional-dependencies"] == {"window": ["pywebview==6.2.1"]}
+    assert project["optional-dependencies"] == {
+        "semantic": ["tokenless-core[semantic]>=0.1.0,<0.2"],
+        "window": ["pywebview>=6.2.1,<7"],
+    }
     lock = (REPO_ROOT / "requirements-dev.lock").read_text(encoding="utf-8").splitlines()
-    assert {item for item in project["dependencies"] if "tokenless" not in item} <= set(lock)
+    lowest = {item.split(",")[0].replace(">=", "==") for item in project["dependencies"]}
+    assert {item for item in lowest if "tokenless" not in item} <= set(lock)

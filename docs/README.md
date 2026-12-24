@@ -2,7 +2,8 @@
 
 **Working name:** TokenLess  
 **Product category:** Local-first AI document optimization infrastructure  
-**Status:** Pre-MVP / Phase 0 feasibility complete (see `PHASE0_REPORT.md`)
+**Status:** the engine, command line, MCP server and desktop application work and are tested. The packages can be installed and are not
+published. Next steps: `PRODUCT_ROADMAP.md`
 
 TokenLess is a local-first optimization layer that prepares documents—starting with PDFs—for use with AI assistants and coding agents. Its purpose is to reduce unnecessary model input while preserving the information required to answer the user's question correctly.
 
@@ -31,6 +32,8 @@ TokenLess is not merely a PDF-to-Markdown converter. It combines document extrac
 - `ARCHITECTURE.md` — system boundaries and data flow.
 - `TECH_STACK.md` — proposed stack and decision rationale.
 - `CORE_ENGINE.md` — engine responsibilities and interfaces.
+- `PYTHON_API.md` — the public interface, the command line and the rules for changes.
+- `PRODUCT_ROADMAP.md` — current plan.
 - `OPTIMIZATION_STRATEGY.md` — lossless and lossy/query-aware techniques.
 - `MCP_SPECIFICATION.md` — MCP server tools and behavior.
 - `BROWSER_EXTENSION.md` — browser extension requirements.
@@ -56,15 +59,16 @@ tokenless/
 ├── pyproject.toml             # lint, type-check and test settings
 ├── requirements-dev.lock      # exact development environment
 ├── docs/
-├── packages/core/             # the installable engine (tokenless_core)
+├── packages/core/             # the installable engine (tokenless_core) and its downloads (tokenless_setup)
 ├── integrations/skills/       # instructions for AI agents
 ├── packages/mcp/              # the MCP server (tokenless_mcp), an adapter for the engine
+├── packages/desktop/          # the desktop application (tokenless_desktop), another adapter
 ├── research/phase0/           # fixture generator, scorer, benchmark, results
-├── scripts/fetch_tokenizer.py # explicit vocabulary download
+├── scripts/                   # notices, smoke tests, downloads for development
 └── tests/                     # unit, integration, fixtures, golden
 ```
 
-Added only when their phase starts: `services/` (local API) and `apps/` (browser extension, desktop). The core stays one package with internal
+Added only when their phase starts: `services/` (local API) and `apps/` (browser extension). The core stays one package with internal
 module boundaries; see ADR-009.
 
 ## MVP definition

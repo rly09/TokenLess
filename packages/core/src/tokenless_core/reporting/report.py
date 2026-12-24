@@ -11,7 +11,10 @@ COUNT_TYPE = "local_tokenizer_text_only"
 
 @dataclass(frozen=True, slots=True)
 class TokenReport:
-    """Counts of text under one tokenizer. Not provider PDF usage and not billing."""
+    """Counts of text under one tokenizer. Not provider PDF usage and not billing.
+
+    `count_type` says whether they are exact for that tokenizer or an estimate.
+    """
 
     tokenizer_id: str
     original_extracted_text_tokens: int
@@ -41,4 +44,5 @@ def build_token_report(document: OptimizedDocument, counter: TokenCounter) -> To
         normalized_text_tokens=counter.count(to_plain_text(document)),
         optimized_markdown_tokens=markdown,
         page_marker_tokens=markdown - counter.count(to_markdown(document, page_markers=False)),
+        count_type=counter.count_type,
     )

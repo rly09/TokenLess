@@ -1,13 +1,13 @@
 """Reviewed local models, with fixed revisions and checksums.
 
-The files are fetched explicitly with scripts/fetch_embedding_model.py. Nothing here downloads.
+The files are fetched explicitly with `tokenless setup`. Nothing here downloads.
 """
 
 from __future__ import annotations
 
 import hashlib
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -28,6 +28,7 @@ class ModelSpec:
     files: Mapping[str, str]  # name -> SHA-256
     pooling: str  # "cls" or "mean"
     query_prefix: str = ""
+    sizes: Mapping[str, int] = field(default_factory=dict)  # name -> bytes
 
 
 MODELS = {
@@ -47,6 +48,7 @@ MODELS = {
             },
             pooling="cls",
             query_prefix="Represent this sentence for searching relevant passages: ",
+            sizes={"config.json": 743, "vocab.txt": 231_508, "model.safetensors": 133_466_304},
         ),
         ModelSpec(
             name="all-MiniLM-L6-v2",
@@ -61,6 +63,7 @@ MODELS = {
                 ),
             },
             pooling="mean",
+            sizes={"config.json": 612, "vocab.txt": 231_508, "model.safetensors": 90_868_376},
         ),
     )
 }
@@ -71,16 +74,15 @@ def load_embedding_model(name: str, models_dir: Path) -> EmbeddingProvider:
     spec = MODELS.get(name)
     if spec is None:
         raise unavailable("This embedding model is not in the list of reviewed models.")
+    install = f"tokenless setup --tokenizer none --embedding-model {spec.name}"
     files = {}
     for file_name, expected in spec.files.items():
         path = models_dir / spec.name / file_name
         if not path.is_file():
-            raise unavailable("Model not installed. Run scripts/fetch_embedding_model.py once.")
+            raise unavailable(f"Model not installed. Install it with: {install}")
         files[file_name] = path.read_bytes()
         if hashlib.sha256(files[file_name]).hexdigest() != expected:
-            raise unavailable(
-                "Model checksum mismatch. Run scripts/fetch_embedding_model.py again."
-            )
+            raise unavailable(f"Model checksum mismatch. Install it again with: {install}")
     try:
         from tokenless_core.retrieval.embeddings.bert import BertEmbedder
     except ImportError as error:

@@ -14,8 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from tokenless_core import Limits
-from tokenless_core.isolation import confined
-from tokenless_core.log import log_event
+from tokenless_core.integration import confined, log_event
 from tokenless_desktop.errors import AppError, AppErrorCode
 from tokenless_desktop.rendering import _worker
 from tokenless_desktop.rendering.locate import PageText

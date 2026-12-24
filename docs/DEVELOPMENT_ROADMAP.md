@@ -1,5 +1,7 @@
 # Development Roadmap
 
+> A new order for the work after this point is proposed in [PRODUCT_ROADMAP.md](PRODUCT_ROADMAP.md) (2026-12-24). It is not approved yet.
+
 ## Guiding strategy
 
 Build and validate the core engine before building many integrations. A working integration around an unproven optimizer only spreads technical debt.

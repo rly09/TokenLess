@@ -15,7 +15,7 @@ from mcp.types import ToolAnnotations
 from pydantic import BaseModel, Field
 
 from tokenless_core import TokenlessError
-from tokenless_core.log import log_event
+from tokenless_core.integration import log_event
 from tokenless_mcp.errors import ServerError, ServerErrorCode
 from tokenless_mcp.jobs import JobPool, Report
 from tokenless_mcp.render import page_ranges

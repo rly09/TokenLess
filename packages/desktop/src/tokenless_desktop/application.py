@@ -5,8 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from tokenless_core.parsers import Parser
-from tokenless_core.retrieval.embeddings import EmbeddingProvider
+from tokenless_core.integration import EmbeddingProvider, Parser
 from tokenless_desktop.rendering import PageRenderer
 from tokenless_desktop.services.answers import AnswerProvider
 from tokenless_desktop.services.corpus import CorpusRanker

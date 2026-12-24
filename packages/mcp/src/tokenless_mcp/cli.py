@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import argparse
 import logging
-import os
 import sys
 from collections.abc import Sequence
 from pathlib import Path
@@ -18,7 +17,7 @@ if TYPE_CHECKING:
 
 
 def main(arguments: Sequence[str] | None = None) -> int:
-    from tokenless_core import TokenlessError
+    from tokenless_core import TokenlessError, default_data_dir
 
     options = _parser().parse_args(arguments)
     logging.basicConfig(  # to stderr: stdout belongs to the protocol
@@ -27,7 +26,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
     if options.verbose:
         logging.getLogger("tokenless").setLevel(logging.INFO)
     try:
-        service = _service(options)
+        service = _service(options, (options.data_dir or default_data_dir()).expanduser())
     except TokenlessError as error:
         sys.stderr.write(f"{error.code.value}: {error.message}\n")
         return 1
@@ -55,8 +54,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--data-dir",
         type=Path,
-        default=Path(os.environ.get("TOKENLESS_HOME", Path.home() / ".tokenless")),
-        help="folder of the index, tokenizers and models (default: ~/.tokenless)",
+        help="folder of the index and the downloads (default: $TOKENLESS_HOME or ~/.tokenless)",
     )
     parser.add_argument("--config", type=Path, help="TOML configuration file of the engine")
     parser.add_argument("--default-budget", type=int, default=2000, help="tokens (default: 2000)")
@@ -84,7 +82,7 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _service(options: argparse.Namespace) -> DocumentService:
+def _service(options: argparse.Namespace, data_dir: Path) -> DocumentService:
     from tokenless_core import EngineConfig, load_config
     from tokenless_mcp.service import DocumentService
     from tokenless_mcp.settings import ServerSettings
@@ -92,7 +90,7 @@ def _service(options: argparse.Namespace) -> DocumentService:
     return DocumentService(
         ServerSettings(
             allowed=tuple(options.allow),
-            data_dir=options.data_dir.expanduser(),
+            data_dir=data_dir,
             engine=load_config(options.config) if options.config else EngineConfig(),
             default_budget=options.default_budget,
             max_budget=options.max_budget,

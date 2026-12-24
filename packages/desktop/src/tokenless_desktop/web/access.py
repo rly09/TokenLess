@@ -11,7 +11,7 @@ from starlette.datastructures import Headers, MutableHeaders
 from starlette.responses import JSONResponse, RedirectResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from tokenless_core.log import log_event
+from tokenless_core.integration import log_event
 
 HOST = "127.0.0.1"
 _POLICY = (
