@@ -31,9 +31,10 @@ dependencies = [
 Repository = "https://github.com/rly09/TokenLess"
 Issues = "https://github.com/rly09/TokenLess/issues"
 
-# `tokenless pack`: the core finds the command by this name and does not know the package.
+# `tokenless pack` and `tokenless browser`: the core finds them by name and does not know the package.
 [project.entry-points."tokenless.commands"]
 pack = "tokenless_context.cli:main"
+browser = "tokenless_context.browser.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/tokenless_context"]

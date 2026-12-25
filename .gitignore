@@ -39,3 +39,6 @@ credentials.json
 .DS_Store
 .idea/
 .vscode/
+
+# Browser extension
+node_modules/

@@ -7,10 +7,11 @@ finding names the place and never the text.
 from __future__ import annotations
 
 import re
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 
 from tokenless_context.model import Pack
+from tokenless_context.render import EVIDENCE, LeftOut
 
 _SECRETS = {
     "a private key": re.compile(r"-----BEGIN [A-Z ]{0,30}PRIVATE KEY"),
@@ -40,9 +41,11 @@ class Caution:
         return f"{self.code}: {self.where} seems to contain {self.detail}."
 
 
-def cautions(pack: Pack) -> list[Caution]:
+def cautions(pack: Pack, left_out: Sequence[LeftOut] = ()) -> list[Caution]:
+    """With `left_out` of a rendered text, only about what is in that text."""
+    out = {(item.kind == EVIDENCE, item.id) for item in left_out}
     found = []
-    for where, text in dict.fromkeys(_texts(pack)):
+    for where, text in dict.fromkeys(_texts(pack, out)):
         for detail, pattern in _SECRETS.items():
             if pattern.search(text):
                 found.append(Caution("POSSIBLE_SECRET", where, detail))
@@ -51,13 +54,17 @@ def cautions(pack: Pack) -> list[Caution]:
     return list(dict.fromkeys(found))
 
 
-def _texts(pack: Pack) -> Iterator[tuple[str, str]]:
+def _texts(pack: Pack, out: set[tuple[bool, str]]) -> Iterator[tuple[str, str]]:
     yield "title", pack.title
     for entry in pack.entries:
+        if (False, entry.id) in out:
+            continue
         yield entry.id, entry.text
         if entry.reason:
             yield entry.id, entry.reason
     for item in pack.evidence:
+        if (True, item.id) in out:
+            continue
         for quote in item.quotes:
             yield item.id, quote.text
     for source in pack.sources:

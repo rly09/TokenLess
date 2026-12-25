@@ -26,7 +26,14 @@ from tokenless_context.model import (
     Quote,
     Source,
 )
-from tokenless_context.render import LeftOut, RenderedPack, render_pack, to_markdown
+from tokenless_context.render import (
+    LeftOut,
+    RenderedPack,
+    render_pack,
+    render_selected,
+    to_markdown,
+)
+from tokenless_context.search import PackHit, PackIndex
 from tokenless_context.store import (
     DEFAULT_SPACE,
     FILE_NAME,
@@ -63,6 +70,8 @@ __all__ = [
     "PackBuilder",
     "PackError",
     "PackErrorCode",
+    "PackHit",
+    "PackIndex",
     "PackStore",
     "PackSummary",
     "Quote",
@@ -81,6 +90,7 @@ __all__ = [
     "parse_reply",
     "read_pack",
     "render_pack",
+    "render_selected",
     "to_dict",
     "to_markdown",
     "write_new",

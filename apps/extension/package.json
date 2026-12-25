@@ -1,0 +1,32 @@
+{
+  "name": "tokenless-extension",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "types": "tsc",
+    "test": "node --test \"test/*.test.ts\"",
+    "test:browser": "node build.mjs && node test/browser.ts chrome && node test/browser.ts brave",
+    "test:insert": "node build.mjs && for b in chrome brave; do for s in chatgpt claude; do node test/insert.ts $b $s || exit 1; done; done",
+    "live": "node build.mjs && node test/live.ts chrome",
+    "check": "npm run lint && npm run types && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@tiptap/core": "3.35.3",
+    "@tiptap/pm": "3.35.3",
+    "@tiptap/starter-kit": "3.35.3",
+    "@types/chrome": "0.3.10",
+    "@types/node": "26.6.12",
+    "esbuild": "0.28.2",
+    "puppeteer-core": "26.3.0",
+    "typescript": "7.1.2"
+  }
+}
