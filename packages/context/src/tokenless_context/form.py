@@ -3,6 +3,8 @@
 TokenLess gives the user a request to send, and reads the reply. It calls no model itself. A reply
 can be wrong or incomplete, so its entries are marked as written by a model. Whatever does not fit
 the form becomes a note: no text is dropped.
+
+Copying a reply from a website can lose the "#" of its headings. `_unmarked_headings` finds them.
 """
 
 from __future__ import annotations
@@ -91,6 +93,9 @@ _REASON = re.compile(r"\s*(?:[-*]\s+)?\**Reason:?\**:?\s+(.*)", re.IGNORECASE)
 _FILE = re.compile(r"\s*(?:[-*]\s+)?\**(?:File|Path):?\**:?\s+`?([^`]+?)`?\s*", re.IGNORECASE)
 _FENCE = re.compile(r"\s{0,3}(`{3,}|~{3,})\s*([^`\s]*).*")
 _NOTHING = re.compile(r"(?:none|nothing|n/a|-)\.?", re.IGNORECASE)
+_LABEL = re.compile(r"\W*(?:Reason|File|Path)\b", re.IGNORECASE)
+_SENTENCE_END = tuple(".,;!?。、！？")
+_MAX_UNKNOWN_HEADING = 60
 
 
 @dataclass(slots=True)
@@ -105,6 +110,7 @@ class Draft:
 class FormReply:
     title: str | None
     drafts: tuple[Draft, ...]
+    unknown_headings: tuple[str, ...] = ()  # they are notes, and so is what they stand above
 
 
 def parse_reply(text: str) -> FormReply:
@@ -132,31 +138,167 @@ def _unwrapped(lines: list[str]) -> list[str]:
         opening
         and opening[2].lower() in ("", "markdown", "md", "text")
         and lines[last].strip() == opening[1]
-        and any(_HEADING.fullmatch(line) for line in lines[first:last])
     ):
-        return lines[first + 1 : last]
+        inside = lines[first + 1 : last]
+        if any(_HEADING.fullmatch(line) for line in inside) or _unmarked_headings(inside):
+            return inside
     return lines
+
+
+def _end_of_block(lines: list[str], start: int, fence: str) -> int:
+    for number in range(start + 1, len(lines)):
+        found = lines[number].strip()
+        if len(found) >= len(fence) and not found.strip(fence[0]):
+            return number
+    return len(lines)  # never closed: the rest is code
+
+
+def _unmarked_headings(lines: list[str]) -> dict[int, int]:
+    """Lines that were headings before a copy lost their "#", with their level.
+
+    Only the names in the form can start a section. The result is empty, and the reply is read as
+    it stands, unless there are two different sections, one of them only without a marker.
+    """
+    marked: dict[int, str | None] = {}
+    named: dict[int, str] = {}
+    text: list[int] = []  # lines with text, outside code
+    position = 0
+    while position < len(lines):
+        line = lines[position]
+        if fence := _FENCE.fullmatch(line):
+            text.append(position)
+            position = _end_of_block(lines, position, fence[1])
+        elif heading := _HEADING.fullmatch(line):
+            text.append(position)
+            marked[position] = _section(heading[2].rstrip("# \t"))
+        elif line.strip():
+            text.append(position)
+            if (kind := _section(line)) and line.strip("*_")[:1].isupper():
+                named[position] = kind
+        position += 1
+
+    sections = {number: kind for number, kind in marked.items() if kind}
+    unmarked: dict[int, str] = {}
+    headings = named.keys() | marked.keys()
+    for index, number in enumerate(text):
+        if number in named and _starts_section(lines, text, index, headings):
+            unmarked[number] = named[number]
+    known = set(sections.values())
+    if not set(unmarked.values()) - known or len(known | set(unmarked.values())) < 2:
+        return {}
+
+    levels = dict.fromkeys(unmarked, 2)
+    first = text.index(min(unmarked.keys() | marked.keys()))
+    if first and _is_unmarked_title(lines, text[first - 1]):
+        levels[text[first - 1]] = 1
+    # A heading that the form does not have. "Rejected alternatives" under Decisions shows why its
+    # bullets become notes: a wrong section is worse than none.
+    inside = False
+    for index, number in enumerate(text[:-1]):
+        if number in unmarked or number in marked:
+            inside = number in unmarked
+        elif (
+            inside
+            and _BULLET.fullmatch(lines[text[index + 1]])
+            and _looks_like_heading(lines[number])
+            and unmarked.get(text[index - 1]) != GOAL  # the goal itself, with details below it
+            and (text[index - 1] in unmarked or _stands_apart(lines, number))
+        ):
+            levels[number] = 2
+    return levels
+
+
+def _section(name: str) -> str | None:
+    return _HEADINGS.get(name.rstrip().strip("*_: ").lower()) if name[:1].strip() else None
+
+
+def _starts_section(lines: list[str], text: list[int], index: int, headings: set[int]) -> bool:
+    """A name of a section, alone on its line, can also be the end of a sentence."""
+    number = text[index]
+    if index + 1 < len(text):
+        after = lines[text[index + 1]]
+        if (
+            text[index + 1] in headings
+            or _BULLET.fullmatch(after)
+            or _FENCE.fullmatch(after)
+            or _FILE.fullmatch(after)
+            or _NOTHING.fullmatch(after.strip())
+            or (
+                index + 2 < len(text)
+                and _looks_like_heading(after)
+                and _BULLET.fullmatch(lines[text[index + 2]])
+            )
+        ):
+            return index == 0 or not (
+                text[index - 1] == number - 1 and lines[number - 1].rstrip().endswith((",", ";"))
+            )
+    # Followed by a sentence or by nothing, so it must stand apart from the text above it.
+    return index <= 1 or _is_blank(lines, number - 1) or number - 1 in headings
+
+
+def _stands_apart(lines: list[str], number: int) -> bool:
+    """Otherwise the line may continue the entry above it."""
+    above = lines[number - 1].rstrip()
+    return (
+        not above
+        or _is_blank(lines, number + 1)
+        or (above.endswith(_SENTENCE_END) and not above.endswith((",", ";", "、")))
+    )
+
+
+def _is_blank(lines: list[str], number: int) -> bool:
+    return not lines[number].strip()
+
+
+def _is_unmarked_title(lines: list[str], number: int) -> bool:
+    line = lines[number]
+    return (
+        (number == 0 or _is_blank(lines, number - 1))
+        and not line[:1].isspace()
+        and not _BULLET.fullmatch(line)
+        and not _FENCE.fullmatch(line)
+        and not _LABEL.match(line)
+        and not line.rstrip("*_ ").endswith((*_SENTENCE_END, ":"))
+        and _is_title(line.strip("*_: "))
+    )
+
+
+def _looks_like_heading(line: str) -> bool:
+    plain = line.rstrip().strip("*_:")
+    return (
+        plain[:1].isalnum()
+        and not plain[0].islower()
+        and len(plain) <= _MAX_UNKNOWN_HEADING
+        and not plain.endswith(_SENTENCE_END)
+        and not _BULLET.fullmatch(line)
+        and not _LABEL.match(line)
+        and not _NOTHING.fullmatch(plain)
+    )
 
 
 class _Reader:
     def __init__(self, lines: list[str]) -> None:
         self._lines = lines
+        self._unmarked = _unmarked_headings(lines)
         self._title: str | None = None
         self._kind = NOTE
         self._drafts: list[Draft] = []
         self._open: Draft | None = None  # the entry that the next line continues
         self._path: str | None = None
+        self._unknown: list[str] = []
 
     def read(self) -> FormReply:
         position = 0
         while position < len(self._lines):
             line = self._lines[position]
             if fence := _FENCE.fullmatch(line):
-                end = self._end_of_block(position, fence[1])
+                end = _end_of_block(self._lines, position, fence[1])
                 self._block(fence[2], self._lines[position : end + 1])
                 position = end
             elif heading := _HEADING.fullmatch(line):
                 self._heading(len(heading[1]), heading[2].rstrip("# \t"))
+            elif level := self._unmarked.get(position):
+                self._heading(level, line.strip())
             else:
                 self._line(line)
             position += 1
@@ -164,14 +306,7 @@ class _Reader:
         for draft in self._drafts:
             draft.text = draft.text.strip("\n") if draft.kind != CODE else draft.text
         kept = tuple(d for d in self._drafts if d.text.strip() and not _is_nothing(d))
-        return FormReply(self._title, kept)
-
-    def _end_of_block(self, start: int, fence: str) -> int:
-        for number in range(start + 1, len(self._lines)):
-            found = self._lines[number].strip()
-            if len(found) >= len(fence) and not found.strip(fence[0]):
-                return number
-        return len(self._lines)  # never closed: the rest is code
+        return FormReply(self._title, kept, tuple(self._unknown))
 
     def _heading(self, level: int, name: str) -> None:
         self._keep_path()
@@ -185,6 +320,8 @@ class _Reader:
         else:  # a heading of its own: keep it with the text below
             self._kind = NOTE
             self._add(name)
+            if plain:
+                self._unknown.append(plain)
 
     def _line(self, line: str) -> None:
         if not line.strip():

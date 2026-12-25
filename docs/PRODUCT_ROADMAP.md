@@ -131,7 +131,7 @@ How a running chat becomes a pack without reading the website:
 1. The panel offers a request to copy or insert: "Summarise this task in the following form…", with fixed headings for each `kind`.
 2. The user sends it. The AI answers in one code block.
 3. The user copies the answer back, or selects it and chooses "Save to TokenLess" from the context menu.
-4. TokenLess parses it. What does not fit the form becomes a `note`; nothing is dropped silently.
+4. TokenLess parses it, also if the copy lost the `#` of the headings (`CONTEXT_PACKS.md`, section 1). What does not fit the form becomes a `note`; nothing is dropped silently.
 5. The user sees every entry, corrects or removes it, and saves.
 
 The request costs tokens in the user's own chat, and a model can forget something. The panel says both. Text can also be typed, pasted or selected without the form.
@@ -189,7 +189,7 @@ M1 (merged) ─> M2 packs (merged) ─> M3 extension ──> M4 conversations �
 
 [Pull request 3](https://github.com/rly09/TokenLess/pull/3): public API, `setup`, `doctor`, `optimize`, clean installation in CI. All 15 jobs passed. Merged on 2026-12-24.
 
-### M2. Portable context packs (M) - merged, two trials missing
+### M2. Portable context packs (M) - merged, one trial missing
 
 [Pull request 5](https://github.com/rly09/TokenLess/pull/5), merged on 2026-12-24.
 
@@ -205,7 +205,7 @@ M1 (merged) ─> M2 packs (merged) ─> M3 extension ──> M4 conversations �
 | Accepted when | State on 2026-12-24 |
 |---|---|
 | Five sample tasks go Claude Code → Codex → Claude Code, with every requirement and decision, and identical code | **Partly.** Five tasks pass through three MCP sessions, and through terminal, file and a second data folder, with every listed statement and the code intact. A script played the agents. **No real model or agent was used** |
-| One pack goes from a chat website to another by copy and paste only | **Not tested on live websites.** Form, parser and text were tested with written replies |
+| One pack goes from a chat website to another by copy and paste only | **Done once**, ChatGPT to Claude, on 2026-12-24. It showed that a copied reply can lose its heading markers, so that every entry became a note. Fixed; the corrected text was not pasted into the website again |
 | Too small a budget never drops a requirement or decision silently | Passed, property test |
 | Export, deletion and import give an equal pack; damaged, huge and newer files give clear errors | Passed, also with random damage |
 | Deleted text is not in the database file; a hostile pack stays inside its delimiters | Passed |
@@ -218,7 +218,7 @@ Details: `PLATFORM_SUPPORT.md`.
 **After M2:** words with thousands of the letter "y" made the search fail with an error. Fixed in [pull request 6](https://github.com/rly09/TokenLess/pull/6), with the same word stems as before. The slow search
 for very long words (C5) is **still open**: a fix is written, but not committed or merged, and waits for approval.
 
-**To close M2:** the five tasks with a real model in two agents; one transfer between two live chat websites by hand.
+**To close M2:** the five tasks with a real model in two agents.
 
 ### M3. Browser extension (L)
 

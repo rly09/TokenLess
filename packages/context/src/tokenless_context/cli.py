@@ -407,6 +407,14 @@ def _reply(options: argparse.Namespace) -> FormReply | None:
     reply = parse_reply(text)
     if not reply.drafts:
         raise invalid("The reply contains nothing for a pack.")
+    if reply.unknown_headings:
+        names = _safe(", ".join(f'"{name[:60]}"' for name in reply.unknown_headings[:5]))
+        more = len(reply.unknown_headings) - 5
+        sys.stderr.write(
+            f"Warning: the form has no section {names}{f' and {more} more' if more > 0 else ''}. "
+            "The text below becomes notes, which can be left out when the budget is small. "
+            "Add what must stay with --requirement or --decision.\n"
+        )
     return reply
 
 
@@ -449,8 +457,12 @@ def _warn(pack: Pack) -> None:
         sys.stderr.write(f"Warning: {caution}\n")
 
 
+def _safe(text: str) -> str:
+    return _UNSAFE.sub(lambda m: f"\\u{ord(m[0]):04x}", text)
+
+
 def _say(text: str) -> None:
-    safe = _UNSAFE.sub(lambda m: f"\\u{ord(m[0]):04x}", text)
+    safe = _safe(text)
     sys.stdout.write(safe if safe.endswith("\n") else safe + "\n")
 
 

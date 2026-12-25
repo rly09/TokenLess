@@ -15,7 +15,7 @@ The plan that follows from it is `PRODUCT_ROADMAP.md`. No code, branch, benchmar
 | Vision | State | Share that exists |
 |---|---|---|
 | 1. Browser extension for four sites | **Missing** | Specification, engine behind it |
-| 2. Portable packs, transfer | Was missing. **Now built and merged**, not tested with real models or live websites | Section 9 |
+| 2. Portable packs, transfer | Was missing. **Now built and merged**. One transfer from ChatGPT to Claude on the live websites (section 9) | Section 9 |
 | 3. Conversation import, management | **Missing** | Nothing. The desktop "conversations" are saved questions about PDFs |
 | 4. Compression, token counts, retrieval | **Done for PDFs**, missing for other text | Most |
 | 5. Agents: plugins, skills, hooks | **Partial** | MCP server and one skill. No plugin, no hook |
@@ -165,7 +165,9 @@ Built on 2026-12-24 on top of `ddc6269`. Commit `cfadd47`, merged the same day w
 | Digest computed by JavaScript (Node.js) | Equal |
 | [Full CI run](https://github.com/rly09/TokenLess/actions/runs/51619037712) on `main` at `8b94c67`, Python 3.11 and 3.15 | Passed. Linux x64, Linux arm64 and macOS: 833 tests, 25 skipped. Windows: 825, 33 skipped. Built wheels in a new environment: Linux x64, Windows, macOS |
 | CI of [pull request 6](https://github.com/rly09/TokenLess/pull/6) (`51d2da8` has the same files) | Tests on the four systems, clean installation on Linux and Windows, lint and types passed, each with one Python version. No full run |
-| Real model, real agent, live chat website | **Not tested** |
+| One transfer from ChatGPT to Claude on the live websites, by copy and paste | **Done once**, on 2026-12-24. It found that headings lose their markers (below) |
+| Real models in two coding agents | No result recorded here |
+| After the fix of the handoff form, macOS arm64, Python 3.15 | 907 passed, 38 of them new. Lint, formatting and types clean, 218 files. CI: see the pull request of the fix |
 
 **What became of the blockers of section 4**
 
@@ -186,4 +188,10 @@ the core are needed" is still right for the whole product, not for M2.
 - The form cannot be checked against the chat, so a forgotten requirement stays unnoticed unless the user sees it. Only a trial with real models shows how often it happens.
 - A word with thousands of the letter "y" and certain endings made the word stemmer fail with `RecursionError`, so a hostile PDF could stop indexing or a question. It was found while
   working on the slow search. **Fixed** in [pull request 6](https://github.com/rly09/TokenLess/pull/6). The new code gives the same stems on the test documents and on generated words.
+- **Headings without markers.** The reply that was copied from ChatGPT's website had lost the `#` of every heading. All 25 entries became notes, some with the name of the next section at their end, and the pack got no title from the reply.
+  Claude still named every statement in its answer, but notes may be left out when the budget is small, while requirements and decisions may not.
+  **Fixed** (`form.py`). The same reply now gives 1 goal, 4 requirements, 4 decisions with reasons, 3 open questions, 5 next steps, 4 facts, 1 code entry with its path
+  and 3 notes: 25 entries, the same as with the headings restored by hand. The reply is a test fixture. The corrected text was not pasted into Claude's website again.
+- **Subheadings of a section** (`Requirements`, then `For Windows`) cannot be placed safely: under `Decisions`, "Rejected alternatives" would turn a rejected option into a decision.
+  Decided: what stands below becomes notes, with or without markers, and `create` and `add` name such headings in a warning. A wrong section is worse than none.
 - State of the slow search on 2026-12-24: a fix is written, but not committed or merged, and waits for approval.

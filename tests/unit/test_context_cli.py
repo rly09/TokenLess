@@ -220,6 +220,16 @@ def test_a_task_moves_from_one_ai_tool_to_another(run: Run, tmp_path: Path, task
     assert "estimated" in err
 
 
+def test_unknown_headings_of_a_reply_are_named(run: Run) -> None:
+    text = "# T\n## Requirements\n- a\n### For \x1b[31mWindows\n- b\n"
+    code, out, err = run("create", "--form", "-", typed=text)
+    assert (code, "\x1b" in err) == (0, False)
+    assert err.startswith('Warning: the form has no section "For \\u001b[31mWindows".')
+    assert "notes" in err
+    code, _, err = run("add", out.split()[1], "--form", "-", typed="## Facts\n- c\n")
+    assert (code, err) == (0, "")
+
+
 def test_a_hostile_file_is_refused_or_harmless(run: Run, tmp_path: Path) -> None:
     pack = sample()
     good = dumps(pack).encode()

@@ -4,8 +4,8 @@ A context pack is one file with the state of a task: goal, requirements, decisio
 You make it where the work was done and use it in another AI tool. TokenLess creates, checks and shortens packs on your computer. It uses no
 network, API key or AI model.
 
-Status: first version (milestone M2 of `PRODUCT_ROADMAP.md`). Decisions: ADR-027 and ADR-028. **Not tested yet:** how well a real model continues
-from a pack, and pasting into the live chat websites.
+Status: first version (milestone M2 of `PRODUCT_ROADMAP.md`). Decisions: ADR-027 and ADR-028. One transfer from ChatGPT to
+Claude was made on the live websites. **Not measured:** how well real models continue from a pack in general.
 
 ## 1. Move a task from one AI tool to another
 
@@ -30,6 +30,13 @@ from a pack, and pasting into the live chat websites.
    ```bash
    tokenless pack render ID --budget 4000 --out context.md
    ```
+
+Copying from a website can lose the `#` of the headings. TokenLess then finds the sections by the names in the form, each alone on its line and starting with a capital letter,
+if there are at least two different ones. If the structure is not clear, the text
+stays where it was, as notes or in the entry above. So check the result with `inspect`, above all if the reply was changed or translated.
+
+A heading that the form does not have, such as "For Windows" under Requirements, starts **notes**, because its list can also be the opposite of the section, such as "Rejected alternatives" under
+Decisions. A warning names these headings. Notes can be left out when the budget is small, so add what must stay with `tokenless pack add ID --requirement "..."`.
 
 A coding agent can load the pack itself (section 5). For another computer, use `export` and `import`.
 

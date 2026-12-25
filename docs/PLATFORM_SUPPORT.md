@@ -77,7 +77,7 @@ The PDF is a small generated report, and the MCP client is a script, not an AI a
 | Installed from wheels: create, export, import, verify, render, load through MCP | CI | Not run | CI | CI |
 | Five sample tasks through three MCP sessions, and through files, **played by a script** | CI | CI | CI | CI |
 | The same five tasks with a real model in two agents | **Not done** | **Not done** | **Not done** | **Not done** |
-| Transfer between two live chat websites | **Not done** | **Not done** | **Not done** | **Not done** |
+| Transfer between two live chat websites | **Not done** | **Not done** | **Not done** | Once, ChatGPT to Claude |
 
 So the program works on all four, and **whether a real AI tool continues well from a pack is not known on any of them**.
 
@@ -96,7 +96,8 @@ All on macOS arm64, on 2026-12-24. None was repeated on Linux or Windows.
 | Antigravity | Accepts the configuration. **Connection not tested** | `MCP_SERVER.md`, section 6 |
 | Claude Desktop, Cursor, VS Code | **Not tested** | |
 | Desktop interface and window | Used with three public documents and one locked file | `DESKTOP_APP.md`, section 6 |
-| Context packs with a real model, an AI application or a chat website | **Not done.** Needed to close M2 (`PRODUCT_ROADMAP.md`, section 6) | |
+| Context pack from ChatGPT's website to Claude's, by copy and paste, 2026-12-24 | Done once. The copied reply had lost its heading markers (`IMPLEMENTATION_ASSESSMENT.md`, section 9) | |
+| Context packs in two coding agents with a real model | No result recorded. Needed to close M2 (`PRODUCT_ROADMAP.md`, section 6) | |
 
 ## Desktop application
 
