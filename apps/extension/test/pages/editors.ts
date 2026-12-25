@@ -154,8 +154,21 @@ const usual = () => {
 };
 page.redraw = () => {
   (page.box?.element.closest("input-area-v2, .px-3") ?? page.box?.element)?.remove();
-  page.box = onGemini || onPerplexity ? usual() : field({});
+  page.box = usual();
 };
+/** A text field for something else. It names the website where only the known label may count. */
+const topic = onClaude ? "Claude" : onGemini || onPerplexity ? "the assistant" : "ChatGPT";
+function other(html: string): void {
+  form.insertAdjacentHTML("afterbegin", html);
+  const element = form.firstElementChild?.querySelector("textarea, input, div") as HTMLElement;
+  const read = () => ("value" in element ? String(element.value) : (element.textContent ?? ""));
+  page.box = { element, read };
+}
+const settings = `<label>Instructions <textarea name="instructions"
+  aria-label="What should ${topic} know about you?"></textarea></label>`;
+const search = `<label>Search <input type="text" aria-label="Search your chats with ${topic}"></label>`;
+const feedback = `<fieldset><div class="ProseMirror" contenteditable="true" role="textbox"
+  aria-label="Tell us what ${topic} did wrong"></div></fieldset>`;
 /** The website takes a paste before its editor does, and gives the editor only the beginning. */
 function takePaste(length: number): void {
   const mine = new WeakSet<Event>();
@@ -199,6 +212,11 @@ function conversation(): void {
   );
 }
 
+/** A plain text field that is known as the message box. */
+const known: Record<string, string> = onPerplexity
+  ? { id: "ask-input" }
+  : { "data-mobile-composer-prompt": "", "aria-label": "Chat with ChatGPT" };
+
 document.body.append(form);
 const kinds: Record<string, () => void> = {
   "/": () => {
@@ -207,8 +225,7 @@ const kinds: Record<string, () => void> = {
     page.box = usual();
   },
   "/signed-out": () => {
-    const label = { "data-mobile-composer-prompt": "", "aria-label": "Chat with ChatGPT" };
-    page.box = field(onPerplexity ? { id: "ask-input" } : label);
+    page.box = field(known);
   },
   "/conversation": () => {
     conversation();
@@ -241,21 +258,33 @@ const kinds: Record<string, () => void> = {
     page.box = { element, read: () => element.textContent ?? "" };
   },
   "/two": () => {
-    form.replaceWith(place);
-    const known = onGemini || onPerplexity;
-    if (known) usual();
-    else field({});
-    page.box = known ? usual() : field({});
+    usual();
+    page.box = usual();
+  },
+  "/settings": () => other(settings),
+  "/search": () => other(search),
+  "/feedback": () => other(feedback),
+  "/unrelated": () => {
+    other(settings);
+    form.insertAdjacentHTML("beforeend", search + feedback);
+  },
+  // The first known name is gone, the label is still there.
+  "/label": () => {
+    const label = onClaude ? "Write your prompt to Claude" : "Chat with ChatGPT";
+    page.box = (onClaude ? tiptap : proseMirror)({ "aria-label": label });
   },
   "/none": () => {
     conversation();
     form.remove();
   },
   "/locked": () => {
-    page.box = field({ readonly: "", ...(onPerplexity && { id: "ask-input" }) });
+    page.box = field({ readonly: "", ...known });
+    if (!onClaude) return;
+    place.innerHTML = `<div data-testid="chat-input" contenteditable="false"></div>`;
+    page.box = { element: place.firstElementChild as HTMLElement, read: () => "" };
   },
   "/limit": () => {
-    page.box = field({ maxlength: "300", ...(onPerplexity && { id: "ask-input" }) });
+    page.box = field({ maxlength: "300", ...known });
   },
   "/attach": () => {
     // Some websites turn a long paste into a file.

@@ -5,10 +5,10 @@ export const chatgpt: Site = {
   name: "ChatGPT",
   origin: "https://chatgpt.com",
   composers: [
-    "#prompt-textarea", // the editor when signed in, from earlier knowledge
+    '#prompt-textarea:is(textarea, [contenteditable="true"])', // signed in, from earlier knowledge
     "textarea[data-mobile-composer-prompt]", // signed out, seen on 2026-12-25
-    'form :is(textarea, [contenteditable="true"])[aria-label*="ChatGPT"]',
-    'form [contenteditable="true"]',
+    // The whole label: settings and feedback also have fields with "ChatGPT" in their labels.
+    'form :is(textarea, .ProseMirror[contenteditable="true"])[aria-label="Chat with ChatGPT"]',
   ],
-  ignore: '[data-message-author-role], article, nav, [role="dialog"], [role="search"]',
+  ignore: '[data-message-author-role], article, nav, dialog, [role="dialog"], [role="search"]',
 };

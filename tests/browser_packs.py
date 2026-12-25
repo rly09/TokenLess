@@ -12,8 +12,10 @@ from pathlib import Path
 from context_packs import NOW, TASKS, USER, changed, sample
 from tokenless_context import (
     FILE_NAME,
+    Code,
     PackBuilder,
     PackStore,
+    Quote,
     add_reply,
     dumps,
     parse_reply,
@@ -34,6 +36,10 @@ def main(folder: Path) -> None:
     secrets = PackBuilder("Secrets")
     secrets.add_entry("note", "token ghp_" + "a1" * 18, USER)
     secrets.add_entry("note", "Only words", USER)
+    path = "src/ghp_" + "b2" * 18 + "/f.py"
+    secrets.add_entry("code", "x = 1", USER, code=Code("python", path))
+    quoted = secrets.add_source("document", "report.pdf")
+    secrets.add_evidence(quoted, [Quote("Only words", 1)], ["Key AKIA" + "C" * 16, "Hid\u202eden"])
     store.create(secrets.build(NOW))
     large = PackBuilder("Large")
     for number in range(5000):

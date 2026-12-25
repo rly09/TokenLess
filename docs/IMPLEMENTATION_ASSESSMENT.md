@@ -5,7 +5,7 @@ The plan that follows from it is `PRODUCT_ROADMAP.md`. No code, branch, benchmar
 
 **Update, same day: milestone M2 (context packs) is built and merged into `main`.** Section 9 has the results. Sections 1 to 8 show the state before it, except where they say otherwise.
 
-**Update, 2026-12-25: a prototype of the extension's side panel exists**, on the local branch `feature/m3-browser-extension`, not pushed or merged. Sections 10 to 13 have the results.
+**Update, 2026-12-25: a prototype of the extension's side panel exists**, on the local branch `feature/m3-browser-extension`, not pushed or merged. Sections 10 to 13 have the results, and section 14 the audit before a release.
 
 ## 1. Result
 
@@ -331,3 +331,108 @@ No Python package was changed, only the test that names the allowed websites.
 - How a chat with messages is built on Gemini and Perplexity was not seen by the automatic check: that needs a message that is sent. It is on the checklist by hand. The places to leave out come from earlier knowledge.
 - The tests now also use the packages Quill, Lexical and two parts of Lexical, for building test pages only. The extension itself still uses none.
 - Quill 2.0.3 has a known weakness of low severity, so 2.0.2 is used.
+
+## 14. Release readiness audit of M3
+
+On 2026-12-25, for commit `ea24717` with the uncommitted work of phase 5. Nothing was corrected during the audit, and only this document was changed. **A1 and A2 were corrected later on the same day: see the end of this section.** The rest describes the state of the audit. Tests ran in a clean copy with packages from the lock file, on macOS arm64
+with Python 3.15, Chrome 159.0.8154.113 and Brave (same Chromium).
+
+**Verdict: not ready for a public release.** Used from the source code on macOS, in Chrome or Brave, it works with the limits below.
+
+### What was run in this audit
+
+| Kind of evidence | Result |
+|---|---|
+| Python tests; lint, formatting, types | 1,002 passed; clean |
+| Tests of the extension without a browser; lint, types, `npm audit` | 16 passed; clean; no known weakness |
+| Insertion on test pages: 4 websites, 2 browsers, 21 steps each | 168 of 168 |
+| Panel and connection: 2 browsers, 21 steps each | 42 of 42 |
+| The same panel test, with TokenLess installed from the built wheels, Chrome | 21 of 21 |
+| `clean_install_test.py`, without the search model and the desktop application | Passed |
+| Two builds of the extension | The same, byte for byte |
+| Real websites, signed out, temporary profiles, 2 browsers | ChatGPT, Gemini and Perplexity: inserted, asks again, adds below, replaces, undo, nothing sent. Claude: only its page to sign in, so **no insertion was tested** |
+| Real websites, signed in | **Not run in this audit.** Reported by the owner on 2026-12-25 for all four, before this audit; ChatGPT and Claude before the last change of the shared code |
+| Real question of the browser for a permission | **Not run in this audit**; a program cannot answer it. "No" was played, access was given and taken on the browser's page for extensions |
+
+### Findings
+
+No critical or high weakness in security was found.
+
+| # | Severity | Finding | Evidence |
+|---|---|---|---|
+| A1 | Medium | On ChatGPT and Claude, a page with a single text field that is not the message box, such as settings or instructions, counts as "Ready to insert", and the text goes into it after the click. Gemini and Perplexity refuse (`onlyKnown`) | Test page, both websites. Not looked at on the real pages for settings |
+| A2 | Medium | The warning for secrets and hidden characters does not look at the path of code and the section of a quote, although both are in the text that is handed over | A token in each place: in the text, no warning |
+| A3 | Low | Search time grows with the size of all packs. 18 MB of very long words need more than 25 s, usual words about 0.3 s for each MB. The panel stops after 20 s and recovers. According to the code, a stored pack like this would block every search until it is deleted | Measured; the stored case was not run |
+| A4 | Low | `browser install --data-dir` keeps the permissions of a folder that exists, also if others can write there. They could replace the program that the browser starts. The usual folder is private | Tried with mode 777 |
+| A5 | Low | `browser install` for another folder leaves the old `browser-host` file in the first one, and `uninstall` does not remove it | Tried |
+| A6 | Low | The panel tests run without a window near a limit: here Chrome without a window ends after about 31 s, also without the extension. The insertion test needs 34 to 35 s with two starts | Control runs. The reason is not known |
+| A7 | Accepted | Another program of the same user can read the packs; a website has inserted text before it is sent, and ChatGPT and Perplexity keep it as a draft | Documented |
+
+Checked without a finding: refusal of another origin, another extension and a page; 12 damaged requests and broken streams; a damaged store, which stays unchanged; no socket of the running program; no request, `eval` or markup in the built files; storage;
+no code in a page while the preview is closed; no key, click or submit.
+
+**Installation**
+
+| Browser, macOS | State |
+|---|---|
+| Chrome | Tested, unpacked in developer mode |
+| Brave | Tested, through the registration for Chrome |
+| Edge | **Not supported and not tested.** It is not installed here, and `browser install` writes only to the folder of Chrome |
+| Windows, Linux | **Not supported.** `browser install` refuses. The Python part of M3 has never run there |
+
+**Documents that do not match**
+
+- `BROWSER_EXTENSION.md`, section 1: the warning is "built, for what is in the text": see A2. Section 5: time is limited for a manipulated pack only by the 20 s of the panel: see A3. Section 4: no method writes, but the first request creates an empty store if there is none.
+- The `README.md` of the project does not say how to connect the extension; it only links to the document.
+- `PRODUCT_ROADMAP.md`, M3: the handoff form, PDFs, the context menu, Windows, Linux and Edge are conditions of M3 and are not built. "If the check fails, the text is copied" is not what happens: the user presses "Copy".
+- Sections 1 to 8 of this document describe the state before M2; the table in section 1 still calls the extension missing.
+- ADR-030 and ADR-032 to ADR-034 are used but still "Proposed".
+
+**Smaller things in the code:** `page.keys` in the test pages is not used. The copy with a given permission is written twice, in `insert.ts` and `live.ts`. No unused export was found in the extension.
+
+### What stands in the way of a release
+
+1. Phase 5 is not committed, the branch was never pushed, and so CI has never run for M3. The extension has no job in CI. *Phase 5 was committed later, without a push.*
+2. There is no license.
+3. There is nothing to install for a user without Node.js and developer mode: no package, no icons in the manifest, no privacy notice for a store, and the ID for a store is not settled.
+4. The conditions of M3 in the roadmap are not met. The owner has to reduce them or keep M3 open.
+5. A1 and A2. *Corrected, see below; real pages for settings were not checked.*
+
+### Proposed checklist for the release of M3
+
+- [x] A2 corrected, with tests
+- [x] A1 corrected, with tests; insertion on ChatGPT and Claude with an account reported by the owner after the change
+- [ ] Real pages for settings of ChatGPT and Claude are refused
+- [ ] A3 to A6 corrected or accepted
+- [ ] Scope of M3 decided, roadmap and ADRs changed to match
+- [ ] Documents above corrected; connection of the extension in the `README.md`
+- [ ] Phase 5 reviewed and committed; branch pushed; CI passed on Linux, Windows and macOS
+- [ ] CI job for lint, types, tests and build of the extension; browser tests in CI or a written decision against it
+- [ ] All tests repeated on the final commit
+- [ ] Signed in, by hand, on the final commit: four websites, in Chrome and in Brave, results for each step, with version and date, also in a chat with messages, on a page for settings, and with a long text
+- [ ] "Allow", "Deny" and "Remove access" in the real window, by hand
+- [ ] License chosen
+- [ ] Way of distribution decided; icons, privacy notice, package; final ID in `key` and `EXTENSION_ID`
+- [ ] Terms of the four websites read again (roadmap, section 10, decision 2)
+- [ ] Installation tried by a person on a clean Mac
+- [ ] Edge: tested, or named as not supported
+
+### Correction of A1 and A2
+
+On 2026-12-25. A3 to A7 are unchanged.
+
+| | Cause | Correction | State |
+|---|---|---|---|
+| A1 | After the known places, `page.ts` tried "any text field, if it is the only one". Two known places were also wide: an editor in any `form` or `fieldset`, and a label that contains the name of the website | The general search is gone for all websites, and so is `onlyKnown`, which switched it off for Gemini and Perplexity. The wide places are gone or need the whole label and the kind of editor | Corrected. Refusal shown on test pages; insertion with an account reported by the owner |
+| A2 | `cautions` had its own list of the parts of a pack, and the text is made elsewhere. Paths of code and titles of sections were missing in the list | The finished text is searched too, and the missing parts are in the list, to name the place | Corrected. Unknown forms of secrets are still not found |
+
+| Check | Result |
+|---|---|
+| Python tests; lint, formatting, types | 1,010 passed (8 new); clean |
+| Tests of the extension without a browser; lint, types, build | 16 passed; clean |
+| Insertion on test pages, 4 websites, Chrome and Brave | 178 of 178 |
+| Panel and connection, Chrome and Brave | 42 of 42, with the warnings compared with the text of the preview |
+| New tests with the old code | Fail for A1 (ChatGPT and Claude) and for A2, as they should |
+| Real websites, signed out, Chrome and Brave | ChatGPT inserts up to 196,344 characters; Gemini and Perplexity as before; Claude shows only its page to sign in |
+| Real ChatGPT and Claude, signed in | Insertion still works, reported by the owner by hand on 2026-12-25, without single steps or browser version |
+| Real pages for settings | **Not reported** |

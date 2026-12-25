@@ -6,10 +6,10 @@ export interface Site {
   /** The only origin that the adapter works on, and the only one that permission is asked for. */
   origin: string;
   /** Where the message box is, best known first. Each must find exactly one visible box, or the next
-   *  one is tried. After them comes a search that does not depend on the names of a website. */
+   *  one is tried. If none does, there is no message box: settings, feedback, projects and documents
+   *  have text fields too, so being the only one on a page says nothing. Each place must therefore
+   *  name something that only the message box has. */
   composers: string[];
-  /** Leaves out that last search, for a website that has editors for other things than messages. */
-  onlyKnown?: true;
   /** Boxes inside these are never the message box, such as an old message that is being edited. */
   ignore: string;
 }

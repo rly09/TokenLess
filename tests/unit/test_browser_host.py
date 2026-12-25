@@ -18,7 +18,7 @@ import pytest
 
 from context_packs import MODEL, NOW, USER, changed, sample
 from helpers import REPO_ROOT
-from tokenless_context import PackBuilder, PackStore, dumps, render_selected
+from tokenless_context import Code, PackBuilder, PackStore, Quote, dumps, render_selected
 from tokenless_context.browser import EXTENSION_ID, HOST_NAME, ORIGIN, PROTOCOL, registration, wire
 from tokenless_context.browser import requests as host
 from tokenless_context.browser.host import serve
@@ -104,6 +104,29 @@ def test_the_text_is_that_of_the_package(requests: Requests) -> None:
         )
         assert again["status"] != "budget_insufficient"
         assert again["text"] == ""
+
+
+def test_the_warnings_are_about_the_text_of_the_preview(tmp_path: Path) -> None:
+    tokens = ["ghp_" + letter * 36 for letter in "abc"]
+    builder = PackBuilder("Work")
+    builder.add_entry("code", "x = 1", USER, code=Code("python", f"src/{tokens[0]}.py"))
+    source = builder.add_source("document", "report.pdf")
+    builder.add_evidence(source, [Quote("words", 1)], [f"Key {tokens[1]}"])
+    builder.add_entry("note", tokens[2], USER)
+    built = builder.build(NOW)
+    PackStore(tmp_path / FILE_NAME).create(built, "work")
+    places = [("entry", "e1"), ("evidence", "v1"), ("entry", "e2")]
+    for chosen in ([0, 1, 2], [0], [1], [2], []):
+        ids = [places[n] for n in chosen]
+        found = ask(
+            Requests(tmp_path), "pack.render", pack=built.id, revision=1, budget=4000,
+            with_text=True,
+            entries=[name for kind, name in ids if kind == "entry"],
+            evidence=[name for kind, name in ids if kind == "evidence"],
+        )  # fmt: skip
+        assert [token in found["text"] for token in tokens] == [n in chosen for n in range(3)]
+        assert {(item["type"], item["id"]) for item in found["cautions"]} == set(ids)
+        assert not any(token in json.dumps(found["cautions"]) for token in tokens)
 
 
 def test_an_opened_file_is_shown_and_never_stored(requests: Requests, tmp_path: Path) -> None:

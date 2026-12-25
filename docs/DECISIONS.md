@@ -461,14 +461,14 @@ Record important decisions here. Add new entries rather than silently changing p
 - Context: Phase 5 adds two websites to ADR-033. Both have text editors that are not for messages: Gems, Canvas, projects, automations. On the real Gemini, a long context was cut off, and the panel called it "Inserted, with differences".
 - Decision:
   1. Everything of ADR-033 stays. Each website has a file and a permission of its own: `https://gemini.google.com` and `https://www.perplexity.ai`.
-  2. An adapter can set `onlyKnown`. Then the general search for "the only text field of the page" is left out. Gemini and Perplexity set it; ChatGPT and Claude keep the search.
+  2. An adapter can set `onlyKnown`. Then the general search for "the only text field of the page" is left out. Gemini and Perplexity set it; ChatGPT and Claude keep the search. **Changed on 2026-12-25 after the audit (A1): the general search and `onlyKnown` were removed. All four websites accept known message boxes only.**
   3. The comparison also looks for the end of the text. If the beginning is there and the end is not, the panel says "Only a part was inserted". This is for all four websites. An insertion that is complete gives the same answer as before.
   4. The limits of the websites are not written into the extension, because they are not documented and may depend on the account.
 - Alternatives:
   - The general search for all: finds more after a change of a website, but could write into the instructions of a Gem.
   - Pasting HTML into Gemini, so that no list is made: spaces at the beginning of lines of code would have to be replaced by other signs.
   - Taking a cut text out again automatically: would change the box a second time without a choice.
-- Consequences: If Gemini or Perplexity rename their message box, the panel says "Composer unavailable" until there is a new release. Copying works.
+- Consequences: If a website renames its message box, the panel says "Composer unavailable" until there is a new release. Copying works.
 - Evidence: test pages with Quill and Lexical, `apps/extension/test/insert.ts`; both real websites without an account, `live.ts`; with an account checked by hand by the owner on 2026-12-25. Table: `BROWSER_EXTENSION.md`, section 8.
 - Date: 2026-12-25
 

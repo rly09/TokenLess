@@ -131,7 +131,8 @@ Deleting TokenLess data must not delete the user's original PDF unless explicitl
 | Context packs from others | Size limit, strict checks and digest before anything is stored. Tested with random damage and hostile files. The digest does not prove who wrote a pack |
 | Packs and exported files are never replaced silently | Tested, also with links, and with several writers at once |
 | Text of a pack stays inside its marks | Tested. Reduces prompt injection, does not prevent it |
-| Warnings for likely secrets and hidden characters | Common patterns only. The warning names the entry, never the text. Tested |
+| Warnings for likely secrets and hidden characters | Common patterns only, see `BROWSER_EXTENSION.md`, section 9. In the browser, the finished text itself is searched, so no part of it is left out. The terminal and the MCP server search all parts of the pack, also paths of code and titles of sections. The warning names the place, never the text. Tested |
+| Insertion only into a known message box of a website | Known names or whole labels. The only text field of a page is not enough. Tested on test pages; insertion with an account on ChatGPT and Claude reported by the owner after the change. Real pages for settings not checked |
 | Access of agents to packs | Off by default, then only the named spaces. No tool to delete or replace. Tested |
 | Pack text in the terminal | Control characters are shown as codes, except in redirected output of `render`. Tested |
 | Packs at rest | **Not encrypted** |

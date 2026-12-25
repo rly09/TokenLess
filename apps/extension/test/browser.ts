@@ -176,11 +176,28 @@ try {
     await press(page, "TokenLess");
     await page.locator(".row ::-p-text(Secrets)").click();
     await press(page, "Preview");
-    await has(page, "Entry e1 seems to contain a GitHub token.");
+    await has(page, "Check before you hand it over");
+    // The place of each, for exactly what is in the text below, and never the secret itself.
+    const [warned, text] = await page.evaluate(() =>
+      [".warning ul", ".preview"].map((one) => document.querySelector(one)?.textContent ?? ""),
+    );
+    assert.equal(
+      warned,
+      "Entry e1 seems to contain a GitHub token." +
+        "Entry e3 seems to contain a GitHub token in the path of the code." +
+        "Quote v1 seems to contain an AWS key in the title of a section." +
+        "Quote v1 seems to contain characters that are not visible in the title of a section.",
+    );
+    for (const part of ["a1".repeat(18), "b2".repeat(18), "C".repeat(16), "\u202e"]) {
+      assert.ok(text?.includes(part));
+      assert.ok(!warned?.includes(part));
+    }
     await press(page, "Entry e1");
-    await page.locator("[id='text-entry:e1']").click();
+    for (const one of ["entry:e1", "entry:e3", "evidence:v1"]) {
+      await page.locator(`[id='text-${one}']`).click();
+    }
     await press(page, "Preview");
-    await has(page, "Left out by the user: 1 note.");
+    await has(page, "Left out by the user: ");
     assert.equal(await page.$(".warning"), null);
   });
 

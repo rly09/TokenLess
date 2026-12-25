@@ -11,7 +11,5 @@ export const perplexity: Site = {
     '[class*="composer"] [data-lexical-editor="true"][role="textbox"]',
     '[data-lexical-editor="true"][role="textbox"][aria-placeholder]',
   ],
-  // Projects, automations and pages have text fields of their own.
-  onlyKnown: true,
   ignore: 'article, nav, aside, [role="dialog"], [role="search"]',
 };

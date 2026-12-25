@@ -347,5 +347,5 @@ def _cautions(pack: Pack, result: RenderedPack) -> list[Json]:
 
     return [
         {"type": kind(item), "id": item.where, "detail": item.detail}
-        for item in cautions(pack, result.left_out)
+        for item in cautions(pack, result.left_out, result.text)
     ]

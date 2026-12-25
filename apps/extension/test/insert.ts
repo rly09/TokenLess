@@ -374,34 +374,52 @@ try {
     await nothingSent();
   });
 
-  if (site.onlyKnown) {
-    await step("a renamed box, or the text field of something else: no guess", async () => {
-      for (const path of ["/renamed", "/plain", "/instructions"]) {
-        await visit(path);
-        await state("Composer unavailable");
-        assert.equal(await isDisabled(), true);
-        assert.equal(await content(), "");
-        await nothingSent();
-      }
+  await step("text fields for anything else, also the only one on a page: refused", async () => {
+    const pages = ["/settings", "/search", "/feedback", "/unrelated"];
+    for (const path of [...pages, "/instructions", "/plain", "/renamed"]) {
+      await visit("/");
+      await state("Ready to insert"); // so that the answer below is about the new page
+      await visit(path);
+      await state("Composer unavailable");
+      assert.equal(await isDisabled(), true, path);
+      assert.equal(await content(), "", path);
+      await nothingSent();
+    }
+  });
+
+  if (site.id === "chatgpt" || site.id === "claude") {
+    await step("a message box that is known by its whole label only", async () => {
+      await visit("/label");
+      await state("Ready to insert");
+      await insert();
+      await state("Inserted");
+      assert.equal(letters(await content()), letters(expected.complete));
+      await nothingSent();
     });
-  } else {
-    await step(
-      "a website that renamed everything is still found, if there is one box",
-      async () => {
-        await visit("/renamed");
-        await state("Ready to insert");
-        await insert();
-        await state("Inserted");
-        assert.equal(letters(await content()), letters(expected.complete));
-        await visit("/plain");
-        await state("Ready to insert");
-        await insert();
-        await state("Inserted");
-        assert.equal(letters(await content()), letters(expected.complete));
-        await nothingSent();
-      },
-    );
   }
+
+  await step("a message box that goes away after the click: nothing else is used", async () => {
+    // The page for settings opens before the click, or while the text is about to be inserted.
+    for (const during of [false, true]) {
+      await visit("/");
+      await state("Ready to insert");
+      await chat.evaluate((later) => {
+        const change = () => {
+          document.body.innerHTML = `<form><textarea id="settings"></textarea></form>`;
+          document.querySelector("textarea")?.focus();
+        };
+        if (!later) return change();
+        (globalThis as unknown as Global).box?.element.blur();
+        getSelection()?.removeAllRanges();
+        document.addEventListener("selectionchange", change, { once: true });
+      }, during);
+      await insert();
+      await state("Composer unavailable");
+      const settings = () => document.querySelector("textarea")?.value;
+      assert.equal(await chat.evaluate(settings), "");
+      await nothingSent();
+    }
+  });
 
   if (site.id === "gemini") {
     await step(
@@ -419,7 +437,7 @@ try {
         await nothingSent();
       },
     );
-  } else {
+  } else if (site.id !== "claude") {
     await step("a plain text field, as some visitors have", async () => {
       await visit("/signed-out");
       await state("Ready to insert");
@@ -430,7 +448,7 @@ try {
     });
   }
 
-  await step("no box, two unknown boxes or a locked one: no guess", async () => {
+  await step("no box, two message boxes or a locked one: no guess", async () => {
     for (const path of ["/none", "/two", "/locked"]) {
       await visit(path);
       await state("Composer unavailable");
@@ -446,7 +464,7 @@ try {
   });
 
   await step("a box that is too small, or a website that takes the text away", async () => {
-    if (site.id !== "gemini") {
+    if (site.id === "chatgpt" || site.id === "perplexity") {
       await visit("/limit");
       await state("Ready to insert");
       await insert();

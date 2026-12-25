@@ -7,7 +7,6 @@
 export interface PageRequest {
   origin: string;
   composers: string[];
-  onlyKnown: boolean;
   ignore: string;
   /** Without it, the page is only asked whether there is a message box. */
   insert?: { text: string; mode: Mode };
@@ -41,8 +40,7 @@ export async function inPage(request: PageRequest): Promise<PageAnswer> {
     !element.closest(`[aria-hidden="true"], [inert], ${request.ignore}`);
 
   const find = (): HTMLElement | null => {
-    const any = 'textarea, [contenteditable=""], [contenteditable="true"]';
-    for (const selector of [...request.composers, ...(request.onlyKnown ? [] : [any])]) {
+    for (const selector of request.composers) {
       const found = [...document.querySelectorAll(selector)].filter(usable);
       if (found.length === 1) return found[0] as HTMLElement;
     }

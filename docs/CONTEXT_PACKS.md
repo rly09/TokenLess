@@ -168,7 +168,7 @@ from tokenless_context import PackIndex, cautions, render_selected
 
 entry = pack.entries[0].id
 result = render_selected(pack, EstimatedCounter(), TokenBudget(2000), entries=[entry])
-warnings = cautions(pack, result.left_out)  # only about what is in the text
+warnings = cautions(pack, result.left_out, result.text)  # about exactly this text
 hits = PackIndex([pack]).search("when does it end", limit=10)  # best first; hit.pack is a number
 ```
 

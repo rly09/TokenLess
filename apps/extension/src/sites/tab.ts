@@ -45,8 +45,8 @@ export const insert = (site: Site, tab: number, text: string, mode: Mode): Promi
   run(site, tab, { text, mode });
 
 async function run(site: Site, tab: number, insert?: PageRequest["insert"]): Promise<PageAnswer> {
-  const { origin, composers, onlyKnown = false, ignore } = site;
-  const request: PageRequest = { origin, composers, onlyKnown, ignore, ...(insert && { insert }) };
+  const { origin, composers, ignore } = site;
+  const request: PageRequest = { origin, composers, ignore, ...(insert && { insert }) };
   const [frame] = await chrome.scripting.executeScript({
     target: { tabId: tab }, // only the page itself, no frames in it
     func: inPage,

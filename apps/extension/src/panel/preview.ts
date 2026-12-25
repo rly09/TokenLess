@@ -63,7 +63,8 @@ function warnings(app: App, pack: string, cautions: Caution[]): HTMLElement[] {
 function warning(app: App, pack: string, caution: Caution): HTMLElement {
   const said = ` seems to contain ${caution.detail}.`;
   if (caution.type === "other") {
-    return h("li", {}, caution.id === "title" ? "The title" : `Source ${caution.id}`, said);
+    const places: Record<string, string> = { title: "The title", text: "The text" };
+    return h("li", {}, places[caution.id] ?? `Source ${caution.id}`, said);
   }
   const click = () => void app.pack(pack, `${caution.type}:${caution.id}`);
   const name = `${caution.type === "entry" ? "Entry" : "Quote"} ${caution.id}`;

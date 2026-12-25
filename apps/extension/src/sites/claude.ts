@@ -7,8 +7,8 @@ export const claude: Site = {
   origin: "https://claude.ai",
   composers: [
     '[data-testid="chat-input"][contenteditable="true"]',
-    '[contenteditable="true"][aria-label*="Claude"]',
-    'fieldset [contenteditable="true"]',
+    // The whole label: settings and feedback also have fields with "Claude" in their labels.
+    '.ProseMirror[contenteditable="true"][aria-label="Write your prompt to Claude"]',
   ],
-  ignore: '[data-testid="user-message"], nav, [role="dialog"], [role="search"]',
+  ignore: '[data-testid="user-message"], nav, dialog, [role="dialog"], [role="search"]',
 };

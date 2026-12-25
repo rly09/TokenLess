@@ -11,8 +11,6 @@ export const gemini: Site = {
     'fieldset.input-area-fieldset [contenteditable="true"][role="textbox"]',
     '[contenteditable="true"][role="textbox"][aria-label*="Gemini"]',
   ],
-  // The instructions of a Gem and a document in Canvas are written in editors too.
-  onlyKnown: true,
   ignore:
     '.ql-clipboard, user-query, model-response, immersive-panel, nav, [role="dialog"], [role="search"]',
 };

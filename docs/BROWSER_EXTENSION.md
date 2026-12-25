@@ -20,7 +20,7 @@ without an account, and a check by hand with an account.** You always send the m
 | Token budget | Built, with the estimate of the engine and its reserve of 15 %. What does not fit is left out whole; the panel says how many parts, and the text names them. No exact counts yet |
 | Preview | Built. Copying is only possible from the preview, which shows exactly the text that is copied |
 | Copy with structure and sources | Built. The text of `render_selected` in Python |
-| Warning for likely secrets and hidden characters | Built, for what is in the text |
+| Warning for likely secrets and hidden characters | Built, for exactly the text of the preview. What it cannot find: section 9 |
 | Insert into ChatGPT and Claude | Built, section 9. What was tried where: section 8 |
 | Insert into Gemini and Perplexity | Built, section 9. What was tried where: section 8 |
 
@@ -146,10 +146,10 @@ If the environment of Python is in `Desktop`, `Documents` or `Downloads`, macOS 
 
 | Command | |
 |---|---|
-| `python -m pytest tests/unit/test_context_selection.py tests/unit/test_browser_host.py` | Selection, search, requests, messages, origins, registration |
+| `python -m pytest tests/unit/test_context_selection.py tests/unit/test_context_cautions.py tests/unit/test_browser_host.py` | Selection, search, warnings, requests, messages, origins, registration |
 | `npm run check`, in `apps/extension` | Lint, types, 16 tests of the connection and the addresses, build |
 | `npm run test:browser`, in `apps/extension` | 21 steps in Chrome and in Brave with the real program, through the real `tokenless browser install`, in a temporary home folder. `SHOTS=folder` saves pictures |
-| `npm run test:insert`, in `apps/extension` | 21 steps for each of the four websites in each browser, in the real side panel (`HEADED=1` shows the window), on test pages with the real editors ProseMirror, Tiptap, Quill and Lexical under the addresses of the websites. One alone: `node test/insert.ts chrome gemini`. Nothing is loaded from the internet |
+| `npm run test:insert`, in `apps/extension` | 22 steps for each of the four websites in each browser (ChatGPT 23), in the real side panel (`HEADED=1` shows the window), on test pages with the real editors ProseMirror, Tiptap, Quill and Lexical under the addresses of the websites. One alone: `node test/insert.ts chrome gemini`. Nothing is loaded from the internet |
 | `node test/live.ts chrome look`, in `apps/extension` | The real websites without an account: inserts made-up text and sends nothing. One alone: add `gemini`, for example |
 | `npm run live`, in `apps/extension` | **For a person:** a temporary profile with the real websites and a checklist. You sign in and answer the browser. Some only: `npm run live -- gemini perplexity` |
 
@@ -204,6 +204,12 @@ The report is for the whole list: no results for single steps, no browser versio
 The other two after the change: ChatGPT and Claude passed their 21 steps on test pages in both browsers. The real ChatGPT without an account passed in both, up to 196,344 characters; the real Claude shows its page to sign in, in Chrome.
 The check by hand with accounts was **not** repeated.
 
+**After the correction of A1 and A2** (audit, `IMPLEMENTATION_ASSESSMENT.md`, section 14), 2026-12-25, macOS arm64, Chrome 159.0.8154.113 and Brave:
+
+- Test pages: 178 of 178 steps for the four websites in both browsers. New: pages with one field for settings, one search field, one editor for feedback, all of them together, a box that is known by its label only, and a page that changes to settings after the click.
+- Real websites without an account, both browsers: ChatGPT passed up to 196,344 characters. Gemini and Perplexity gave the same results as before. Claude shows only its page to sign in, so no insertion was tested there.
+- **With an account:** the owner reported on 2026-12-25 that insertion still works on ChatGPT and on Claude after the change. By hand, without browser version, single steps or pictures. So a known place finds the box there, without the general search. Real pages for settings were not reported.
+
 ## 9. Insertion into the four websites
 
 **What the user does:** search and choose, set the budget, "Preview", "Insert into Chat", allow the website the first time, look at the text in the message box, send it.
@@ -214,7 +220,7 @@ The check by hand with accounts was **not** repeated.
 | Permission required | No access yet. The browser hides the address of the tab, so the panel cannot say more | Asks which chat is open, then the browser asks for that website |
 | Permission not given | The answer was no | Can be tried again |
 | ChatGPT detected (or another) | Looking for the message box, up to 5 seconds | Off |
-| Composer unavailable | None was found, or several and none is known | Off, "Check again" |
+| Composer unavailable | No known message box, or several | Off, "Check again" |
 | Ready to insert | Exactly one was found | On |
 | The message box has text, or this context is already there | Nothing was changed | "Add below", "Replace all", "Cancel" |
 | Inserted | Compared: every letter is there. Spaces and line ends are not compared | On |
@@ -225,9 +231,10 @@ The check by hand with accounts was **not** repeated.
 **Adapters.** The files `chatgpt.ts`, `claude.ts`, `gemini.ts` and `perplexity.ts` in `src/sites` have a name, one origin, the places where the message box is, and places that are never it. They do not know each other. The steps to find a box:
 
 1. The known places in order, best known first. A place counts only if exactly one visible, writable box is there.
-2. If the website renamed everything: any text field or editor, if there is exactly one. Old messages, searches and dialogs are left out.
-   **Not for Gemini and Perplexity** (`onlyKnown`): they have editors for Gems, Canvas, projects and automations, and one of these could be the only one on a page.
-3. Otherwise none. The panel does not guess.
+2. Otherwise none. The panel does not guess. That a page has only one text field says nothing: settings, feedback, Gems and projects have one too.
+
+For ChatGPT and Claude, a place is the name that the website gave to its message box, or the whole label of the box together with the kind of editor. A part of a label or "an editor in a form" is not enough. Old messages, navigation, searches and dialogs are never it.
+Until 2026-12-25, these two accepted the only text field of a page (A1 of the audit).
 
 **How text gets in.** A text field gets it as typed text, an editor as a paste. Lines are never typed into an editor, because a line end could count as Enter, and Enter sends. `page.ts` presses no
 key and no button. Existing text is changed only after a choice, and the undo of the editor brings it back.
@@ -240,17 +247,25 @@ key and no button. Existing text is changed only after a choice, and the undo of
 - Old messages are not read. The search for a box looks at the kind and place of elements, not at their text.
 - The context goes into the page and nowhere else. **From then on the website has it, also before you send it.**
 
+**Warnings in the preview.** The program looks through the finished text, the same one that is inserted, so every part of it is included: title, entries, reasons, code and its path, quotes, their sections and the titles of sources. A warning names
+the entry or quote, and for paths and titles also the part, but never the text that was found. What is not in the text gives no warning. Limits:
+
+- Only known forms are found: private keys, tokens of AWS, GitHub, Slack and Google, `sk-` keys, signed web tokens, passwords in addresses, and `password = …` with similar English names. Other secrets, short ones, encoded or divided ones and personal data are not found.
+- An example such as `api_key = your_key_here` gives a warning too. Nothing is blocked, so it can be ignored.
+- Hidden characters are tag characters, marks that change the direction of text, and some without width. The joiners in emoji, Persian and Indian languages are not reported, because they belong there. Letters that only look like others are not found.
+- The same finding twice in one entry is one warning. If only the finished text shows a finding, for example across two parts, the warning may say "The text" without a closer place.
+
 **What can go wrong**
 
 - The websites change without notice. Then "Composer unavailable" or "Insertion failed" is shown, and copying still works.
 - ChatGPT, Claude and Perplexity may turn a long paste into an attached file. The panel then says that the text is not in the box and that it may be a file. How long is too long is not known.
 - An editor may show empty lines and Markdown in its own way.
-- The places in `chatgpt.ts` and `claude.ts` for signed-in users come from earlier knowledge. The check by hand shows that a box is found, not which of the places or whether the general search found it.
+- The places in `chatgpt.ts` and `claude.ts` for signed-in users come from earlier knowledge. The owner reported that the box is still found with an account after the general search was removed, but not which of the places finds it. The label of the box is English, so for other languages only the first places count.
 - **Gemini, form:** for most new visitors it turns lines that begin with "- " into a real list, and "1. " into a numbered one; for one visitor it did not. Every word stays. The panel says "Inserted, with differences", and the next click says "The message box has text" and not "This context is already there".
 - **Gemini, length:** without an account the box kept about 31,800 characters. With an account this is not known. The limit is not written into the extension: the result is compared.
 - **Perplexity and ChatGPT keep text that was not sent** and show it again when the page is opened again, seen without an account. Inserted context stays there until you delete or send it.
 - Perplexity: about 31,000 characters were taken as text and 196,000 as a file. The border between them is not known.
-- **Gemini and Perplexity:** what old messages look like comes from earlier knowledge, because they need a message that was sent. If a guess is wrong, two boxes fit and nothing is inserted, unless the box for an old message is the only one.
+- **Gemini and Perplexity:** what old messages look like comes from earlier knowledge, because they need a message that was sent. If a guess is wrong, two boxes fit and nothing is inserted, unless the box for an old message is the only one. A third place accepts a label or hint that only partly fits, so another editor of the same kind could still fit there. This was not part of A1 and is unchanged.
 - As long as one of the four websites has no permission, the panel cannot tell it from any other page, and says "Permission required" there too.
 - The terms of ChatGPT, Claude and Perplexity forbid automated access. Whether an insertion after a click counts was not settled (`PRODUCT_ROADMAP.md`, section 10, decision 2).
 
