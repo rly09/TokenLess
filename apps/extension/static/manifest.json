@@ -4,7 +4,8 @@
   "version": "0.1.0",
   "description": "Prepare and carry context between AI tools, on this computer.",
   "minimum_chrome_version": "120",
-  "permissions": ["nativeMessaging", "sidePanel", "storage"],
+  "permissions": ["nativeMessaging", "scripting", "sidePanel", "storage"],
+  "optional_host_permissions": ["https://chatgpt.com/*", "https://claude.ai/*"],
   "action": {
     "default_title": "Open TokenLess"
   },

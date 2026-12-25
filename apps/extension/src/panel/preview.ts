@@ -1,12 +1,14 @@
 import type { Caution, PackView } from "../service.ts";
 import type { App, View } from "./app.ts";
 import { h, number, plural } from "./dom.ts";
+import { insertion } from "./insert.ts";
 import { selectionOf } from "./pack.ts";
 
 export async function showPreview(app: App, opened: PackView): Promise<View> {
   const { pack } = opened.pack;
   const prepared = await app.service.prepare(selectionOf(app, opened), true);
   const copy = h("button", { type: "button", class: "button" }, "Copy");
+  const inserting = insertion(prepared.text);
   copy.disabled = prepared.text === "";
   const state = h("p", { class: "size", role: "status" });
   state.textContent = `${number(prepared.tokens)} tokens, ${prepared.count_type}`;
@@ -30,14 +32,18 @@ export async function showPreview(app: App, opened: PackView): Promise<View> {
           "← Selection",
         ),
         h("h1", {}, "Preview"),
-        h("p", { class: "faint" }, "Exactly this text is copied."),
+        h("p", { class: "faint" }, "Exactly this text is inserted or copied."),
       ),
       ...(prepared.left_out > 0 ? [h("p", { class: "warning", role: "note" }, missing)] : []),
       ...warnings(app, pack, prepared.cautions),
       h("pre", { class: "preview", tabindex: 0, "aria-label": "Text to hand over" }, prepared.text),
     ],
-    foot: [state, h("div", { class: "actions" }, copy)],
-    after: () => copy.focus(),
+    foot: [state, h("div", { class: "actions" }, inserting.button, copy), ...inserting.nodes],
+    after: () => {
+      inserting.start();
+      copy.focus();
+    },
+    leave: inserting.stop,
   };
 }
 
