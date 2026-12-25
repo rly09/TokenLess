@@ -346,7 +346,12 @@ def test_the_extension_has_the_id_that_the_program_expects() -> None:
     for name in ("host_permissions", "optional_permissions", "content_scripts"):
         assert name not in manifest
     # Asked for one by one, when the user inserts.
-    assert manifest["optional_host_permissions"] == ["https://chatgpt.com/*", "https://claude.ai/*"]
+    assert manifest["optional_host_permissions"] == [
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://www.perplexity.ai/*",
+    ]
     assert manifest["externally_connectable"] == {"ids": []}
 
 

@@ -2,7 +2,7 @@
 
 Revised on 2026-12-24 at commit `ddc6269`. Status on 2026-12-24 at `51d2da8`: M1 and M2 are
 **merged into `main`**. M2 is not closed: two trials with real AI tools are missing (section 6).
-**Status on 2026-12-25: M3 has started.** The panel is connected to the installed TokenLess on macOS; the work is on the local branch `feature/m3-browser-extension`, not pushed or merged (section 6). Text can be inserted into ChatGPT and Claude after a click; checked by hand on both real websites with an account.
+**Status on 2026-12-25: M3 has started.** The panel is connected to the installed TokenLess on macOS; the work is on the local branch `feature/m3-browser-extension`, not pushed or merged (section 6). Text can be inserted into ChatGPT and Claude after a click; checked by hand on both real websites with an account. Gemini and Perplexity work in the same way, also checked by hand with an account.
 The audit behind this plan, with evidence and blockers, is in `IMPLEMENTATION_ASSESSMENT.md`. This version replaces the one of the same day, which
 put agent plugins before context packs and the extension. `DEVELOPMENT_ROADMAP.md` stays as the record of what was done.
 
@@ -233,7 +233,7 @@ for very long words (C5) is **still open**: a fix is written, but not committed 
 | 2. Panel, pack browser, search | Built: choose, budget, preview, copy. Tested in Chrome 159 and Brave on macOS only |
 | 3. Connection to the local service (3.0 in part, 3.1) | **Built for packs, on macOS.** Native messaging, fixed extension ID, search over all packs and text for chosen entries in `packages/context`, no pack rules in TypeScript (ADR-032). Waits for review |
 | 4. Insertion for ChatGPT, then Claude (3.5) | **Closed on 2026-12-25 for Chrome on macOS.** Test pages passed in Chrome and Brave; both real websites passed a check by hand with an account (ADR-033) |
-| 5. Gemini and Perplexity (M5) | Not started, not tried |
+| 5. Gemini and Perplexity (M5) | **Built on 2026-12-25, waits for review.** Test pages and both real websites without an account passed in Chrome and Brave; with an account they passed a check by hand (ADR-034) |
 
 Also open from the steps below: the connection on Windows and Linux and in Edge, the trials of 3.0 on other systems and websites, C2, C4 and C5, the handoff form in the panel (3.2), PDFs (3.3), the context menu (3.4), and a CI job.
 Of the conditions under "Accepted when", those about the network, the storage, page scripts, a second extension and `uninstall` are met in tests on macOS. The others are not.
@@ -275,10 +275,11 @@ An adapter is one small file: `matches(url)`, `findComposer()`, `insert(text)`, 
 - Exports with path tricks, archive bombs, damaged JSON and 1 GB of data end in a clear error or a result, within the memory limit.
 - An unknown export format is refused by name, not guessed.
 
-### M5. Insert adapters for Gemini and Perplexity (S each)
+### M5. Insert adapters for Gemini and Perplexity (S each) - built as phase 5 of M3
 
 Each with its own reading of the terms, saved test page, live check and row in the compatibility table.
 *Accepted when* insertion works on the live site on a recorded date, and a changed page falls back to copying.
+**State:** both are met, 2026-12-25. Not done: a new reading of the terms (section 10, decision 2), and saved copies of the pages; the test pages are made with the same editors instead.
 
 ### M6. Agent plugins (M)
 
@@ -361,7 +362,7 @@ Exports of real people never enter the repository. Fixtures are generated from t
 |---|---|---|---|
 | 1 | Merge pull request 3 (**done**), and store packs (**done**) and conversations on the user's request | Yes | M4 |
 | 2 | What the extension may do on a website | Insert into the message box on a click, and save text that the user selected. **No reading of conversations** without legal advice | M3 |
-| 3 | First insert adapters | ChatGPT and Claude | M3 |
+| 3 | First insert adapters | ChatGPT and Claude (**done**), then Gemini and Perplexity (built) | M3 |
 | 4 | Program for people without Python | Decide after the trial in 3.0. Signing has yearly fees, which "no paid API" does not cover | M7 |
 | 5 | Encryption of the database | Not in M2; rely on disk encryption and say so. Decide again before M7 | M7 |
 | 6 | License | Apache-2.0: open, with a patent grant, and a commercial product stays possible. Cannot be undone for published versions | M7 |
@@ -369,7 +370,7 @@ Exports of real people never enter the repository. Fixtures are generated from t
 
 ## 11. First steps after approval
 
-Steps 1 to 4 are done, with the differences listed in section 6. **Next:** phase 5 of M3, after approval. Still open: the trials that close M2, and C5.
+Steps 1 to 4 are done, with the differences listed in section 6. **Next:** review of phase 5 of M3. Still open: the trials that close M2, and C5.
 
 1. Merge pull request 3; new branch from `main`.
 2. ADR for the context layer (section 4), pack format (5.1) and stored conversations, with the documents of section 7 corrected.

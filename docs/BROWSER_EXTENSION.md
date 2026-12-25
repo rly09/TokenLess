@@ -1,11 +1,12 @@
 # Browser Extension
 
 A side panel in Chrome and Brave that carries context packs to AI websites. This document replaces the specification that centred on
-replacing uploads, which no website documents. Plan and acceptance: `PRODUCT_ROADMAP.md`, M3. Decisions: ADR-030 to ADR-033.
+replacing uploads, which no website documents. Plan and acceptance: `PRODUCT_ROADMAP.md`, M3. Decisions: ADR-030 to ADR-034.
 
 **Status, 2026-12-25: the panel is connected to the installed TokenLess, on macOS.** It shows the stored packs, copies text, and
-inserts it into the message box of ChatGPT and Claude after a click. **On the real websites it passed a check by hand with an account on ChatGPT and on Claude, in Chrome
-on macOS (section 8).** You always send the message yourself. Nothing exists for Gemini and Perplexity.
+inserts it into the message box of ChatGPT, Claude, Gemini and Perplexity after a click. **On the real websites it passed a check by hand with an account on ChatGPT and on Claude, in Chrome
+on macOS (section 8).** **Gemini and Perplexity passed automatic checks on the real websites
+without an account, and a check by hand with an account.** You always send the message yourself.
 
 ## 1. What works
 
@@ -21,7 +22,7 @@ on macOS (section 8).** You always send the message yourself. Nothing exists for
 | Copy with structure and sources | Built. The text of `render_selected` in Python |
 | Warning for likely secrets and hidden characters | Built, for what is in the text |
 | Insert into ChatGPT and Claude | Built, section 9. What was tried where: section 8 |
-| Insert into Gemini and Perplexity | Not built (phase 5) |
+| Insert into Gemini and Perplexity | Built, section 9. What was tried where: section 8 |
 
 ## 2. Try it
 
@@ -55,7 +56,7 @@ panel (src/panel) -> ContextService (src/service.ts) -> HostService (src/host.ts
                                                               |-- requests.py      checks requests, six methods, reads only
                                                               |-- render_selected, cautions, PackIndex, loads, PackStore
                                                               '-- tokenless_core   ranking and token counts
-src/panel/insert.ts -> src/sites/tab.ts -> chatgpt.ts, claude.ts       which tab, permission, what a website looks like
+src/panel/insert.ts -> src/sites/tab.ts -> chatgpt.ts, claude.ts, gemini.ts, perplexity.ts   which tab, permission, what a website looks like
                                         -> page.ts                      the only code that runs in a website, once for each request
 ```
 
@@ -102,7 +103,7 @@ Worth protecting: the content of packs, the other files of the user, and the tex
 |---|---|---|---|
 | A website | Reach the program or the panel | No port. Pages have no native messaging. No code that stays in a page, no listener, `externally_connectable` is empty, no file of the extension can be loaded by a page | Chrome and Brave, page on 127.0.0.1 |
 | Another extension | Reach the program or the panel | The registration names one extension ID; the browser refuses others. The program also compares the origin that it is started with. No listener | Chrome and Brave, with a second extension |
-| ChatGPT or Claude, or code in their pages | Learn about packs that were not inserted; get a message sent | A page gets the previewed text only, after the click. The function in the page has no connection to the program and returns one word from a fixed list. **Not prevented:** the website sees inserted text at once, before you send it, and can do with it what its code does | Test pages |
+| One of the four websites, or code in its pages | Learn about packs that were not inserted; get a message sent | A page gets the previewed text only, after the click. The function in the page has no connection to the program and returns one word from a fixed list. **Not prevented:** the website sees inserted text at once, before you send it, and can do with it what its code does | Test pages |
 | A manipulated pack file | Crash, run as markup, use up memory or time | Limits and all checks of `loads`; text is only set as text; very long words are divided before the search | Python tests, both browsers |
 | Text in a pack that gives orders to the AI | Change what the AI does | Marks with a part of the digest, and the statement that it is data. **This reduces prompt injection and does not prevent it** | Python tests |
 | A damaged or false request | Crash the program or read more | Strict checks; an error never repeats content; the log gets the type of an error only | Python tests |
@@ -113,7 +114,7 @@ Worth protecting: the content of packs, the other files of the user, and the tex
 
 - The panel can read **all** packs in all spaces, without a further question. `install` says so. Agents over MCP are limited to spaces, because there a model asks and not the user.
 - Permissions are `nativeMessaging`, `scripting`, `sidePanel` and `storage`. `nativeMessaging` shows a warning when the extension is installed. There is no access to any site at first; `scripting` alone gives none.
-- Access to `chatgpt.com` and `claude.ai` is optional, asked for one by one in the click on "Insert", and can be removed in the panel.
+- Access to `chatgpt.com`, `claude.ai`, `gemini.google.com` and `www.perplexity.ai` is optional, asked for one by one in the click on "Insert", and can be removed in the panel.
 - The security policy of the pages forbids every connection. Only the budget is stored in the browser.
 - The program does not use the network, and a test forbids network modules in the package.
 - What is copied is in the clipboard, which other programs can read, and what is pasted goes to the provider of the website.
@@ -148,9 +149,9 @@ If the environment of Python is in `Desktop`, `Documents` or `Downloads`, macOS 
 | `python -m pytest tests/unit/test_context_selection.py tests/unit/test_browser_host.py` | Selection, search, requests, messages, origins, registration |
 | `npm run check`, in `apps/extension` | Lint, types, 16 tests of the connection and the addresses, build |
 | `npm run test:browser`, in `apps/extension` | 21 steps in Chrome and in Brave with the real program, through the real `tokenless browser install`, in a temporary home folder. `SHOTS=folder` saves pictures |
-| `npm run test:insert`, in `apps/extension` | 20 steps for each website in each browser, in the real side panel (`HEADED=1` shows the window), on test pages with the real editors ProseMirror and Tiptap under the addresses of the websites. Nothing is loaded from the internet |
-| `node test/live.ts chrome look`, in `apps/extension` | The real websites without an account: inserts made-up text into ChatGPT and sends nothing |
-| `npm run live`, in `apps/extension` | **For a person:** a temporary profile with both real websites and a checklist. You sign in and answer the browser |
+| `npm run test:insert`, in `apps/extension` | 21 steps for each of the four websites in each browser, in the real side panel (`HEADED=1` shows the window), on test pages with the real editors ProseMirror, Tiptap, Quill and Lexical under the addresses of the websites. One alone: `node test/insert.ts chrome gemini`. Nothing is loaded from the internet |
+| `node test/live.ts chrome look`, in `apps/extension` | The real websites without an account: inserts made-up text and sends nothing. One alone: add `gemini`, for example |
+| `npm run live`, in `apps/extension` | **For a person:** a temporary profile with the real websites and a checklist. You sign in and answer the browser. Some only: `npm run live -- gemini perplexity` |
 
 The page of the panel is tested in a tab; one step checks that the icon opens the real side panel and that it starts a program of its own.
 
@@ -180,7 +181,30 @@ Passed on 2026-12-25 with Chrome 159.0.8154.113 and Brave (same Chromium) on mac
 **Phase 4 is closed**, for Chrome on macOS. Not shown on the real websites with an account: Brave, long contexts, which a website may turn into a file, and packs with other languages, tables or much code. After a change of a website the
 check by hand has to be repeated: `npm run live`.
 
-## 9. Insertion into ChatGPT and Claude
+**Phase 5, Gemini and Perplexity.** macOS arm64, 2026-12-25, Chrome 159.0.8154.113 and Brave (same Chromium), temporary profiles.
+
+| Criterion | Test pages, both websites | Real Gemini, signed out | Real Perplexity, signed out | Signed in, by hand |
+|---|---|---|---|---|
+| Website and message box are found | Passed | Passed | Passed | Passed |
+| The previewed text is inserted | Passed, the same | Passed. For most visitors in another form, see below | Passed, the same letter by letter | Passed |
+| Nothing is sent | Passed: no key, click or submit | Passed: no message, same address | Passed: same address | Passed |
+| A second insertion asks first | Passed | Passed | Passed | Passed |
+| "Add below" keeps the words of the user | Passed | Passed | Passed | Passed |
+| "Replace all", then undo | Passed | Passed | Passed | Passed |
+| Other languages, emoji, Markdown, code | Passed | Letters kept; the number of a numbered line became part of a list | Passed, the same | Not on the checklist |
+| 15,347 and 31,167 characters | | Passed | Passed | Not on the checklist |
+| 196,344 characters | Passed, also 704,313 | **Cut off** after about 31,800; the panel says so | **Refused**: the website wants a file and an account; the panel says that the text is not in the box | Not on the checklist |
+| Box appears late, is drawn again, is missing, twice or locked | Passed | | | Not on the checklist |
+| Renamed box, old message being edited, instructions of a Gem or project | Passed: nothing is inserted | | | A chat with messages is on the checklist; the rest not tried |
+| "Allow" and "Deny" in the real question of the browser | Played only | Not tried | Not tried | Passed |
+
+*Signed in, by hand:* the owner went through the checklist of `npm run live -- gemini perplexity` on both real websites on 2026-12-25 and reported it as passed.
+The report is for the whole list: no results for single steps, no browser version, no pictures. After a change of a website it has to be repeated.
+
+The other two after the change: ChatGPT and Claude passed their 21 steps on test pages in both browsers. The real ChatGPT without an account passed in both, up to 196,344 characters; the real Claude shows its page to sign in, in Chrome.
+The check by hand with accounts was **not** repeated.
+
+## 9. Insertion into the four websites
 
 **What the user does:** search and choose, set the budget, "Preview", "Insert into Chat", allow the website the first time, look at the text in the message box, send it.
 
@@ -189,18 +213,20 @@ check by hand has to be repeated: `npm run live`.
 | Website not supported | Another website, or a page of the browser | Off |
 | Permission required | No access yet. The browser hides the address of the tab, so the panel cannot say more | Asks which chat is open, then the browser asks for that website |
 | Permission not given | The answer was no | Can be tried again |
-| ChatGPT or Claude detected | Looking for the message box, up to 5 seconds | Off |
+| ChatGPT detected (or another) | Looking for the message box, up to 5 seconds | Off |
 | Composer unavailable | None was found, or several and none is known | Off, "Check again" |
 | Ready to insert | Exactly one was found | On |
 | The message box has text, or this context is already there | Nothing was changed | "Add below", "Replace all", "Cancel" |
 | Inserted | Compared: every letter is there. Spaces and line ends are not compared | On |
 | Inserted, with differences | The website changed the form, for example `x` into code | On |
+| Only a part was inserted | The beginning is there and the end is not. Undo it on the website, and lower the budget | On |
 | Insertion failed | The text is not in the box, is too long for it, or the page changed | On, or off if it is too long. "Copy" always works |
 
-**Adapters.** `src/sites/chatgpt.ts` and `claude.ts` have a name, one origin, the places where the message box is, and places that are never it. They do not know each other. The steps to find a box:
+**Adapters.** The files `chatgpt.ts`, `claude.ts`, `gemini.ts` and `perplexity.ts` in `src/sites` have a name, one origin, the places where the message box is, and places that are never it. They do not know each other. The steps to find a box:
 
 1. The known places in order, best known first. A place counts only if exactly one visible, writable box is there.
 2. If the website renamed everything: any text field or editor, if there is exactly one. Old messages, searches and dialogs are left out.
+   **Not for Gemini and Perplexity** (`onlyKnown`): they have editors for Gems, Canvas, projects and automations, and one of these could be the only one on a page.
 3. Otherwise none. The panel does not guess.
 
 **How text gets in.** A text field gets it as typed text, an editor as a paste. Lines are never typed into an editor, because a line end could count as Enter, and Enter sends. `page.ts` presses no
@@ -217,12 +243,18 @@ key and no button. Existing text is changed only after a choice, and the undo of
 **What can go wrong**
 
 - The websites change without notice. Then "Composer unavailable" or "Insertion failed" is shown, and copying still works.
-- ChatGPT and Claude may turn a long paste into an attached file. The panel then says that the text is not in the box and that it may be a file. How long is too long is not known.
+- ChatGPT, Claude and Perplexity may turn a long paste into an attached file. The panel then says that the text is not in the box and that it may be a file. How long is too long is not known.
 - An editor may show empty lines and Markdown in its own way.
 - The places in `chatgpt.ts` and `claude.ts` for signed-in users come from earlier knowledge. The check by hand shows that a box is found, not which of the places or whether the general search found it.
-- The terms of both websites forbid automated access. Whether an insertion after a click counts was not settled (`PRODUCT_ROADMAP.md`, section 10, decision 2).
+- **Gemini, form:** for most new visitors it turns lines that begin with "- " into a real list, and "1. " into a numbered one; for one visitor it did not. Every word stays. The panel says "Inserted, with differences", and the next click says "The message box has text" and not "This context is already there".
+- **Gemini, length:** without an account the box kept about 31,800 characters. With an account this is not known. The limit is not written into the extension: the result is compared.
+- **Perplexity and ChatGPT keep text that was not sent** and show it again when the page is opened again, seen without an account. Inserted context stays there until you delete or send it.
+- Perplexity: about 31,000 characters were taken as text and 196,000 as a file. The border between them is not known.
+- **Gemini and Perplexity:** what old messages look like comes from earlier knowledge, because they need a message that was sent. If a guess is wrong, two boxes fit and nothing is inserted, unless the box for an old message is the only one.
+- As long as one of the four websites has no permission, the panel cannot tell it from any other page, and says "Permission required" there too.
+- The terms of ChatGPT, Claude and Perplexity forbid automated access. Whether an insertion after a click counts was not settled (`PRODUCT_ROADMAP.md`, section 10, decision 2).
 
-**Phase 5** adds Gemini and Perplexity in the same way. A website counts as supported only after a recorded check on the live website, with date and browser version.
+A website counts as supported only after a recorded check on the live website, with date and browser version.
 
 ## 10. Sources
 

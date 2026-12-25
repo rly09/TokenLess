@@ -5,7 +5,7 @@ The plan that follows from it is `PRODUCT_ROADMAP.md`. No code, branch, benchmar
 
 **Update, same day: milestone M2 (context packs) is built and merged into `main`.** Section 9 has the results. Sections 1 to 8 show the state before it, except where they say otherwise.
 
-**Update, 2026-12-25: a prototype of the extension's side panel exists**, on the local branch `feature/m3-browser-extension`, not pushed or merged. Section 10 has the results.
+**Update, 2026-12-25: a prototype of the extension's side panel exists**, on the local branch `feature/m3-browser-extension`, not pushed or merged. Sections 10 to 13 have the results.
 
 ## 1. Result
 
@@ -299,3 +299,35 @@ as passed on each. This is a report by a person; no pictures or logs were kept. 
 - The test pages use the same kinds of editor as the websites are believed to use. They are not copies of them.
 - Whether and when the websites turn long texts into files is not known. With an account, only short packs in Chrome were checked, not Brave.
 - macOS only. Not in CI.
+
+## 13. Results of M3, phase 5
+
+Built on 2026-12-25. Adapters and limits: `BROWSER_EXTENSION.md`, sections 8 and 9. Decision: ADR-034.
+
+| Check | Result |
+|---|---|
+| Insertion on test pages, four websites, Chrome 159.0.8154.113 and Brave, macOS arm64, temporary profiles | 21 steps passed in each of the eight runs |
+| **Real Gemini without an account**, Chrome and Brave | Passed: found, inserted, asks a second time, "Add below", "Replace all" with undo, nothing sent. 196,344 characters are cut off, and the panel says so |
+| **Real Perplexity without an account**, Chrome and Brave | Passed, the same, letter by letter. 196,344 characters are not taken as text, and the panel says so |
+| Real ChatGPT without an account, Chrome and Brave, again | Passed, up to 196,344 characters |
+| Real Claude without an account, Chrome, again | "Composer unavailable" on the page to sign in, as it should be |
+| **Real Gemini and real Perplexity, each with an account** | Passed by hand, reported by the owner for the whole checklist, without results for single steps |
+| Real ChatGPT and real Claude with an account | Not repeated in this phase |
+| Panel of phases 2 and 3, Chrome and Brave | 21 steps passed in each |
+| Extension: lint, types, tests | Clean, 16 passed |
+| Python, macOS arm64, Python 3.15 | 1,002 passed |
+
+No Python package was changed, only the test that names the allowed websites.
+
+**Found while building**
+
+- **A cut text was called inserted.** Gemini kept about 31,800 of 196,344 characters, and the comparison looked only at the beginning. It now looks for the end too, for all four websites.
+- Gemini makes lists out of lines for most new visitors, but not for all: the same check gave both results on one day.
+- Perplexity and ChatGPT keep text that was not sent and show it again after the page was loaded again.
+- `#ask-input`, the name usually given for the message box of Perplexity, was not there without an account. The next places in the adapter find the box.
+
+**Limits**
+
+- How a chat with messages is built on Gemini and Perplexity was not seen by the automatic check: that needs a message that is sent. It is on the checklist by hand. The places to leave out come from earlier knowledge.
+- The tests now also use the packages Quill, Lexical and two parts of Lexical, for building test pages only. The extension itself still uses none.
+- Quill 2.0.3 has a known weakness of low severity, so 2.0.2 is used.

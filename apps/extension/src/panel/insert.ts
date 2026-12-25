@@ -3,11 +3,14 @@
 
 import type { Mode, PageAnswer } from "../sites/page.ts";
 import type { Site } from "../sites/site.ts";
-import { allow, forget, insert, look, type Seen, see, watch } from "../sites/tab.ts";
+import { allow, forget, insert, look, type Seen, SITES, see, watch } from "../sites/tab.ts";
 import { h } from "./dom.ts";
 
 const TRIES = 10; // a website may draw its message box some seconds after it was opened
 const PAUSE = 500; // milliseconds
+
+const either = (sites: readonly Site[]) =>
+  new Intl.ListFormat("en-GB", { type: "disjunction" }).format(sites.map((site) => site.name));
 
 type Tone = "idle" | "ready" | "done" | "failed";
 
@@ -69,19 +72,14 @@ export function insertion(text: string) {
     settled = false;
     showAccess();
     if (found.kind === "other") {
-      show(
-        "idle",
-        "Website not supported",
-        "Open ChatGPT or Claude in this tab, or copy the text.",
-      );
+      show("idle", "Website not supported", `Open ${either(SITES)} in this tab, or copy the text.`);
       return;
     }
     if (found.kind === "unknown") {
-      const names = found.possible.map((site) => site.name).join(" or ");
       show(
         "idle",
         "Permission required",
-        `If this tab shows ${names}, click Insert and allow access.`,
+        `If this tab shows ${either(found.possible)}, click Insert and allow access.`,
         true,
       );
       return;
@@ -167,6 +165,9 @@ export function insertion(text: string) {
     } else if (answer === "changed") {
       const more = `${site.name} changed its form. Compare it with the preview, then send it yourself.`;
       settle("done", "Inserted, with differences", more, true);
+    } else if (answer === "cut") {
+      const more = `${site.name} cut the end off. Undo it or delete it there, then lower the budget.`;
+      settle("failed", "Only a part was inserted", more, true);
     } else if (answer === "has_text" || answer === "repeated") {
       const more = "Nothing was changed yet. What should happen?";
       const twice = answer === "repeated";

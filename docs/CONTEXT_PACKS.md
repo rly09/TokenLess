@@ -189,7 +189,7 @@ Public are the names in `tokenless_context.__all__`. The rules for changes are t
 
 ## 8. Limits
 
-- Only PDFs can be quoted. Conversations are not read or imported (M4), and the browser extension inserts into ChatGPT and Claude only (M3).
+- Only PDFs can be quoted. Conversations are not read or imported (M4), and the browser extension inserts into ChatGPT, Claude, Gemini and Perplexity only (M3).
 - `verify --pdf` ignores spaces and line breaks, and needs the same file, byte for byte. A newer PDF parser can read a page differently.
 - The order by question uses keywords and was measured on English documents only.
 - An entry with evidence from a very long table can be large; `--evidence-budget` limits it.

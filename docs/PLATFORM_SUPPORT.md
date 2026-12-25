@@ -125,7 +125,8 @@ and is not exact there (`SECURITY_PRIVACY.md`, section 11). The test now stays f
 | Connection to the installed TokenLess | Passed in the same test with Chrome 159 and Brave on macOS arm64. **Windows and Linux: `tokenless browser install` refuses, because it was not tried there.** Edge: not run |
 | Insertion on ChatGPT without an account | Passed on the real website in Chrome 159 and Brave, macOS arm64, 2026-12-25 |
 | Insertion on ChatGPT and on Claude with an account | Passed on the real websites in Chrome 159, macOS arm64, 2026-12-25, **by hand**. In Brave on test pages only |
-| Insertion on Gemini and Perplexity | **Not built and not tried** |
+| Insertion on Gemini and Perplexity without an account | Passed on the real websites in Chrome 159 and Brave, macOS arm64, 2026-12-25. Very long texts are cut off by Gemini and refused by Perplexity |
+| Insertion on Gemini and Perplexity with an account | Passed on the real websites, macOS arm64, 2026-12-25, **by hand** |
 
 ## Windows details
 

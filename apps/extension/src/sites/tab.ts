@@ -1,14 +1,16 @@
 /** The tab beside the panel: which website it shows, the permission for it, and the insertion.
  *
  *  Without a permission the browser does not tell the address of a tab. So before the first
- *  permission nobody can know whether ChatGPT or Claude is open, and the user has to say it. */
+ *  permission nobody can know which website is open, and the user has to say it. */
 
 import { chatgpt } from "./chatgpt.ts";
 import { claude } from "./claude.ts";
+import { gemini } from "./gemini.ts";
 import { inPage, type Mode, type PageAnswer, type PageRequest } from "./page.ts";
+import { perplexity } from "./perplexity.ts";
 import { isOn, type Site } from "./site.ts";
 
-export const SITES: readonly Site[] = [chatgpt, claude];
+export const SITES: readonly Site[] = [chatgpt, claude, gemini, perplexity];
 
 export type Seen =
   | { kind: "site"; site: Site; tab: number; address: string }
@@ -43,8 +45,8 @@ export const insert = (site: Site, tab: number, text: string, mode: Mode): Promi
   run(site, tab, { text, mode });
 
 async function run(site: Site, tab: number, insert?: PageRequest["insert"]): Promise<PageAnswer> {
-  const { origin, composers, ignore } = site;
-  const request: PageRequest = { origin, composers, ignore, ...(insert && { insert }) };
+  const { origin, composers, onlyKnown = false, ignore } = site;
+  const request: PageRequest = { origin, composers, onlyKnown, ignore, ...(insert && { insert }) };
   const [frame] = await chrome.scripting.executeScript({
     target: { tabId: tab }, // only the page itself, no frames in it
     func: inPage,

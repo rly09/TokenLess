@@ -2,17 +2,23 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { chatgpt } from "../src/sites/chatgpt.ts";
-import { claude } from "../src/sites/claude.ts";
 import { isOn } from "../src/sites/site.ts";
 import { SITES } from "../src/sites/tab.ts";
 
 test("each adapter knows its own website only", () => {
-  for (const address of ["https://chatgpt.com/", "https://chatgpt.com/c/1?x=https://claude.ai/"]) {
-    assert.deepEqual([isOn(chatgpt, address), isOn(claude, address)], [true, false]);
-  }
-  for (const address of ["https://claude.ai/new", "https://claude.ai/chat/1#chatgpt.com"]) {
-    assert.deepEqual([isOn(chatgpt, address), isOn(claude, address)], [false, true]);
+  const known = (address: string) =>
+    SITES.filter((site) => isOn(site, address)).map((site) => site.id);
+  for (const [address, id] of [
+    ["https://chatgpt.com/", "chatgpt"],
+    ["https://chatgpt.com/c/1?x=https://claude.ai/", "chatgpt"],
+    ["https://claude.ai/new", "claude"],
+    ["https://claude.ai/chat/1#chatgpt.com", "claude"],
+    ["https://gemini.google.com/app", "gemini"],
+    ["https://gemini.google.com/u/1/app/1?q=www.perplexity.ai", "gemini"],
+    ["https://www.perplexity.ai/", "perplexity"],
+    ["https://www.perplexity.ai/search/1#gemini.google.com", "perplexity"],
+  ] as const) {
+    assert.deepEqual(known(address), [id], address);
   }
 });
 
@@ -26,6 +32,15 @@ test("addresses that only look similar are not accepted", () => {
     "https://chatgpt.com:8443/",
     "https://evil-claude.ai/",
     "https://platform.claude.ai/",
+    "https://google.com/",
+    "https://accounts.google.com/",
+    "https://aistudio.google.com/",
+    "https://evil-gemini.google.com/",
+    "https://gemini.google.com.example.com/",
+    "http://gemini.google.com/",
+    "https://perplexity.ai.example.com/",
+    "https://api.perplexity.ai/",
+    "http://www.perplexity.ai/",
     "chrome://extensions/",
   ]) {
     assert.ok(!SITES.some((site) => isOn(site, address)), address);

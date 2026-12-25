@@ -8,6 +8,8 @@ export interface Site {
   /** Where the message box is, best known first. Each must find exactly one visible box, or the next
    *  one is tried. After them comes a search that does not depend on the names of a website. */
   composers: string[];
+  /** Leaves out that last search, for a website that has editors for other things than messages. */
+  onlyKnown?: true;
   /** Boxes inside these are never the message box, such as an old message that is being edited. */
   ignore: string;
 }

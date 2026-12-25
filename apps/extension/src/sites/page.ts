@@ -7,6 +7,7 @@
 export interface PageRequest {
   origin: string;
   composers: string[];
+  onlyKnown: boolean;
   ignore: string;
   /** Without it, the page is only asked whether there is a message box. */
   insert?: { text: string; mode: Mode };
@@ -24,6 +25,7 @@ export type PageAnswer =
   | "too_long" // more than the box allows, nothing was changed
   | "inserted" // compared, letter by letter
   | "changed" // it is there, but not letter by letter
+  | "cut" // it begins there, but the end is missing
   | "not_taken";
 
 export async function inPage(request: PageRequest): Promise<PageAnswer> {
@@ -40,7 +42,7 @@ export async function inPage(request: PageRequest): Promise<PageAnswer> {
 
   const find = (): HTMLElement | null => {
     const any = 'textarea, [contenteditable=""], [contenteditable="true"]';
-    for (const selector of [...request.composers, any]) {
+    for (const selector of [...request.composers, ...(request.onlyKnown ? [] : [any])]) {
       const found = [...document.querySelectorAll(selector)].filter(usable);
       if (found.length === 1) return found[0] as HTMLElement;
     }
@@ -113,7 +115,11 @@ export async function inPage(request: PageRequest): Promise<PageAnswer> {
   }
   // Only words are compared here: a website may turn "- " into a list or `x` into code.
   const words = (some: string) => some.replace(/[^\p{L}\p{N}]+/gu, "");
-  const start = words(letters(text)).slice(0, 60);
-  const isNew = after !== letters(before) && words(after).includes(start);
-  return isNew ? "changed" : "not_taken";
+  const whole = words(letters(text));
+  const found = words(after);
+  const start = found.lastIndexOf(whole.slice(0, 60));
+  if (after === letters(before) || start < 0) return "not_taken";
+  // The mark at the end is also at the beginning, so its place counts. A list may lose some numbers.
+  const end = found.indexOf(whole.slice(-16), start + Math.floor(whole.length * 0.9) - 16);
+  return end < 0 ? "cut" : "changed";
 }

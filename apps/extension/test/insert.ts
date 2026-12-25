@@ -1,6 +1,6 @@
 /** "Insert into Chat", in the real side panel of a real browser, with the installed TokenLess.
  *
- *    node test/insert.ts chrome chatgpt        also: brave, claude
+ *    node test/insert.ts chrome chatgpt        also: brave; claude, gemini, perplexity
  *
  *  The websites are test pages (pages/editors.ts) that the browser gets under the real addresses.
  *  Nothing is loaded from the internet, so this says nothing about the real websites.
@@ -33,7 +33,9 @@ import {
 
 const site = SITES.find((one) => one.id === process.argv[3]);
 const other = SITES.find((one) => one !== site);
-if (!site || !other) throw new Error("Name a website: chatgpt or claude");
+if (!site || !other) {
+  throw new Error("Name a website: chatgpt, claude, gemini or perplexity");
+}
 
 const script = (
   await build({
@@ -47,7 +49,11 @@ const script = (
 const letters = (text: string) => text.replace(/[\s\u200b]+/g, "");
 const lines = expected.complete.replaceAll("\r\n", "\n"); // a field changes line ends
 const pause = (time: number) => new Promise((done) => setTimeout(done, time));
-type Global = { sent: string[]; box: { element: HTMLElement; read(): string } | null };
+type Global = {
+  sent: string[];
+  box: { element: HTMLElement; read(): string } | null;
+  redraw(): void;
+};
 
 let browser: Browser | undefined;
 let chat!: Page;
@@ -85,28 +91,39 @@ async function preview(row: string): Promise<void> {
 const visit = (path: string, where = site) => chat.goto(`${where?.origin}${path}`);
 const insert = () => press(panel, "Insert into Chat");
 const state = (text: string) =>
-  panel.waitForFunction(
-    (wanted) => document.querySelector(".site")?.textContent?.includes(wanted),
-    {},
-    text,
-  );
+  panel
+    .waitForFunction(
+      (wanted) => document.querySelector(".site")?.textContent?.includes(wanted),
+      {},
+      text,
+    )
+    .catch(async (cause) => {
+      const said = await panel.$eval(".site", (one) => one.textContent).catch(() => "nothing");
+      throw new Error(`Waited for "${text}", but the panel says "${said}"`, { cause });
+    });
 const content = () => chat.evaluate(() => (globalThis as unknown as Global).box?.read() ?? "");
 const isDisabled = () =>
   panel.$eval("#foot .primary", (one) => (one as HTMLButtonElement).disabled);
-const type = (text: string) =>
-  chat.evaluate((some) => {
+async function type(text: string): Promise<void> {
+  await chat.evaluate(async (some) => {
     (globalThis as unknown as Global).box?.element.focus();
+    await new Promise((done) => setTimeout(done, 100)); // an editor notices the cursor with a delay
     document.execCommand("insertText", false, some);
   }, text);
+  assert.equal(await content(), text);
+}
 /** After every step on a page: nothing was pressed or sent. */
 async function nothingSent(): Promise<void> {
   assert.deepEqual(await chat.evaluate(() => (globalThis as unknown as Global).sent), []);
 }
-const allowed = () =>
-  panel.evaluate(
+/** The websites that there is a permission for. */
+async function allowed(): Promise<string[]> {
+  const given = await panel.evaluate(
     (origins) => Promise.all(origins.map((one) => chrome.permissions.contains({ origins: [one] }))),
-    [`${site.origin}/*`, `${other.origin}/*`],
+    SITES.map((one) => `${one.origin}/*`),
   );
+  return SITES.filter((_, number) => given[number]).map((one) => one.id);
+}
 
 try {
   tokenless("browser", "install", "--data-dir", data);
@@ -120,7 +137,7 @@ try {
       await preview("Pack store");
       await state("Permission required");
       await shot(panel, "insert-1-permission");
-      assert.deepEqual(await allowed(), [false, false]);
+      assert.deepEqual(await allowed(), []);
       assert.equal(
         await panel.evaluate(async () => {
           const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
@@ -139,7 +156,7 @@ try {
     await press(panel, site.name);
     await state(`Answer the question of the browser about ${site.name}`);
     await pause(500);
-    assert.deepEqual(await allowed(), [false, false]);
+    assert.deepEqual(await allowed(), []);
     assert.equal(await content(), "");
     await nothingSent();
   });
@@ -196,13 +213,14 @@ try {
   await permit("withhold");
   await chat.bringToFront();
 
-  await step("the permission of one site says nothing about the other", async () => {
+  await step("the permission of one site says nothing about the others", async () => {
     await visit("/", other);
     await preview("Pack store");
     await state("Permission required");
     await permit("add", site.origin);
-    assert.deepEqual(await allowed(), [true, false]);
-    await state(`If this tab shows ${other.name}, click Insert`);
+    assert.deepEqual(await allowed(), [site.id]);
+    const names = SITES.filter((one) => one !== site).map((one) => one.name);
+    await state(`If this tab shows ${names[0]}, ${names[1]} or ${names[2]}, click Insert`);
     await visit("/");
     await state("Ready to insert");
     await has(panel, `TokenLess may use ${site.name}.`);
@@ -348,44 +366,69 @@ try {
     assert.equal(await isDisabled(), true);
     await shot(panel, "insert-7-unavailable");
     await state("Ready to insert");
-    await chat.evaluate(() => {
-      // The website throws the box away and draws another one.
-      const old = (globalThis as unknown as Global).box?.element as HTMLElement;
-      const fresh = document.createElement("textarea");
-      old.replaceWith(fresh);
-      (globalThis as unknown as Global).box = { element: fresh, read: () => fresh.value };
+    // The website throws the box away and draws another one.
+    await chat.evaluate(() => (globalThis as unknown as Global).redraw());
+    await insert();
+    await state("Inserted");
+    assert.equal(letters(await content()), letters(expected.complete));
+    await nothingSent();
+  });
+
+  if (site.onlyKnown) {
+    await step("a renamed box, or the text field of something else: no guess", async () => {
+      for (const path of ["/renamed", "/plain", "/instructions"]) {
+        await visit(path);
+        await state("Composer unavailable");
+        assert.equal(await isDisabled(), true);
+        assert.equal(await content(), "");
+        await nothingSent();
+      }
     });
-    await insert();
-    await state("Inserted");
-    assert.equal(await content(), lines);
-    await nothingSent();
-  });
+  } else {
+    await step(
+      "a website that renamed everything is still found, if there is one box",
+      async () => {
+        await visit("/renamed");
+        await state("Ready to insert");
+        await insert();
+        await state("Inserted");
+        assert.equal(letters(await content()), letters(expected.complete));
+        await visit("/plain");
+        await state("Ready to insert");
+        await insert();
+        await state("Inserted");
+        assert.equal(letters(await content()), letters(expected.complete));
+        await nothingSent();
+      },
+    );
+  }
 
-  await step(
-    "a website that renamed everything is still found, if there is one box only",
-    async () => {
-      await visit("/renamed");
+  if (site.id === "gemini") {
+    await step(
+      "a website that makes lists out of lines: says so, and keeps every word",
+      async () => {
+        await visit("/lists");
+        await state("Ready to insert");
+        await insert();
+        await state("Inserted, with differences");
+        const words = (text: string) => text.replace(/[^\p{L}\p{M}\p{N}]+/gu, "");
+        assert.equal(words(await content()), words(expected.complete));
+        await insert();
+        await state("The message box has text");
+        await press(panel, "Cancel");
+        await nothingSent();
+      },
+    );
+  } else {
+    await step("a plain text field, as some visitors have", async () => {
+      await visit("/signed-out");
       await state("Ready to insert");
       await insert();
       await state("Inserted");
-      assert.equal(letters(await content()), letters(expected.complete));
-      await visit("/plain");
-      await state("Ready to insert");
-      await insert();
-      await state("Inserted");
-      assert.equal(letters(await content()), letters(expected.complete));
+      assert.equal(await content(), lines); // here also every space and line
       await nothingSent();
-    },
-  );
-
-  await step("the text field of a signed-out visitor", async () => {
-    await visit("/signed-out");
-    await state("Ready to insert");
-    await insert();
-    await state("Inserted");
-    assert.equal(await content(), lines); // here also every space and line
-    await nothingSent();
-  });
+    });
+  }
 
   await step("no box, two unknown boxes or a locked one: no guess", async () => {
     for (const path of ["/none", "/two", "/locked"]) {
@@ -403,17 +446,33 @@ try {
   });
 
   await step("a box that is too small, or a website that takes the text away", async () => {
-    await visit("/limit");
-    await state("Ready to insert");
-    await insert();
-    await state(`The text is longer than ${site.name} allows. Nothing was inserted.`);
-    assert.equal(await content(), "");
+    if (site.id !== "gemini") {
+      await visit("/limit");
+      await state("Ready to insert");
+      await insert();
+      await state(`The text is longer than ${site.name} allows. Nothing was inserted.`);
+      assert.equal(await content(), "");
+    }
     await visit("/attach");
     await state("Ready to insert");
     await insert();
     await state("The text is not in the message box. It may be attached as a file.");
     await shot(panel, "insert-8-failed");
     assert.equal(await content(), "");
+    await nothingSent();
+  });
+
+  await step("a website that cuts the end off: never called inserted", async () => {
+    for (const mode of ["", "Add below", "Replace all"]) {
+      await visit("/cut");
+      await state("Ready to insert");
+      if (mode) await type("My own words");
+      await insert();
+      if (mode) await press(panel, mode);
+      await state(`Only a part was inserted. ${site.name} cut the end off.`);
+      assert.equal((await content()).startsWith("My own words"), mode === "Add below");
+    }
+    await shot(panel, "insert-10-cut");
     await nothingSent();
   });
 
@@ -447,8 +506,12 @@ try {
       assert.equal(await panel.$eval(".access", (one) => one.textContent), "");
       await permit("add", other.origin);
       await state(`The message box of ${other.name} was found.`);
+      // The browser hides this address, so it could still be a website without a permission.
+      const rest = SITES.filter((one) => one !== site && one !== other);
       await chat.goto("https://example.com/");
-      await state("Website not supported");
+      await state(`If this tab shows ${rest[0]?.name} or ${rest[1]?.name}, click Insert`);
+      for (const one of rest) await permit("add", one.origin);
+      await state("Website not supported. Open ChatGPT, Claude, Gemini or Perplexity");
       assert.equal(await isDisabled(), true);
       await shot(panel, "insert-9-unsupported");
       await press(panel, "TokenLess");
@@ -495,7 +558,11 @@ try {
     );
     await permit("remove", site.origin);
     await state("Permission required");
-    assert.deepEqual(await allowed(), [false, true]);
+    // The other three keep theirs.
+    assert.deepEqual(
+      await allowed(),
+      SITES.filter((one) => one !== site).map((one) => one.id),
+    );
     assert.equal(await content(), "");
   });
   console.log(`${name}, ${site.id}: ${await (browser as unknown as Browser).version()}`);

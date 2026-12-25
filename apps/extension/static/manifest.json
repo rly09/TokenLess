@@ -5,7 +5,12 @@
   "description": "Prepare and carry context between AI tools, on this computer.",
   "minimum_chrome_version": "120",
   "permissions": ["nativeMessaging", "scripting", "sidePanel", "storage"],
-  "optional_host_permissions": ["https://chatgpt.com/*", "https://claude.ai/*"],
+  "optional_host_permissions": [
+    "https://chatgpt.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*",
+    "https://www.perplexity.ai/*"
+  ],
   "action": {
     "default_title": "Open TokenLess"
   },
