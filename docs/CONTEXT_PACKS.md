@@ -161,6 +161,20 @@ assert loads(dumps(pack).encode()) == pack
 print(render_pack(pack, EstimatedCounter(), TokenBudget(2000)).text)
 ```
 
+Text from entries that a person selected, and search across packs:
+
+```python
+from tokenless_context import PackIndex, cautions, render_selected
+
+entry = pack.entries[0].id
+result = render_selected(pack, EstimatedCounter(), TokenBudget(2000), entries=[entry])
+warnings = cautions(pack, result.left_out)  # only about what is in the text
+hits = PackIndex([pack]).search("when does it end", limit=10)  # best first; hit.pack is a number
+```
+
+`render_selected` keeps order, sources, marks and budget of `render_pack`. Goal, requirements and decisions are always included. In `left_out`, the reason is
+`user` for what was not selected, `budget` for what did not fit, and `superseded`. An unknown or superseded ID is an error.
+
 Public are the names in `tokenless_context.__all__`. The rules for changes are those of `PYTHON_API.md`.
 
 ## 7. Privacy
@@ -175,7 +189,7 @@ Public are the names in `tokenless_context.__all__`. The rules for changes are t
 
 ## 8. Limits
 
-- Only PDFs can be quoted. Conversations are not read or imported (M4), and there is no browser extension (M3).
+- Only PDFs can be quoted. Conversations are not read or imported (M4), and the browser extension inserts into ChatGPT and Claude only (M3).
 - `verify --pdf` ignores spaces and line breaks, and needs the same file, byte for byte. A newer PDF parser can read a page differently.
 - The order by question uses keywords and was measured on English documents only.
 - An entry with evidence from a very long table can be large; `--evidence-budget` limits it.

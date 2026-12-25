@@ -59,6 +59,7 @@ tokenless/
 ├── pyproject.toml             # lint, type-check and test settings
 ├── requirements-dev.lock      # exact development environment
 ├── docs/
+├── apps/extension/            # side panel for Chrome, a prototype in TypeScript
 ├── packages/core/             # the installable engine (tokenless_core) and its downloads (tokenless_setup)
 ├── integrations/skills/       # instructions for AI agents
 ├── packages/mcp/              # the MCP server (tokenless_mcp), an adapter for the engine
@@ -68,7 +69,7 @@ tokenless/
 └── tests/                     # unit, integration, fixtures, golden
 ```
 
-Added only when their phase starts: `services/` (local API) and `apps/` (browser extension). The core stays one package with internal
+Added only when its phase starts: `services/` (local API). The core stays one package with internal
 module boundaries; see ADR-009.
 
 ## MVP definition

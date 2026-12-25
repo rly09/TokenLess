@@ -32,13 +32,8 @@ the words of the application in a sans-serif one, generated text always labelled
 - Warnings and confidence.
 - Preview of optimized Markdown.
 
-### Browser extension popup
-- Enabled/disabled status for current platform.
-- Local service connection status.
-- Processing state.
-- Last optimization report.
-- Per-site controls.
-- Fallback explanation.
+### Browser extension: side panel
+Built (`BROWSER_EXTENSION.md`): packs and search, choosing with a budget, preview, copy, insertion with its states. Same rules and colours as the desktop application.
 
 ### Agent integration
 Keep it mostly invisible during normal use. Provide concise status and source references rather than a large UI.

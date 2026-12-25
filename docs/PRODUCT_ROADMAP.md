@@ -1,7 +1,8 @@
 # Product Roadmap
 
 Revised on 2026-12-24 at commit `ddc6269`. Status on 2026-12-24 at `51d2da8`: M1 and M2 are
-**merged into `main`**. M2 is not closed: two trials with real AI tools are missing (section 6). Nothing after M2 has been started.
+**merged into `main`**. M2 is not closed: two trials with real AI tools are missing (section 6).
+**Status on 2026-12-25: M3 has started.** The panel is connected to the installed TokenLess on macOS; the work is on the local branch `feature/m3-browser-extension`, not pushed or merged (section 6). Text can be inserted into ChatGPT and Claude after a click; checked by hand on both real websites with an account.
 The audit behind this plan, with evidence and blockers, is in `IMPLEMENTATION_ASSESSMENT.md`. This version replaces the one of the same day, which
 put agent plugins before context packs and the extension. `DEVELOPMENT_ROADMAP.md` stays as the record of what was done.
 
@@ -40,7 +41,7 @@ Read on 2026-12-24; sources in section 12. Check again before building each adap
 | Official exports are slow: ChatGPT up to 7 days, links valid 24 hours | Exports are for history, not for handing over a task now. That needs the handoff form (section 5.3) |
 | Gemini already imports whole ChatGPT and Claude exports (not in the EEA, Switzerland and the UK; Google uses imports for training). Claude imports memories from pasted text | Moving *everything* is not our advantage. Ours is a **small, checked pack for one task, with documents, to any tool, on this computer** |
 | Two open formats exist, PAM 1.0 and OMP 2.0 (draft). No adoption was found, and neither has requirements or next steps | Own small format, with a documented mapping. Export to them later if they are used |
-| Native messaging: 1 MB per message to the browser, 64 MiB to the program. Content scripts cannot use it | Messages are divided. All traffic goes through the service worker |
+| Native messaging: 1 MB per message to the browser, 64 MiB to the program. Content scripts cannot use it | Messages are divided. The panel holds the connection, not a content script (ADR-032) |
 | `activeTab` is granted by a click on the extension's icon, a menu item or a shortcut, not documented for a click in the side panel | "Insert" uses an optional permission for that one site, asked for on first use |
 | Chrome Web Store: one narrow purpose; all data use disclosed, even if it stays on the device | One purpose: "prepare and carry context between AI tools" |
 | Agent hooks can add context and block tools, but not replace a prompt or an attachment. Codex plugins with hooks are not eligible for its public directory | Hooks are an optional extra, never needed for correct results |
@@ -145,6 +146,8 @@ Kept on this computer, not part of a pack:
 
 ### 5.5 Browser protocol, version 1
 
+**Built:** `hello`, `pack.list`, `.get`, `.find`, `.render` and `.open`, as described in `BROWSER_EXTENSION.md`, section 4. The rest of this section is the plan.
+
 JSON over native messaging. Request `{v, id, method, params}`; answers `{id, result}`, `{id, progress}` or `{id, error: {code, message, retryable}}`.
 
 | Method | |
@@ -162,7 +165,7 @@ No method takes a file path. Every message from the host stays below 1 MB; longe
 
 ```text
 tokenless pack create | add | list | inspect | render | export | import | verify | form | delete      (built)
-tokenless browser install | status | uninstall
+tokenless browser install | status | uninstall                                                       (built, macOS)
 ```
 
 MCP tools, built: `save_context`, `list_contexts`, `load_context`. In M4: `search_conversations`. An agent sees packs only if the user starts the server with
@@ -220,7 +223,20 @@ for very long words (C5) is **still open**: a fix is written, but not committed 
 
 **To close M2:** the five tasks with a real model in two agents.
 
-### M3. Browser extension (L)
+### M3. Browser extension (L) - started
+
+**State on 2026-12-25.** The owner divided M3 into five phases and wanted the panel before the host and the trials of step 3.0.
+
+| Phase | State |
+|---|---|
+| 1. Audit and architecture | Done: `BROWSER_EXTENSION.md`, ADR-030, ADR-031 |
+| 2. Panel, pack browser, search | Built: choose, budget, preview, copy. Tested in Chrome 159 and Brave on macOS only |
+| 3. Connection to the local service (3.0 in part, 3.1) | **Built for packs, on macOS.** Native messaging, fixed extension ID, search over all packs and text for chosen entries in `packages/context`, no pack rules in TypeScript (ADR-032). Waits for review |
+| 4. Insertion for ChatGPT, then Claude (3.5) | **Closed on 2026-12-25 for Chrome on macOS.** Test pages passed in Chrome and Brave; both real websites passed a check by hand with an account (ADR-033) |
+| 5. Gemini and Perplexity (M5) | Not started, not tried |
+
+Also open from the steps below: the connection on Windows and Linux and in Edge, the trials of 3.0 on other systems and websites, C2, C4 and C5, the handoff form in the panel (3.2), PDFs (3.3), the context menu (3.4), and a CI job.
+Of the conditions under "Accepted when", those about the network, the storage, page scripts, a second extension and `uninstall` are met in tests on macOS. The others are not.
 
 The panel works beside **all four websites from the first version**, because copying needs no adapter and no access to the page. Insertion starts with ChatGPT and Claude, since a transfer needs two ends.
 
@@ -300,7 +316,7 @@ Desktop features, a hosted service or synchronisation, automatic reading of conv
 
 | Threat | Answer | Test |
 |---|---|---|
-| A website reaches local files through the extension | No content script talks to the host; the worker checks the sender; no method takes a path | Forged messages from page, frame and other extension |
+| A website reaches local files through the extension | No content script talks to the host; the extension has no listener for messages; no method takes a path | Attempts from a page and from another extension |
 | Harmful instructions in a pack or chat reach the next AI with the user's trust | Delimiters, visible origin, review before insertion, nothing sent automatically. **Reduces the risk, does not remove it** | Hostile packs in CI |
 | Secrets handed to another provider | Warning before saving and before handing over, for known patterns. Says that it can miss some | Synthetic secrets; count of false alarms |
 | Private chats on disk | Owner-only file, own database, complete deletion. Not encrypted (decision 5) | Search the file after deletion |
@@ -353,7 +369,7 @@ Exports of real people never enter the repository. Fixtures are generated from t
 
 ## 11. First steps after approval
 
-Steps 1 to 4 are done, with the differences listed in section 6. **Next:** the two trials that close M2, C5, and the trials of 3.0.
+Steps 1 to 4 are done, with the differences listed in section 6. **Next:** phase 5 of M3, after approval. Still open: the trials that close M2, and C5.
 
 1. Merge pull request 3; new branch from `main`.
 2. ADR for the context layer (section 4), pack format (5.1) and stored conversations, with the documents of section 7 corrected.

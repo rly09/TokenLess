@@ -6,7 +6,8 @@ page references, and reports measured token counts.
 **Status:** working local prototype: it indexes a PDF and selects the passages for a question within a
 token budget, on the command line, as a local MCP server for AI clients, or in a desktop application.
 It also carries the state of a task between AI tools in a context pack.
-It can be installed as Python packages, which are not published yet. There is no public HTTP API or browser extension.
+It can be installed as Python packages, which are not published yet. There is no public HTTP API. A browser extension
+shows the stored packs, copies text and inserts it into ChatGPT and Claude after a click. It is a prototype for macOS: [docs/BROWSER_EXTENSION.md](docs/BROWSER_EXTENSION.md).
 Product overview: [docs/README.md](docs/README.md). Findings:
 [docs/PHASE0_REPORT.md](docs/PHASE0_REPORT.md).
 

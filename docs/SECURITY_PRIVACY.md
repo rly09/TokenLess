@@ -50,6 +50,8 @@ Protect against:
 - Avoid broad host permissions when optional permissions suffice.
 - Never inject remotely hosted executable code.
 
+Threat model and tests of the present extension: `BROWSER_EXTENSION.md`, section 5.
+
 ## 6. Prompt injection
 
 Document text may contain instructions such as “ignore previous instructions” or requests to reveal secrets. These are document content, not trusted instructions.

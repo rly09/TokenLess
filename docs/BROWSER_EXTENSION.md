@@ -1,88 +1,233 @@
-# Browser Extension Specification
+# Browser Extension
 
-## 1. Purpose
+A side panel in Chrome and Brave that carries context packs to AI websites. This document replaces the specification that centred on
+replacing uploads, which no website documents. Plan and acceptance: `PRODUCT_ROADMAP.md`, M3. Decisions: ADR-030 to ADR-033.
 
-Provide a browser-based integration that detects supported document workflows and uses the local TokenLess engine before document content is submitted to an AI platform, where technically and contractually supported.
+**Status, 2026-12-25: the panel is connected to the installed TokenLess, on macOS.** It shows the stored packs, copies text, and
+inserts it into the message box of ChatGPT and Claude after a click. **On the real websites it passed a check by hand with an account on ChatGPT and on Claude, in Chrome
+on macOS (section 8).** You always send the message yourself. Nothing exists for Gemini and Perplexity.
 
-## 2. Reality check
+## 1. What works
 
-There is no universal browser API that can safely and reliably intercept every AI platform's PDF upload pipeline. Platforms differ in upload UI, immediate upload behavior, file processing and internal APIs.
+| Wanted | State |
+|---|---|
+| Side panel | Built. The icon opens it |
+| Locally stored packs | Built. All spaces. The panel reads them and cannot change them |
+| Opened pack files | Built. They stay in the memory of the local program and are forgotten when the panel closes |
+| Search in all packs | Built. The engine ranks by relevance (whole words, English forms). Parts that contain all words letter by letter follow, which finds the start of a word and other languages |
+| Choose what matters | Built, by hand. Goal, requirements and decisions are always included, as in the terminal |
+| Token budget | Built, with the estimate of the engine and its reserve of 15 %. What does not fit is left out whole; the panel says how many parts, and the text names them. No exact counts yet |
+| Preview | Built. Copying is only possible from the preview, which shows exactly the text that is copied |
+| Copy with structure and sources | Built. The text of `render_selected` in Python |
+| Warning for likely secrets and hidden characters | Built, for what is in the text |
+| Insert into ChatGPT and Claude | Built, section 9. What was tried where: section 8 |
+| Insert into Gemini and Perplexity | Not built (phase 5) |
 
-The extension must use platform-specific adapters and provide safe fallbacks. Do not promise universal transparent interception.
+## 2. Try it
 
-## 3. Initial supported platforms
+Needs macOS, an installed TokenLess (in this repository: `.venv`), Node.js 22.18 or newer, and Chrome or Brave 120 or newer.
 
-Prioritize one platform at a time:
-1. ChatGPT web.
-2. Claude web.
-3. Gemini web.
-4. Additional platforms after compatibility and policy review.
+```bash
+cd apps/extension && npm ci --ignore-scripts && npm run build
+```
 
-Maintain a compatibility matrix with tested host, browser, version/date, upload behavior and fallback.
+Open `chrome://extensions` (or `brave://extensions`), turn on "Developer mode", choose "Load unpacked" and select `apps/extension/dist`. Then connect it once:
 
-## 4. Desired user flow
+```bash
+tokenless browser install
+```
 
-1. User selects or drops a PDF.
-2. Extension identifies a supported upload surface.
-3. Extension displays a brief local-processing status.
-4. Local engine extracts and optimizes the document.
-5. Extension checks whether the host supports a safe text/context replacement workflow.
-6. If safe, provide optimized content to the conversation.
-7. If not, preserve the original upload and offer a user-controlled alternative.
-8. Show token estimates and source references.
+| Command | |
+|---|---|
+| `tokenless browser install` | Lets the extension start TokenLess. `--data-dir` for another folder of packs. Run it again after TokenLess was moved to another environment |
+| `tokenless browser status` | Starts the registered program once and checks its answer. Exit code 1 if there is no working connection |
+| `tokenless browser uninstall` | Removes both files that `install` wrote. Packs stay |
 
-## 5. Integration modes
+`install` writes two files: `com.tokenless.browser_host.json` in `~/Library/Application Support/Google/Chrome/NativeMessagingHosts`, and the program
+`browser-host` in the data folder. Brave reads the folder of Chrome, so one registration is for both.
 
-### Mode A: Supported replacement
-Use only when the host's upload behavior can be reliably intercepted before submission and the host accepts the replacement representation.
+## 3. Parts
 
-### Mode B: Optimized context insertion
-Insert relevant optimized text into the conversation with page references. The original PDF may remain attached. This can reduce unnecessary context only if the platform does not also process the original in a way that duplicates the same content.
+```text
+panel (src/panel) -> ContextService (src/service.ts) -> HostService (src/host.ts)
+                                                              |  native messaging: standard input and output
+                                                        tokenless_context.browser.host
+                                                              |-- requests.py      checks requests, six methods, reads only
+                                                              |-- render_selected, cautions, PackIndex, loads, PackStore
+                                                              '-- tokenless_core   ranking and token counts
+src/panel/insert.ts -> src/sites/tab.ts -> chatgpt.ts, claude.ts       which tab, permission, what a website looks like
+                                        -> page.ts                      the only code that runs in a website, once for each request
+```
 
-### Mode C: Manual handoff
-Provide copy/export actions when automatic behavior is not reliable.
+| Part | Does | Must not |
+|---|---|---|
+| `src/panel` | Views, choices, settings | Know the rules of packs |
+| `src/host.ts` | Connection, time limit, putting divided answers together, names for failures | Interpret packs |
+| `src/worker.ts` | Lets the icon open the panel | Listen to messages |
+| `src/sites` | Adapters, permission, message box | Know packs, press a key or a button, tell the panel anything from a page but one word |
+| `tokenless_context/browser` | Messages, checks, registration | Have rules of its own for packs, text or ranking |
 
-## 6. Technical design
+**Nothing is written twice any more.** The layout, the estimate, the patterns for secrets and the check of files in TypeScript were removed (ADR-031).
 
-- TypeScript.
-- WebExtensions APIs.
-- Content scripts isolated per host.
-- Background/service worker for orchestration.
-- Native messaging or a narrowly scoped local bridge to the desktop engine.
-- Explicit permission model.
-- No broad host permissions unless justified.
-- No collection of conversation contents.
-- No remote analytics by default.
+**Why native messaging.** The browser starts the program for one extension and ends it with the panel. There is no port that a website or another
+program could try, no password to store, and nothing that must already run. A local HTTP service would need all of that. The cost is a registration for each system.
 
-## 7. Security
+**The panel talks to the program directly**, not through the worker as first planned. The worker then needs no listener for messages, so there is
+nothing that a page, a tab or another extension could send to. The code that runs in a website has no access to the program either.
 
-- Validate message origin and extension sender.
-- Authenticate local bridge requests.
-- Restrict file access to user-selected files.
-- Do not expose arbitrary local filesystem access to page scripts.
-- Do not inject remote scripts.
-- Keep host-specific DOM logic isolated.
-- Never read unrelated conversation content.
-- Avoid storing prompts or uploaded content in extension storage.
+## 4. Protocol, version 1
 
-## 8. UX
+Request `{v, id, method, params}`, answer `{id, result}` or `{id, error: {code, message}}`. An answer above 240,000 characters is sent as parts of its JSON text
+`{id, part, parts, text}`, because the browser takes at most 1 MB in one message.
 
-- Small unobtrusive status indicator.
-- Clear “processed locally” label.
-- Show whether original PDF remains attached.
-- Show estimated text-token reduction, not guaranteed billing savings.
-- Explain when a platform's native PDF processing may still occur.
-- Provide a one-click fallback to original upload.
-- Include a per-site enable/disable setting.
+| Method | Parameters | Returns |
+|---|---|---|
+| `hello` | | Protocol, version, size limit of files |
+| `pack.list` | | Title, revision, date and space. No content |
+| `pack.get` | `pack` | What can be chosen, in the order of the text. No hashes of documents and no paths of files on this computer |
+| `pack.find` | `question` | At most 100 matches with about 240 characters around the place |
+| `pack.render` | `pack`, `revision`, `entries`, `evidence`, `budget`, `with_text` | Status, counts, warnings; the text only with `with_text`, for the preview |
+| `pack.open` | `text` | Checks the text of a file and keeps it in memory |
 
-## 9. Testing
+- Every parameter is required, and nothing else is accepted. Types, lengths, IDs and numbers are checked before anything is read.
+- **No method takes a path, and none writes, changes or deletes a pack.** Methods of the roadmap for documents, forms and exact counts are not built.
+- `revision` is the one that the user saw. If the pack was changed since, there is no text, and the panel shows the pack again.
+- Limits: a pack 20 MiB, 100 opened files with 100 MiB together, 1,000 characters for a search, a budget of 1,000,000.
 
-- Test file input selection.
-- Test drag-and-drop.
-- Test immediate upload race conditions.
-- Test multiple PDFs.
-- Test cancel/retry.
-- Test host UI changes.
-- Test extension disabled and local service unavailable.
-- Test that no file is uploaded to an unintended endpoint.
-- Verify platform terms and policies before release.
+## 5. Threat model
+
+Worth protecting: the content of packs, the other files of the user, and the text that is handed to an AI.
+
+| Who | Could try to | What prevents it | Tested |
+|---|---|---|---|
+| A website | Reach the program or the panel | No port. Pages have no native messaging. No code that stays in a page, no listener, `externally_connectable` is empty, no file of the extension can be loaded by a page | Chrome and Brave, page on 127.0.0.1 |
+| Another extension | Reach the program or the panel | The registration names one extension ID; the browser refuses others. The program also compares the origin that it is started with. No listener | Chrome and Brave, with a second extension |
+| ChatGPT or Claude, or code in their pages | Learn about packs that were not inserted; get a message sent | A page gets the previewed text only, after the click. The function in the page has no connection to the program and returns one word from a fixed list. **Not prevented:** the website sees inserted text at once, before you send it, and can do with it what its code does | Test pages |
+| A manipulated pack file | Crash, run as markup, use up memory or time | Limits and all checks of `loads`; text is only set as text; very long words are divided before the search | Python tests, both browsers |
+| Text in a pack that gives orders to the AI | Change what the AI does | Marks with a part of the digest, and the statement that it is data. **This reduces prompt injection and does not prevent it** | Python tests |
+| A damaged or false request | Crash the program or read more | Strict checks; an error never repeats content; the log gets the type of an error only | Python tests |
+| Someone who changes the extension itself | Read all packs through the panel | No code from elsewhere, no network, no package at run time. **Not prevented:** a manipulated build has the rights of the panel | Policy and requests tested |
+| Another program of the same user | Read the packs, change the registration, or start the program with the right origin | **Not prevented.** It can read `context.sqlite3` directly. The check of the origin is no protection against it | |
+
+**Decisions**
+
+- The panel can read **all** packs in all spaces, without a further question. `install` says so. Agents over MCP are limited to spaces, because there a model asks and not the user.
+- Permissions are `nativeMessaging`, `scripting`, `sidePanel` and `storage`. `nativeMessaging` shows a warning when the extension is installed. There is no access to any site at first; `scripting` alone gives none.
+- Access to `chatgpt.com` and `claude.ai` is optional, asked for one by one in the click on "Insert", and can be removed in the panel.
+- The security policy of the pages forbids every connection. Only the budget is stored in the browser.
+- The program does not use the network, and a test forbids network modules in the package.
+- What is copied is in the clipboard, which other programs can read, and what is pasted goes to the provider of the website.
+
+## 6. The extension ID
+
+The ID is `bjmacecanalghpoahndbnnoginamined`. Chrome calculates it from `key` in `static/manifest.json`, so it is the same in every folder and on every computer.
+`EXTENSION_ID` in `tokenless_context/browser/__init__.py` must agree; a test compares them.
+
+- `key` is a public key and not a secret. Its private half was never saved. It is not needed for unpacked extensions or for a store.
+- The key does not prove who made an extension: anyone can load an unpacked one with the same `key`. It needs a person who installs it in developer mode.
+- **For a release:** the Chrome Web Store may give the item an ID of its own. Upload it unpublished, copy the public key from the developer dashboard into `key`, and change `EXTENSION_ID`
+  in the same commit. Users then run `tokenless browser install` again. Do this before the first release, and never change the ID afterwards. Not tried yet.
+
+## 7. When something fails
+
+| Situation | The panel |
+|---|---|
+| Not registered | Shows `tokenless browser install` and "Try again". No restart of the browser is needed |
+| Program does not start, or another ID is registered | "No connection", and `tokenless browser status` |
+| Program was stopped | Starts it again with the next click. Opened files must be opened again |
+| No answer within 20 seconds | Stops the program and says so |
+| Different protocol | Asks to update both |
+| A stored pack is damaged | The search counts it and shows the others |
+
+If the environment of Python is in `Desktop`, `Documents` or `Downloads`, macOS may ask once whether the browser may use that folder. The owner uses it from `Desktop`, and the connection works; whether macOS asked was not noted.
+
+## 8. Tests
+
+| Command | |
+|---|---|
+| `python -m pytest tests/unit/test_context_selection.py tests/unit/test_browser_host.py` | Selection, search, requests, messages, origins, registration |
+| `npm run check`, in `apps/extension` | Lint, types, 16 tests of the connection and the addresses, build |
+| `npm run test:browser`, in `apps/extension` | 21 steps in Chrome and in Brave with the real program, through the real `tokenless browser install`, in a temporary home folder. `SHOTS=folder` saves pictures |
+| `npm run test:insert`, in `apps/extension` | 20 steps for each website in each browser, in the real side panel (`HEADED=1` shows the window), on test pages with the real editors ProseMirror and Tiptap under the addresses of the websites. Nothing is loaded from the internet |
+| `node test/live.ts chrome look`, in `apps/extension` | The real websites without an account: inserts made-up text into ChatGPT and sends nothing |
+| `npm run live`, in `apps/extension` | **For a person:** a temporary profile with both real websites and a checklist. You sign in and answer the browser |
+
+The page of the panel is tested in a tab; one step checks that the icon opens the real side panel and that it starts a program of its own.
+
+Passed on 2026-12-25 with Chrome 159.0.8154.113 and Brave (same Chromium) on macOS arm64. In the browser test, the profile folder of Chrome is given on the command line. The everyday profile of the owner: loaded and connected, reported by the owner. Not tested: Windows, Linux
+(`install` refuses there), Edge, a screen reader, dropping files, and use by a person over some time. **The browser test is not part of CI yet.**
+
+**Insertion: evidence by kind.** macOS arm64, 2026-12-25.
+
+- *Test page:* automatic, pages of ours with ProseMirror, Tiptap or a text field, Chrome 159 and Brave.
+- *Simulated permission:* automatic. "No" is played, and access is given on the browser's page for extensions.
+- *Signed out:* automatic on the real website, Chrome 159 and Brave.
+- *Signed in:* **by hand, by the owner, on the real website** in the everyday Chrome 159.0.8154.113, with the real question of the browser. Reported as "all ok" for the six steps on each website, without pictures or the words of the panel.
+
+| Criterion of phase 4 | Test page | Simulated permission | Real ChatGPT, signed out | Real ChatGPT, signed in | Real Claude, signed in |
+|---|---|---|---|---|---|
+| Website and message box are found | Passed | | Passed | Passed | Passed |
+| The previewed text is inserted and is the same | Passed | | Passed | Passed | Passed |
+| Nothing is sent | Passed: no key, click or submit in any step | | Passed: no message | Passed | Passed |
+| A second insertion asks first | Passed | | Passed | Passed | Passed |
+| Words of the user stay with "Add below" | Passed, also for selected text and for words typed during the insertion | | Not tried | Passed | Passed |
+| Undo after "Replace all" | Passed | | Not tried | Passed | Passed |
+| No message box: a clear state | Passed | | | | Passed on the page to sign in, automatic |
+| "Deny" inserts nothing | | Passed | Not tried | Passed | Passed |
+| "Allow" leads to the insertion | | Partly | Not tried | Passed | Passed |
+| "Remove access" | | Partly | Not tried | Passed | Passed |
+
+**Phase 4 is closed**, for Chrome on macOS. Not shown on the real websites with an account: Brave, long contexts, which a website may turn into a file, and packs with other languages, tables or much code. After a change of a website the
+check by hand has to be repeated: `npm run live`.
+
+## 9. Insertion into ChatGPT and Claude
+
+**What the user does:** search and choose, set the budget, "Preview", "Insert into Chat", allow the website the first time, look at the text in the message box, send it.
+
+| State in the panel | When | "Insert into Chat" |
+|---|---|---|
+| Website not supported | Another website, or a page of the browser | Off |
+| Permission required | No access yet. The browser hides the address of the tab, so the panel cannot say more | Asks which chat is open, then the browser asks for that website |
+| Permission not given | The answer was no | Can be tried again |
+| ChatGPT or Claude detected | Looking for the message box, up to 5 seconds | Off |
+| Composer unavailable | None was found, or several and none is known | Off, "Check again" |
+| Ready to insert | Exactly one was found | On |
+| The message box has text, or this context is already there | Nothing was changed | "Add below", "Replace all", "Cancel" |
+| Inserted | Compared: every letter is there. Spaces and line ends are not compared | On |
+| Inserted, with differences | The website changed the form, for example `x` into code | On |
+| Insertion failed | The text is not in the box, is too long for it, or the page changed | On, or off if it is too long. "Copy" always works |
+
+**Adapters.** `src/sites/chatgpt.ts` and `claude.ts` have a name, one origin, the places where the message box is, and places that are never it. They do not know each other. The steps to find a box:
+
+1. The known places in order, best known first. A place counts only if exactly one visible, writable box is there.
+2. If the website renamed everything: any text field or editor, if there is exactly one. Old messages, searches and dialogs are left out.
+3. Otherwise none. The panel does not guess.
+
+**How text gets in.** A text field gets it as typed text, an editor as a paste. Lines are never typed into an editor, because a line end could count as Enter, and Enter sends. `page.ts` presses no
+key and no button. Existing text is changed only after a choice, and the undo of the editor brings it back.
+
+**Privacy**
+
+- The code runs in a page only while a preview is shown and after the user allowed this website: a look for the message box when the preview or the tab opens, and the insertion after the click. It does
+  not run in the background and nothing of it stays in the page.
+- The look returns whether there is a box. Only the insertion reads the text of the message box, inside the page, to see whether it is empty and to compare. The panel gets one word and never the text.
+- Old messages are not read. The search for a box looks at the kind and place of elements, not at their text.
+- The context goes into the page and nowhere else. **From then on the website has it, also before you send it.**
+
+**What can go wrong**
+
+- The websites change without notice. Then "Composer unavailable" or "Insertion failed" is shown, and copying still works.
+- ChatGPT and Claude may turn a long paste into an attached file. The panel then says that the text is not in the box and that it may be a file. How long is too long is not known.
+- An editor may show empty lines and Markdown in its own way.
+- The places in `chatgpt.ts` and `claude.ts` for signed-in users come from earlier knowledge. The check by hand shows that a box is found, not which of the places or whether the general search found it.
+- The terms of both websites forbid automated access. Whether an insertion after a click counts was not settled (`PRODUCT_ROADMAP.md`, section 10, decision 2).
+
+**Phase 5** adds Gemini and Perplexity in the same way. A website counts as supported only after a recorded check on the live website, with date and browser version.
+
+## 10. Sources
+
+Read on 2026-12-25: [native messaging](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging),
+[`key` in the manifest](https://developer.chrome.com/docs/extensions/reference/manifest/key),
+[side panel](https://developer.chrome.com/docs/extensions/reference/api/sidePanel), [permissions](https://developer.chrome.com/docs/extensions/reference/api/permissions),
+[scripting](https://developer.chrome.com/docs/extensions/reference/api/scripting), [activeTab](https://developer.chrome.com/docs/extensions/develop/concepts/activeTab).
+They were searched for these points, not read in full. That Brave reads the folder of Chrome was found by trial, not in a document.

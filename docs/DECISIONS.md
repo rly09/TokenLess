@@ -379,6 +379,82 @@ Record important decisions here. Add new entries rather than silently changing p
 - Evidence: applied to the 33 runs until then, these rules would have cost about 54% less. This is a calculation, not a measurement.
 - Date: 2026-12-24
 
+## ADR-030: Browser extension as a panel behind one interface
+
+- Status: **Proposed**
+- Context: The extension must reach stored packs through the installed TokenLess and later insert text into several websites. Websites change, and their terms forbid automated reading.
+- Decision:
+  1. Manifest V3 and TypeScript, in `apps/extension`. No user interface framework and no package at run time.
+  2. The panel knows only the interface `ContextService`. Opened files answer it now, the local service later.
+  3. The connection will be native messaging, with one extension ID in the registration. No local HTTP port.
+  4. Each website gets an adapter of its own, which runs only after a click on "Insert", with a permission for that one site. No script stays in a page, no conversation is read, and nothing is sent.
+  5. Permissions are added with the feature that needs them. The prototype has `sidePanel` and `storage`, and a security policy without any connection.
+  6. Text can be copied from the preview only, so that the user has seen it.
+- Alternatives:
+  - A framework such as React: more code in a small panel, and one more thing to review.
+  - All permissions from the start: more warnings for the user, without a use.
+- Consequences: Pack files must be opened again after the panel closes, until the service is connected.
+- Evidence: `apps/extension/test`. Point 3 was built with ADR-032. Point 4 was built with ADR-033.
+- Date: 2026-12-25
+
+## ADR-031: Layout of packs in TypeScript, until the service is connected
+
+- Status: **Superseded by ADR-032.** The TypeScript layout was removed on 2026-12-25
+- Context: The roadmap forbids pack rules and counting in the extension. Without the host there would be no preview and no budget to try.
+- Decision:
+  1. The prototype repeats the layout of `render_pack`, the estimate of tokens and the patterns of `caution.py`. It does not repeat ranking or selection: the user chooses, and the search is a plain filter.
+  2. The rules of the format come from the JSON Schema of the package.
+  3. Cases written by Python are tested on both sides, character by character.
+  4. The layout is removed when `pack.render` of the host exists.
+- Alternatives:
+  - Build the host first: the owner asked for the panel first.
+  - Python in the browser through WebAssembly: large, and not tried.
+- Consequences: Until then a change of the layout needs a change in two places. The test in Python fails if the cases are not written again.
+- Date: 2026-12-25
+
+## ADR-032: The browser starts TokenLess through native messaging
+
+- Status: **Proposed**
+- Context: The panel needs stored packs, search, text and counts without a second implementation, and without giving websites a way in.
+- Decision:
+  1. The browser starts `tokenless_context.browser.host` for one extension ID. The program reads only, has six methods, and none takes a path.
+  2. The panel connects directly. The service worker has no listener for messages. This changes the plan of the roadmap, where it passes messages on.
+  3. `render_selected` and `PackIndex` are public in `tokenless_context`. The host has no rules of its own. `render_pack` gives the same text as before.
+  4. Search across packs is the BM25 of the engine over all parts together, then parts that contain every word letter by letter.
+  5. A fixed `key` in the manifest gives the ID. One constant in Python repeats it, and a test compares them.
+  6. The panel sees all spaces. Opened files stay in the memory of the program.
+  7. The host is part of `packages/context`, not a package of its own, and is started with `python -P -m`. The registration writes down the data folder, because a browser does not know the variables of a terminal.
+  8. macOS only until other systems are tried. `install` refuses there.
+- Alternatives:
+  - HTTP on 127.0.0.1: an open port, a secret to store, protection against requests from pages, and a program that must already run.
+  - Messages through the worker: one more place that receives messages, without a use.
+  - A folder for Brave: Brave did not read its own folder in the trial.
+- Consequences: The panel needs an installed TokenLess. A program of the same user can read the packs anyway; this is not a border.
+- Evidence: `tests/unit/test_browser_host.py`, `tests/unit/test_context_selection.py`, `apps/extension/test`.
+- Date: 2026-12-25
+
+## ADR-033: Insertion after a click, with one permission for each website
+
+- Status: **Proposed**
+- Context: Context should get into the message box of ChatGPT and Claude without a broad permission, without reading conversations and without sending anything.
+- Decision:
+  1. `chatgpt.com` and `claude.ai` are optional permissions, asked for one by one in the click. The user names the website the first time, because the browser hides the address of a tab without a permission.
+  2. No content script. One function is run in the page for each request, and returns one word from a fixed list.
+  3. While a preview is shown, the panel looks in a website that was allowed whether there is a message box. "Insert" is off without one.
+  4. An editor gets the text as a paste, a text field as typed text. Never Enter, never a click.
+  5. A box with text is changed only after "Add below" or "Replace all".
+  6. A box must be the only one that fits. Otherwise nothing is inserted.
+  7. The result is compared in the page. The panel says "Inserted" only if every letter is there.
+  8. If the text of the box changes between the look and the insertion, nothing is inserted and the user is asked.
+- Alternatives:
+  - `tabs` or `activeTab` to know the address earlier: the first can see every address, the second gives access to any page after a click on the icon.
+  - Asking for both websites at once: more than is needed.
+  - Using the inside of the editors from the page's own code: exact, but depends on hidden parts of the websites and runs together with their code.
+  - Typing line by line: a line end can send the message.
+- Consequences: One more click the first time. A changed website can need a new release.
+- Evidence: test pages with simulated permissions, `apps/extension/test/insert.ts`; ChatGPT signed out, `live.ts`; ChatGPT and Claude signed in, with the real question for the permission, checked by hand by the owner on 2026-12-25 in Chrome 159. The table is in `BROWSER_EXTENSION.md`, section 8.
+- Date: 2026-12-25
+
 ## Open questions
 
 Question 4 is answered for Phase 1 by ADR-011. A threshold for question 9 is proposed in `TOKEN_BENCHMARKING.md`, section 9.
@@ -391,7 +467,7 @@ Question 4 is answered for Phase 1 by ADR-011. A threshold for question 9 is pro
 5. What is the acceptable local memory footprint?
 6. Which OCR engine gives the best quality/resource trade-off?
 7. Is desktop packaging needed for the first public MVP?
-8. What local authentication mechanism will be used for browser-to-service communication?
+8. What local authentication mechanism will be used for browser-to-service communication? Proposed in ADR-032: native messaging with one extension ID, tried on macOS.
 9. What quality threshold is required before enabling balanced/compact profiles?
 10. Which name and domain will be used after trademark review?
 

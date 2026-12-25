@@ -117,6 +117,16 @@ Python versions; whether the window works there is not known. On Linux it needs 
 One test of the memory limit failed in two early runs on macOS, first by too little memory, then by too much. The limit counts addresses
 and is not exact there (`SECURITY_PRIVACY.md`, section 11). The test now stays far from the edge.
 
+## Browser extension
+
+| Part | Result |
+|---|---|
+| Side panel | Passed in Chrome 159 and Brave on macOS arm64, 2026-12-25, by an automatic test that is not in CI. Windows, Linux and Edge: not run |
+| Connection to the installed TokenLess | Passed in the same test with Chrome 159 and Brave on macOS arm64. **Windows and Linux: `tokenless browser install` refuses, because it was not tried there.** Edge: not run |
+| Insertion on ChatGPT without an account | Passed on the real website in Chrome 159 and Brave, macOS arm64, 2026-12-25 |
+| Insertion on ChatGPT and on Claude with an account | Passed on the real websites in Chrome 159, macOS arm64, 2026-12-25, **by hand**. In Brave on test pages only |
+| Insertion on Gemini and Perplexity | **Not built and not tried** |
+
 ## Windows details
 
 - `.gitattributes` keeps line endings as LF and PDFs binary, because goldens and hashes are compared exactly.

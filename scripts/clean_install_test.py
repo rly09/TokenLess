@@ -105,6 +105,23 @@ def main() -> None:
         use(Computer(Path(folder).resolve()), options)
 
 
+def use_browser(computer: Computer) -> None:
+    """The registration for the extension, in a home folder of its own."""
+    if sys.platform != "darwin":
+        computer.run("tokenless", "browser", "status", expected=1)
+        return
+    before = computer.environment
+    home = computer.folder / "home"
+    home.mkdir()
+    computer.environment = {**before, "HOME": str(home)}
+    computer.run("tokenless", "browser", "install")  # starts the registered program once
+    computer.run("tokenless", "browser", "status")
+    computer.run("tokenless", "browser", "uninstall")
+    check(not list(home.rglob("*.json")), "a registration was left behind")
+    computer.environment = before
+    print("Browser connection: OK")
+
+
 def use(computer: Computer, options: argparse.Namespace) -> None:
     install_wheels(computer, options)
     papers = computer.folder / "papers"
@@ -114,6 +131,7 @@ def use(computer: Computer, options: argparse.Namespace) -> None:
     use_setup(computer, pdf, options)
     use_commands(computer, pdf, options)
     use_packs(computer, pdf)
+    use_browser(computer)
     use_mcp(computer, pdf, options)
     check(hashlib.sha256(pdf.read_bytes()).hexdigest() == before, "the PDF was changed")
     if options.desktop:

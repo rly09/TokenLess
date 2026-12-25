@@ -5,6 +5,8 @@ The plan that follows from it is `PRODUCT_ROADMAP.md`. No code, branch, benchmar
 
 **Update, same day: milestone M2 (context packs) is built and merged into `main`.** Section 9 has the results. Sections 1 to 8 show the state before it, except where they say otherwise.
 
+**Update, 2026-12-25: a prototype of the extension's side panel exists**, on the local branch `feature/m3-browser-extension`, not pushed or merged. Section 10 has the results.
+
 ## 1. Result
 
 - **The document half of the vision is built and tested.** Extraction, search, budget, citations, MCP server and Python package work.
@@ -195,3 +197,105 @@ the core are needed" is still right for the whole product, not for M2.
 - **Subheadings of a section** (`Requirements`, then `For Windows`) cannot be placed safely: under `Decisions`, "Rejected alternatives" would turn a rejected option into a decision.
   Decided: what stands below becomes notes, with or without markers, and `create` and `add` name such headings in a warning. A wrong section is worse than none.
 - State of the slow search on 2026-12-24: a fix is written, but not committed or merged, and waits for approval.
+
+## 10. Results of M3, phases 1 and 2
+
+Built on 2026-12-25 on top of `e580673`. The state before phase 3; section 11 replaces its limits. Decisions: ADR-030, ADR-031.
+
+| Check | Result |
+|---|---|
+| Panel in Chrome 159 and in Brave, macOS arm64, temporary profile | 16 steps passed: open, choose, budget, preview, copy, find, warnings, damaged files, keyboard, narrow and dark, storage, network, and the icon that opens the real side panel |
+| Text of the panel against `render_pack` | Equal, character by character, for 8 packs with 9 budgets each, except for the sentence that names what was left out. 35 good and bad files get the same verdict as in Python |
+| Extension: lint, types, tests | Clean, 51 passed |
+| Python, macOS arm64, Python 3.15 | 909 passed, 2 of them new. Lint, formatting and types clean |
+| A pack with 5,000 entries | Opened in about 0.25 s in one run |
+| Permissions | `sidePanel` and `storage` |
+
+No file of the Python packages, the frozen benchmarks or the golden files was changed.
+
+**Limits**
+
+- **No website was opened, and insertion does not exist.** That the panel is useful beside the four websites is an assumption.
+- The panel does not see stored packs. The user exports a file and opens it again each time the panel is opened.
+- The search is a filter for words. Neither the panel nor `tokenless_context` can search several packs by relevance.
+- The panel does not choose entries for a budget. The user does.
+- Tokens are estimates only. Exact counts need the service.
+- The layout exists twice for now (ADR-031). *Removed in phase 3.*
+- Not in CI. Not tried on Windows and Linux, in Edge, or with a screen reader. There is no icon, because TokenLess has no logo.
+
+**Blockers of section 4:** B4, B5 and B7 to B9 are unchanged and belong to phase 3.
+
+**Found in the audit**
+
+- `render_pack` cannot take a choice by the user, and its last sentence always gives the space as the reason. The panel says "Left out by the user".
+- Without access to a site, an extension does not see the address of the tab. So "Insert" cannot know which permission to ask for. To be settled before phase 4.
+- An unpacked extension gets its ID from its folder, but the host is registered for one ID. The manifest needs a fixed `key` before phase 3.
+
+## 11. Results of M3, phase 3
+
+Built on 2026-12-25. Design, protocol and threat model: `BROWSER_EXTENSION.md`. Decision: ADR-032.
+
+| Check | Result |
+|---|---|
+| `render_pack` before and after the change | Equal in 9,200 combinations of packs, questions and budgets |
+| `render_selected` against `render_pack` | Everything selected: equal. The same parts left out: equal, except for the reason. Tests in `test_context_selection.py` |
+| Python, macOS arm64, Python 3.15 | 1,002 passed, 95 of them new. Lint, formatting and types clean |
+| Extension: lint, types, tests | Clean, 13 passed. The 51 tests of phase 2 tested the removed TypeScript copies |
+| Chrome 159.0.8154.113 and Brave, real program, temporary home folder | 21 steps passed in each, several times |
+| Built wheels in an empty environment | Passed, with `tokenless browser install, status, uninstall` |
+| Speed, one computer | First connection 0.25 s; a pack with 5,000 entries opens in 0.3 s; first search in 200 packs with 10,000 entries 0.6 s, the next ones up to 5 ms |
+
+No file of `packages/core`, `packages/mcp`, the frozen benchmarks or the golden files was changed.
+
+**Found and corrected while testing**
+
+- The index of the search was built again for every question, because opening the store changes the time of its file.
+- After a change of the pack in a terminal, "Preview" stayed off, and a preview could have used a new selection that nobody had seen. The pack is now shown again first.
+
+**Limits**
+
+- **macOS only.** `install` refuses on other systems. Edge was not tried.
+- The tests use temporary folders. In the everyday profile of the owner, with the environment on the Desktop, the panel connects (reported on 2026-12-25).
+- In the first complete run of the browser test, both browsers were not connected within 5 seconds after `install`. It did not happen again in 18 later runs, and the cause was not found.
+  A slow first start of the new program is likely. The panel now shows "Connecting…" and the test waits for up to 25 seconds.
+- Tokens are estimates only. The panel does not choose entries for a budget by a question, although `render_pack` can.
+- The ranking of the search knows English word forms only.
+- The browser test is not in CI.
+
+**Blockers of section 4:** B7 is solved for macOS, and B8 is solved. B9 does not apply, because the panel holds the connection and not the worker. B4 and B5 concern PDFs in the panel and are open.
+
+## 12. Results of M3, phase 4
+
+Built on 2026-12-25. Adapters, states and privacy: `BROWSER_EXTENSION.md`, sections 5, 8 and 9. Decision: ADR-033.
+
+| Check | Result |
+|---|---|
+| Insertion on test pages, for ChatGPT and for Claude, in Chrome 159.0.8154.113 and in Brave, macOS arm64, temporary profiles | 20 steps passed in each of the four runs, and in Chrome also with visible windows |
+| **Real ChatGPT without an account**, Chrome and Brave | Passed: 921 characters inserted, equal letter by letter, asked before a second insertion, no message sent |
+| Real Claude without an account | "Composer unavailable" on the page to sign in, as it should be |
+| **Real ChatGPT and real Claude, each with an account**, everyday Chrome 159.0.8154.113 | Passed by hand, reported by the owner: deny, allow and insert, same text and nothing sent, asks a second time, "Add below", "Replace all" with undo, "Remove access" |
+| Panel of phases 2 and 3, Chrome and Brave | 21 steps passed in each |
+| Extension: lint, types, tests | Clean, 16 passed |
+| Python, macOS arm64, Python 3.15 | 1,002 passed. Lint, formatting and types clean |
+| A context of 704,313 characters on a test page | Inserted and compared in 1.0 to 1.5 s |
+
+No Python package was changed in this phase, only a test and the test data.
+
+**Found while building**
+
+- The page of ChatGPT without an account does not have `#prompt-textarea`, the name that is usually given for the message box. The adapter finds the present one.
+- After a page was loaded again at the same address, the panel still said "Inserted". Corrected.
+- The panel said nothing if the browser refused to remove an access. Corrected.
+
+- Words typed in the tenth of a second before the insertion were kept, but the panel spoke of a possible file. It now says that the box has text, and asks. Text that the user has selected is kept by "Add below"; this has a test now.
+
+**Review of the live check, 2026-12-25: phase 4 is closed** for Chrome on macOS. The first review left it open, because no results were handed in. The owner then checked both websites with an account and reported six of six steps
+as passed on each. This is a report by a person; no pictures or logs were kept. The table by kind of evidence is in `BROWSER_EXTENSION.md`, section 8.
+
+**Limits**
+
+- A program cannot answer the browser's question for a permission. Yes and no in the real window were checked by hand, and need a person again after changes: `npm run live`.
+- The test for a given permission uses a copy of the extension in which both websites are in `host_permissions`. The rest of the copy is the same.
+- The test pages use the same kinds of editor as the websites are believed to use. They are not copies of them.
+- Whether and when the websites turn long texts into files is not known. With an account, only short packs in Chrome were checked, not Brave.
+- macOS only. Not in CI.
