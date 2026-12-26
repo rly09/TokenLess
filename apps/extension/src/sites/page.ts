@@ -43,8 +43,9 @@ export async function inPage(request: PageRequest): Promise<PageAnswer> {
     for (const selector of request.composers) {
       const found = [...document.querySelectorAll(selector)].filter(usable);
       if (found.length === 1) return found[0] as HTMLElement;
+      if (found.length > 1) return null; // better no text than text in the wrong place
     }
-    return null; // none, or several: better no text than text in the wrong place
+    return null;
   };
   const read = (box: HTMLElement) =>
     box instanceof HTMLTextAreaElement ? box.value : (box.textContent ?? "");
@@ -70,6 +71,7 @@ export async function inPage(request: PageRequest): Promise<PageAnswer> {
   // An editor notices the cursor with a delay.
   box.focus();
   await wait(50);
+  if (find() !== box) return "unavailable";
   if (box instanceof HTMLTextAreaElement) {
     box.setSelectionRange(mode === "replace" ? 0 : box.value.length, box.value.length);
   } else {
@@ -78,18 +80,25 @@ export async function inPage(request: PageRequest): Promise<PageAnswer> {
     if (mode !== "replace") selection?.collapseToEnd();
   }
   await wait(50);
-  // The website may have drawn a new box, or the user may have typed. Then the user is asked again.
-  if (!box.isConnected) return "unavailable";
+  // The website may have drawn a new box or opened a dialog, or the user may have typed. From here to
+  // the insertion there is no pause, so nothing can change in between.
+  if (find() !== box) return "unavailable";
   if (read(box) !== before) return "has_text";
+  // A dialog can keep the cursor. Text must never follow it into a field of the dialog, and an editor
+  // without the cursor does not know where to add the text.
+  if (document.activeElement !== box) return "unavailable";
 
   if (box instanceof HTMLTextAreaElement) {
+    // This writes at the cursor, which is in this box. Unlike `setRangeText` it can be undone.
+    box.setSelectionRange(mode === "replace" ? 0 : box.value.length, box.value.length);
     if (!document.execCommand("insertText", false, added)) {
       box.setRangeText(added, box.selectionStart, box.selectionEnd, "end");
       box.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertText" }));
     }
   } else {
     // As a paste: editors take it as one text. Lines that are typed could count as Enter, and Enter
-    // sends the message.
+    // sends the message. The event goes to the box itself. If the editor does not take it, nothing
+    // else is tried.
     const data = new DataTransfer();
     data.setData("text/plain", added);
     const paste = new ClipboardEvent("paste", {
@@ -97,10 +106,8 @@ export async function inPage(request: PageRequest): Promise<PageAnswer> {
       bubbles: true,
       cancelable: true,
     });
-    const taken = !box.dispatchEvent(paste);
-    if (!taken && !box.closest(".ProseMirror, [data-lexical-editor]")) {
-      document.execCommand("insertText", false, added);
-    }
+    if (!box.contains(getSelection()?.anchorNode ?? null)) return "unavailable";
+    box.dispatchEvent(paste);
   }
 
   const wanted = letters(kept + added);

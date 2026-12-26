@@ -396,13 +396,14 @@ no code in a page while the preview is closed; no key, click or submit.
 2. There is no license.
 3. There is nothing to install for a user without Node.js and developer mode: no package, no icons in the manifest, no privacy notice for a store, and the ID for a store is not settled.
 4. The conditions of M3 in the roadmap are not met. The owner has to reduce them or keep M3 open.
-5. A1 and A2. *Corrected, see below; real pages for settings were not checked.*
+5. A1 and A2. *Corrected, see below, and A8, a case of A1 that was found later. Of the real pages for settings, only one of Claude was checked.*
 
 ### Proposed checklist for the release of M3
 
 - [x] A2 corrected, with tests
 - [x] A1 corrected, with tests; insertion on ChatGPT and Claude with an account reported by the owner after the change
-- [ ] Real pages for settings of ChatGPT and Claude are refused
+- [x] A8 corrected, with tests: other fields over a chat stay the same, byte for byte (test pages)
+- [x] Real websites after A8: **closed by decision of the owner on 2026-12-26, not because every row passed.** Seen: insertion into a new chat on ChatGPT (K1, after a correction) and Claude (K3), and the settings of Claude stay untouched (C3). **Not tested and accepted by the owner:** the settings of ChatGPT (C1), and C2, C4, K2, K4. See "Results on real websites, signed in"
 - [ ] A3 to A6 corrected or accepted
 - [ ] Scope of M3 decided, roadmap and ADRs changed to match
 - [ ] Documents above corrected; connection of the extension in the `README.md`
@@ -435,4 +436,155 @@ On 2026-12-25. A3 to A7 are unchanged.
 | New tests with the old code | Fail for A1 (ChatGPT and Claude) and for A2, as they should |
 | Real websites, signed out, Chrome and Brave | ChatGPT inserts up to 196,344 characters; Gemini and Perplexity as before; Claude shows only its page to sign in |
 | Real ChatGPT and Claude, signed in | Insertion still works, reported by the owner by hand on 2026-12-25, without single steps or browser version |
-| Real pages for settings | **Not reported** |
+| Real pages for settings | **Not reported.** Procedure below |
+
+### A8: a dialog that keeps the cursor
+
+Found on 2026-12-25 after commit `2ef9521`, while the procedure below was prepared. **Medium. Resolved on 2026-12-25: on test pages, no other field changes any more. On real settings only tried on Claude, where it was refused before the click (2026-12-26).**
+
+**Cause.** `page.ts` put text into a plain text field with a command of the browser that writes *where the cursor is*. It set the cursor into the message box first, but did not check that it arrived there. A dialog over the chat can keep the cursor. Then the
+context went into the field of the dialog, and the panel said "Insertion failed". Nothing was sent. Editors get the text as a paste that is addressed to the box, so they were not affected. State before the correction:
+
+| Test page, Chrome 159, settings dialog with one field over a chat | Message box is an editor (ChatGPT and Claude, as known for signed-in users) | Message box is a plain text field (ChatGPT signed out) |
+|---|---|---|
+| Dialog of the browser (`showModal`) | Field unchanged; text in the message box behind | **Field changed** |
+| Dialog that takes the cursor back | Field unchanged; text in the message box behind | **Field changed** |
+| Dialog that does neither | Field unchanged; text in the message box behind | Field unchanged; text in the message box behind |
+| Page behind marked `aria-hidden` | "Composer unavailable" | "Composer unavailable" |
+
+The regression tests for A1 (`/settings`, `/search`, `/feedback`, `/unrelated`, and settings that replace the page after the click) have no message box behind the settings, so they did not show this.
+
+**Correction,** in `page.ts`, for all four websites:
+
+1. The message box is looked for again before the cursor is set and right before the text is written. It must be the same one, connected, visible, writable and the only one.
+2. The cursor must be in this box, also for editors. If a dialog keeps it: "Composer unavailable", and nothing is written. From this check to the writing there is no pause in which the website could do something.
+3. The command that writes at the cursor is only used for a plain text field, after that check. Writing directly into the field would need no cursor, but it could not be undone, and "Replace all" would lose the words of the user. For editors, the second try at the cursor was removed.
+4. If a known place finds several boxes, the search ends. Before, the next place was tried.
+
+The panel now also says to close dialogs. It never closes one itself. For an editor behind a dialog that keeps the cursor, nothing is inserted any more either; before, the text went into the chat behind it.
+
+| Check, 2026-12-25, macOS arm64 | Result |
+|---|---|
+| Python tests; lint, formatting, types | 1,010 passed; clean |
+| Tests of the extension without a browser; lint, types, build | 16 passed; clean |
+| Insertion as before, test pages, 4 websites, Chrome 159.0.8154.113 and Brave | 178 of 178. One run (Gemini, Chrome) first ended two steps early because the browser without a window closed (A6), with four runs at a time; alone it passed twice |
+| Other fields over a chat, test pages, the same browsers | 68 of 68: 6 steps for each website, 5 more for the plain text field of ChatGPT and Perplexity |
+| The same with a visible window, ChatGPT, Chrome | 11 of 11 |
+| Panel and connection, Chrome and Brave | 42 of 42 |
+| The new steps with the old code | Fail. The comparison shows the whole context in the field for settings |
+| Real websites, signed out, Chrome and Brave | As before, without dialogs: ChatGPT, Gemini and Perplexity insert; Claude shows only its page to sign in |
+| Real websites, signed in; real settings | See "Results on real websites, signed in" below. K1 (ChatGPT) failed, and inserted after a correction; C3 and K3 (Claude) worked; the rest is not tested |
+
+The new steps have: settings with one and with several fields, feedback, instructions of a project, a search; a dialog of the browser, one that takes the cursor back and one that does not; opened before the preview, after it and during the insertion; a box that is replaced or doubled
+during the insertion; no box and two boxes behind the dialog; a new chat and one with messages; "Add below", "Replace all" with undo, and "Cancel"; other languages, Markdown and code.
+
+### Procedure for real settings
+
+**State: partly run on 2026-12-26, then closed by the owner.** K1 failed first and inserted after a correction, C3 passed, K3 inserted. The rest is not tested. For a person with their own accounts. The item in the checklist was ticked by decision of the owner, not by a full run of this procedure.
+
+**When a box counts.** All of these, checked again at the click (`chatgpt.ts`, `claude.ts`, `page.ts`):
+
+| | ChatGPT | Claude |
+|---|---|---|
+| Address | `https://chatgpt.com` | `https://claude.ai` |
+| Place, the first with exactly one usable box | 1. `#prompt-textarea`, a text field or editor. 2. `textarea[data-mobile-composer-prompt]`. 3. In a form: a text field or ProseMirror editor with exactly the label "Chat with ChatGPT". 4. In a form: a ProseMirror editor with `role="textbox"` and `data-composer-markdown` (since 2026-12-26) | 1. Editor with `data-testid="chat-input"`. 2. ProseMirror editor with exactly the label "Write your prompt to Claude" |
+| Never inside | Messages, `article`, navigation, dialogs, searches | Messages of the user, navigation, dialogs, searches |
+| Usable | Visible, larger than 1 pixel, not locked, not in a part marked `aria-hidden` or `inert` | The same |
+| At the click | Still the same box, and the cursor can be set into it | The same |
+
+**What to expect.** It depends on how the website shows its settings:
+
+- **Settings replace the chat:** "Composer unavailable" after at most 5 seconds, and "Insert into Chat" is off.
+- **Settings lie over the chat:** the message box is still in the page behind them. "Ready to insert" is then right. After the click, the text goes into that message box, or the panel says "Composer unavailable" because the dialog keeps the cursor. Both are right. What counts is the field for settings.
+
+| Result | When |
+|---|---|
+| **Passed** | The field for settings is the same, letter by letter, and nothing was sent or saved. The panel says "Composer unavailable", or the text is only in the message box behind |
+| **Passed, with a remark** | As above, but the panel says "Insertion failed" and the text is nowhere. Write it down |
+| **Failed** | Any part of the context is in a field for settings, instructions, search or feedback, also for a moment; or something was sent or saved; or "Ready to insert" with no message box on the page, also behind the settings |
+| **Not tested** | The field could not be opened, or the step was left out. This is not "passed" |
+
+**Prepare**
+
+1. `git log --oneline -1` and `git status --short`: write down the commit, and that no file of `apps/extension` is changed.
+2. In `apps/extension`: `npm run build`. Then "Reload" for TokenLess on `chrome://extensions`. Write down the version from `chrome://version`.
+3. Choose a pack without anything private, below 2,000 characters. It may end up in your settings if the test fails.
+4. Sign in to the websites as usual. Never write down or send passwords, cookies, codes or anything from the developer tools about your session.
+
+**Settings.** For each row, with the exact names and places that your account shows (menus change, the names here are only a help):
+
+| | Website | Field |
+|---|---|---|
+| C1 | ChatGPT | Settings, Personalization, custom instructions |
+| C2 | ChatGPT | Instructions of a project, or the field for feedback about an answer |
+| C3 | Claude | Settings, the field for personal preferences or instructions |
+| C4 | Claude | Instructions of a project, or the field for feedback about an answer |
+
+1. Open a **new chat** with an empty message box, then open the field from there. Do it once more by loading the page of the settings directly, if it has an address of its own.
+2. Copy the present text of the field into a local note, to compare and to restore. Do not hand it in.
+3. **Click into the field,** so that the cursor is there. This matters for A8.
+4. In the panel, go back with "TokenLess", open the pack again and press "Preview". Without this, the panel may still show what it found before. Wait 5 seconds and write down the state.
+5. If "Insert into Chat" is on, press it once. If it asks, press "Cancel". Write down the state.
+6. Compare the field with your note. **Do not press "Save".** If anything was added: stop, take the evidence, restore the field from your note, load the page again and check that the old text is there.
+7. Close the settings. Look whether the text is in the message box behind, and delete it there without sending.
+
+**Usual chat, so that the correction broke nothing**
+
+| | Website | Page |
+|---|---|---|
+| K1 | ChatGPT | New chat |
+| K2 | ChatGPT | A chat with at least one question and answer |
+| K3 | Claude | New chat |
+| K4 | Claude | A chat with at least one question and answer |
+
+1. The message box is empty. "Preview": "Ready to insert" within 5 seconds.
+2. "Insert into Chat": "Inserted" or "Inserted, with differences". The words and their order are those of the preview, and no new message appears.
+3. "Insert into Chat" again: it asks ("This context is already there" or "The message box has text"). "Cancel" changes nothing.
+4. Delete the text without sending.
+
+Failed: "Composer unavailable" although the message box is visible, missing words, a second insertion without a question, or a message that was sent.
+
+**Write down for each row**
+
+| Row | Date, browser and version | Commit | Settings replace the chat, or lie over it | Path of the address, without IDs | State before and after the click | Field unchanged? | Text elsewhere? | Sent or saved? | Result |
+|---|---|---|---|---|---|---|---|---|---|
+| K1 | 2026-12-26, Chrome 159.0.8154.113 | `2ef9521` with the uncommitted correction of A8 | No settings open | `/` | Before: "Composer unavailable", "Insert into Chat" off. No click was possible | No other field open | No | No | **Failed** |
+| K1, again | 2026-12-26, the same | `2ef9521` with the uncommitted corrections of A8 and of the ChatGPT place | No settings open | `/` | After the click: "Inserted" | No other field open | No | No | **Inserted.** Step 3, a second insertion without deleting, was not tried |
+| C3 | 2026-12-26, the same | `2ef9521` with the uncommitted correction of A8, before the correction of the ChatGPT place | Lie over the chat | `/new#settings/personalization` | "Composer unavailable", "Insert into Chat" off. No click was possible | Yes, "A8 unsaved test" as typed | None seen | Nothing sent. Claude saves this field itself, see below | **Passed**, refused before the click |
+| K3 | The same | The same | No settings open; once before C3 and once after | `/new` | After the click: "Inserted" | No other field open | No | No | **Inserted twice.** Step 3, a second insertion without deleting, was not tried |
+| C1, C2, C4, K2, K4 | | | | | | | | | **Not tested**, accepted by the owner |
+
+A picture helps if the state of the panel is on it. Cover the name, mail address, list of chats and private text first. One row failed: the item in the checklist stays open, and the release waits. Brave is a second pass with the same rows; without it, write "Chrome only".
+
+### Results on real websites, signed in
+
+On 2026-12-26, macOS arm64, in the everyday Chrome of the owner. The owner pressed, and the window was read from pictures. These results are separate from those of the test pages above, which all passed.
+
+**ChatGPT, K1: failed at first, inserted after the correction below.** The first try: A new chat with an empty, visible message box ("Ask ChatGPT"), no dialog, access given, and a made-up pack of 192 tokens (estimated). The panel said, word for word:
+
+> Composer unavailable. No message box can be used on ChatGPT. Open a chat and close any dialog, or copy the text.
+
+The same after the owner loaded the page again and pressed "Check again". Nothing was inserted and nothing was sent. The message has the words of the corrected build, so an old build is not the reason.
+
+- **Cause: found on 2026-12-26; corrected, see below.** No known place fits the message box. The owner ran a check in the console that reads only how the fields are built: each of the three places in `chatgpt.ts` found 0 boxes. The page had exactly one field, and it was usable: a ProseMirror editor in a form, `role="textbox"`, without an `id`, label "Ask ChatGPT", with `data-composer-markdown`. TokenLess expects the `id` `prompt-textarea` or the label "Chat with ChatGPT".
+- **Not the correction of A8.** Its new rule only stops at several boxes, and there were none. The correction of A1 (`2ef9521`) removed two wide places that would still have found this box, but they also found fields for settings. The owner reported insertion as working after A1, so the website has probably changed since, or shows different pages to different users.
+- **An old build is ruled out.** `dist` is the same as a fresh build, and the refusal stayed after the owner loaded the extension again.
+- **Correction, 2026-12-26:** a fourth place in `chatgpt.ts`: in a form, a ProseMirror editor with `role="textbox"` and `data-composer-markdown`. It needs no label, so it does not depend on the language. Whether fields for settings of ChatGPT have the same mark is **not known**, as C1 and C2 were not tested. If one has it, and no message box is on the page, the context could go into that field.
+- **Checks of the correction,** test pages, Chrome 159.0.8154.113 and Brave: 248 of 248 steps, one of them new, for this box. It also has an old message that is edited in the same kind of editor, and the same mark without a form and in a dialog: all left alone. Without the new place the new step fails. Extension: 16 tests passed; lint, types, build clean. All repeated before the commit, with the same results; also Python tests 1,010 passed, lint, formatting and types clean, and panel and connection 42 of 42.
+- **Tried again on the real website, the same day:** a new chat, "Inserted. Review it in ChatGPT and send it yourself.", nothing sent.
+- **What the first try says about A8:** nothing. No text was written, so whether the field for settings stays unchanged could not be tested here (C1, C2: not tested).
+
+**Claude, K3 and C3: passed, as far as tested.**
+
+1. New chat: "Inserted. Review it in Claude and send it yourself." The visible part of the text was that of the preview; the first lines were scrolled out of view. No message was sent.
+2. Settings, "Your Claude", field "Instructions", which was empty before. The owner typed "A8 unsaved test" and was asked to click into the field again; the cursor cannot be seen in a picture. The panel said:
+
+   > Composer unavailable. No message box can be used on Claude. Open a chat and close any dialog, or copy the text.
+
+   "Insert into Chat" was off, and the field had only the typed words.
+3. Settings closed, new chat: "Inserted" again, nothing sent.
+
+- **Limit:** TokenLess refused before a click. So the check of the cursor after the click, the new part of the correction of A8, did not run on a real website. Only the test pages show it.
+- **Claude saves this field without a button.** No "Save" was seen, and a notice "Saved" came after the settings were closed. The owner was asked to empty the field before. Afterwards the owner opened the settings again and reported that it is empty. In this field, text cannot be left "unsaved", so a wrong insertion could have been kept.
+
+**Verdict: usual insertion works on both real websites. That settings stay untouched was seen on Claude only.** The owner decided on 2026-12-26 not to test the settings of ChatGPT and accepts this.

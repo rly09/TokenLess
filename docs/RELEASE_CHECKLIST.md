@@ -32,6 +32,7 @@
 - [ ] Host capabilities verified against current official docs.
 - [ ] Compatibility matrix updated.
 - [ ] Upload interception claims match tested behavior.
+- [x] Browser extension, signed in, on the real ChatGPT and Claude: inserts into a new chat on both, and leaves open settings unchanged on Claude (seen on 2026-12-26). Settings of ChatGPT: **not tested, accepted by the owner.** See `IMPLEMENTATION_ASSESSMENT.md`, section 14.
 - [ ] Fallback tested.
 - [ ] No duplicate upload/context behavior.
 - [ ] User can disable integration.

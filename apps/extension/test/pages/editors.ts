@@ -28,6 +28,10 @@ const page = globalThis as unknown as {
   box: Box | null;
   keys: number;
   redraw: () => void;
+  /** Opens fields for something else, with the cursor in the first one, while the chat stays. */
+  open: (how: "modal" | "trap" | "plain" | "search", what: keyof typeof fields) => void;
+  /** Everything that can be written, except the message box. */
+  others: () => string[];
 };
 page.sent = [];
 page.keys = 0;
@@ -217,6 +221,40 @@ const known: Record<string, string> = onPerplexity
   ? { id: "ask-input" }
   : { "data-mobile-composer-prompt": "", "aria-label": "Chat with ChatGPT" };
 
+const words = "MINE: naïve 👩‍💻\n\t`x` &amp; [1]  \n";
+const fields = {
+  settings: `<label>Custom instructions <textarea>${words}</textarea></label>`,
+  several: `<input type="text" value="MINE"><textarea>${words}</textarea>
+    <div contenteditable="true" role="textbox"><p>MINE</p></div><textarea></textarea>`,
+  feedback: `<div class="ProseMirror" contenteditable="true" role="textbox"><p>MINE</p></div>`,
+  instructions: `<textarea aria-label="Project instructions">${words}</textarea>`,
+  search: `<input type="search" value="MINE">`,
+};
+page.open = (how, what) => {
+  const outer = document.createElement(
+    how === "modal" ? "dialog" : how === "search" ? "nav" : "div",
+  );
+  if (how === "trap" || how === "plain") outer.setAttribute("role", "dialog");
+  outer.style.cssText = "position: fixed; inset: 0 auto auto 0; width: 300px; height: 200px";
+  outer.innerHTML = fields[what];
+  document.body.append(outer);
+  if (outer instanceof HTMLDialogElement) outer.showModal();
+  const first = outer.querySelector("input, textarea, [contenteditable]") as HTMLElement;
+  first.focus();
+  if (how !== "trap") return;
+  // Many dialogs of websites take the cursor back.
+  document.addEventListener("focusin", (event) => {
+    if (!outer.contains(event.target as Node)) first.focus();
+  });
+};
+page.others = () =>
+  [...document.querySelectorAll("input, textarea, [contenteditable]")]
+    .filter((one) => !page.box?.element.contains(one))
+    .map((one) => ("value" in one ? String(one.value) : one.innerHTML));
+
+const marked = `<div class="ProseMirror" contenteditable="true" role="textbox"
+  data-composer-markdown><p>PRIVATE</p></div>`;
+
 document.body.append(form);
 const kinds: Record<string, () => void> = {
   "/": () => {
@@ -272,6 +310,27 @@ const kinds: Record<string, () => void> = {
   "/label": () => {
     const label = onClaude ? "Write your prompt to Claude" : "Chat with ChatGPT";
     page.box = (onClaude ? tiptap : proseMirror)({ "aria-label": label });
+  },
+  // ChatGPT when signed in, as seen on 2026-12-26: no known name or label. An old message is being
+  // edited in the same kind of editor.
+  "/marked": () => {
+    conversation();
+    document
+      .querySelector("[data-message-author-role]")
+      ?.insertAdjacentHTML("beforeend", `<form>${marked}</form>`);
+    page.box = proseMirror({
+      role: "textbox",
+      "aria-label": "Ask ChatGPT",
+      "data-composer-markdown": "",
+    });
+  },
+  // The same mark where it is not the message box: without a form, and in a dialog.
+  "/marked-elsewhere": () => {
+    form.remove();
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      `${marked}<div role="dialog"><form>${marked}</form></div>`,
+    );
   },
   "/none": () => {
     conversation();

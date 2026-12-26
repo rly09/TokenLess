@@ -103,7 +103,7 @@ export function insertion(text: string) {
     show(
       "failed",
       "Composer unavailable",
-      `No message box was found on ${site.name}. Sign in or open a chat, or copy the text.`,
+      `No message box can be used on ${site.name}. Open a chat and close any dialog, or copy the text.`,
     );
     choose(["Check again", () => void refresh(true)]);
   }

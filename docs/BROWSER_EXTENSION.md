@@ -149,7 +149,7 @@ If the environment of Python is in `Desktop`, `Documents` or `Downloads`, macOS 
 | `python -m pytest tests/unit/test_context_selection.py tests/unit/test_context_cautions.py tests/unit/test_browser_host.py` | Selection, search, warnings, requests, messages, origins, registration |
 | `npm run check`, in `apps/extension` | Lint, types, 16 tests of the connection and the addresses, build |
 | `npm run test:browser`, in `apps/extension` | 21 steps in Chrome and in Brave with the real program, through the real `tokenless browser install`, in a temporary home folder. `SHOTS=folder` saves pictures |
-| `npm run test:insert`, in `apps/extension` | 22 steps for each of the four websites in each browser (ChatGPT 23), in the real side panel (`HEADED=1` shows the window), on test pages with the real editors ProseMirror, Tiptap, Quill and Lexical under the addresses of the websites. One alone: `node test/insert.ts chrome gemini`. Nothing is loaded from the internet |
+| `npm run test:insert`, in `apps/extension` | 22 steps for each of the four websites in each browser (ChatGPT 24), then 6 with other fields over a chat (`dialogs`), and 5 more for the plain text field of ChatGPT and Perplexity (`fields`), in the real side panel (`HEADED=1` shows the window), on test pages with the real editors ProseMirror, Tiptap, Quill and Lexical under the addresses of the websites. One alone: `node test/insert.ts chrome gemini`. Nothing is loaded from the internet |
 | `node test/live.ts chrome look`, in `apps/extension` | The real websites without an account: inserts made-up text and sends nothing. One alone: add `gemini`, for example |
 | `npm run live`, in `apps/extension` | **For a person:** a temporary profile with the real websites and a checklist. You sign in and answer the browser. Some only: `npm run live -- gemini perplexity` |
 
@@ -208,7 +208,9 @@ The check by hand with accounts was **not** repeated.
 
 - Test pages: 178 of 178 steps for the four websites in both browsers. New: pages with one field for settings, one search field, one editor for feedback, all of them together, a box that is known by its label only, and a page that changes to settings after the click.
 - Real websites without an account, both browsers: ChatGPT passed up to 196,344 characters. Gemini and Perplexity gave the same results as before. Claude shows only its page to sign in, so no insertion was tested there.
-- **With an account:** the owner reported on 2026-12-25 that insertion still works on ChatGPT and on Claude after the change. By hand, without browser version, single steps or pictures. So a known place finds the box there, without the general search. Real pages for settings were not reported.
+- **With an account:** the owner reported on 2026-12-25 that insertion still works on ChatGPT and on Claude after the change. By hand, without browser version, single steps or pictures. So a known place finds the box there, without the general search. Real pages for settings were not reported. The procedure for them is in `IMPLEMENTATION_ASSESSMENT.md`, section 14.
+
+**After the correction of A8,** the same day and browsers: test pages 246 of 246 steps, 68 of them with settings, feedback, instructions or a search over a chat, where every other field is compared byte for byte. Real websites without an account: as before, without dialogs. **With an account, 2026-12-26: ChatGPT refused a usual new chat with "Composer unavailable", so insertion failed there. Claude inserted into a new chat, and with its settings open it was refused and the field stayed the same. Settings of ChatGPT: not tested. ChatGPT got another known place on the same day: 248 of 248 steps on test pages, and it then inserted into a new chat on the real website** (`IMPLEMENTATION_ASSESSMENT.md`, section 14).
 
 ## 9. Insertion into the four websites
 
@@ -220,7 +222,7 @@ The check by hand with accounts was **not** repeated.
 | Permission required | No access yet. The browser hides the address of the tab, so the panel cannot say more | Asks which chat is open, then the browser asks for that website |
 | Permission not given | The answer was no | Can be tried again |
 | ChatGPT detected (or another) | Looking for the message box, up to 5 seconds | Off |
-| Composer unavailable | No known message box, or several | Off, "Check again" |
+| Composer unavailable | No known message box, or several; or after the click, a dialog keeps the cursor or the box was replaced | Off, "Check again" |
 | Ready to insert | Exactly one was found | On |
 | The message box has text, or this context is already there | Nothing was changed | "Add below", "Replace all", "Cancel" |
 | Inserted | Compared: every letter is there. Spaces and line ends are not compared | On |
@@ -230,11 +232,13 @@ The check by hand with accounts was **not** repeated.
 
 **Adapters.** The files `chatgpt.ts`, `claude.ts`, `gemini.ts` and `perplexity.ts` in `src/sites` have a name, one origin, the places where the message box is, and places that are never it. They do not know each other. The steps to find a box:
 
-1. The known places in order, best known first. A place counts only if exactly one visible, writable box is there.
+1. The known places in order, best known first. A place counts only if exactly one visible, writable box is there. If there are several, the search ends.
 2. Otherwise none. The panel does not guess. That a page has only one text field says nothing: settings, feedback, Gems and projects have one too.
 
-For ChatGPT and Claude, a place is the name that the website gave to its message box, or the whole label of the box together with the kind of editor. A part of a label or "an editor in a form" is not enough. Old messages, navigation, searches and dialogs are never it.
+For ChatGPT and Claude, a place is the name that the website gave to its message box, or the whole label of the box together with the kind of editor. For ChatGPT, a mark of its editor (`data-composer-markdown`) in a form counts too. A part of a label or "an editor in a form" is not enough. Old messages, navigation, searches and dialogs are never it.
 Until 2026-12-25, these two accepted the only text field of a page (A1 of the audit).
+
+**Only into this box.** Right before the text is written, the box is looked for again. It must be the same one, and the cursor must be in it. Otherwise nothing is written, and the panel says "Composer unavailable". The text never follows the cursor into another field (A8 of the audit).
 
 **How text gets in.** A text field gets it as typed text, an editor as a paste. Lines are never typed into an editor, because a line end could count as Enter, and Enter sends. `page.ts` presses no
 key and no button. Existing text is changed only after a choice, and the undo of the editor brings it back.
@@ -257,6 +261,7 @@ the entry or quote, and for paths and titles also the part, but never the text t
 
 **What can go wrong**
 
+- A dialog over the chat may keep the cursor. Then the panel says "Composer unavailable" and writes nothing. Close the dialog and try again. If it does not keep the cursor, the text goes into the message box behind it, where you may not see it at once.
 - The websites change without notice. Then "Composer unavailable" or "Insertion failed" is shown, and copying still works.
 - ChatGPT, Claude and Perplexity may turn a long paste into an attached file. The panel then says that the text is not in the box and that it may be a file. How long is too long is not known.
 - An editor may show empty lines and Markdown in its own way.

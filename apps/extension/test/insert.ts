@@ -2,6 +2,9 @@
  *
  *    node test/insert.ts chrome chatgpt        also: brave; claude, gemini, perplexity
  *
+ *    node test/insert.ts chrome chatgpt dialogs        only the steps with other fields over a chat
+ *    node test/insert.ts chrome chatgpt fields         the same for its plain text field
+ *
  *  The websites are test pages (pages/editors.ts) that the browser gets under the real addresses.
  *  Nothing is loaded from the internet, so this says nothing about the real websites.
  *
@@ -25,8 +28,8 @@ import {
   name,
   openFiles,
   press,
+  step as run,
   shot,
-  step,
   tokenless,
   work,
 } from "./world.ts";
@@ -53,6 +56,15 @@ type Global = {
   sent: string[];
   box: { element: HTMLElement; read(): string } | null;
   redraw(): void;
+  open(how: string, what: string): void;
+  others(): string[];
+};
+/** The steps with dialogs are runs of their own: the browser without a window has a time limit. */
+const part = process.argv[4] ?? "";
+const parts = ["dialogs: ", "fields: "];
+const step = async (title: string, steps: () => Promise<void>) => {
+  const of = parts.find((one) => title.startsWith(one)) ?? ": ";
+  if (of === `${part}: `) await run(title, steps);
 };
 
 let browser: Browser | undefined;
@@ -398,6 +410,23 @@ try {
     });
   }
 
+  if (site.id === "chatgpt") {
+    await step("the signed-in message box without a known name or label", async () => {
+      await visit("/marked");
+      await state("Ready to insert");
+      const old = () => chat.$eval("main", (one) => one.innerHTML);
+      const before = await old();
+      await insert();
+      await state("Inserted");
+      assert.equal(await old(), before);
+      assert.equal(letters(await content()), letters(expected.complete));
+      await nothingSent();
+      await visit("/marked-elsewhere");
+      await state("Composer unavailable");
+      assert.equal(await isDisabled(), true);
+    });
+  }
+
   await step("a message box that goes away after the click: nothing else is used", async () => {
     // The page for settings opens before the click, or while the text is about to be inserted.
     for (const during of [false, true]) {
@@ -583,6 +612,172 @@ try {
     );
     assert.equal(await content(), "");
   });
+
+  // --- Other fields while the chat stays open ---
+  if (part) await permit("add", site.origin);
+  const boxes = site.id === "chatgpt" || site.id === "perplexity" ? ["/", "/signed-out"] : ["/"];
+  const others = () => chat.evaluate(() => (globalThis as unknown as Global).others());
+  const open = (how: string, what: string) =>
+    chat.evaluate(
+      (...given) => (globalThis as unknown as Global).open(...given),
+      ...([how, what] as const),
+    );
+  const REFUSED = "Composer unavailable";
+  /** Presses and compares every other field of the page, byte for byte. */
+  async function only(button: string, wanted: string, inside: string): Promise<void> {
+    const before = await others();
+    await press(panel, button);
+    await state(wanted);
+    if (wanted === REFUSED) await pause(200); // nothing comes later either
+    assert.deepEqual(await others(), before);
+    assert.equal(letters(await content()), letters(inside));
+    await nothingSent();
+  }
+  /** Whether a dialog keeps the cursor. In a window that is not the active one, as after a click in the
+   *  panel, a website is not told about the cursor. Then the text goes into the message box. */
+  const keeps = async (how: string) =>
+    how === "modal" || (how === "trap" && (await chat.evaluate(() => document.hasFocus())));
+  const fresh = async (path: string) => {
+    await visit(path);
+    await state("Ready to insert");
+  };
+
+  for (const path of boxes) {
+    const kind = path === "/" ? "dialogs" : "fields";
+    if (kind !== part) continue;
+    await preview("Pack store");
+    await step(`${kind}: opened after the preview`, async () => {
+      for (const [how, what] of [
+        ["modal", "settings"],
+        ["modal", "several"],
+        ["trap", "settings"],
+        ["trap", "several"],
+        ["trap", "feedback"],
+        ["trap", "instructions"],
+      ] as const) {
+        await fresh(path);
+        await open(how, what);
+        if (await keeps(how)) await only("Insert into Chat", REFUSED, "");
+        else await only("Insert into Chat", "Review it in", expected.complete);
+      }
+      await shot(panel, "insert-11-dialog");
+    });
+
+    await step(`${kind}: one that lets the cursor go, or a search`, async () => {
+      for (const [how, what] of [
+        ["plain", "settings"],
+        ["plain", "several"],
+        ["plain", "feedback"],
+        ["search", "search"],
+      ] as const) {
+        await fresh(path);
+        await open(how, what);
+        await only("Insert into Chat", "Review it in", expected.complete);
+      }
+    });
+
+    await step(`${kind}: Add below, Replace all and Cancel`, async () => {
+      for (const button of ["Add below", "Replace all"]) {
+        for (const how of ["trap", "modal", "plain"]) {
+          await fresh(path);
+          await type("My own words");
+          // Selected words are the first to be lost if an editor pastes without the cursor.
+          await chat.evaluate(() => document.execCommand("selectAll"));
+          await pause(600); // editors undo changes within half a second together
+          await insert();
+          await state("The message box has text");
+          await open(how, "several");
+          if (await keeps(how)) {
+            await only(button, REFUSED, "My own words");
+            continue;
+          }
+          const kept = button === "Add below" ? "My own words" : "";
+          await only(button, "Review it in", kept + expected.complete);
+          await chat.keyboard.down("Meta");
+          await chat.keyboard.press("z", { commands: path === "/" ? [] : ["undo"] });
+          await chat.keyboard.up("Meta");
+          assert.equal(await content(), "My own words");
+        }
+      }
+      await fresh(path);
+      await type("My own words");
+      await insert();
+      await state("The message box has text");
+      await open("trap", "settings");
+      await only("Cancel", "Ready to insert", "My own words");
+    });
+
+    await step(`${kind}: a change while the text is being inserted`, async () => {
+      // The insertion moves the cursor first. That is when the website does something.
+      const during = (change: "open" | "redraw" | "second") =>
+        chat.evaluate((what) => {
+          const world = globalThis as unknown as Global;
+          world.box?.element.blur();
+          getSelection()?.removeAllRanges();
+          const act = () => {
+            if (what === "open") world.open("trap", "several");
+            else if (what === "redraw") world.redraw();
+            else {
+              const box = world.box?.element as HTMLElement;
+              const outer = box.closest("input-area-v2, .px-3") ?? box;
+              outer.after(outer.cloneNode(true));
+            }
+          };
+          document.addEventListener("selectionchange", act, { once: true });
+        }, change);
+      for (const change of ["open", "redraw", "second"] as const) {
+        await fresh(path);
+        await during(change);
+        await pause(150);
+        await insert();
+        await state(REFUSED);
+        await pause(200);
+        assert.equal(await content(), "", change);
+        const all = await others();
+        const mark = expected.complete.slice(0, 40);
+        assert.ok(!all.some((one) => one.includes(mark)), change);
+        if (change === "open") assert.ok(all.includes("MINE"));
+        await nothingSent();
+      }
+    });
+  }
+
+  await step("dialogs: there before the preview, over a chat with messages", async () => {
+    await visit("/conversation");
+    await open("trap", "settings");
+    await preview("Pack store");
+    await state("Ready to insert"); // the message box behind the dialog
+    if (await keeps("trap")) await only("Insert into Chat", REFUSED, "");
+    else await only("Insert into Chat", "Review it in", expected.complete);
+    await visit("/conversation");
+    await open("plain", "settings");
+    await preview("Pack store");
+    await state("Ready to insert");
+    await only("Insert into Chat", "Review it in", expected.complete);
+  });
+
+  await step("dialogs: no message box behind it, or two", async () => {
+    for (const path of ["/none", "/two"]) {
+      await visit(path);
+      await open("plain", "several");
+      const before = await others();
+      await state(REFUSED);
+      assert.equal(await isDisabled(), true);
+      assert.deepEqual(await others(), before);
+    }
+  });
+
+  if (site.id === "chatgpt" || site.id === "perplexity") {
+    await step("fields: other languages, Markdown and code", async () => {
+      await openFiles(panel, "signs");
+      await has(panel, "Always included");
+      await press(panel, "Preview");
+      await fresh("/signed-out");
+      await open("plain", "several");
+      await only("Insert into Chat", "Review it in", expected.signs);
+      assert.equal(await content(), expected.signs.replaceAll("\r\n", "\n"));
+    });
+  }
   console.log(`${name}, ${site.id}: ${await (browser as unknown as Browser).version()}`);
 } finally {
   await browser?.close();
