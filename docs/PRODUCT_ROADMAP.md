@@ -91,7 +91,7 @@ All additive. Golden files and the 858 recorded evaluation prompts must stay byt
 | C2 | `ContextEngine.index_source(SourceFile)` | The browser sends bytes. Today the engine only takes a path and remembers it |
 | C3 | Ranking across several sources moves from the desktop package to the core. **Not needed for M2.** M4 | Conversations and MCP need the same |
 | C4 | Limit for simultaneous parsers and their memory (`issues/0002`) | The browser host is one more caller |
-| C5 | The search for identifiers takes time that grows with the square of the length of a word: 23 s for 40,000 characters. Found in M2. Packs are protected, PDFs are not | A hostile PDF can block a program |
+| C5 | **Done.** The search for identifiers takes time that grows linearly with the length of a word: 2 ms for 40,000 characters, before 23 s. Found in M2. The search terms are the same | A hostile PDF could block a program |
 
 ## 5. Interfaces and formats
 
@@ -220,7 +220,7 @@ with Python 3.11 and 3.15; the built wheels in a new environment with packs, the
 Details: `PLATFORM_SUPPORT.md`.
 
 **After M2:** words with thousands of the letter "y" made the search fail with an error. Fixed in [pull request 6](https://github.com/rly09/TokenLess/pull/6), with the same word stems as before. The slow search
-for very long words (C5) is **still open**: a fix is written, but not committed or merged, and waits for approval.
+for very long words (C5) is fixed too, with the same search terms.
 
 **To close M2:** the five tasks with a real model in two agents.
 
@@ -236,7 +236,7 @@ for very long words (C5) is **still open**: a fix is written, but not committed 
 | 4. Insertion for ChatGPT, then Claude (3.5) | **Closed on 2026-12-25 for Chrome on macOS.** Test pages passed in Chrome and Brave; both real websites passed a check by hand with an account (ADR-033) |
 | 5. Gemini and Perplexity (M5) | **Built on 2026-12-25.** Test pages and both real websites without an account passed in Chrome and Brave; with an account they passed a check by hand (ADR-034) |
 
-Not built, from the steps below: the connection on Windows and Linux and in Edge, the trials of 3.0 on other systems and websites, C2, C4 and C5, the handoff form in the panel (3.2), PDFs (3.3), the context menu (3.4), and a CI job.
+Not built, from the steps below: the connection on Windows and Linux and in Edge, the trials of 3.0 on other systems and websites, C2 and C4, the handoff form in the panel (3.2), PDFs (3.3), the context menu (3.4), and a CI job.
 Of the conditions under "Accepted when", those about the network, the storage, page scripts, a second extension and `uninstall` are met in tests on macOS. The others are not.
 
 The panel works beside **all four websites from the first version**, because copying needs no adapter and no access to the page. Insertion starts with ChatGPT and Claude, since a transfer needs two ends.
@@ -244,7 +244,7 @@ The panel works beside **all four websites from the first version**, because cop
 | Step | Content |
 |---|---|
 | 3.0 | **Trials before building**: a message to the host and back on three systems; inserting text into all four sites by hand; the packaging question of section 10. Results written down |
-| 3.1 | C2, C4 and C5; document service moved from the MCP package (step 2.5). Host, protocol, `tokenless browser install` for Chrome and Edge |
+| 3.1 | C2 and C4 (C5 is done); document service moved from the MCP package (step 2.5). Host, protocol, `tokenless browser install` for Chrome and Edge |
 | 3.2 | Panel: connection state, packs, handoff form, preview, budget, copy |
 | 3.3 | Panel: PDF, question, passages with pages, add to a pack |
 | 3.4 | "Save selection to TokenLess" in the context menu |
@@ -383,7 +383,7 @@ Exports of real people never enter the repository. Fixtures are generated from t
 
 ## 11. First steps after approval
 
-Steps 1 to 4 are done, with the differences listed in section 6. M3 and the first version of M4 are built. **Next:** M4 with a real export of ChatGPT and of Claude. Still open: the trials that close M2, and C5.
+Steps 1 to 4 are done, with the differences listed in section 6. M3 and the first version of M4 are built. **Next:** M4 with a real export of ChatGPT and of Claude. Still open: the trials that close M2.
 
 1. Merge pull request 3; new branch from `main`.
 2. ADR for the context layer (section 4), pack format (5.1) and stored conversations, with the documents of section 7 corrected.

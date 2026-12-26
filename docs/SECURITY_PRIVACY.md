@@ -141,7 +141,7 @@ Deleting TokenLess data must not delete the user's original PDF unless explicitl
 | Access of agents to packs | Off by default, then only the named spaces. No tool to delete or replace. Tested |
 | Pack text in the terminal | Control characters are shown as codes, except in redirected output of `render`. Tested |
 | Packs at rest | **Not encrypted** |
-| Very long words in a search | Take time that grows with the square of their length (`retrieval/analysis.py`). Packs are protected. **PDFs are not** |
+| Very long words in a search | The search for identifiers (`retrieval/analysis.py`) takes time that grows linearly with their length, for PDFs too. Tested with 200,000 characters. Packs also split such words |
 | Desktop service | Loopback only. Exact host name, own origin and a random key per start are required. Tested |
 | Desktop interface loads and contacts nothing else | Content security policy, tested. Document text is never inserted as markup, tested |
 | Desktop page images | Drawn in a separate process with memory and time limits. Tested. At most about 24 million pixels |

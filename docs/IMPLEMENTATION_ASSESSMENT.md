@@ -187,8 +187,8 @@ the core are needed" is still right for the whole product, not for M2.
 
 **Found while building**
 
-- Searching for identifiers (`_identifier_parts` in `retrieval/analysis.py`) takes time that grows with the square of the length of a word: 6 s for 20,000 characters,
-  23 s for 40,000. Packs split such words. **PDFs are not protected.** Not changed, because benchmarks depend on this code: change C5 in the roadmap.
+- Searching for identifiers (`_identifier_parts` in `retrieval/analysis.py`) took time that grew with the square of the length of a word: 6 s for 20,000 characters,
+  23 s for 40,000. Packs split such words, PDFs were not protected. **Fixed after M2** with the same search terms: change C5 in the roadmap.
 - The form cannot be checked against the chat, so a forgotten requirement stays unnoticed unless the user sees it. Only a trial with real models shows how often it happens.
 - A word with thousands of the letter "y" and certain endings made the word stemmer fail with `RecursionError`, so a hostile PDF could stop indexing or a question. It was found while
   working on the slow search. **Fixed** in [pull request 6](https://github.com/rly09/TokenLess/pull/6). The new code gives the same stems on the test documents and on generated words.

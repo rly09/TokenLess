@@ -138,6 +138,5 @@ and is not exact there (`SECURITY_PRIVACY.md`, section 11). The test now stays f
 
 - Language models, AI applications and chat websites. See "Trials by hand".
 - Pull requests run only some of the combinations (ADR-029). A claim in this file needs a full run: a push to `main`, or a manual run with the scope `full`.
-- Very long words in a PDF: they can still make a search very slow. The fix is written, but not committed or merged, and waits for approval (C5 in `PRODUCT_ROADMAP.md`).
 - The comparison with PyMuPDF, which is not installed there (ADR-008). Those tests are skipped.
 - The four real documents behind the accepted exceptions, which are not redistributed. The generated versions run.
