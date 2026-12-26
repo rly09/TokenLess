@@ -361,7 +361,7 @@ class _Reader:
         text = "\n".join(lines[1:-1] if closed else lines[1:])
         path, self._path = self._path, None
         usable = path if path is not None and _is_relative(path) else None
-        if path is not None and usable is None:
+        if path is not None and (usable is None or not text.strip()):  # no code to carry it
             self._add(f"File: {path}")
         self._open = None
         if text.strip():
