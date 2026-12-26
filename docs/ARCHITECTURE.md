@@ -117,6 +117,9 @@ the tokenizer adapter imports tiktoken, and no core module imports a network lib
 `packages/context` (`tokenless_context`) sits between the core and the hosts (ADR-027). It has the pack format, its storage and the text for AI tools. The command
 `tokenless pack` and the MCP server use it. It takes ranking, budgets and token counts from the core.
 
+`tokenless_context.conversations` imports, stores and searches exported conversations (ADR-035, `CONVERSATIONS.md`). Its importers for ChatGPT and Claude give one common model;
+storage, search and packs do not know the platforms. Ranking is the BM25 of the core, with terms that are kept in the store.
+
 ### Layout stages
 
 `normalization` works on positions and fonts that the parser reports. It never opens the PDF.

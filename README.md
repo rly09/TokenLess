@@ -6,7 +6,8 @@ page references, and reports measured token counts.
 **Status:** working local prototype: it indexes a PDF and selects the passages for a question within a
 token budget, on the command line, as a local MCP server for AI clients, or in a desktop application.
 It also carries the state of a task between AI tools in a context pack.
-It can be installed as Python packages, which are not published yet. There is no public HTTP API or browser extension.
+It can be installed as Python packages, which are not published yet. There is no public HTTP API. A browser extension
+shows the stored packs, copies text and inserts it into ChatGPT, Claude, Gemini and Perplexity after a click. It is a prototype for macOS: [docs/BROWSER_EXTENSION.md](docs/BROWSER_EXTENSION.md).
 Product overview: [docs/README.md](docs/README.md). Findings:
 [docs/PHASE0_REPORT.md](docs/PHASE0_REPORT.md).
 
@@ -196,6 +197,20 @@ tokenless pack render ID --budget 4000
 
 Everything stays on this computer. Commands, format and limits: [docs/CONTEXT_PACKS.md](docs/CONTEXT_PACKS.md). How well a real model continues from a pack has not been
 tested.
+
+## Search your old AI conversations
+
+Import the export file that ChatGPT or Claude gives you, search it on this computer, and take messages into a context pack:
+
+```bash
+tokenless chats import export.zip
+```
+
+```bash
+tokenless chats search "why did we choose SQLite"
+```
+
+TokenLess never reads the websites. Compatibility with real exports of ChatGPT and Claude is **not yet validated**; only made-up files were tested: [docs/CONVERSATIONS.md](docs/CONVERSATIONS.md).
 
 ## Using the engine
 

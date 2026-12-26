@@ -1,4 +1,4 @@
-"""Failures of packs. Failures of the engine are `TokenlessError`."""
+"""Failures of packs and conversations. Failures of the engine are `TokenlessError`."""
 
 from __future__ import annotations
 
@@ -17,10 +17,15 @@ class PackErrorCode(StrEnum):
     FILE_UNREADABLE = "FILE_UNREADABLE"
     STORE_UNAVAILABLE = "STORE_UNAVAILABLE"
     EVIDENCE_NOT_FOUND = "EVIDENCE_NOT_FOUND"
+    BROWSER_UNAVAILABLE = "BROWSER_UNAVAILABLE"
+    CONVERSATION_NOT_FOUND = "CONVERSATION_NOT_FOUND"
+    EXPORT_UNSUPPORTED = "EXPORT_UNSUPPORTED"
+    EXPORT_DAMAGED = "EXPORT_DAMAGED"
+    EXPORT_TOO_LARGE = "EXPORT_TOO_LARGE"
 
 
 class PackError(Exception):
-    """An expected failure. The message names places in a pack, never its content."""
+    """An expected failure. The message names places in a file, never its content."""
 
     def __init__(self, code: PackErrorCode, message: str) -> None:
         super().__init__(message)

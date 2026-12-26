@@ -1,7 +1,9 @@
 # Product Roadmap
 
-Revised on 2026-12-24 at commit `ddc6269`. Status: M1 done, not merged. **M2 built on 2026-12-24**, not
-committed or merged; results in section 6. Nothing after M2 has been started.
+Revised on 2026-12-24 at commit `ddc6269`. Status on 2026-12-24 at `51d2da8`: M1 and M2 are
+**merged into `main`**. M2 is not closed: two trials with real AI tools are missing (section 6).
+**Status on 2026-12-26: M3 is complete in the scope that was built, for Chrome and Brave on macOS.** The panel is connected to the installed TokenLess. The branch `feature/m3-browser-extension` is pushed and not merged ([pull request 9](https://github.com/rly09/TokenLess/pull/9)). What was planned and not built is in section 6; it is not ready for a public release. Text can be inserted into ChatGPT and Claude after a click; checked by hand on both real websites with an account. Gemini and Perplexity work in the same way, also checked by hand with an account.
+**Status on 2026-12-26: M4 is implemented and reviewed** as a first version for the terminal: import, search, packs from messages and deletion (section 6), on the same branch. 139 tests pass, all with made-up files. **Compatibility with real exports of ChatGPT and Claude: not yet validated.**
 The audit behind this plan, with evidence and blockers, is in `IMPLEMENTATION_ASSESSMENT.md`. This version replaces the one of the same day, which
 put agent plugins before context packs and the extension. `DEVELOPMENT_ROADMAP.md` stays as the record of what was done.
 
@@ -40,7 +42,7 @@ Read on 2026-12-24; sources in section 12. Check again before building each adap
 | Official exports are slow: ChatGPT up to 7 days, links valid 24 hours | Exports are for history, not for handing over a task now. That needs the handoff form (section 5.3) |
 | Gemini already imports whole ChatGPT and Claude exports (not in the EEA, Switzerland and the UK; Google uses imports for training). Claude imports memories from pasted text | Moving *everything* is not our advantage. Ours is a **small, checked pack for one task, with documents, to any tool, on this computer** |
 | Two open formats exist, PAM 1.0 and OMP 2.0 (draft). No adoption was found, and neither has requirements or next steps | Own small format, with a documented mapping. Export to them later if they are used |
-| Native messaging: 1 MB per message to the browser, 64 MiB to the program. Content scripts cannot use it | Messages are divided. All traffic goes through the service worker |
+| Native messaging: 1 MB per message to the browser, 64 MiB to the program. Content scripts cannot use it | Messages are divided. The panel holds the connection, not a content script (ADR-032) |
 | `activeTab` is granted by a click on the extension's icon, a menu item or a shortcut, not documented for a click in the side panel | "Insert" uses an optional permission for that one site, asked for on first use |
 | Chrome Web Store: one narrow purpose; all data use disclosed, even if it stays on the device | One purpose: "prepare and carry context between AI tools" |
 | Agent hooks can add context and block tools, but not replace a prompt or an attachment. Codex plugins with hooks are not eligible for its public directory | Hooks are an optional extra, never needed for correct results |
@@ -93,7 +95,7 @@ All additive. Golden files and the 858 recorded evaluation prompts must stay byt
 
 ## 5. Interfaces and formats
 
-Drafts, except 5.1 to 5.3 and the pack commands, which are built. Each is fixed by a JSON Schema and contract tests in its milestone.
+Drafts, except 5.1 to 5.3 and the pack commands, which are built, and 5.4, which `CONVERSATIONS.md` describes as built. Each is fixed by a JSON Schema and contract tests in its milestone.
 
 ### 5.1 Context pack, version 1.0
 
@@ -131,7 +133,7 @@ How a running chat becomes a pack without reading the website:
 1. The panel offers a request to copy or insert: "Summarise this task in the following form…", with fixed headings for each `kind`.
 2. The user sends it. The AI answers in one code block.
 3. The user copies the answer back, or selects it and chooses "Save to TokenLess" from the context menu.
-4. TokenLess parses it. What does not fit the form becomes a `note`; nothing is dropped silently.
+4. TokenLess parses it, also if the copy lost the `#` of the headings (`CONTEXT_PACKS.md`, section 1). What does not fit the form becomes a `note`; nothing is dropped silently.
 5. The user sees every entry, corrects or removes it, and saves.
 
 The request costs tokens in the user's own chat, and a model can forget something. The panel says both. Text can also be typed, pasted or selected without the form.
@@ -144,6 +146,8 @@ Kept on this computer, not part of a pack:
 `omitted` (images, tools), so gaps stay visible. ChatGPT exports are trees, because edits make branches: the current branch is shown and the others are counted.
 
 ### 5.5 Browser protocol, version 1
+
+**Built:** `hello`, `pack.list`, `.get`, `.find`, `.render` and `.open`, as described in `BROWSER_EXTENSION.md`, section 4. The rest of this section is the plan.
 
 JSON over native messaging. Request `{v, id, method, params}`; answers `{id, result}`, `{id, progress}` or `{id, error: {code, message, retryable}}`.
 
@@ -162,7 +166,7 @@ No method takes a file path. Every message from the host stays below 1 MB; longe
 
 ```text
 tokenless pack create | add | list | inspect | render | export | import | verify | form | delete      (built)
-tokenless browser install | status | uninstall
+tokenless browser install | status | uninstall                                                       (built, macOS)
 ```
 
 MCP tools, built: `save_context`, `list_contexts`, `load_context`. In M4: `search_conversations`. An agent sees packs only if the user starts the server with
@@ -179,18 +183,19 @@ before each. Export and deletion of everything at once come with M4.
 Size is relative: S, M or L. Each milestone ends with something a person can use.
 
 ```text
-M1 merge ──> M2 context packs ──> M3 extension ──> M4 conversations ──> M5 more insert adapters
+M1 (merged) ─> M2 packs (merged) ─> M3 extension ──> M4 conversations ──> M5 more insert adapters
                     |                                                          |
                     +──────────────> M6 agent plugins                          v
  E  engine: C4 before M3, the rest alongside                      M7 public release (needs the license)
 ```
 
-### M1. Installable foundation (done, not merged)
+### M1. Installable foundation (done)
 
-[Pull request 3](https://github.com/rly09/TokenLess/pull/3): public API, `setup`, `doctor`, `optimize`, clean installation in CI. All 15 jobs pass; it is a draft and can be merged.
-**Open:** the owner's review and merge.
+[Pull request 3](https://github.com/rly09/TokenLess/pull/3): public API, `setup`, `doctor`, `optimize`, clean installation in CI. All 15 jobs passed. Merged on 2026-12-24.
 
-### M2. Portable context packs (M) - built, not merged
+### M2. Portable context packs (M) - merged, one trial missing
+
+[Pull request 5](https://github.com/rly09/TokenLess/pull/5), merged on 2026-12-24.
 
 | Step | Content | Result |
 |---|---|---|
@@ -201,21 +206,38 @@ M1 merge ──> M2 context packs ──> M3 extension ──> M4 conversations 
 | 2.5 | Document service and job limits move from the MCP package | **Moved to M3.** Only the browser host needs it |
 | 2.6 | `tokenless pack`, three MCP tools, warning for likely secrets, skill updated | Done |
 
-| Accepted when | State on 2026-12-24, macOS arm64, Python 3.15 |
+| Accepted when | State on 2026-12-24 |
 |---|---|
 | Five sample tasks go Claude Code → Codex → Claude Code, with every requirement and decision, and identical code | **Partly.** Five tasks pass through three MCP sessions, and through terminal, file and a second data folder, with every listed statement and the code intact. A script played the agents. **No real model or agent was used** |
-| One pack goes from a chat website to another by copy and paste only | **Not tested on live websites.** Form, parser and text were tested with written replies |
+| One pack goes from a chat website to another by copy and paste only | **Done once**, ChatGPT to Claude, on 2026-12-24. It showed that a copied reply can lose its heading markers, so that every entry became a note. Fixed; the corrected text was not pasted into the website again |
 | Too small a budget never drops a requirement or decision silently | Passed, property test |
 | Export, deletion and import give an equal pack; damaged, huge and newer files give clear errors | Passed, also with random damage |
 | Deleted text is not in the database file; a hostile pack stays inside its delimiters | Passed |
 | All present tests, golden files and evaluation prompts are unchanged | All earlier tests pass. Golden files and benchmark data were not touched, and neither was the code for ranking and selection. The 858 prompts were not generated again |
 
-845 tests pass, 142 of them new. Lint, formatting and types are clean. The built wheels work in a new environment with packs, the MCP server and the desktop service.
-**CI has not run**, so Linux, Windows and Python 3.11 are untested.
+M2 added 142 tests; 845 passed on the developer computer when it was built. The [full CI run](https://github.com/rly09/TokenLess/actions/runs/51619037712) on `main` at `8b94c67` passed: the tests on Linux, Windows and macOS
+with Python 3.11 and 3.15; the built wheels in a new environment with packs, the MCP server and the desktop service, except on Linux arm64; lint, formatting and types.
+Details: `PLATFORM_SUPPORT.md`.
 
-**To close M2:** CI on all systems; the five tasks with a real model in two agents; one transfer between two live chat websites by hand.
+**After M2:** words with thousands of the letter "y" made the search fail with an error. Fixed in [pull request 6](https://github.com/rly09/TokenLess/pull/6), with the same word stems as before. The slow search
+for very long words (C5) is **still open**: a fix is written, but not committed or merged, and waits for approval.
 
-### M3. Browser extension (L)
+**To close M2:** the five tasks with a real model in two agents.
+
+### M3. Browser extension (L) - complete in reduced scope, pushed, not merged
+
+**State on 2026-12-26.** The owner closed M3 with the five phases below, for Chrome and Brave on macOS. The rest of the original plan was not built and is listed after the table. The owner divided M3 into five phases and wanted the panel before the host and the trials of step 3.0.
+
+| Phase | State |
+|---|---|
+| 1. Audit and architecture | Done: `BROWSER_EXTENSION.md`, ADR-030, ADR-031 |
+| 2. Panel, pack browser, search | Built: choose, budget, preview, copy. Tested in Chrome 159 and Brave on macOS only |
+| 3. Connection to the local service (3.0 in part, 3.1) | **Built for packs, on macOS.** Native messaging, fixed extension ID, search over all packs and text for chosen entries in `packages/context`, no pack rules in TypeScript (ADR-032) |
+| 4. Insertion for ChatGPT, then Claude (3.5) | **Closed on 2026-12-25 for Chrome on macOS.** Test pages passed in Chrome and Brave; both real websites passed a check by hand with an account (ADR-033) |
+| 5. Gemini and Perplexity (M5) | **Built on 2026-12-25.** Test pages and both real websites without an account passed in Chrome and Brave; with an account they passed a check by hand (ADR-034) |
+
+Not built, from the steps below: the connection on Windows and Linux and in Edge, the trials of 3.0 on other systems and websites, C2, C4 and C5, the handoff form in the panel (3.2), PDFs (3.3), the context menu (3.4), and a CI job.
+Of the conditions under "Accepted when", those about the network, the storage, page scripts, a second extension and `uninstall` are met in tests on macOS. The others are not.
 
 The panel works beside **all four websites from the first version**, because copying needs no adapter and no access to the page. Insertion starts with ChatGPT and Claude, since a transfer needs two ends.
 
@@ -241,7 +263,19 @@ An adapter is one small file: `matches(url)`, `findComposer()`, `insert(text)`, 
 - A page script and a second extension cannot reach the host.
 - `uninstall` leaves nothing behind except the user's data, and says where that is.
 
-### M4. Conversation import and management (M)
+### M4. Conversation import and management (M) - first version implemented and reviewed
+
+**State on 2026-12-26.** 139 tests pass, all with made-up files; results: `IMPLEMENTATION_ASSESSMENT.md`, section 15. Built: ChatGPT and Claude importers, own storage, `tokenless chats import, list, show, search, pack, delete`. Description: `CONVERSATIONS.md`; decision: ADR-035.
+Changed from the plan: a database of its own instead of a table beside the packs, no worker process, and all branches are stored instead of only counted. C1 and C3 were not needed.
+
+| Accepted when | State |
+|---|---|
+| Counts match for a real export of each platform | **Not yet validated**, for ChatGPT and for Claude. No real export was available (X3) |
+| Edited and regenerated messages do not appear as one conversation | Passed on made files |
+| Path tricks, archive bombs, damaged JSON, 1 GB of data | Passed on made files, within the limits |
+| An unknown format is refused by name | Passed: the message names the formats that are read, not the one that was given |
+
+Not built: the MCP tool `search_conversations`, conversations in the browser panel, export of everything at once. Gemini and Perplexity wait for real exports.
 
 - Import of the official ChatGPT and Claude exports: ZIP or several ZIPs, read in a limited worker process, new messages only on a repeated import.
 - List, search, filter and delete conversations. Search uses the engine's own ranking (C3).
@@ -254,10 +288,11 @@ An adapter is one small file: `matches(url)`, `findComposer()`, `insert(text)`, 
 - Exports with path tricks, archive bombs, damaged JSON and 1 GB of data end in a clear error or a result, within the memory limit.
 - An unknown export format is refused by name, not guessed.
 
-### M5. Insert adapters for Gemini and Perplexity (S each)
+### M5. Insert adapters for Gemini and Perplexity (S each) - built as phase 5 of M3
 
 Each with its own reading of the terms, saved test page, live check and row in the compatibility table.
 *Accepted when* insertion works on the live site on a recorded date, and a changed page falls back to copying.
+**State:** both are met, 2026-12-25. Not done: a new reading of the terms (section 10, decision 2), and saved copies of the pages; the test pages are made with the same editors instead.
 
 ### M6. Agent plugins (M)
 
@@ -295,7 +330,7 @@ Desktop features, a hosted service or synchronisation, automatic reading of conv
 
 | Threat | Answer | Test |
 |---|---|---|
-| A website reaches local files through the extension | No content script talks to the host; the worker checks the sender; no method takes a path | Forged messages from page, frame and other extension |
+| A website reaches local files through the extension | No content script talks to the host; the extension has no listener for messages; no method takes a path | Attempts from a page and from another extension |
 | Harmful instructions in a pack or chat reach the next AI with the user's trust | Delimiters, visible origin, review before insertion, nothing sent automatically. **Reduces the risk, does not remove it** | Hostile packs in CI |
 | Secrets handed to another provider | Warning before saving and before handing over, for known patterns. Says that it can miss some | Synthetic secrets; count of false alarms |
 | Private chats on disk | Owner-only file, own database, complete deletion. Not encrypted (decision 5) | Search the file after deletion |
@@ -338,17 +373,17 @@ Exports of real people never enter the repository. Fixtures are generated from t
 
 | # | Decision | Suggestion | Needed for |
 |---|---|---|---|
-| 1 | Merge pull request 3 and store conversations and packs on the user's request | Yes | M2 |
+| 1 | Merge pull request 3 (**done**), and store packs (**done**) and conversations on the user's request | Yes | M4 |
 | 2 | What the extension may do on a website | Insert into the message box on a click, and save text that the user selected. **No reading of conversations** without legal advice | M3 |
-| 3 | First insert adapters | ChatGPT and Claude | M3 |
+| 3 | First insert adapters | ChatGPT and Claude (**done**), then Gemini and Perplexity (built) | M3 |
 | 4 | Program for people without Python | Decide after the trial in 3.0. Signing has yearly fees, which "no paid API" does not cover | M7 |
 | 5 | Encryption of the database | Not in M2; rely on disk encryption and say so. Decide again before M7 | M7 |
 | 6 | License | Apache-2.0: open, with a patent grant, and a commercial product stays possible. Cannot be undone for published versions | M7 |
-| 7 | Accept ADR-015 to 017 and 022 to 026, which the code follows. Keep ADR-014 open | Yes | M2 |
+| 7 | Accept ADR-015 to 017 and 022 to 028, which the code follows. Keep ADR-014 open | Yes | M2 |
 
 ## 11. First steps after approval
 
-M2 was built first, on top of pull request 3. Steps 1 to 4 are therefore done, except the merge.
+Steps 1 to 4 are done, with the differences listed in section 6. M3 and the first version of M4 are built. **Next:** M4 with a real export of ChatGPT and of Claude. Still open: the trials that close M2, and C5.
 
 1. Merge pull request 3; new branch from `main`.
 2. ADR for the context layer (section 4), pack format (5.1) and stored conversations, with the documents of section 7 corrected.

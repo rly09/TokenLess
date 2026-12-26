@@ -105,6 +105,23 @@ def main() -> None:
         use(Computer(Path(folder).resolve()), options)
 
 
+def use_browser(computer: Computer) -> None:
+    """The registration for the extension, in a home folder of its own."""
+    if sys.platform != "darwin":
+        computer.run("tokenless", "browser", "status", expected=1)
+        return
+    before = computer.environment
+    home = computer.folder / "home"
+    home.mkdir()
+    computer.environment = {**before, "HOME": str(home)}
+    computer.run("tokenless", "browser", "install")  # starts the registered program once
+    computer.run("tokenless", "browser", "status")
+    computer.run("tokenless", "browser", "uninstall")
+    check(not list(home.rglob("*.json")), "a registration was left behind")
+    computer.environment = before
+    print("Browser connection: OK")
+
+
 def use(computer: Computer, options: argparse.Namespace) -> None:
     install_wheels(computer, options)
     papers = computer.folder / "papers"
@@ -114,6 +131,8 @@ def use(computer: Computer, options: argparse.Namespace) -> None:
     use_setup(computer, pdf, options)
     use_commands(computer, pdf, options)
     use_packs(computer, pdf)
+    use_chats(computer)
+    use_browser(computer)
     use_mcp(computer, pdf, options)
     check(hashlib.sha256(pdf.read_bytes()).hexdigest() == before, "the PDF was changed")
     if options.desktop:
@@ -191,6 +210,22 @@ def use_packs(computer: Computer, pdf: Path) -> None:
     file.write_text(file.read_text(encoding="utf-8").replace("Never", "Always"), encoding="utf-8")
     computer.run("tokenless", "pack", "verify", str(file), expected=1)
     print("Context packs: OK")
+
+
+def use_chats(computer: Computer) -> None:
+    """Import an export twice, find a message, take it into a pack, and delete everything."""
+    message = {"uuid": "m1", "sender": "human", "text": "The meeting moves to Friday."}
+    export = computer.folder / "conversations.json"
+    export.write_text(json.dumps([{"uuid": "c1", "name": "Plans", "chat_messages": [message]}]))
+    computer.run("tokenless", "chats", "import", str(export))
+    check("1 unchanged" in computer.run("tokenless", "chats", "import", str(export)), "duplicate")
+    found = json.loads(computer.run("tokenless", "chats", "search", "meetings", "--json"))
+    reference = found["messages"][0]["reference"]
+    saved = computer.run("tokenless", "chats", "pack", reference, "--space", "chats", "--save")
+    check("The meeting moves to Friday." in saved and "Saved " in saved, saved)
+    computer.run("tokenless", "chats", "delete", "--all")
+    computer.run("tokenless", "chats", "search", "meetings", expected=3)
+    print("Conversations: OK")
 
 
 def use_mcp(computer: Computer, pdf: Path, options: argparse.Namespace) -> None:

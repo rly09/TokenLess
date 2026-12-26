@@ -19,6 +19,7 @@ Protect against:
 - Resource exhaustion from huge or recursive documents.
 - Accidental cloud transmission.
 - Hostile or damaged context packs, and secrets inside them.
+- Hostile or damaged exports of conversations: archive bombs, path tricks, huge or deeply nested JSON.
 
 ## 3. PDF handling
 
@@ -49,6 +50,8 @@ Protect against:
 - Do not collect unrelated chat contents.
 - Avoid broad host permissions when optional permissions suffice.
 - Never inject remotely hosted executable code.
+
+Threat model and tests of the present extension: `BROWSER_EXTENSION.md`, section 5.
 
 ## 6. Prompt injection
 
@@ -85,6 +88,9 @@ disk blocks are outside its control.
 
 Context packs (`CONTEXT_PACKS.md`, section 7) are in a second file, `context.sqlite3`, with the same permissions. `tokenless pack delete` overwrites the text of a pack.
 Exported files are not affected.
+
+Imported conversations (`CONVERSATIONS.md`, section 6) are in a third file, `conversations.sqlite3`, with the same permissions and without encryption. They get there only when the user
+imports an export file. The MCP server and the browser extension do not open this file. `tokenless chats delete` overwrites their text; saved packs and the export file remain.
 
 Deleting TokenLess data must not delete the user's original PDF unless explicitly requested.
 
@@ -129,7 +135,9 @@ Deleting TokenLess data must not delete the user's original PDF unless explicitl
 | Context packs from others | Size limit, strict checks and digest before anything is stored. Tested with random damage and hostile files. The digest does not prove who wrote a pack |
 | Packs and exported files are never replaced silently | Tested, also with links, and with several writers at once |
 | Text of a pack stays inside its marks | Tested. Reduces prompt injection, does not prevent it |
-| Warnings for likely secrets and hidden characters | Common patterns only. The warning names the entry, never the text. Tested |
+| Warnings for likely secrets and hidden characters | Common patterns only, see `BROWSER_EXTENSION.md`, section 9. In the browser, the finished text itself is searched, so no part of it is left out. The terminal and the MCP server search all parts of the pack, also paths of code and titles of sections. The warning names the place, never the text. Tested |
+| Insertion only into a known message box of a website | Known names or whole labels. The only text field of a page is not enough. Tested on test pages; insertion with an account on ChatGPT and Claude reported by the owner after the change. ChatGPT got another known place on 2026-12-26, seen working in a new chat. Of the real pages for settings, only one of Claude was checked |
+| Text never goes into another field, also if a dialog keeps the cursor (A8) | The box is checked again right before the text is written, and must have the cursor. Otherwise nothing is written. Tested on test pages: all other fields stay the same, byte for byte. On real settings only tried on Claude, where it was refused before the click and the field stayed the same. Settings of ChatGPT: not tested |
 | Access of agents to packs | Off by default, then only the named spaces. No tool to delete or replace. Tested |
 | Pack text in the terminal | Control characters are shown as codes, except in redirected output of `render`. Tested |
 | Packs at rest | **Not encrypted** |

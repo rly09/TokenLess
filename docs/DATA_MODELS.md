@@ -126,7 +126,15 @@ Never label extracted-text tokens as actual PDF upload tokens unless the provide
 
 Implemented in `packages/context`. Fields, limits and digest: `CONTEXT_PACKS.md`, section 4.
 
-## 9. Data retention
+## 9. Conversation
+
+Implemented in `packages/context`, module `conversations`. It is kept on this computer and is not part of a pack.
+
+- Conversation: `id`, `platform`, `title`, `created_at`, `updated_at`, `hash`, `file`, `imported_at`, counts of messages, of other branches and of what was left out
+- Message: `number`, `parent`, `main` (on the branch shown last), `role`, `created_at`, `model`, `source_id`, `parts`
+- Part: `type` (`text`, `code`, `file`, `omitted`), `text`, `label`
+
+## 10. Data retention
 
 - Store only what is required for local indexing.
 - Make cache retention configurable.
