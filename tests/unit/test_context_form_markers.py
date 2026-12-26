@@ -246,6 +246,13 @@ def test_text_before_the_form_is_kept() -> None:
     assert [d.text for d in reply.drafts] == ["Here is the state:", "a", "b"]
 
 
+@pytest.mark.parametrize("block", ["```\n```", "```python\n\n```", "~~~\n  \n~~~", "```"])
+@pytest.mark.parametrize("path", ["src/a.py", "/etc/a.py"])
+def test_a_path_before_an_empty_code_block_is_kept(path: str, block: str) -> None:
+    text = f"## Goal\n- a\n## Code\nFile: {path}\n{block}"
+    assert drafts(text) == [("goal", "a"), ("note", f"File: {path}")]
+
+
 def test_many_names_are_read_quickly() -> None:
     start = time.monotonic()
     for text in ("Goal\nFacts\n" * 20_000, "Goal\n- a\nFacts\n" + "\n" * 50_000 + "Risks\n- b"):

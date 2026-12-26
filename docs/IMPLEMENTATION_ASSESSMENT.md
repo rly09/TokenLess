@@ -633,6 +633,7 @@ No file of `packages/core`, `packages/mcp`, `apps/extension`, the frozen benchma
 - An error in the middle of a packed file did not come out as a clear message, because the reading happens after the function that catches errors. A test found it. Corrected.
 - **An older mistake in the handoff form (M2).** If a reply has `File: x` in the section Code and then a code block without content, the path is lost, although the parser promises to lose nothing. A test
   with random lines found it before any change for M4, and it fails in a clean copy of `5d65305` too. Not corrected, because it does not belong to M4.
+  *Corrected afterwards, on 2026-12-26: the path is kept as a note, with a test of its own.*
 
 **Review on 2026-12-26, with made-up files.** Found and corrected, each with a test:
 
