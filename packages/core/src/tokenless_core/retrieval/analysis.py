@@ -10,7 +10,9 @@ from tokenless_core.retrieval.stemmer import stem
 ANALYSIS_VERSION = "2"
 
 _SUBSCRIPT = re.compile(r"_(?:\{([^{}]*)\}|(?=\w))")
-_IDENTIFIER = re.compile(r"[^\W_]+(?:_+[^\W_]+)+")
+# Starts only where a run of letters and digits starts. Otherwise a long run without `_` is tried
+# again from each of its characters, which takes quadratic time.
+_IDENTIFIER = re.compile(r"(?<![^\W_])[^\W_]+(?:_+[^\W_]+)+")
 _WORD = re.compile(r"[^\W_]+(?:[-'./,&][^\W_]+)*")
 _PART = re.compile(r"[^\W_]+")
 _NUMBER = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+")
