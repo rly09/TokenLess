@@ -2,7 +2,8 @@
 
 Revised on 2026-12-24 at commit `ddc6269`. Status on 2026-12-24 at `51d2da8`: M1 and M2 are
 **merged into `main`**. M2 is not closed: two trials with real AI tools are missing (section 6).
-**Status on 2026-12-25: M3 has started.** The panel is connected to the installed TokenLess on macOS; the work is on the local branch `feature/m3-browser-extension`, not pushed or merged (section 6). Text can be inserted into ChatGPT and Claude after a click; checked by hand on both real websites with an account. Gemini and Perplexity work in the same way, also checked by hand with an account.
+**Status on 2026-12-26: M3 is complete in the scope that was built, for Chrome and Brave on macOS.** The panel is connected to the installed TokenLess. The branch `feature/m3-browser-extension` is pushed and not merged ([pull request 9](https://github.com/rly09/TokenLess/pull/9)). What was planned and not built is in section 6; it is not ready for a public release. Text can be inserted into ChatGPT and Claude after a click; checked by hand on both real websites with an account. Gemini and Perplexity work in the same way, also checked by hand with an account.
+**Status on 2026-12-26: M4 is implemented and reviewed** as a first version for the terminal: import, search, packs from messages and deletion (section 6), on the same branch. 139 tests pass, all with made-up files. **Compatibility with real exports of ChatGPT and Claude: not yet validated.**
 The audit behind this plan, with evidence and blockers, is in `IMPLEMENTATION_ASSESSMENT.md`. This version replaces the one of the same day, which
 put agent plugins before context packs and the extension. `DEVELOPMENT_ROADMAP.md` stays as the record of what was done.
 
@@ -94,7 +95,7 @@ All additive. Golden files and the 858 recorded evaluation prompts must stay byt
 
 ## 5. Interfaces and formats
 
-Drafts, except 5.1 to 5.3 and the pack commands, which are built. Each is fixed by a JSON Schema and contract tests in its milestone.
+Drafts, except 5.1 to 5.3 and the pack commands, which are built, and 5.4, which `CONVERSATIONS.md` describes as built. Each is fixed by a JSON Schema and contract tests in its milestone.
 
 ### 5.1 Context pack, version 1.0
 
@@ -223,19 +224,19 @@ for very long words (C5) is **still open**: a fix is written, but not committed 
 
 **To close M2:** the five tasks with a real model in two agents.
 
-### M3. Browser extension (L) - started
+### M3. Browser extension (L) - complete in reduced scope, pushed, not merged
 
-**State on 2026-12-25.** The owner divided M3 into five phases and wanted the panel before the host and the trials of step 3.0.
+**State on 2026-12-26.** The owner closed M3 with the five phases below, for Chrome and Brave on macOS. The rest of the original plan was not built and is listed after the table. The owner divided M3 into five phases and wanted the panel before the host and the trials of step 3.0.
 
 | Phase | State |
 |---|---|
 | 1. Audit and architecture | Done: `BROWSER_EXTENSION.md`, ADR-030, ADR-031 |
 | 2. Panel, pack browser, search | Built: choose, budget, preview, copy. Tested in Chrome 159 and Brave on macOS only |
-| 3. Connection to the local service (3.0 in part, 3.1) | **Built for packs, on macOS.** Native messaging, fixed extension ID, search over all packs and text for chosen entries in `packages/context`, no pack rules in TypeScript (ADR-032). Waits for review |
+| 3. Connection to the local service (3.0 in part, 3.1) | **Built for packs, on macOS.** Native messaging, fixed extension ID, search over all packs and text for chosen entries in `packages/context`, no pack rules in TypeScript (ADR-032) |
 | 4. Insertion for ChatGPT, then Claude (3.5) | **Closed on 2026-12-25 for Chrome on macOS.** Test pages passed in Chrome and Brave; both real websites passed a check by hand with an account (ADR-033) |
-| 5. Gemini and Perplexity (M5) | **Built on 2026-12-25, waits for review.** Test pages and both real websites without an account passed in Chrome and Brave; with an account they passed a check by hand (ADR-034) |
+| 5. Gemini and Perplexity (M5) | **Built on 2026-12-25.** Test pages and both real websites without an account passed in Chrome and Brave; with an account they passed a check by hand (ADR-034) |
 
-Also open from the steps below: the connection on Windows and Linux and in Edge, the trials of 3.0 on other systems and websites, C2, C4 and C5, the handoff form in the panel (3.2), PDFs (3.3), the context menu (3.4), and a CI job.
+Not built, from the steps below: the connection on Windows and Linux and in Edge, the trials of 3.0 on other systems and websites, C2, C4 and C5, the handoff form in the panel (3.2), PDFs (3.3), the context menu (3.4), and a CI job.
 Of the conditions under "Accepted when", those about the network, the storage, page scripts, a second extension and `uninstall` are met in tests on macOS. The others are not.
 
 The panel works beside **all four websites from the first version**, because copying needs no adapter and no access to the page. Insertion starts with ChatGPT and Claude, since a transfer needs two ends.
@@ -262,7 +263,19 @@ An adapter is one small file: `matches(url)`, `findComposer()`, `insert(text)`, 
 - A page script and a second extension cannot reach the host.
 - `uninstall` leaves nothing behind except the user's data, and says where that is.
 
-### M4. Conversation import and management (M)
+### M4. Conversation import and management (M) - first version implemented and reviewed
+
+**State on 2026-12-26.** 139 tests pass, all with made-up files; results: `IMPLEMENTATION_ASSESSMENT.md`, section 15. Built: ChatGPT and Claude importers, own storage, `tokenless chats import, list, show, search, pack, delete`. Description: `CONVERSATIONS.md`; decision: ADR-035.
+Changed from the plan: a database of its own instead of a table beside the packs, no worker process, and all branches are stored instead of only counted. C1 and C3 were not needed.
+
+| Accepted when | State |
+|---|---|
+| Counts match for a real export of each platform | **Not yet validated**, for ChatGPT and for Claude. No real export was available (X3) |
+| Edited and regenerated messages do not appear as one conversation | Passed on made files |
+| Path tricks, archive bombs, damaged JSON, 1 GB of data | Passed on made files, within the limits |
+| An unknown format is refused by name | Passed: the message names the formats that are read, not the one that was given |
+
+Not built: the MCP tool `search_conversations`, conversations in the browser panel, export of everything at once. Gemini and Perplexity wait for real exports.
 
 - Import of the official ChatGPT and Claude exports: ZIP or several ZIPs, read in a limited worker process, new messages only on a repeated import.
 - List, search, filter and delete conversations. Search uses the engine's own ranking (C3).
@@ -370,7 +383,7 @@ Exports of real people never enter the repository. Fixtures are generated from t
 
 ## 11. First steps after approval
 
-Steps 1 to 4 are done, with the differences listed in section 6. **Next:** review of phase 5 of M3. Still open: the trials that close M2, and C5.
+Steps 1 to 4 are done, with the differences listed in section 6. M3 and the first version of M4 are built. **Next:** M4 with a real export of ChatGPT and of Claude. Still open: the trials that close M2, and C5.
 
 1. Merge pull request 3; new branch from `main`.
 2. ADR for the context layer (section 4), pack format (5.1) and stored conversations, with the documents of section 7 corrected.

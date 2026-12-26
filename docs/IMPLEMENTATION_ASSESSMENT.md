@@ -5,7 +5,9 @@ The plan that follows from it is `PRODUCT_ROADMAP.md`. No code, branch, benchmar
 
 **Update, same day: milestone M2 (context packs) is built and merged into `main`.** Section 9 has the results. Sections 1 to 8 show the state before it, except where they say otherwise.
 
-**Update, 2026-12-25: a prototype of the extension's side panel exists**, on the local branch `feature/m3-browser-extension`, not pushed or merged. Sections 10 to 13 have the results, and section 14 the audit before a release.
+**Update, 2026-12-25: a prototype of the extension's side panel exists.** *On 2026-12-26 M3 was closed in the scope that was built; the branch `feature/m3-browser-extension` is pushed and not merged ([pull request 9](https://github.com/rly09/TokenLess/pull/9)).* Sections 10 to 13 have the results, and section 14 the audit before a release.
+
+**Update, 2026-12-26: a first version of M4, import and search of conversations, is implemented and reviewed.** Compatibility with real exports of ChatGPT and Claude is **not yet validated**. Section 15 has the results.
 
 ## 1. Result
 
@@ -392,7 +394,7 @@ no code in a page while the preview is closed; no key, click or submit.
 
 ### What stands in the way of a release
 
-1. Phase 5 is not committed, the branch was never pushed, and so CI has never run for M3. The extension has no job in CI. *Phase 5 was committed later, without a push.*
+1. Phase 5 is not committed, the branch was never pushed, and so CI has never run for M3. The extension has no job in CI. *Phase 5 was committed later and the branch was pushed on 2026-12-26. CI has still not run: GitHub did not start the job for pull request 9, because of a limit of the account.*
 2. There is no license.
 3. There is nothing to install for a user without Node.js and developer mode: no package, no icons in the manifest, no privacy notice for a store, and the ID for a store is not settled.
 4. The conditions of M3 in the roadmap are not met. The owner has to reduce them or keep M3 open.
@@ -407,7 +409,8 @@ no code in a page while the preview is closed; no key, click or submit.
 - [ ] A3 to A6 corrected or accepted
 - [ ] Scope of M3 decided, roadmap and ADRs changed to match
 - [ ] Documents above corrected; connection of the extension in the `README.md`
-- [ ] Phase 5 reviewed and committed; branch pushed; CI passed on Linux, Windows and macOS
+- [x] Phase 5 committed; branch pushed
+- [ ] CI passed on Linux, Windows and macOS
 - [ ] CI job for lint, types, tests and build of the extension; browser tests in CI or a written decision against it
 - [ ] All tests repeated on the final commit
 - [ ] Signed in, by hand, on the final commit: four websites, in Chrome and in Brave, results for each step, with version and date, also in a chat with messages, on a page for settings, and with a long text
@@ -588,3 +591,62 @@ The same after the owner loaded the page again and pressed "Check again". Nothin
 - **Claude saves this field without a button.** No "Save" was seen, and a notice "Saved" came after the settings were closed. The owner was asked to empty the field before. Afterwards the owner opened the settings again and reported that it is empty. In this field, text cannot be left "unsaved", so a wrong insertion could have been kept.
 
 **Verdict: usual insertion works on both real websites. That settings stay untouched was seen on Claude only.** The owner decided on 2026-12-26 not to test the settings of ChatGPT and accepts this.
+
+## 15. Results of M4, first version
+
+Built on 2026-12-26 on top of `5d65305`, on the branch of M3, and reviewed on the same day. Use and limits: `CONVERSATIONS.md`. Decision: ADR-035.
+
+**Compatibility with real exports: ChatGPT not yet validated, Claude not yet validated.** All results below are from made-up files.
+
+| Part | Where, in `packages/context` |
+|---|---|
+| Reading of exports, limits, the two formats | `conversations/`: `exports.py`, `chatgpt.py`, `claude.py`, `model.py` |
+| Storage, duplicates, deletion | `conversations/store.py` |
+| Search and excerpts | `conversations/retrieval.py`; ranking by the core |
+| Messages as evidence of a pack | `conversations/packs.py`; pack format unchanged |
+| `tokenless chats` with six commands | `conversations/cli.py` |
+| Shared with packs, moved out of `store.py` and `cli.py` | `database.py`, `console.py` |
+
+| Check, macOS arm64, Python 3.15 | Result |
+|---|---|
+| New tests, after the review below | 139 passed: 103 import, 17 storage and search, 16 commands, 3 isolation |
+| All Python tests, after the review | 1,148 passed, **1 failed**. The failure is in the handoff form of M2, older than M4 and not part of it, see below |
+| Lint, formatting, types | Clean |
+| Built wheels in an empty environment, now with `tokenless chats` | Passed |
+| Extension: lint, types, tests | Clean, 16 passed |
+| Panel and connection, Chrome 159.0.8154.113 and Brave | 42 of 42 |
+| Insertion on test pages, both browsers | 248 of 248 steps, again after the review. In the first round one run (Chrome, Claude, `dialogs`) ended with a timeout while four heavy jobs ran together; alone it passed three times of three |
+
+No file of `packages/core`, `packages/mcp`, `apps/extension`, the frozen benchmarks or the golden files was changed.
+
+| Measured once, made data | Result |
+|---|---|
+| Export of 28 MB, 1,000 conversations, 20,000 messages | Import 11 s; again, without changes, 0.7 s; file 83 MB |
+| Search in it | 0.04 s; 0.3 s if nothing is found |
+| Deletion of one conversation | 2 s |
+| 1 GiB in one conversation, followed by a good one | The first is refused, the second is read; 112 MB of memory |
+| Archive of 2 MB that unpacks to more than 2 GiB | Refused after 2.6 s; 78 MB of memory |
+| Conversations with millions of small values | At most 264 MB of memory |
+
+**Found while building**
+
+- An error in the middle of a packed file did not come out as a clear message, because the reading happens after the function that catches errors. A test found it. Corrected.
+- **An older mistake in the handoff form (M2).** If a reply has `File: x` in the section Code and then a code block without content, the path is lost, although the parser promises to lose nothing. A test
+  with random lines found it before any change for M4, and it fails in a clean copy of `5d65305` too. Not corrected, because it does not belong to M4.
+
+**Review on 2026-12-26, with made-up files.** Found and corrected, each with a test:
+
+1. The text of an attached file was quoted in a pack as the words of the person who attached it. It is now a quote of its own, with the name of the file.
+2. Two messages with the same ID and the same text became one quote, so that an answer of the AI could be missing or look like the user's. A repeated ID is not used any more.
+3. Titles in the search did not follow the filters for role and date.
+4. Damaged entries in a ChatGPT export were left out without being counted.
+5. Messages about wrong files did not say what to give instead, and an empty export looked like a success.
+
+Checked through the real MCP server, the program that answers the browser, and the bytes of the files: before a message is saved with `--save`, no text or title of a conversation is in the store of the packs or in
+an answer of the two; afterwards only the chosen message is. After a deletion neither the search nor the bytes of the database have the text, title, file names or ID.
+
+**Limits**
+
+- **X3 is still open: no real export was read.** The names of fields come from third-party tools and from earlier knowledge. Both platforms can differ from it, above all in attachments, tools and branches of Claude.
+- Only the terminal and Python. macOS only so far; CI has not run for M3 or M4.
+- Tokens are estimates in `chats pack`; `pack render --model` counts exactly.

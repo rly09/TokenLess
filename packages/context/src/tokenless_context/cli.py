@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import io
-import json
 import re
 import sys
 from collections.abc import Sequence
@@ -12,6 +11,7 @@ from pathlib import Path
 
 from tokenless_context.caution import cautions
 from tokenless_context.codec import dumps, to_dict
+from tokenless_context.console import prepare_output, safe, say, say_json
 from tokenless_context.errors import PackError, PackErrorCode, invalid
 from tokenless_context.evidence import add_document_evidence, check_evidence, quoted_from_others
 from tokenless_context.files import read_limited, read_pack, write_new
@@ -49,14 +49,11 @@ _NOTHING_FOUND = 3
 _BUDGET_TOO_SMALL = 4
 _STATEMENTS = (GOAL, REQUIREMENT, DECISION, OPEN_QUESTION, NEXT_STEP, FACT, NOTE)
 _ID_START = re.compile(r"[0-9a-f-]{4,36}")
-# Escape sequences could change what a terminal shows, and other marks reorder the text.
-_UNSAFE = re.compile("[\x00-\x08\x0b-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]")
 
 
 def main(arguments: Sequence[str] | None = None) -> int:
     options = _parser().parse_args(arguments)
-    if isinstance(sys.stdout, io.TextIOWrapper) and not sys.stdout.isatty():
-        sys.stdout.reconfigure(encoding="utf-8", newline="\n")
+    prepare_output()
     try:
         return int(options.run(options))
     except (PackError, TokenlessError) as error:
@@ -211,7 +208,7 @@ def _create(options: argparse.Namespace) -> int:
         return code
     pack = builder.build()
     _store(options).create(pack, options.space)
-    _say(f"Created {pack.id}\n{_summary(pack)}")
+    say(f"Created {pack.id}\n{_summary(pack)}")
     _warn(pack)
     return 0
 
@@ -231,13 +228,13 @@ def _add(options: argparse.Namespace) -> int:
     if (pack.entries, pack.evidence) == (base.entries, base.evidence):
         raise invalid("There is nothing to add.")
     store.update(pack)
-    _say(f"Saved {pack.id}, revision {pack.revision}\n{_summary(pack)}")
+    say(f"Saved {pack.id}, revision {pack.revision}\n{_summary(pack)}")
     _warn(pack)
     return 0
 
 
 def _form(_: argparse.Namespace) -> int:
-    _say(REQUEST)
+    say(REQUEST)
     return 0
 
 
@@ -245,42 +242,42 @@ def _list(options: argparse.Namespace) -> int:
     found = _store(options).summaries([options.space] if options.space else None)
     if options.json:
         names = ("id", "space", "revision", "title", "updated_at")
-        _say_json([{name: getattr(item, name) for name in names} for item in found])
+        say_json([{name: getattr(item, name) for name in names} for item in found])
         return 0
     for item in found:
-        _say(f"{item.id}  {item.updated_at}  {item.space}  r{item.revision}  {item.title}")
+        say(f"{item.id}  {item.updated_at}  {item.space}  r{item.revision}  {item.title}")
     if not found:
-        _say("There are no packs. Create one with: tokenless pack create --title ...")
+        say("There are no packs. Create one with: tokenless pack create --title ...")
     return 0
 
 
 def _inspect(options: argparse.Namespace) -> int:
     pack = _open(options)
     if options.json:
-        _say_json(to_dict(pack))
+        say_json(to_dict(pack))
     else:
-        _say(to_markdown(pack))
+        say(to_markdown(pack))
     _warn(pack)
     return 0
 
 
 def _verify(options: argparse.Namespace) -> int:
     pack = _open(options)  # form, links and digest are checked here
-    _say(f"Form and digest: OK\n{_summary(pack)}")
+    say(f"Form and digest: OK\n{_summary(pack)}")
     failed = False
     unconfirmed = {item.id for item in pack.evidence}
     for path in options.pdf:
         index = _engine(options).index(path)
         checks = check_evidence(pack, index)
         missing = [check for check in checks if not check.found]
-        _say(f"{path.name}: {len(checks) - len(missing)} of {len(checks)} quotes found")
+        say(f"{path.name}: {len(checks) - len(missing)} of {len(checks)} quotes found")
         for check in missing:
-            _say(f"  NOT FOUND: {check.evidence}, page {check.page}")
+            say(f"  NOT FOUND: {check.evidence}, page {check.page}")
         failed = failed or bool(missing)
         unconfirmed &= {item.id for item in quoted_from_others(pack, index)}
     if unconfirmed:
-        _say(f"Evidence not compared with its source: {len(unconfirmed)} (use --pdf)")
-    _say("The digest shows damage. It does not show who wrote the pack.")
+        say(f"Evidence not compared with its source: {len(unconfirmed)} (use --pdf)")
+    say("The digest shows damage. It does not show who wrote the pack.")
     _warn(pack)
     return 1 if failed else 0
 
@@ -298,7 +295,7 @@ def _render(options: argparse.Namespace) -> int:
     if options.out:
         write_new(options.out, result.text + "\n")
     elif sys.stdout.isatty():
-        _say(result.text)
+        say(result.text)
     else:
         sys.stdout.write(result.text + "\n")
     sys.stderr.write(
@@ -319,7 +316,7 @@ def _render(options: argparse.Namespace) -> int:
 def _export(options: argparse.Namespace) -> int:
     pack = _open(options)
     write_new(options.out, dumps(pack) if options.format == "json" else to_markdown(pack))
-    _say(f"Written to {options.out}. It contains the text of the pack, without encryption.")
+    say(f"Written to {options.out}. It contains the text of the pack, without encryption.")
     _warn(pack)
     return 0
 
@@ -338,7 +335,7 @@ def _import(options: argparse.Namespace) -> int:
         "copied": "Imported as a new pack",
         "replaced": "Replaced your version of",
     }
-    _say(f"{words[done.outcome]} {done.pack.id}\n{_summary(done.pack)}")
+    say(f"{words[done.outcome]} {done.pack.id}\n{_summary(done.pack)}")
     _warn(done.pack)
     return 0
 
@@ -347,7 +344,7 @@ def _delete(options: argparse.Namespace) -> int:
     store = _store(options)
     pack_id = store.find(options.pack)
     store.delete(pack_id)
-    _say(f"Deleted {pack_id}. Exported files are not affected.")
+    say(f"Deleted {pack_id}. Exported files are not affected.")
     return 0
 
 
@@ -408,7 +405,7 @@ def _reply(options: argparse.Namespace) -> FormReply | None:
     if not reply.drafts:
         raise invalid("The reply contains nothing for a pack.")
     if reply.unknown_headings:
-        names = _safe(", ".join(f'"{name[:60]}"' for name in reply.unknown_headings[:5]))
+        names = safe(", ".join(f'"{name[:60]}"' for name in reply.unknown_headings[:5]))
         more = len(reply.unknown_headings) - 5
         sys.stderr.write(
             f"Warning: the form has no section {names}{f' and {more} more' if more > 0 else ''}. "
@@ -455,17 +452,3 @@ def _summary(pack: Pack) -> str:
 def _warn(pack: Pack) -> None:
     for caution in cautions(pack):
         sys.stderr.write(f"Warning: {caution}\n")
-
-
-def _safe(text: str) -> str:
-    return _UNSAFE.sub(lambda m: f"\\u{ord(m[0]):04x}", text)
-
-
-def _say(text: str) -> None:
-    safe = _safe(text)
-    sys.stdout.write(safe if safe.endswith("\n") else safe + "\n")
-
-
-def _say_json(value: object) -> None:
-    """The escapes of `_say` are also valid inside JSON texts."""
-    _say(json.dumps(value, ensure_ascii=False, indent=2))

@@ -9,20 +9,19 @@ from __future__ import annotations
 
 import re
 import sqlite3
-from collections.abc import Iterator, Sequence
-from contextlib import contextmanager
+from collections.abc import Sequence
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
 
 from tokenless_context.codec import dumps, loads, to_dict
+from tokenless_context.database import Database
 from tokenless_context.errors import PackError, PackErrorCode, invalid
 from tokenless_context.model import Pack, copy_of
 
 FILE_NAME = "context.sqlite3"
 DEFAULT_SPACE = "default"
 _SCHEMA_VERSION = 1
-_BUSY_SECONDS = 10.0
 _SPACE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}")
 _PREFIX = re.compile(r"[0-9a-f-]{4,36}")
 _SCHEMA = """
@@ -64,14 +63,7 @@ class PackStore:
     """Safe to use from several threads and processes: every call opens its own connection."""
 
     def __init__(self, path: Path) -> None:
-        self._path = path
-        try:
-            path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
-            path.touch(mode=0o600)
-        except OSError as error:
-            raise _unavailable("The file of the packs could not be created.") from error
-        with self._connect() as connection:
-            self._prepare(connection)
+        self._connect = Database(path, [_SCHEMA], _SCHEMA_VERSION, "packs").connect
 
     def create(self, pack: Pack, space: str = DEFAULT_SPACE) -> None:
         with self._connect() as connection:
@@ -165,33 +157,6 @@ class PackStore:
             if not connection.execute("DELETE FROM packs WHERE id = ?", (pack_id,)).rowcount:
                 raise not_found()
 
-    def _prepare(self, connection: sqlite3.Connection) -> None:
-        if _version(connection) == _SCHEMA_VERSION:
-            return
-        connection.execute("BEGIN IMMEDIATE")
-        found = _version(connection)  # again, now that no other program can change it
-        if found == 0:
-            connection.execute(_SCHEMA)
-            connection.execute(f"PRAGMA user_version = {_SCHEMA_VERSION}")
-        elif found != _SCHEMA_VERSION:
-            raise _unavailable(
-                "The packs were saved by a newer version of TokenLess. Update this one. "
-                "Nothing was changed."
-            )
-
-    @contextmanager
-    def _connect(self) -> Iterator[sqlite3.Connection]:
-        try:
-            connection = sqlite3.connect(self._path, timeout=_BUSY_SECONDS)
-            try:
-                connection.execute("PRAGMA secure_delete = ON")
-                with connection:
-                    yield connection
-            finally:
-                connection.close()
-        except sqlite3.Error as error:
-            raise _unavailable("The file of the packs could not be read or written.") from error
-
 
 def check_space(space: str) -> str:
     if not _SPACE.fullmatch(space):
@@ -201,10 +166,6 @@ def check_space(space: str) -> str:
 
 def not_found() -> PackError:
     return PackError(PackErrorCode.PACK_NOT_FOUND, "There is no pack with this ID.")
-
-
-def _version(connection: sqlite3.Connection) -> int:
-    return int(connection.execute("PRAGMA user_version").fetchone()[0])
 
 
 def _row(
@@ -237,7 +198,3 @@ def _columns(pack: Pack) -> tuple[int, str, str, str]:
 
 def _read(body: str) -> Pack:
     return loads(body.encode("utf-8"))
-
-
-def _unavailable(message: str) -> PackError:
-    return PackError(PackErrorCode.STORE_UNAVAILABLE, message)

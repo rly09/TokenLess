@@ -198,6 +198,20 @@ tokenless pack render ID --budget 4000
 Everything stays on this computer. Commands, format and limits: [docs/CONTEXT_PACKS.md](docs/CONTEXT_PACKS.md). How well a real model continues from a pack has not been
 tested.
 
+## Search your old AI conversations
+
+Import the export file that ChatGPT or Claude gives you, search it on this computer, and take messages into a context pack:
+
+```bash
+tokenless chats import export.zip
+```
+
+```bash
+tokenless chats search "why did we choose SQLite"
+```
+
+TokenLess never reads the websites. Compatibility with real exports of ChatGPT and Claude is **not yet validated**; only made-up files were tested: [docs/CONVERSATIONS.md](docs/CONVERSATIONS.md).
+
 ## Using the engine
 
 ```python

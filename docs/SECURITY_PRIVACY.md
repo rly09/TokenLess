@@ -19,6 +19,7 @@ Protect against:
 - Resource exhaustion from huge or recursive documents.
 - Accidental cloud transmission.
 - Hostile or damaged context packs, and secrets inside them.
+- Hostile or damaged exports of conversations: archive bombs, path tricks, huge or deeply nested JSON.
 
 ## 3. PDF handling
 
@@ -87,6 +88,9 @@ disk blocks are outside its control.
 
 Context packs (`CONTEXT_PACKS.md`, section 7) are in a second file, `context.sqlite3`, with the same permissions. `tokenless pack delete` overwrites the text of a pack.
 Exported files are not affected.
+
+Imported conversations (`CONVERSATIONS.md`, section 6) are in a third file, `conversations.sqlite3`, with the same permissions and without encryption. They get there only when the user
+imports an export file. The MCP server and the browser extension do not open this file. `tokenless chats delete` overwrites their text; saved packs and the export file remain.
 
 Deleting TokenLess data must not delete the user's original PDF unless explicitly requested.
 

@@ -115,7 +115,7 @@ UTF-8 JSON, usually `NAME.tokenless.json`. JSON Schema: `packages/context/src/to
 |---|---|
 | `entries` | Statements. `kind`: `goal`, `requirement`, `decision`, `open_question`, `next_step`, `code`, `fact`, `note`. `status`: `active`, `done`, `superseded`. Code can have `language`, `path` (relative) and `commit` |
 | `origin` | `by` is `user` or `model`. A model's text is never presented as a quote |
-| `evidence` | Text quoted word for word. `page` is the page of the PDF, counted from 1; `block` is TokenLess's own address |
+| `evidence` | Text quoted word for word. `page` is the page of the PDF, counted from 1; `block` is TokenLess's own address, or the website's ID of a message. A message of an AI is quoted with "AI" as its speaker in `section` |
 | `sources` | File name without folder, and SHA-256 of the file. The PDF itself is not included |
 | `copied_from` | In the manifest of a copy: the ID of the original |
 
@@ -189,7 +189,7 @@ Public are the names in `tokenless_context.__all__`. The rules for changes are t
 
 ## 8. Limits
 
-- Only PDFs can be quoted. Conversations are not read or imported (M4), and the browser extension inserts into ChatGPT, Claude, Gemini and Perplexity only (M3).
+- Only PDFs and messages of imported conversations (`CONVERSATIONS.md`) can be quoted, and only quotes from PDFs can be checked. The browser extension inserts into ChatGPT, Claude, Gemini and Perplexity only (M3).
 - `verify --pdf` ignores spaces and line breaks, and needs the same file, byte for byte. A newer PDF parser can read a page differently.
 - The order by question uses keywords and was measured on English documents only.
 - An entry with evidence from a very long table can be large; `--evidence-budget` limits it.

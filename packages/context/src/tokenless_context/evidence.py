@@ -39,7 +39,7 @@ def add_document_evidence(
         ]
         quotes = [quote for quote in quotes if quote.text.strip()]
         if quotes:
-            section = [_one_line(title) for title in chunk.heading_path]
+            section = [one_line(title) for title in chunk.heading_path]
             added.append(builder.add_evidence(source, quotes, [name for name in section if name]))
     return added
 
@@ -104,5 +104,5 @@ def _plain(text: str) -> str:
     return " ".join(text.split())
 
 
-def _one_line(text: str) -> str:
+def one_line(text: str) -> str:
     return _plain("".join(c if c.isprintable() else " " for c in text))[:300]

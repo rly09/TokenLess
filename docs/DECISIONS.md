@@ -472,6 +472,26 @@ Record important decisions here. Add new entries rather than silently changing p
 - Evidence: test pages with Quill and Lexical, `apps/extension/test/insert.ts`; both real websites without an account, `live.ts`; with an account checked by hand by the owner on 2026-12-25. Table: `BROWSER_EXTENSION.md`, section 8.
 - Date: 2026-12-25
 
+## ADR-035: Imported conversations in a file of their own, ranked by the engine
+
+- Status: **Proposed.** Implemented and reviewed on 2026-12-26
+- Context: M4 imports official exports of ChatGPT and Claude. They are private, can be larger than the memory, come without a description of the format, and are trees. The roadmap planned one database with the packs and a worker process.
+- Decision:
+  1. Only the two formats of the roadmap, recognised by structure. Everything else is refused.
+  2. The export is cut into conversations by a small scanner, and one at a time is given to `json`. Nothing is unpacked to the disk. A damaged file imports nothing.
+  3. **A file of its own**, `conversations.sqlite3`. The file of the packs keeps its format, so M2 and M3 are not touched, and a program that may read packs does not get private chats with it.
+  4. **No worker process.** The process protects against a parser in C for PDFs. Here only `zipfile`, `zlib` and `json` of Python are used, and the limits bound the memory.
+  5. All branches are stored, marked and numbered after the main one. The roadmap wanted only a count of the others; without them a decision could not be found again.
+  6. The BM25 of the core ranks. The terms of each message are stored, so that a search reads only the terms of the question. No change in the core: C1 and C3 are not needed for this.
+  7. A chosen message becomes quoted evidence with its speaker, never a statement. The text of an attached file is a quote of its own.
+- Alternatives:
+  - FTS5 of SQLite: a second search engine with another order of results.
+  - An index in memory, as for packs: about 0.3 s for each MB, again for every command.
+  - Each conversation as a document of the engine: the selection adds neighbours and page marks that make no sense for messages (B1, B2).
+- Consequences: The stored terms make the file about three times as large as the export. A new version of the engine's analysis makes them again at the next search.
+- Evidence: `tests/unit/test_conversation_import.py`, `test_conversation_store.py`, `test_conversation_cli.py` and `tests/integration/test_conversation_isolation.py`, 139 tests with made-up files; measurements in `IMPLEMENTATION_ASSESSMENT.md`, section 15. Real exports of ChatGPT and Claude: **not yet validated**.
+- Date: 2026-12-26
+
 ## Open questions
 
 Question 4 is answered for Phase 1 by ADR-011. A threshold for question 9 is proposed in `TOKEN_BENCHMARKING.md`, section 9.
