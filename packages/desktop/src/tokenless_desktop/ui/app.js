@@ -1,5 +1,5 @@
 import { api } from "./api.js";
-import { ask, h, icon, iconButton, menu, plural, toast } from "./dom.js";
+import { ask, h, icon, iconButton, logo, mark, menu, plural, toast } from "./dom.js";
 import { libraryView } from "./library.js";
 import * as reader from "./reader.js";
 import { searchView } from "./search.js";
@@ -39,7 +39,7 @@ function drawSidebar() {
   if (text === drawnSidebar) return; // keep the focus while something else changes
   drawnSidebar = text;
   sidebar.replaceChildren(
-    h("div", { class: "brand" }, "TokenLess"),
+    h("div", { class: "brand" }, logo()),
     navigation("library", "Library", "library", { count: state.documents.length }),
     navigation("search", "Search", "search"),
     navigation("workspace", "Workspace", "workspace"),
@@ -138,5 +138,5 @@ onChange(() => {
 });
 
 refresh().then(() => show("library")).catch((error) => {
-  view.replaceChildren(h("div", { class: "whole" }, h("div", { class: "empty" }, h("h2", {}, "TokenLess is not running"), h("p", {}, error.message))));
+  view.replaceChildren(h("div", { class: "whole" }, h("div", { class: "empty" }, mark(), h("h2", {}, "TokenLess is not running"), h("p", {}, error.message))));
 });

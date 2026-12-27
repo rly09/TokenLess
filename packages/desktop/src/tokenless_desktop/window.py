@@ -3,6 +3,10 @@
 from __future__ import annotations
 
 import importlib.util
+import sys
+from pathlib import Path
+
+_UI = Path(__file__).resolve().parent / "ui"
 
 
 def is_available() -> bool:
@@ -29,7 +33,10 @@ def show(url: str) -> bool:
         background_color="#101010",
     )
     try:
-        webview.start(private_mode=True)  # nothing of the interface is stored by the web view
+        webview.start(
+            private_mode=True,  # nothing of the interface is stored by the web view
+            icon=str(_UI / ("favicon.ico" if sys.platform == "win32" else "icon.png")),
+        )
     except WebViewException:
         return False
     return True

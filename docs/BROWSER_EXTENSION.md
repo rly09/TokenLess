@@ -64,6 +64,7 @@ src/panel/insert.ts -> src/sites/tab.ts -> chatgpt.ts, claude.ts, gemini.ts, per
 |---|---|---|
 | `src/panel` | Views, choices, settings | Know the rules of packs |
 | `src/host.ts` | Connection, time limit, putting divided answers together, names for failures | Interpret packs |
+| `brand/` of the repository | Logo and icons, copied by `build.mjs` | Be drawn again in the extension |
 | `src/worker.ts` | Lets the icon open the panel | Listen to messages |
 | `src/sites` | Adapters, permission, message box | Know packs, press a key or a button, tell the panel anything from a page but one word |
 | `tokenless_context/browser` | Messages, checks, registration | Have rules of its own for packs, text or ranking |

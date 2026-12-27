@@ -1,5 +1,5 @@
 import { api } from "./api.js";
-import { ask as confirm, button, h, iconButton, menu, pageLabel, plural, toast } from "./dom.js";
+import { ask as confirm, button, h, iconButton, mark, menu, pageLabel, plural, toast } from "./dom.js";
 import * as reader from "./reader.js";
 import { scopeIds, scopeOptions } from "./search.js";
 import { documentById, onChange, state } from "./store.js";
@@ -50,7 +50,7 @@ export function workspaceView(root, app, { documents = null }) {
     const text = state.model
       ? `TokenLess finds the passages that matter, and ${state.model} answers from them on this computer. Both are shown apart.`
       : "TokenLess finds the passages that matter for a question and shows them with their pages. No language model is connected, so it quotes your documents and writes nothing itself.";
-    thread.replaceChildren(h("div", { class: "empty" }, h("h2", {}, "Ask your documents"), h("p", {}, text),
+    thread.replaceChildren(h("div", { class: "empty" }, mark(), h("h2", {}, "Ask your documents"), h("p", {}, text),
       state.documents.length ? null : button("Add PDFs", app.chooseFiles)));
   }
 

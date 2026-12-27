@@ -11,6 +11,10 @@
   --ink: #141414;
   --ink-2: #565656;
   --ink-3: #6b6b6b;
+  --control: 32px;
+  --round: 7px;
+  --round-in: 5px;
+  --round-out: 10px;
   --sans:
     -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, Cantarell,
     "Noto Sans", sans-serif;
@@ -93,16 +97,19 @@ h2 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 32px;
+  height: var(--control);
   padding: 0 13px;
   border: 1px solid var(--line-strong);
-  border-radius: 7px;
+  border-radius: var(--round);
   background: var(--raised);
   font-weight: 500;
   white-space: nowrap;
 }
 .button:hover {
   background: var(--hover);
+}
+.button:active {
+  background: var(--active);
 }
 .button.primary {
   background: var(--ink);
@@ -112,16 +119,19 @@ h2 {
 .button.primary:hover {
   opacity: 0.86;
 }
+.button.primary:active {
+  opacity: 0.76;
+}
 .button:disabled {
   opacity: 0.4;
   pointer-events: none;
 }
 .field {
   width: 100%;
-  height: 34px;
+  height: var(--control);
   padding: 0 11px;
   border: 1px solid var(--line-strong);
-  border-radius: 7px;
+  border-radius: var(--round);
   background: var(--raised);
 }
 .field::placeholder {
@@ -166,9 +176,21 @@ h2 {
   border-bottom: 1px solid var(--line);
 }
 #home {
-  font-size: 15px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: var(--control);
+  border-radius: var(--round-in);
+}
+#loading {
+  padding: 32px 0;
+  color: var(--ink-2);
+  animation: appear 0s 0.4s both; /* a quick start shows nothing */
+}
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
 }
 .message {
   padding: 10px 16px;
@@ -198,11 +220,11 @@ h2 {
   color: var(--ink-2);
 }
 .welcome h2 {
-  margin: 36px 0 8px;
+  margin: 32px 0 8px;
 }
 .welcome pre {
   padding: 11px 12px;
-  border-radius: 7px;
+  border-radius: var(--round);
   background: var(--panel);
   font: 12px / 1.7 var(--mono);
   white-space: pre-wrap;
@@ -225,15 +247,23 @@ h2 {
   color: var(--ink-3);
 }
 .row {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 2px;
   width: calc(100% + 20px);
   margin-inline: -10px;
   padding: 11px 10px;
-  border-bottom: 1px solid var(--line);
+  border-radius: var(--round);
   content-visibility: auto;
   contain-intrinsic-size: auto 64px;
+}
+/* The line ends where the text ends, and the ground of a row reaches beyond it. */
+.row::after {
+  content: "";
+  position: absolute;
+  inset: auto 10px 0;
+  border-bottom: 1px solid var(--line);
 }
 .row:hover {
   background: var(--hover);
@@ -288,7 +318,7 @@ mark {
   gap: 11px;
   padding: 9px 10px;
   margin-inline: -10px;
-  border-radius: 7px;
+  border-radius: var(--round);
   content-visibility: auto;
   contain-intrinsic-size: auto 44px;
 }
@@ -318,7 +348,7 @@ mark {
 .code {
   padding: 8px 10px;
   margin: 2px 0;
-  border-radius: 6px;
+  border-radius: var(--round-in);
   background: var(--panel);
   font: 12px / 1.55 var(--mono);
   white-space: pre-wrap;
@@ -362,7 +392,6 @@ summary {
 }
 .budget {
   flex: 0 1 104px;
-  height: 32px;
   padding: 0 0 0 10px;
   font-variant-numeric: tabular-nums;
 }
@@ -413,7 +442,7 @@ summary {
   margin-top: 12px;
   padding: 11px 13px;
   border: 1px solid var(--ink);
-  border-radius: 7px;
+  border-radius: var(--round-out);
 }
 .warning ul {
   margin: 5px 0;
@@ -426,7 +455,7 @@ summary {
   margin-top: 12px;
   padding: 13px 14px;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: var(--round-out);
   background: var(--panel);
   font: 12px / 1.6 var(--mono);
   white-space: pre-wrap;
@@ -443,7 +472,7 @@ summary {
 #drop p {
   padding: 28px;
   border: 1px dashed var(--line-strong);
-  border-radius: 10px;
+  border-radius: var(--round-out);
   color: var(--ink-2);
 }
 @media (prefers-reduced-motion: no-preference) {

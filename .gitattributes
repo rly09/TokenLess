@@ -2,5 +2,6 @@
 * text=auto eol=lf
 *.pdf binary
 *.png binary
+*.ico binary
 # Frozen by checksum, with the line endings that the csv module wrote.
 research/answers/review/reference_review.csv -text

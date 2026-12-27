@@ -293,7 +293,7 @@ def test_layers() -> None:
 def test_the_interface_loads_nothing_from_elsewhere() -> None:
     allowed = {"http://www.w3.org/2000/svg"}  # a name, not an address that is opened
     for path in (SOURCE / "ui").iterdir():
-        text = path.read_text(encoding="utf-8")
+        text = path.read_bytes().decode("utf-8", errors="replace")  # the icons are not text
         assert set(re.findall(r"https?://[^\s\"'`)]+", text)) <= allowed, path
         assert "innerHTML" not in text, path  # document text is never markup
         assert "insertAdjacentHTML" not in text, path

@@ -6,6 +6,10 @@ The interface should feel like a serious developer utility: minimal, calm, fast 
 
 Use a restrained neutral palette, clear typography, compact data visualization and accessible contrast.
 
+The logo, its rules and its files: `brand/README.md`. Interfaces show it from `tokenless.svg` and never draw or type it again. Shared
+measures of the desktop application and the extension: controls are 32 px high; corners are 7 px (controls, rows), 5 px (inside a
+control) or 10 px (boxes); lines between rows end where the text ends.
+
 ## 2. Primary experience
 
 ### Desktop companion / web control panel

@@ -223,7 +223,7 @@ No file of the Python packages, the frozen benchmarks or the golden files was ch
 - The panel does not choose entries for a budget. The user does.
 - Tokens are estimates only. Exact counts need the service.
 - The layout exists twice for now (ADR-031). *Removed in phase 3.*
-- Not in CI. Not tried on Windows and Linux, in Edge, or with a screen reader. There is no icon, because TokenLess has no logo.
+- Not in CI. Not tried on Windows and Linux, in Edge, or with a screen reader. There was no icon, because TokenLess had no logo. *Added on 2026-12-26 (`brand/README.md`).*
 
 **Blockers of section 4:** B4, B5 and B7 to B9 are unchanged and belong to phase 3.
 
