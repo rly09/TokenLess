@@ -11,6 +11,7 @@ const view = document.getElementById("view");
 const sidebar = document.getElementById("sidebar");
 const VIEWS = { library: libraryView, search: searchView, workspace: workspaceView, settings: settingsView };
 const app = { importFiles, chooseFiles, show, collection: null };
+const MAC = /Mac/.test(navigator.platform);
 let current = { name: "", leave: () => {} };
 
 export function show(name, options = {}) {
@@ -26,9 +27,11 @@ export function show(name, options = {}) {
 function navigation(name, label, iconName, extra = {}) {
   const here = current.name === name && (app.collection ?? null) === (extra.collection ?? null);
   return h("button", {
-    class: "nav", type: "button", "aria-current": here ? "page" : null,
-    onclick: () => show(name, extra),
+    class: "nav", type: "button", "data-key": `${name}:${extra.collection ?? ""}`,
+    "aria-keyshortcuts": extra.key ? `${MAC ? "Meta" : "Control"}+${extra.key}` : null, "aria-current": here ? "page" : null,
+    onclick: () => show(name, { collection: extra.collection }),
   }, icon(iconName), h("span", { class: "clip" }, label),
+  extra.key ? h("kbd", { "aria-hidden": "true" }, `${MAC ? "⌘" : "Ctrl+"}${extra.key}`) : null,
   extra.count === undefined ? null : h("span", { class: "num" }, extra.count));
 }
 
@@ -38,12 +41,13 @@ function drawSidebar() {
   const text = JSON.stringify([current.name, app.collection, state.documents.length, state.collections]);
   if (text === drawnSidebar) return; // keep the focus while something else changes
   drawnSidebar = text;
+  const focused = sidebar.contains(document.activeElement) ? document.activeElement.dataset.key : null;
   sidebar.replaceChildren(
     h("div", { class: "brand" }, logo()),
     navigation("library", "Library", "library", { count: state.documents.length }),
-    navigation("search", "Search", "search"),
+    navigation("search", "Search", "search", { key: "K" }),
     navigation("workspace", "Workspace", "workspace"),
-    h("div", { class: "group" }, h("span", {}, "Collections"), iconButton("plus", "New collection", newCollection)),
+    h("div", { class: "group" }, h("span", {}, "Collections"), iconButton("plus", "New collection", newCollection, { "data-key": "new" })),
     ...state.collections.map((item) => {
       const entry = navigation("library", item.name, "folder", { collection: item.id, count: item.document_count });
       entry.addEventListener("contextmenu", (event) => { event.preventDefault(); collectionMenu(entry, item); });
@@ -53,6 +57,7 @@ function drawSidebar() {
       navigation("settings", "Settings and privacy", "settings"),
       h("div", { class: "local" }, icon("lock", 14), h("span", {}, "Your documents stay on this computer."))),
   );
+  if (focused) [...sidebar.querySelectorAll("[data-key]")].find((node) => node.dataset.key === focused)?.focus();
 }
 
 async function newCollection() {

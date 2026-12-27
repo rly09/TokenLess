@@ -1,9 +1,9 @@
 import { api } from "./api.js";
-import { h, icon, pageLabel, plural } from "./dom.js";
+import { button, h, icon, pageLabel, plural, segments } from "./dom.js";
 import * as reader from "./reader.js";
 import { onChange, state } from "./store.js";
 
-const METHODS = [["auto", "Best"], ["bm25", "Keywords"], ["semantic", "Meaning"], ["hybrid", "Both"]];
+const METHODS = [["auto", "Best", "Keywords and meaning together when every document is prepared for it, otherwise keywords"], ["bm25", "Keywords"], ["semantic", "Meaning"], ["hybrid", "Both"]];
 const NAMES = { bm25: "keywords", semantic: "meaning", hybrid: "keywords and meaning" };
 const memory = { query: "", method: "auto", scope: "all", reply: null };
 
@@ -34,24 +34,36 @@ function forgetDeleted() {
   return gone;
 }
 
-export function searchView(root) {
+export function searchView(root, app) {
   let pending = null;
   const field = h("input", { type: "search", id: "search-field", "aria-label": "Search your documents", placeholder: "Search with words, a question or an “exact phrase”", value: memory.query, maxlength: "2000", autocomplete: "off" });
   const scope = h("select", { id: "search-scope", "aria-label": "Where to search", onchange: () => { memory.scope = scope.value; run(); } });
-  const methods = h("div", { class: "segments", role: "group", "aria-label": "How to search" });
-  const results = h("div");
+  const methods = segments("How to search", METHODS, (id) => { memory.method = id; drawMethods(); run(); });
+  const summary = h("p", { class: "summary", role: "status", hidden: true });
+  const results = h("div", { class: "results" });
   root.append(
     h("div", { class: "head" }, h("h1", {}, "Search")),
-    h("div", { class: "body" },
+    h("div", { class: "body" }, h("div", { class: "column" },
       h("form", { class: "searchbox", onsubmit: (event) => { event.preventDefault(); run(); } }, icon("search"), field, h("button", { class: "button primary", type: "submit" }, "Search")),
-      h("div", { class: "options" }, methods, scope), results));
+      h("div", { class: "options" }, methods.node, scope), summary, results)));
 
   function drawMethods() {
-    methods.replaceChildren(...METHODS.map(([id, label]) => h("button", {
-      type: "button", "aria-pressed": String(memory.method === id), disabled: Boolean(state.semantic_problem) && (id === "semantic" || id === "hybrid"),
-      title: id === "auto" ? "Keywords and meaning together when every document is prepared for it, otherwise keywords" : null,
-      onclick: () => { memory.method = id; drawMethods(); run(); },
-    }, label)));
+    methods.update(memory.method, state.semantic_problem ? ["semantic", "hybrid"] : []);
+  }
+
+  function say(text) {
+    summary.textContent = text;
+    summary.hidden = !text;
+  }
+
+  // Before the first search.
+  function welcome() {
+    say("");
+    results.replaceChildren(state.documents.length
+      ? h("div", { class: "empty" }, h("h2", {}, "Find a passage"),
+        h("p", {}, "Results quote your documents and open at the page. Move through them with the arrow keys."))
+      : h("div", { class: "empty" }, h("h2", {}, "Nothing to search yet"),
+        h("p", {}, "Add a PDF, and its text can be searched here."), button("Add PDFs", app.chooseFiles)));
   }
 
   async function run() {
@@ -59,23 +71,29 @@ export function searchView(root) {
     if (!memory.query.trim()) return;
     pending?.abort();
     const mine = pending = new AbortController();
+    results.setAttribute("aria-busy", "true");
+    const slow = setTimeout(() => say("Searching…"), 300);
     try {
       memory.reply = await api.post("/api/search", { query: memory.query, method: memory.method, document_ids: scopeIds(scope.value) }, { signal: mine.signal });
       draw();
     } catch (error) {
-      if (error.name !== "AbortError") results.replaceChildren(h("p", { class: "summary" }, error.message));
+      if (error.name !== "AbortError") { say(error.message); results.replaceChildren(); }
+    } finally {
+      clearTimeout(slow);
+      if (pending === mine) results.removeAttribute("aria-busy");
     }
   }
 
   function draw() {
     const reply = memory.reply;
-    if (!reply) return;
+    if (!reply) return welcome();
     const count = reply.passages.length;
-    const summary = count
+    const byMeaning = reply.method === "bm25" && !state.semantic_problem;
+    const text = count
       ? `${plural(count, "passage")} from ${plural(reply.searched, "document")}, ranked by ${NAMES[reply.method]}`
-      : reply.searched ? "Nothing matches. Try other words, or search by meaning." : "There is no searchable document here yet.";
+      : reply.searched ? `Nothing matches. Try other words${byMeaning ? ", or search by meaning" : ""}.` : "There is no searchable document here yet.";
+    say([text, ...reply.notes].join(". ").replace(/\.\./g, "."));
     results.replaceChildren(
-      h("p", { class: "summary", role: "status" }, [summary, ...reply.notes].join(". ").replace(/\.\./g, ".")),
       ...reply.passages.map((item) => {
         const node = h("button", { class: "result", type: "button", onclick: () => {
           results.querySelector('[aria-current="true"]')?.removeAttribute("aria-current");
@@ -100,7 +118,7 @@ export function searchView(root) {
   const stop = onChange(() => {
     drawMethods();
     if (document.activeElement !== scope) scopeOptions(scope, memory.scope);
-    if (forgetDeleted()) results.replaceChildren();
+    if (forgetDeleted() || (!memory.reply && !pending)) welcome();
   });
   drawMethods();
   scopeOptions(scope, memory.scope);

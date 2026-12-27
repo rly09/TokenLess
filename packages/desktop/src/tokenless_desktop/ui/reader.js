@@ -14,6 +14,7 @@ const measure = document.createElement("canvas").getContext("2d");
 const openListeners = new Set();
 const readingPlaces = new Map(); // document -> page and share of it, for this session
 let doc = null;
+let opener = null; // what had the focus when the document was opened
 
 export const openId = () => doc?.id ?? null;
 export const onOpenChange = (listener) => { openListeners.add(listener); return () => openListeners.delete(listener); };
@@ -26,11 +27,13 @@ export function setWide(wide) {
 
 export function close() {
   if (!doc) return;
+  const inside = root.contains(document.activeElement) || document.activeElement === document.body;
   doc.leave();
   doc = null;
   root.hidden = true;
   root.replaceChildren();
   document.body.classList.remove("split", "wide");
+  if (inside) (opener?.isConnected ? opener : document.getElementById("view")).focus();
   openListeners.forEach((listener) => listener());
 }
 
@@ -42,6 +45,8 @@ export async function open(id, { spans = null } = {}) {
     root.replaceChildren(...next.nodes);
     if (!document.body.classList.contains("wide")) document.body.classList.add("split");
     openListeners.forEach((listener) => listener());
+    if (!root.contains(document.activeElement)) opener = document.activeElement;
+    if (!document.getElementById("view").offsetWidth) next.focus(); // the list is covered
     next.load(!spans);
   }
   if (spans) await doc.showPassage(spans);
@@ -95,13 +100,15 @@ function createReader(id) {
 
   function drawBar() {
     const wide = document.body.classList.contains("wide");
+    const focused = [...bar.children].indexOf(document.activeElement);
     bar.replaceChildren(
       iconButton("close", "Close document", close),
       h("span", { class: "name clip", title: documentById(id)?.name }, documentById(id)?.name ?? ""),
       h("span", { class: "goto num" }, number, h("span", {}, `of ${pages.length || "–"}`)),
       iconButton("minus", "Zoom out", () => zoomBy(-1)), zoomLabel, iconButton("plus", "Zoom in", () => zoomBy(1)),
       iconButton("search", "Find in document", openFind, { "aria-pressed": String(!findBar.hidden) }),
-      iconButton(wide ? "collapse" : "expand", wide ? "Show the list again" : "Use the whole window", () => setWide(!wide)));
+      iconButton(wide ? "collapse" : "expand", wide ? "Show the list again" : "Use the whole window", () => setWide(!wide), { class: "icon widen" }));
+    bar.children[focused]?.focus(); // the buttons are new
     number.value = current;
     if (pages.length) zoomLabel.textContent = `${Math.round((100 * scale()) / CSS_PER_POINT)}%`;
   }
@@ -373,6 +380,7 @@ function createReader(id) {
 
   return {
     id, nodes: [bar, findBar, passageBar, scroller], load: (restore) => { loading = load(restore); }, drawBar, showPassage, openFind, zoomBy, fitWidth,
+    focus: () => scroller.focus({ preventScroll: true }),
     fit: () => { if (!zoom) setZoom(null); },
     escape: () => { if (!findBar.hidden) closeFind(); else if (passage) clearPassage(); },
     leave: () => {

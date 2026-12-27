@@ -40,7 +40,8 @@ export function libraryView(root, app, { collection = null }) {
     heading.textContent = collection ? group()?.name ?? "" : "Library";
     all.checked = shown.length > 0 && shown.every((item) => selected.has(item.id));
     all.indeterminate = !all.checked && shown.some((item) => selected.has(item.id));
-    table.hidden = tools.hidden = !scope.length;
+    table.hidden = !shown.length;
+    tools.hidden = !scope.length;
     empty.hidden = Boolean(shown.length);
     drawTools(scope.length);
     drawRows(shown);
@@ -48,7 +49,9 @@ export function libraryView(root, app, { collection = null }) {
   }
 
   function emptyState(hasDocuments) {
-    if (hasDocuments) return h("div", { class: "empty" }, h("h2", {}, "No document has this name"));
+    if (hasDocuments) return h("div", { class: "empty" }, h("h2", {}, "No document has this name"),
+      h("p", {}, `Nothing in this list contains “${field.value.trim()}”.`),
+      button("Clear filter", () => { field.value = filter = ""; draw(); field.focus(); }));
     return h("div", { class: "empty" }, collection ? null : mark(),
       h("h2", {}, collection ? "This collection is empty" : "Add your first PDF"),
       h("p", {}, collection
@@ -95,7 +98,7 @@ export function libraryView(root, app, { collection = null }) {
   const collectionNames = (item) => item.collections.map((id) => state.collections.find((found) => found.id === id)?.name).filter(Boolean);
 
   function row(item, names) {
-    return h("tr", { class: reader.openId() === item.id ? "open" : null },
+    return h("tr", { class: reader.openId() === item.id ? "open" : null, onclick: (event) => rowClick(event, item) },
       h("td", { class: "c-check" }, h("input", {
         type: "checkbox", checked: selected.has(item.id), "aria-label": `Select ${item.name}`, "data-part": "check",
         onchange: (event) => { event.target.checked ? selected.add(item.id) : selected.delete(item.id); draw(); },
@@ -106,6 +109,14 @@ export function libraryView(root, app, { collection = null }) {
       h("td", { class: "c-size end num quiet" }, fileSize(item.size_bytes)),
       h("td", { class: "c-status" }, status(item)),
       h("td", { class: "c-more end" }, iconButton("more", `Options for ${item.name}`, (event) => documentMenu(event.currentTarget, item), { "data-part": "more" })));
+  }
+
+  // The whole row can be clicked. The keyboard has the buttons in it.
+  function rowClick(event, item) {
+    if (event.target.closest("button, input") || !getSelection().isCollapsed) return;
+    const check = event.target.closest(".c-check");
+    if (check) check.firstChild.click();
+    else reader.open(item.id);
   }
 
   function documentMenu(anchor, item) {
@@ -160,7 +171,7 @@ function status(item) {
   if (item.state === "queued") return h("span", { class: "faint" }, "Waiting");
   if (item.state === "indexing") return [h("span", {}, "Reading pages"), h("div", { class: "meter busy" }, h("i"))];
   if (item.state === "failed") {
-    return h("div", { class: "failed" }, h("span", { class: "clip", title: item.error_message }, item.error_message),
+    return h("div", { class: "failed" }, icon("alert", 14), h("span", {}, item.error_message),
       h("button", { class: "link", type: "button", onclick: () => act(() => api.post(`/api/documents/${item.id}/retry`)) }, "Retry"));
   }
   const scans = item.pages_without_text.length;
@@ -176,5 +187,5 @@ function status(item) {
     parts.push(h("div", { class: "failed sub" }, h("span", {}, "Preparing meaning failed"),
       h("button", { class: "link", type: "button", onclick: () => act(() => api.post(`/api/documents/${item.id}/retry`)) }, "Retry")));
   } else if (!item.semantic) parts[0] = "Searchable by keyword";
-  return parts;
+  return h("div", { class: "quiet" }, parts);
 }

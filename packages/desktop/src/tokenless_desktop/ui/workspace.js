@@ -1,5 +1,5 @@
 import { api } from "./api.js";
-import { ask as confirm, button, h, iconButton, mark, menu, pageLabel, plural, toast } from "./dom.js";
+import { ask as confirm, button, copy, h, iconButton, mark, menu, pageLabel, plural, toast } from "./dom.js";
 import * as reader from "./reader.js";
 import { scopeIds, scopeOptions } from "./search.js";
 import { documentById, onChange, state } from "./store.js";
@@ -197,19 +197,5 @@ async function copyPrompt(id) {
     toast("Copied. If you paste it into an online service, these passages leave your computer.");
   } catch (error) {
     toast(error.message || "The prompt could not be copied.");
-  }
-}
-
-async function copy(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-  } catch { // some web views allow only this older way
-    const area = h("textarea", { style: { position: "fixed", opacity: "0" } });
-    area.value = text;
-    document.body.append(area);
-    area.select();
-    const done = document.execCommand("copy");
-    area.remove();
-    if (!done) throw new Error("The prompt could not be copied.");
   }
 }
