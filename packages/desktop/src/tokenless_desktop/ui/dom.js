@@ -17,6 +17,7 @@ const ICONS = {
   expand: "M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9",
   collapse: "M13 7H9V3M9 7l4.5-4.5M3 9h4v4M7 9l-4.5 4.5",
   width: "M2.5 3v10M13.5 3v10M5 8h6M6.5 6L4.7 8l1.8 2M9.5 6l1.8 2-1.8 2",
+  alert: "M8 2.8l5.7 10H2.3zM8 6.6v2.8M8 11.1h.01",
   copy: "M5.5 5.5h7.5V13H5.5zM3 10.5V3h7.5",
 };
 
@@ -69,7 +70,34 @@ export function toast(message) {
   const node = h("div", { class: "toast" }, h("span", {}, message),
     iconButton("close", "Dismiss", () => node.remove()));
   document.getElementById("toasts").append(node);
-  setTimeout(() => node.remove(), 4000 + 45 * message.length);
+  const time = 4000 + 45 * message.length;
+  const end = () => (node.matches(":hover, :focus-within") ? setTimeout(end, 1000) : node.remove());
+  setTimeout(end, time);
+}
+
+// A choice of one of a few. The buttons stay when the choice changes, and so does the focus.
+export function segments(label, options, choose) {
+  const buttons = options.map(([id, text, title]) => h("button", { type: "button", title, onclick: () => choose(id) }, text));
+  const node = h("div", { class: "segments", role: "group", "aria-label": label }, buttons);
+  const update = (chosen, disabled = []) => options.forEach(([id], at) => {
+    buttons[at].setAttribute("aria-pressed", String(id === chosen));
+    buttons[at].disabled = disabled.includes(id);
+  });
+  return { node, update };
+}
+
+export async function copy(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch { // some web views allow only this older way
+    const area = h("textarea", { style: { position: "fixed", opacity: "0" } });
+    area.value = text;
+    document.body.append(area);
+    area.select();
+    const done = document.execCommand("copy");
+    area.remove();
+    if (!done) throw new Error("The text could not be copied.");
+  }
 }
 
 let closeMenu = () => {};
@@ -83,7 +111,7 @@ export function menu(anchor, entries) {
     return h("button", {
       type: "button", role: checked ? "menuitemcheckbox" : "menuitem",
       "aria-checked": checked ? String(entry.checked) : null,
-      onclick: () => { closeMenu(); entry.run(); },
+      onclick: () => { closeMenu(); anchor.focus(); entry.run(); },
     }, checked, h("span", { class: "clip" }, entry.label));
   }));
   document.body.append(node);

@@ -8,6 +8,7 @@
   --active: #e4e4e4;
   --line: #e2e2e2;
   --line-strong: #c9c9c9;
+  --edge: #8c8c8c;
   --ink: #141414;
   --ink-2: #565656;
   --ink-3: #6b6b6b;
@@ -31,6 +32,7 @@
     --active: #2b2b2b;
     --line: #292929;
     --line-strong: #434343;
+    --edge: #747474;
     --ink: #ededed;
     --ink-2: #ababab;
     --ink-3: #8c8c8c;
@@ -130,7 +132,7 @@ h2 {
   width: 100%;
   height: var(--control);
   padding: 0 11px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--edge);
   border-radius: var(--round);
   background: var(--raised);
 }
@@ -140,6 +142,7 @@ h2 {
 .field:focus {
   outline: none;
   border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
 }
 .field[aria-invalid="true"] {
   border-style: dashed;
@@ -326,6 +329,7 @@ mark {
   background: var(--hover);
 }
 .item.found {
+  --ink-3: var(--ink-2); /* the weakest ink is too weak on this ground */
   background: var(--active);
 }
 .item input {
