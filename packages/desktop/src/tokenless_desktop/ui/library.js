@@ -1,5 +1,5 @@
 import { api } from "./api.js";
-import { ask, button, fileSize, h, icon, iconButton, menu, plural } from "./dom.js";
+import { ask, button, fileSize, h, icon, iconButton, mark, menu, plural } from "./dom.js";
 import * as reader from "./reader.js";
 import { act, documentById, onChange, state } from "./store.js";
 
@@ -49,7 +49,7 @@ export function libraryView(root, app, { collection = null }) {
 
   function emptyState(hasDocuments) {
     if (hasDocuments) return h("div", { class: "empty" }, h("h2", {}, "No document has this name"));
-    return h("div", { class: "empty" },
+    return h("div", { class: "empty" }, collection ? null : mark(),
       h("h2", {}, collection ? "This collection is empty" : "Add your first PDF"),
       h("p", {}, collection
         ? "Drop PDFs here, or add documents from the library with their ⋯ menu."

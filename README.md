@@ -1,4 +1,9 @@
-# TokenLess
+<h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/logo-on-dark.svg">
+  <img src="brand/logo-on-light.svg" alt="TokenLess" width="260">
+</picture>
+</h1>
 
 Local-first document optimization engine. It prepares PDFs for AI tools with less noise, keeps
 page references, and reports measured token counts.

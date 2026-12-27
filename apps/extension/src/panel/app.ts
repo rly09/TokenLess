@@ -67,6 +67,7 @@ const app: App = {
     byId("message").replaceChildren(text ? h("p", { class: "message" }, text) : "");
   },
   failed(error, pack) {
+    document.getElementById("loading")?.remove();
     const known = error instanceof ServiceError;
     if (known && ["CONNECTION", "NOT_INSTALLED", "PROTOCOL_MISMATCH"].includes(error.code)) {
       void show(async () => showConnection(app, error));

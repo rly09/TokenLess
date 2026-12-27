@@ -46,6 +46,19 @@ export function icon(name, size = 16) {
   return svg;
 }
 
+// The identity is drawn once, in tokenless.svg (made by scripts/build_brand.py).
+function brand(name, width, height, props) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  for (const [key, value] of Object.entries({ class: name, width, height, ...props })) svg.setAttribute(key, value);
+  use.setAttribute("href", `tokenless.svg#${name}`);
+  svg.append(use);
+  return svg;
+}
+
+export const logo = () => brand("logo", 93.35, 16, { role: "img", "aria-label": "TokenLess" });
+export const mark = () => brand("mark", 32, 32, { "aria-hidden": "true" });
+
 export const iconButton = (name, label, onclick, props = {}) =>
   h("button", { class: "icon", type: "button", "aria-label": label, title: label, onclick, ...props }, icon(name));
 

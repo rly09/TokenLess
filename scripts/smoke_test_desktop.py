@@ -43,7 +43,7 @@ def _use(start_url: str) -> None:
     port = int(start_url.split(":")[2].split("/")[0])
     cookie = _request(port, "GET", start_url.split(str(port), 1)[1], {}, None, 303)[0]
     headers = {"cookie": cookie.split(";")[0]}
-    for name in ("/", "/app.js", "/app.css"):
+    for name in ("/", "/app.js", "/app.css", "/tokenless.svg", "/favicon.ico"):
         _request(port, "GET", name, headers)
     named = {**headers, "x-file-name": "smoke.pdf"}
     made = _request(port, "POST", "/api/documents", named, FIXTURE.read_bytes(), 201)[1]
