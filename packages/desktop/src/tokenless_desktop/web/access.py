@@ -93,5 +93,5 @@ class SessionGuard:
 
 
 def _refuse() -> JSONResponse:
-    message = "Open TokenLess from its own window."
+    message = "Open Pannier from its own window."
     return JSONResponse({"error": {"code": "FORBIDDEN", "message": message}}, 403)

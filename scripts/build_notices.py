@@ -12,14 +12,15 @@ from __future__ import annotations
 from importlib.metadata import distribution
 from pathlib import Path
 
-PACKAGES_DIR = Path(__file__).resolve().parents[1] / "packages"
+REPO_ROOT = Path(__file__).resolve().parents[1]
+PACKAGES_DIR = REPO_ROOT / "packages"
 PACKAGES = {
     "pypdfium2": "PDF parsing. The wheel contains the PDFium library and its dependencies.",
     "pypdf": "Reads glyph names from PDF font dictionaries.",
     "fonttools": "Reads glyph names from embedded CFF fonts.",
     "tiktoken": "Counts tokens.",
     "regex": "Needed by tiktoken.",
-    "requests": "Downloads for `tokenless setup`. Needed by tiktoken.",
+    "requests": "Downloads for `pannier setup`. Needed by tiktoken.",
     "certifi": "Needed by requests. MPL-2.0: its source is at https://github.com/certifi/python-certifi",
     "charset-normalizer": "Needed by requests.",
     "idna": "Needed by requests.",
@@ -90,6 +91,14 @@ FreeType and the Independent JPEG Group ask for these credits in the documentati
 The pypdfium2 wheel lists license files for every platform it supports. Some, such as those under
 android, musl and v8_xfa, cover code that is absent from other builds. All are kept here.
 """
+# In the wheel itself, unlike the packages: the name, the purpose and the license text.
+BUNDLED = {
+    "desktop": (
+        "Anek Latin",
+        "The typeface of the interface, as ui/fonts/anek-latin.woff2. SIL Open Font License 1.1.",
+        REPO_ROOT / "brand" / "fonts" / "OFL.txt",
+    )
+}
 _CORE_TOO = "The notices of tokenless-core, which is installed too, are in that package.\n"
 
 
@@ -134,6 +143,10 @@ def render(target_package: str) -> str:
         parts.append(f"{rule}\n{package} {distribution(package).version}\n{purpose}\n{rule}\n")
         for name, text in license_texts(package).items():
             parts.append(f"--- {package}: {name} ---\n\n{text}\n")
+    if target_package in BUNDLED:
+        name, purpose, path = BUNDLED[target_package]
+        text = path.read_text(encoding="utf-8").strip()
+        parts.append(f"{rule}\n{name}, contained in this wheel\n{purpose}\n{rule}\n\n{text}\n")
     return "\n".join(parts)
 
 

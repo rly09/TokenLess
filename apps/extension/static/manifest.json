@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "TokenLess",
+  "name": "Pannier",
   "version": "0.1.0",
-  "description": "Prepare and carry context between AI tools, on this computer.",
+  "description": "Pack your context once and clip it onto any AI. Goals, decisions and sources stay on your computer.",
   "minimum_chrome_version": "120",
   "permissions": ["nativeMessaging", "scripting", "sidePanel", "storage"],
   "optional_host_permissions": [
@@ -23,7 +23,7 @@
       "32": "icon-32.png",
       "48": "icon-48.png"
     },
-    "default_title": "Open TokenLess"
+    "default_title": "Open Pannier"
   },
   "background": {
     "service_worker": "worker.js",
@@ -33,7 +33,7 @@
     "default_path": "panel.html"
   },
   "content_security_policy": {
-    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
   },
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArkMJS5WFMsvSE3ogHvAdToxVxAZkmhifx44mQB/ts3U7LcvM7/6PgSMyxkD7eLei44zlIH/lvbtNQiGzv5bhiXpSJLcsW3Eig0mQfhNm2y2NrvQ91rxEaFxCcqZ8/HITOd5GEprb7q0nJrBHE1uxHSWYqRNLFi4WicWnoZ0MoApMijNHa7LysQ3OnkQRFgNe0sz9mmPQWdiB9Ani/a8f/LQ21CnEwpyMrAMzDbLBqaoK+jE0/uPm35iKEYet+t//mMaO0Jm5wLJgvcUbPEbAFamLHc4yUwcvuVHEbBEQAelsRjnZBUzfR+HXCS6T4u2CY2ycn6a4zUu4Qt6N01TBcwIDAQAB",
   "externally_connectable": {

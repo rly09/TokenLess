@@ -68,7 +68,7 @@ def _refused() -> ServerError:
     return ServerError(
         ServerErrorCode.PATH_NOT_ALLOWED,
         "This path is outside the folders that the user allowed. Ask the user to add the folder "
-        "with --allow in the configuration of the TokenLess server.",
+        "with --allow in the configuration of the Pannier server.",
     )
 
 

@@ -1,4 +1,4 @@
-"""`tokenless setup`: show what would be downloaded, ask, download and verify."""
+"""`pannier setup`: show what would be downloaded, ask, download and verify."""
 
 from __future__ import annotations
 
@@ -40,7 +40,7 @@ def run(assets: Sequence[Asset], *, agreed: bool, dry_run: bool) -> int:
         return 1
     for file in wanted:
         _fetch(file)
-    out.write("Done. TokenLess now works without a network connection.\n")
+    out.write("Done. Pannier now works without a network connection.\n")
     return 0
 
 

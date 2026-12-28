@@ -1,4 +1,4 @@
-"""The colours of the desktop application and the side panel: the same, with enough contrast."""
+"""The design system in brand/: one set of colours for every interface, with enough contrast."""
 
 from __future__ import annotations
 
@@ -8,10 +8,14 @@ import pytest
 
 from helpers import REPO_ROOT
 
-DESKTOP = REPO_ROOT / "packages/desktop/src/tokenless_desktop/ui/app.css"
-PANEL = REPO_ROOT / "apps/extension/static/panel.css"
+TOKENS = REPO_ROOT / "brand/tokens.css"
+STYLES = (
+    REPO_ROOT / "brand/controls.css",
+    REPO_ROOT / "packages/desktop/src/tokenless_desktop/ui/app.css",
+    REPO_ROOT / "apps/extension/static/panel.css",
+)
 TEXT = 4.5
-FIELD = 3.0
+SHAPE = 3.0
 
 
 def _themes(css: str) -> list[dict[str, str]]:
@@ -31,30 +35,42 @@ def _contrast(one: str, other: str) -> float:
     return (light + 0.05) / (dark + 0.05)
 
 
-THEMES = _themes(DESKTOP.read_text(encoding="utf-8"))
+THEMES = _themes(TOKENS.read_text(encoding="utf-8"))
 
 
 def test_both_ways_to_choose_dark_have_the_same_colours() -> None:
     light, dark, chosen_dark = THEMES
     assert dark == chosen_dark
     assert light != dark
+    assert light.keys() == dark.keys()
 
 
-def test_the_side_panel_has_the_colours_of_the_application() -> None:
-    panel = _themes(PANEL.read_text(encoding="utf-8"))
-    assert len(panel) == 2
-    for ours, theirs in zip(THEMES, panel, strict=False):
-        assert theirs.items() <= ours.items()
+def test_the_bag_and_the_frame_are_the_same_in_every_theme() -> None:
+    light, dark, _ = THEMES
+    for name in ("bag", "on-bag", "frame", "on-frame"):
+        assert light[name] == dark[name]
+
+
+@pytest.mark.parametrize("path", STYLES, ids=lambda path: path.name)
+def test_no_interface_has_colours_of_its_own(path: object) -> None:
+    css = re.sub(r"/\*.*?\*/", "", path.read_text(encoding="utf-8"), flags=re.S)  # type: ignore[attr-defined]
+    # The pages of a PDF are white paper in both themes. Nothing else is outside of the tokens.
+    assert set(re.findall(r"#[0-9a-f]{3,8}\b", css)) <= {"#fff"}
 
 
 @pytest.mark.parametrize("theme", THEMES[:2], ids=["light", "dark"])
 def test_contrast(theme: dict[str, str]) -> None:
-    grounds = ("ground", "panel", "raised", "hover")
-    for ground in grounds:
-        for ink in ("ink", "ink-2", "ink-3"):
-            assert _contrast(theme[ink], theme[ground]) >= TEXT, (ink, ground)
-    # On a chosen row the weakest ink is replaced by the second one.
-    assert _contrast(theme["ink-2"], theme["active"]) >= TEXT
-    assert _contrast(theme["on-solid"], theme["solid"]) >= TEXT
-    for ground in ("ground", "raised"):
-        assert _contrast(theme["edge"], theme[ground]) >= FIELD
+    pairs = [
+        (ink, ground)
+        for ink in ("ink", "ink-2", "ink-3")
+        for ground in ("desk", "ground", "panel", "raised", "hover", "active")
+    ]
+    pairs += [("ink", "bag-soft"), ("ink-2", "bag-soft"), ("on-bag", "bag"), ("on-bag", "bag-2")]
+    pairs += [("on-frame", "frame"), ("on-frame-2", "frame"), ("on-frame", "frame-2")]
+    pairs += [("on-solid", "solid"), ("on-solid", "solid-2"), ("ink", "reflector-soft")]
+    pairs += [("reflector", ground) for ground in ("ground", "raised", "hover", "reflector-soft")]
+    weak = {pair: _contrast(theme[pair[0]], theme[pair[1]]) for pair in pairs}
+    assert {pair: ratio for pair, ratio in weak.items() if ratio < TEXT} == {}
+    shapes = [(line, ground) for line in ("edge", "bag-line") for ground in ("ground", "raised")]
+    weak = {pair: _contrast(theme[pair[0]], theme[pair[1]]) for pair in shapes}
+    assert {pair: ratio for pair, ratio in weak.items() if ratio < SHAPE} == {}

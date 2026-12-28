@@ -28,7 +28,7 @@ const at = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 const root = at("../../..");
 const bin = join(root, ".venv/bin");
 const shots = at("../src/shots");
-const work = realpathSync(mkdtempSync(join(tmpdir(), "tokenless-website-")));
+const work = realpathSync(mkdtempSync(join(tmpdir(), "pannier-website-")));
 const data = join(work, "data");
 const env = {
   ...process.env,
@@ -116,7 +116,7 @@ async function extension(browser: Browser): Promise<void> {
   await has(panel, "match");
   await panel.evaluate(() => (document.activeElement as HTMLElement).blur());
   await shoot(panel, "panel-search");
-  await press(panel, "TokenLess");
+  await press(panel, "Pannier");
   await panel.locator(`.row ::-p-text(${PACK})`).click();
   await has(panel, "Always included");
   await has(panel, "Needs about");
@@ -132,7 +132,7 @@ async function extension(browser: Browser): Promise<void> {
 }
 
 async function desktop(browser: Browser): Promise<void> {
-  const program = join(bin, "tokenless-desktop");
+  const program = join(bin, "pannier-desktop");
   const service = spawn(program, ["--no-window", "--keywords-only", "--data-dir", data], { env });
   try {
     let address = "";
@@ -173,7 +173,7 @@ async function desktop(browser: Browser): Promise<void> {
     await page.waitForSelector("#reader img");
     await pause(1500);
     await shoot(page, "desktop-search");
-    await page.locator('[data-key="workspace:"]').click();
+    await page.locator('[data-key="workspace"]').click();
     await page.locator("#question").fill("What happens when two people change the same field?");
     await page.keyboard.press("Enter");
     await page.locator("::-p-text(Open p. 3)").click();
@@ -189,7 +189,7 @@ mkdirSync(shots, { recursive: true });
 let browser: Browser | undefined;
 try {
   execFileSync(join(bin, "python"), [at("world.py"), work], { env, stdio: "inherit" });
-  execFileSync(join(bin, "tokenless"), ["browser", "install", "--data-dir", data], { env });
+  execFileSync(join(bin, "pannier"), ["browser", "install", "--data-dir", data], { env });
   browser = await launch([permitted()]);
   const only = process.argv[2];
   if (only !== "desktop") await extension(browser);

@@ -1,4 +1,4 @@
-"""Write the result of `tokenless optimize`, never over a PDF or without being asked to."""
+"""Write the result of `pannier optimize`, never over a PDF or without being asked to."""
 
 from __future__ import annotations
 

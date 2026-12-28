@@ -1,5 +1,5 @@
 {
-  "name": "tokenless-website",
+  "name": "pannier-website",
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
@@ -19,7 +19,6 @@
     "check": "npm run lint && npm run types && npm test"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "6.0.1",
     "esbuild": "0.28.2",
     "motion": "15.0.3",
     "preact": "11.3.0",

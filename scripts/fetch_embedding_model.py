@@ -1,6 +1,6 @@
 """For work on this repository: fetch a local embedding model into .cache.
 
-Installed copies use `tokenless setup`, which this script shares its code with. It downloads public
+Installed copies use `pannier setup`, which this script shares its code with. It downloads public
 model files at a fixed revision, verifies each SHA-256, and sends no document data.
 """
 

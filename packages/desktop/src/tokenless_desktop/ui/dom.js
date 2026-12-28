@@ -1,10 +1,11 @@
 // Small helpers to build the interface. Text is always set as text, never as markup.
 
 const ICONS = {
-  library: "M3 3.5h3v9H3zM7.5 3.5h3v9h-3zM11.6 4.2l2.3-.6 1.6 8.6-2.4.5z",
+  library: "M1.8 2.8h12.4M3.6 2.8v9.7h3.2V2.8M9.2 2.8v9.7h1.2a2.4 2.4 0 0 0 2.4-2.4V2.8",
   search: "M7 2.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9M10.3 10.3l3.4 3.4",
-  workspace: "M2.5 3.5h11v7.5h-6L4.5 13.5V11h-2z",
-  folder: "M2 4.5V12a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H8L6.5 3.5H3a1 1 0 0 0-1 1z",
+  workspace: "M2.3 2.8h11.4v5.6a3 3 0 0 1-3 3H7l-2.9 2.5v-2.5H2.3z",
+  folder: "M2.5 3.2h11M3.4 6h9.2v3.6a3.4 3.4 0 0 1-3.4 3.4H3.4z",
+  file: "M3.7 2.3h5.6l3 3v5.4a3 3 0 0 1-3 3H3.7zM9.3 2.3v3h3",
   settings: "M2.5 5h6M11.5 5h2M10 3.5v3M2.5 11h2M7.5 11h6M6 9.5v3",
   plus: "M8 3v10M3 8h10",
   minus: "M3 8h10",
@@ -40,25 +41,26 @@ export function icon(name, size = 16) {
   const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
   for (const [key, value] of Object.entries({
     viewBox: "0 0 16 16", width: size, height: size, fill: "none", stroke: "currentColor",
-    "stroke-width": name === "more" ? 2 : 1.3, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true",
+    "stroke-width": name === "more" ? 2.4 : 1.6, "stroke-linecap": "square", "stroke-linejoin": "miter", "aria-hidden": "true",
   })) svg.setAttribute(key, value);
   path.setAttribute("d", ICONS[name]);
   svg.append(path);
   return svg;
 }
 
-// The identity is drawn once, in tokenless.svg (made by scripts/build_brand.py).
+// The identity is drawn once, in pannier.svg (made by scripts/build_brand.py).
 function brand(name, width, height, props) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
   for (const [key, value] of Object.entries({ class: name, width, height, ...props })) svg.setAttribute(key, value);
-  use.setAttribute("href", `tokenless.svg#${name}`);
+  use.setAttribute("href", `pannier.svg#${name}`);
   svg.append(use);
   return svg;
 }
 
-export const logo = () => brand("logo", 93.35, 16, { role: "img", "aria-label": "TokenLess" });
-export const mark = () => brand("mark", 32, 32, { "aria-hidden": "true" });
+const LOGO = 77.23 / 16; // its width for each pixel of height
+export const logo = (height = 22) => brand("logo", height * LOGO, height, { role: "img", "aria-label": "Pannier" });
+export const mark = () => brand("mark", 80, 80, { "aria-hidden": "true" });
 
 export const iconButton = (name, label, onclick, props = {}) =>
   h("button", { class: "icon", type: "button", "aria-label": label, title: label, onclick, ...props }, icon(name));

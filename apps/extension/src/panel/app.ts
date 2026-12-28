@@ -1,6 +1,6 @@
 /** The side panel: packs and search, choosing, and the preview from which the text is copied. */
 
-import { installedTokenLess } from "../host.ts";
+import { installedPannier } from "../host.ts";
 import { type ContextService, type PackView, ServiceError } from "../service.ts";
 import { showConnection } from "./connection.ts";
 import { byId, h } from "./dom.ts";
@@ -9,7 +9,15 @@ import { keyOf, showPack } from "./pack.ts";
 import { showPreview } from "./preview.ts";
 import { loadBudget, saveBudget } from "./settings.ts";
 
+/** Choosing a pack, choosing from it, and handing it over. */
+export type Step = "Packs" | "Choose" | "Preview";
+const STEPS: readonly Step[] = ["Packs", "Choose", "Preview"];
+
 export interface View {
+  /** Where the user is. Without it, the steps are not shown. */
+  step?: Step;
+  /** The open pack, to go back to its choices. */
+  opened?: string;
   view: Node[];
   foot: Node[];
   after?: () => void;
@@ -38,12 +46,13 @@ export interface App {
 const picker = byId("picker") as HTMLInputElement;
 const view = byId("view");
 const foot = byId("foot");
+const steps = byId("steps");
 const choices = new Map<string, { revision: number; keys: Set<string> }>();
 let shown = 0;
 let leave: (() => void) | undefined;
 
 const app: App = {
-  service: installedTokenLess(),
+  service: installedPannier(),
   budget: await loadBudget(),
   words: "",
   chosen({ pack, groups }) {
@@ -94,8 +103,24 @@ async function show(build: () => Promise<View>, pack?: string): Promise<void> {
   view.replaceChildren(...built.view);
   foot.replaceChildren(...built.foot);
   foot.hidden = built.foot.length === 0;
+  drawSteps(built);
   view.scrollTop = 0;
   built.after?.();
+}
+
+/** The way so far. Only the earlier steps are buttons: they lead back. */
+function drawSteps({ step, opened }: View): void {
+  const at = step ? STEPS.indexOf(step) : -1;
+  const back: Partial<Record<Step, () => Promise<void>>> = {
+    Packs: app.library,
+    Choose: () => app.pack(opened ?? ""),
+  };
+  const labels = STEPS.map((name, n) => {
+    if (n < at) return h("button", { type: "button", click: () => void back[name]?.() }, name);
+    return h("span", { "aria-current": n === at && "step" }, name);
+  });
+  steps.replaceChildren(...labels);
+  steps.hidden = at < 0;
 }
 
 async function addFiles(files: File[]): Promise<void> {
@@ -131,7 +156,7 @@ picker.addEventListener("change", () => {
 byId("open").addEventListener("click", app.chooseFiles);
 byId("home").addEventListener("click", () => {
   app.say("");
-  app.words = ""; // "← Packs" keeps the search, this does not
+  app.words = ""; // the step "Packs" keeps the search, this does not
   void app.library();
 });
 

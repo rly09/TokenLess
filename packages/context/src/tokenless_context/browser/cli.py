@@ -1,4 +1,4 @@
-"""`tokenless browser`: connect the browser extension, check the connection, remove it."""
+"""`pannier browser`: connect the browser extension, check the connection, remove it."""
 
 from __future__ import annotations
 
@@ -23,11 +23,11 @@ def main(arguments: Sequence[str] | None = None) -> int:
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="tokenless browser",
-        description="Connect the TokenLess extension in Chrome and Brave to this installation",
+        prog="pannier browser",
+        description="Connect the Pannier extension in Chrome and Brave to this installation",
     )
     commands = parser.add_subparsers(required=True, metavar="COMMAND")
-    install = commands.add_parser("install", help="let the extension start TokenLess")
+    install = commands.add_parser("install", help="let the extension start Pannier")
     install.add_argument(
         "--data-dir",
         type=Path,
@@ -45,7 +45,7 @@ def _parser() -> argparse.ArgumentParser:
 def _install(options: argparse.Namespace) -> int:
     made = registration.install(options.data_dir)
     version = registration.check(made)
-    _say(f"Connected for Chrome and Brave: TokenLess {version}")
+    _say(f"Connected for Chrome and Brave: Pannier {version}")
     _say(f"Registration: {made.manifest}")
     _say(f"Program: {made.program}")
     _say(f"The extension {EXTENSION_ID} can now read all packs in {options.data_dir}.")
@@ -55,9 +55,9 @@ def _install(options: argparse.Namespace) -> int:
 def _status(_: argparse.Namespace) -> int:
     found = registration.find()
     if found is None:
-        _say("Not connected. Connect it with: tokenless browser install")
+        _say("Not connected. Connect it with: pannier browser install")
         return 1
-    _say(f"Connected: TokenLess {registration.check(found)}")
+    _say(f"Connected: Pannier {registration.check(found)}")
     _say(f"Registration: {found.manifest}")
     _say(f"Program: {found.program}")
     return 0

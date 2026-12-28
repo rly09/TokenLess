@@ -1,4 +1,4 @@
-"""`tokenless-mcp --allow FOLDER`: start the server on stdin and stdout.
+"""`pannier-mcp --allow FOLDER`: start the server on stdin and stdout.
 
 Parser processes import this module when they start, so it loads the rest only when needed.
 """
@@ -44,7 +44,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="tokenless-mcp",
+        prog="pannier-mcp",
         description="Local MCP server for PDFs. An AI client starts it and talks to it on stdio.",
     )
     parser.add_argument(

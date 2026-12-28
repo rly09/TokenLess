@@ -44,7 +44,7 @@ def install(data_dir: Path) -> Registration:
     )
     content = {
         "name": HOST_NAME,
-        "description": "TokenLess: context packs on this computer",
+        "description": "Pannier: context packs on this computer",
         "path": str(program),
         "type": "stdio",
         "allowed_origins": [ORIGIN],
@@ -68,12 +68,12 @@ def find() -> Registration | None:
         return None
     except (OSError, ValueError, KeyError, TypeError) as error:
         raise _failed(
-            "The registration is damaged. Repair it with: tokenless browser install"
+            "The registration is damaged. Repair it with: pannier browser install"
         ) from error
 
 
 def uninstall() -> bool:
-    """Removes both files, and nothing that TokenLess did not write."""
+    """Removes both files, and nothing that Pannier did not write."""
     try:
         found = find()
     except PackError:
@@ -104,7 +104,7 @@ def check(found: Registration) -> str:
         return str(json.loads(done.stdout[4:])["result"]["version"])
     except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as error:
         raise _failed(
-            "The registered program does not answer. Repair it with: tokenless browser install"
+            "The registered program does not answer. Repair it with: pannier browser install"
         ) from error
 
 

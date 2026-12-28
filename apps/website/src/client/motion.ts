@@ -106,6 +106,8 @@ const RISE = [
   { opacity: 1, y: 0 },
 ] as const; // prettier-ignore
 reveal(all("[data-reveal], .install li, .rules li, .index li, .highlights > li"), ...RISE);
+/** Bags are hung up one after the other. */
+reveal(all(".hooks li, .hooks p"), { opacity: 0, y: -26 }, { opacity: 1, y: 0 });
 
 /** Lines draw themselves when their figure comes into view. */
 function lines(figure: HTMLElement, parts: HTMLElement[], step: number): void {
@@ -125,7 +127,7 @@ function lines(figure: HTMLElement, parts: HTMLElement[], step: number): void {
     { amount: 0.35 },
   );
 }
-for (const house of all(".house")) lines(house, all(".walls i", house), 0.14);
+for (const hooks of all(".hooks")) lines(hooks, all(".bar", hooks), 0);
 for (const row of all(".trace")) lines(row, all("i", row), 0);
 
 /** A sentence that fills with ink, word by word, as it moves up. */

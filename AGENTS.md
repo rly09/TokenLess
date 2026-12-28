@@ -4,7 +4,7 @@ These instructions apply to Codex, Claude Code, Antigravity and other coding age
 
 ## 1. Mission
 
-Build TokenLess: a local-first, platform-independent document optimization engine that reduces unnecessary AI input context while preserving relevant information and traceability.
+Build Pannier: a local-first, platform-independent document optimization engine that reduces unnecessary AI input context while preserving relevant information and traceability.
 
 The core engine is the product. Integrations are adapters. Do not reverse this dependency.
 

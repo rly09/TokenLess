@@ -151,6 +151,25 @@ def test_notices_contain_every_license_text(owner: str, package: str) -> None:
         assert "Independent JPEG Group" in notices
 
 
+def test_the_bundled_typeface_comes_with_its_license() -> None:
+    script = _notices_script()
+    text = (REPO_ROOT / "brand" / "fonts" / "OFL.txt").read_text(encoding="utf-8").strip()
+    assert "SIL OPEN FONT LICENSE" in text.upper()
+    assert text in script.target("desktop").read_text(encoding="utf-8")
+    fonts = REPO_ROOT / "packages" / "desktop" / "src" / "tokenless_desktop" / "ui" / "fonts"
+    assert {path.name for path in fonts.iterdir()} == {"anek-latin.woff2", "OFL.txt"}
+
+
+@pytest.mark.parametrize(
+    ("package", "ending"), [("core", ""), ("mcp", "-mcp"), ("desktop", "-desktop")]
+)
+def test_the_commands_keep_their_former_names(package: str, ending: str) -> None:
+    """Configurations of AI tools and scripts that were written for TokenLess still work."""
+    scripts = _project(package)["scripts"]
+    assert set(scripts) == {f"pannier{ending}", f"tokenless{ending}"}
+    assert len(set(scripts.values())) == 1
+
+
 def test_default_parser_works_without_pymupdf() -> None:
     """Runs in a new process where importing PyMuPDF fails, even if it is installed."""
     code = (

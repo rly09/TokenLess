@@ -67,14 +67,6 @@ async function look(path: string): Promise<void> {
       });
       if (wide.length)
         failures.push(`${path} at ${width}: wider than the window: ${wide.slice(0, 4)}`);
-      await page
-        .waitForFunction(
-          (name) =>
-            document.querySelector<HTMLImageElement>(".logo img")?.currentSrc.includes(name),
-          {},
-          `logo-on-${theme}`,
-        )
-        .catch(() => failures.push(`${path}: not the logo for ${theme}`));
       if (shots) {
         const name = `${path.slice(1) || "home"}-${width}-${theme}.png` as `${string}.png`;
         await page.screenshot({ path: join(shots, name) as `${string}.png`, fullPage: true });
@@ -158,9 +150,9 @@ async function use(): Promise<void> {
         .filter((one) => one.checkVisibility({ visibilityProperty: true }))
         .map((one) => one.textContent),
     );
-  assert.deepEqual(await visible(), ["Too small: the rules need 425"]);
+  assert.deepEqual(await visible(), ["Too small: the rules need 424"]);
   await page.click('.budget [value="900"]');
-  assert.deepEqual(await visible(), ["623 of 900 tokens, estimated"]);
+  assert.deepEqual(await visible(), ["622 of 900 tokens, estimated"]);
   await page.close();
 
   const phone = await open("/", 320);
@@ -274,7 +266,7 @@ async function move(width: number): Promise<void> {
   );
   await page.click('.budget [value="900"]');
   await page.waitForFunction(
-    () => document.querySelector('[data-budget="900"] .used')?.getAttribute("width") === "623",
+    () => document.querySelector('[data-budget="900"] .used')?.getAttribute("width") === "622",
   );
   await page.close();
   console.log(`ok    animations at ${width}`);

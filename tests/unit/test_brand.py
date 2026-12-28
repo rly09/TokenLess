@@ -47,27 +47,49 @@ def test_the_files_are_up_to_date(brand: ModuleType) -> None:
             assert found == data, path
 
 
+def _colour(value: str) -> bytes:
+    return bytes.fromhex(value[1:]) + b"\xff"
+
+
 @pytest.mark.parametrize("size", [16, 32, 48, 128, 512])
 def test_the_mark_is_sharp_in_every_icon(brand: ModuleType, size: int) -> None:
+    """The rack and the bag are flat colours up to their straight edges, and hang apart."""
     tile = next(tile for tile in brand.ICONS if tile.size == size)
     row_length = 1 + 4 * size
     rows = brand.pixels(tile)
-    colors = set()
-    for left, top, width, height in tile.mark():
-        for y in range(top, top + height):
+
+    def colours(left: float, top: float, width: float, height: float) -> set[bytes]:
+        found = set()
+        for y in range(int(top), int(top + height)):
             row = rows[y * row_length + 1 : (y + 1) * row_length]
-            colors |= {row[4 * x : 4 * x + 4] for x in range(left, left + width)}
-    assert colors == {b"\xff\xff\xff\xff"}
-    area = sum(width * height for _, _, width, height in tile.mark())
-    assert rows.count(b"\xff" * 4) <= area  # and there is no white elsewhere
+            found |= {row[4 * x : 4 * x + 4] for x in range(int(left), int(left + width))}
+        return found
+
+    stem, bar = tile.rack()
+    bag = tile.hanging()
+    assert colours(stem.x, stem.y, stem.width, stem.height) == {_colour(brand.MIST)}
+    flat = bar.width - bar.top_right
+    assert colours(bar.x, bar.y, flat, bar.height) == {_colour(brand.MIST)}
+    straight = bag.height - max(bag.low_left, bag.low_right)
+    assert colours(bag.x, bag.y, bag.width, straight) == {_colour(brand.BAG)}
+    between = colours(bag.x, bar.y + bar.height, bag.width, bag.y - bar.y - bar.height)
+    assert between == {_colour(brand.SPRUCE)}
+
+
+def test_the_marks_use_the_colours_of_the_design_system(brand: ModuleType) -> None:
+    tokens = (brand.BRAND / "tokens.css").read_text(encoding="utf-8")
+    for name, value in {"frame": brand.SPRUCE, "on-frame": brand.MIST, "bag": brand.BAG}.items():
+        assert re.search(rf"--{name}: {value};", tokens), name
 
 
 def test_the_interfaces_show_the_logo_in_its_own_size(brand: ModuleType) -> None:
-    width = f"{brand.lockup(brand.COMPACT)[1]:g}"
+    width = brand.lockup()[1]
     panel = (EXTENSION / "static" / "panel.html").read_text(encoding="utf-8")
     script = (brand.DESKTOP / "ui" / "dom.js").read_text(encoding="utf-8")
-    assert f'<svg width="{width}" height="16"' in panel
-    assert f'brand("logo", {width}, 16' in script
+    shown = re.search(r'<svg width="([\d.]+)" height="([\d.]+)"[^>]*><use href="pannier.svg', panel)
+    assert shown is not None
+    assert float(shown[1]) / float(shown[2]) == pytest.approx(width / 16, rel=1e-3)
+    assert f"const LOGO = {width:g} / 16;" in script
 
 
 def test_the_extension_is_built_with_the_icons_of_its_manifest(brand: ModuleType) -> None:

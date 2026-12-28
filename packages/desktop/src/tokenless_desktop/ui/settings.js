@@ -16,7 +16,7 @@ export function settingsView(root) {
   root.append(h("div", { class: "head" }, h("h1", {}, "Settings and privacy")), h("div", { class: "body" }, h("div", { class: "settings" },
     h("section", {}, h("h2", {}, "Appearance"), h("p", {}, "The pages of your PDFs keep their own colours."), themes.node),
     h("section", {}, h("h2", {}, "Privacy"),
-      h("p", {}, "Documents, indexes and questions are stored in one folder on this computer, without encryption. TokenLess has no account, no telemetry and does not use the internet."),
+      h("p", {}, "Documents, indexes and questions are stored in one folder on this computer, without encryption. Pannier has no account, no telemetry and does not use the internet."),
       facts),
     h("section", {}, h("h2", {}, "Search by meaning"), meaning, command),
     h("section", {}, h("h2", {}, "Answers"), model),
@@ -26,9 +26,9 @@ export function settingsView(root) {
   function draw() {
     themes.update(state.preferences.theme);
     command.hidden = !state.semantic_problem;
-    code.textContent = `tokenless setup --tokenizer none --embedding-model bge-small-en-v1.5 --data-dir "${state.home_folder}"`;
+    code.textContent = `pannier setup --tokenizer none --embedding-model bge-small-en-v1.5 --data-dir "${state.home_folder}"`;
     meaning.textContent = state.semantic_problem
-      ? `${state.semantic_problem} Keyword search works without it. To install it, run this in a terminal (a download of about 130 MB) and start TokenLess again.`
+      ? `${state.semantic_problem} Keyword search works without it. To install it, run this in a terminal (a download of about 130 MB) and start Pannier again.`
       : "A small model on this computer compares the meaning of your question with every passage. It is prepared once for each document.";
     model.textContent = state.model
       ? `${state.model} writes answers on this computer.`

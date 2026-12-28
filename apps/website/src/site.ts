@@ -2,7 +2,8 @@
 
 export const REPOSITORY = "https://github.com/rly09/TokenLess";
 export const LICENSE = "MIT";
-export const TITLE = "TokenLess";
+export const TITLE = "Pannier";
+export const SLOGAN = "Pack once. Clip onto any AI.";
 
 /** A file or folder of the repository on GitHub. A test checks that each one exists. */
 export const source = (path: string) =>

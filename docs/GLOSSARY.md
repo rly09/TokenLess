@@ -1,7 +1,7 @@
 # Glossary
 
 - **AI host:** The application the user interacts with, such as a browser-based AI chat or coding agent.
-- **Adapter:** Integration code translating a host's workflow to TokenLess core operations.
+- **Adapter:** Integration code translating a host's workflow to Pannier core operations.
 - **Canonical block:** A normalized content unit with type and provenance.
 - **Chunk:** A coherent unit of document content used for indexing and retrieval.
 - **Context window:** The amount of input/output context a model can handle.

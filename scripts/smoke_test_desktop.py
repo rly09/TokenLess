@@ -17,9 +17,9 @@ FIXTURE = (
 
 
 def main() -> None:
-    program = shutil.which("tokenless-desktop")
+    program = shutil.which("pannier-desktop")
     if program is None:
-        raise SystemExit("The command tokenless-desktop is not installed")
+        raise SystemExit("The command pannier-desktop is not installed")
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
         process = subprocess.Popen(  # noqa: S603 - our own program
             [program, "--no-window", "--data-dir", folder], stdout=subprocess.PIPE, text=True
@@ -43,7 +43,8 @@ def _use(start_url: str) -> None:
     port = int(start_url.split(":")[2].split("/")[0])
     cookie = _request(port, "GET", start_url.split(str(port), 1)[1], {}, None, 303)[0]
     headers = {"cookie": cookie.split(";")[0]}
-    for name in ("/", "/app.js", "/app.css", "/tokenless.svg", "/favicon.ico"):
+    styles = ("/tokens.css", "/controls.css", "/app.css", "/fonts/anek-latin.woff2")
+    for name in ("/", "/app.js", *styles, "/pannier.svg", "/favicon.ico"):
         _request(port, "GET", name, headers)
     named = {**headers, "x-file-name": "smoke.pdf"}
     made = _request(port, "POST", "/api/documents", named, FIXTURE.read_bytes(), 201)[1]

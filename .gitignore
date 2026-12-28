@@ -13,7 +13,7 @@ dist/
 .coverage
 htmlcov/
 
-# TokenLess local data: may contain document content, never commit
+# Pannier local data: may contain document content, never commit
 .cache/
 /local-corpus/
 *.sqlite

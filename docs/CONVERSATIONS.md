@@ -2,7 +2,7 @@
 
 Search your old ChatGPT and Claude conversations on this computer, and take messages from them into a context pack for another AI tool.
 
-You export the conversations yourself on the website and give TokenLess the file. TokenLess never opens a website, reads no page, runs nothing in the background and
+You export the conversations yourself on the website and give Pannier the file. Pannier never opens a website, reads no page, runs nothing in the background and
 uses no network, API key or AI model.
 
 Status, 2026-12-26: first version, implemented and reviewed (milestone M4 of `PRODUCT_ROADMAP.md`), terminal and Python only. 139 tests pass, on macOS only. Decision: ADR-035. Results: `IMPLEMENTATION_ASSESSMENT.md`, section 15.
@@ -19,23 +19,23 @@ correctly**. After an import, compare the counts, and look at some conversations
 
 1. Ask for the export: [ChatGPT](https://help.openai.com/en/articles/7260999-how-do-i-export-my-chatgpt-history-and-data) or
    [Claude](https://support.claude.com/en/articles/9450526-export-your-claude-data). Download the ZIP. Do not unpack it.
-   If `tokenless` is only installed in the project's own environment, write `.venv/bin/tokenless` in the commands below.
+   If `pannier` is only installed in the project's own environment, write `.venv/bin/pannier` in the commands below.
 2. Import it. Several files are possible.
 
    ```bash
-   tokenless chats import export.zip
+   pannier chats import export.zip
    ```
 
 3. Search. Each result has a reference, such as `3fa1b2c4:12`: conversation and message.
 
    ```bash
-   tokenless chats search "why did we choose SQLite"
+   pannier chats search "why did we choose SQLite"
    ```
 
 4. Look at the messages that you want, as another AI tool will get them. Nothing is saved yet.
 
    ```bash
-   tokenless chats pack 3fa1b2c4:11-12,15
+   pannier chats pack 3fa1b2c4:11-12,15
    ```
 
 5. Repeat the command with `--save`. The result is a usual context pack (`CONTEXT_PACKS.md`): render, export or insert it with the browser extension, or load it through MCP.
@@ -92,10 +92,10 @@ Terms are stored with the messages, so that a search does not read every message
 ## 5. In a context pack
 
 Each message becomes **quoted evidence** with speaker, number and date, such as `Storage choice (AI, message 12, 2026-01-31)`. The text of an attached file is a quote of its own, with the name of the file, because it is not what the person said. A message is never turned into a decision or a fact, because
-nobody checked it. Add your own statement with `tokenless pack add ID --decision "..."`.
+nobody checked it. Add your own statement with `pannier pack add ID --decision "..."`.
 
 The source has the type `conversation`, the title, the platform and the SHA-256 of the stored conversation; `block` is the ID that the website gave to the message. The hash is made
-from TokenLess's own form of the conversation, not from the export file. `pack verify --pdf` cannot check quotes from conversations.
+from Pannier's own form of the conversation, not from the export file. `pack verify --pdf` cannot check quotes from conversations.
 
 Evidence can be left out when a budget is small, and the text then says so. A pack is a copy: it stays when the conversation is deleted.
 

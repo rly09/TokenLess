@@ -3,7 +3,7 @@
 A side panel in Chrome and Brave that carries context packs to AI websites. This document replaces the specification that centred on
 replacing uploads, which no website documents. Plan and acceptance: `PRODUCT_ROADMAP.md`, M3. Decisions: ADR-030 to ADR-034.
 
-**Status, 2026-12-25: the panel is connected to the installed TokenLess, on macOS.** It shows the stored packs, copies text, and
+**Status, 2026-12-25: the panel is connected to the installed Pannier, on macOS.** It shows the stored packs, copies text, and
 inserts it into the message box of ChatGPT, Claude, Gemini and Perplexity after a click. **On the real websites it passed a check by hand with an account on ChatGPT and on Claude, in Chrome
 on macOS (section 8).** **Gemini and Perplexity passed automatic checks on the real websites
 without an account, and a check by hand with an account.** You always send the message yourself.
@@ -26,7 +26,7 @@ without an account, and a check by hand with an account.** You always send the m
 
 ## 2. Try it
 
-Needs macOS, an installed TokenLess (in this repository: `.venv`), Node.js 22.18 or newer, and Chrome or Brave 120 or newer.
+Needs macOS, an installed Pannier (in this repository: `.venv`), Node.js 22.18 or newer, and Chrome or Brave 120 or newer.
 
 ```bash
 cd apps/extension && npm ci --ignore-scripts && npm run build
@@ -35,14 +35,14 @@ cd apps/extension && npm ci --ignore-scripts && npm run build
 Open `chrome://extensions` (or `brave://extensions`), turn on "Developer mode", choose "Load unpacked" and select `apps/extension/dist`. Then connect it once:
 
 ```bash
-tokenless browser install
+pannier browser install
 ```
 
 | Command | |
 |---|---|
-| `tokenless browser install` | Lets the extension start TokenLess. `--data-dir` for another folder of packs. Run it again after TokenLess was moved to another environment |
-| `tokenless browser status` | Starts the registered program once and checks its answer. Exit code 1 if there is no working connection |
-| `tokenless browser uninstall` | Removes both files that `install` wrote. Packs stay |
+| `pannier browser install` | Lets the extension start Pannier. `--data-dir` for another folder of packs. Run it again after Pannier was moved to another environment |
+| `pannier browser status` | Starts the registered program once and checks its answer. Exit code 1 if there is no working connection |
+| `pannier browser uninstall` | Removes both files that `install` wrote. Packs stay |
 
 `install` writes two files: `com.tokenless.browser_host.json` in `~/Library/Application Support/Google/Chrome/NativeMessagingHosts`, and the program
 `browser-host` in the data folder. Brave reads the folder of Chrome, so one registration is for both.
@@ -64,7 +64,7 @@ src/panel/insert.ts -> src/sites/tab.ts -> chatgpt.ts, claude.ts, gemini.ts, per
 |---|---|---|
 | `src/panel` | Views, choices, settings | Know the rules of packs |
 | `src/host.ts` | Connection, time limit, putting divided answers together, names for failures | Interpret packs |
-| `brand/` of the repository | Logo and icons, copied by `build.mjs` | Be drawn again in the extension |
+| `brand/` of the repository | Logo, icons, typeface, colours and controls, copied by `build.mjs` | Be written again in the extension |
 | `src/worker.ts` | Lets the icon open the panel | Listen to messages |
 | `src/sites` | Adapters, permission, message box | Know packs, press a key or a button, tell the panel anything from a page but one word |
 | `tokenless_context/browser` | Messages, checks, registration | Have rules of its own for packs, text or ranking |
@@ -128,14 +128,14 @@ The ID is `bjmacecanalghpoahndbnnoginamined`. Chrome calculates it from `key` in
 - `key` is a public key and not a secret. Its private half was never saved. It is not needed for unpacked extensions or for a store.
 - The key does not prove who made an extension: anyone can load an unpacked one with the same `key`. It needs a person who installs it in developer mode.
 - **For a release:** the Chrome Web Store may give the item an ID of its own. Upload it unpublished, copy the public key from the developer dashboard into `key`, and change `EXTENSION_ID`
-  in the same commit. Users then run `tokenless browser install` again. Do this before the first release, and never change the ID afterwards. Not tried yet.
+  in the same commit. Users then run `pannier browser install` again. Do this before the first release, and never change the ID afterwards. Not tried yet.
 
 ## 7. When something fails
 
 | Situation | The panel |
 |---|---|
-| Not registered | Shows `tokenless browser install` and "Try again". No restart of the browser is needed |
-| Program does not start, or another ID is registered | "No connection", and `tokenless browser status` |
+| Not registered | Shows `pannier browser install` and "Try again". No restart of the browser is needed |
+| Program does not start, or another ID is registered | "No connection", and `pannier browser status` |
 | Program was stopped | Starts it again with the next click. Opened files must be opened again |
 | No answer within 20 seconds | Stops the program and says so |
 | Different protocol | Asks to update both |
@@ -149,7 +149,7 @@ If the environment of Python is in `Desktop`, `Documents` or `Downloads`, macOS 
 |---|---|
 | `python -m pytest tests/unit/test_context_selection.py tests/unit/test_context_cautions.py tests/unit/test_browser_host.py` | Selection, search, warnings, requests, messages, origins, registration |
 | `npm run check`, in `apps/extension` | Lint, types, 16 tests of the connection and the addresses, build |
-| `npm run test:browser`, in `apps/extension` | 21 steps in Chrome and in Brave with the real program, through the real `tokenless browser install`, in a temporary home folder. `SHOTS=folder` saves pictures |
+| `npm run test:browser`, in `apps/extension` | 21 steps in Chrome and in Brave with the real program, through the real `pannier browser install`, in a temporary home folder. `SHOTS=folder` saves pictures |
 | `npm run test:insert`, in `apps/extension` | 22 steps for each of the four websites in each browser (ChatGPT 24), then 6 with other fields over a chat (`dialogs`), and 5 more for the plain text field of ChatGPT and Perplexity (`fields`), in the real side panel (`HEADED=1` shows the window), on test pages with the real editors ProseMirror, Tiptap, Quill and Lexical under the addresses of the websites. One alone: `node test/insert.ts chrome gemini`. Nothing is loaded from the internet |
 | `node test/live.ts chrome look`, in `apps/extension` | The real websites without an account: inserts made-up text and sends nothing. One alone: add `gemini`, for example |
 | `npm run live`, in `apps/extension` | **For a person:** a temporary profile with the real websites and a checklist. You sign in and answer the browser. Some only: `npm run live -- gemini perplexity` |
@@ -215,7 +215,7 @@ The check by hand with accounts was **not** repeated.
 
 ## 9. Insertion into the four websites
 
-**What the user does:** search and choose, set the budget, "Preview", "Insert into Chat", allow the website the first time, look at the text in the message box, send it.
+**What the user does:** three steps, named at the top of the panel: search a pack (Packs), choose from it and set the budget (Choose), and "Preview", "Insert into Chat", allow the website the first time, look at the text in the message box, send it.
 
 | State in the panel | When | "Insert into Chat" |
 |---|---|---|

@@ -3,17 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>TokenLess</title>
+<title>Pannier</title>
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="controls.css">
 <link rel="stylesheet" href="app.css">
 <script type="module" src="app.js"></script>
 </head>
 <body>
-<nav id="sidebar" aria-label="Main"></nav>
+<nav id="lid" aria-label="Main"></nav>
+<div id="stage">
 <main id="view" tabindex="-1">
-<div class="whole"><div class="empty loading" role="status" aria-label="Loading"><svg class="mark" width="32" height="32" aria-hidden="true"><use href="tokenless.svg#mark"/></svg></div></div>
+<div class="whole"><div class="empty loading" role="status" aria-label="Loading"><svg class="mark" width="64" height="64" aria-hidden="true"><use href="pannier.svg#mark"/></svg></div></div>
 </main>
 <section id="reader" aria-label="Document reader" hidden></section>
+</div>
 <div id="drop" hidden><p>Drop PDFs to add them to your library</p></div>
 <div id="toasts" role="status" aria-live="polite"></div>
 </body>

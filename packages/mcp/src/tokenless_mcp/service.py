@@ -264,7 +264,7 @@ class DocumentService:
             raise TokenlessError(
                 ErrorCode.EMBEDDING_UNAVAILABLE,
                 "The model for semantic search is not installed. The user can install it with "
-                f"tokenless setup --tokenizer none --embedding-model {name} "
+                f"pannier setup --tokenizer none --embedding-model {name} "
                 f'--data-dir "{folder.absolute().parent}"',
                 stage="embedding",
             )

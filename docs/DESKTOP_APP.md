@@ -13,7 +13,7 @@ Windows and macOS with Python 3.11 and 3.15; the interface and the window have b
 ```
 
 ```bash
-.venv/bin/tokenless-desktop
+.venv/bin/pannier-desktop
 ```
 
 This opens the default browser. For a window of its own, install pywebview (BSD-3-Clause) once:
@@ -22,13 +22,13 @@ This opens the default browser. For a window of its own, install pywebview (BSD-
 .venv/bin/python -m pip install "pywebview>=6.2.1,<7"
 ```
 
-On Linux, pywebview also needs GTK or Qt with their own licenses (PyGObject is LGPL, PyQt is GPL or commercial). TokenLess does not
+On Linux, pywebview also needs GTK or Qt with their own licenses (PyGObject is LGPL, PyQt is GPL or commercial). Pannier does not
 name them as dependencies. Without them the browser opens.
 
 Search by meaning is optional and needs numpy (extra `semantic`) and a model, a download of 134 MB that asks first:
 
 ```bash
-.venv/bin/tokenless setup --tokenizer none
+.venv/bin/pannier setup --tokenizer none
 ```
 
 | Option | Effect |
@@ -42,7 +42,7 @@ Search by meaning is optional and needs numpy (extra `semantic`) and a model, a 
 
 ## 2. What it does
 
-- **Library:** import by dialog or drag and drop, status and progress, collections, rename, retry, deletion. The same content
+- **Library:** documents with a picture of their first page, import by dialog or drag and drop, status and progress, collections, rename, retry, deletion. The same content
   is kept once. Interrupted work continues at the next start.
 - **Reader:** continuous pages, page number, zoom, find, text selection, and marks on the passage that was opened.
 - **Search:** keywords, meaning, or both, over the whole library, a collection or one document. Results have name, pages and excerpt.
@@ -92,7 +92,7 @@ Everything is in `<data folder>/desktop`:
 - Deleting a document removes its copy, text, vectors, evidence, and every answer that used it. Database content is overwritten; a PDF
   copy is deleted, not overwritten. The question itself stays until its conversation is deleted. Originals are never touched.
 - "Delete everything" also removes collections and conversations. The database files keep their size.
-- Page images are kept in memory only.
+- Page images are kept in memory only, also the small ones in the library.
 - Logs have codes and types of errors, never their text.
 
 The service listens on 127.0.0.1 only. Every request needs the exact host name and a cookie that is given out for a random key at the start,
@@ -114,7 +114,7 @@ Automatic tests: `tests/unit/test_desktop_parts.py` and `tests/integration/test_
 databases and HTTP, but no browser, so **the interface has no automatic tests**. They pass in CI on Linux, Windows and macOS with
 Python 3.11 and 3.15 ([CI run](https://github.com/rly09/TokenLess/actions/runs/51575649535)). `scripts/smoke_test_desktop.py` checks the installed package there too.
 
-By hand on macOS on 2026-12-24, with three public documents (29, 49 and 188 pages) and one locked file:
+By hand on macOS on 2026-12-24, before the new design of 2026-12-28 (ADR-037), with three public documents (29, 49 and 188 pages) and one locked file:
 
 | Checked in a Chromium browser | |
 |---|---|
@@ -133,6 +133,9 @@ Measured on the same computer:
 | Preparing search by meaning for them | about 3 minutes |
 | A search over all three, index already loaded | 7 to 53 ms |
 | Marks for 384 passages | all at least partly, 345 completely |
+
+After the new design, every view was looked at in Chrome on macOS in both themes, at 640 and 1,280 pixels, with a made-up library: empty, library, selection, dialog, search,
+reader, workspace and settings. The library, search and reader were also drawn once with the web view of macOS, without a window. The native window itself was not opened again.
 
 **Not checked:** file dialog and drag and drop in the native window; screen readers; very large libraries (the corpus is
 held in memory); the interface and window on Linux and Windows; an installer.

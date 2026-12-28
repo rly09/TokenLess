@@ -1,9 +1,8 @@
-/* Head and foot */
+/* The lid: the same bar as in the applications */
 .top {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--ground);
 }
 .top .wide {
   display: flex;
@@ -17,35 +16,38 @@
 .top nav {
   display: flex;
   align-items: center;
+  align-self: stretch;
   gap: 4px;
   margin-inline-end: -10px;
 }
 .links {
   display: flex;
+  align-self: stretch;
   gap: 4px;
 }
-/* The line of the mark grows under a link, and stays under the page that is open. */
-.top li a {
-  position: relative;
+/* The page that is open hangs from the lid. */
+.links a {
+  display: flex;
+  align-items: end;
+  height: 58px;
+  padding: 0 18px 8px 16px;
+  border-radius: 0 0 20px 4px;
+  font-weight: 560;
   white-space: nowrap;
-  display: block;
-  padding: 10px 14px;
-  border-radius: var(--round);
-  font-size: 1rem;
   text-decoration: none;
+  transition: background var(--quick);
 }
-.top li a::after {
-  content: "";
-  position: absolute;
-  inset: auto 14px 4px;
-  height: 4px;
-  background: var(--ink);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--move) var(--ease);
+.links a:hover {
+  background: var(--frame-2);
 }
-.top li a:is(:hover, [aria-current])::after {
-  transform: none;
+.links a[aria-current] {
+  background: var(--bag);
+  color: var(--on-bag);
+  font-weight: 640;
+}
+.links a[aria-current]:focus-visible {
+  outline-offset: -5px;
+  outline-color: var(--on-bag);
 }
 .github {
   position: relative;
@@ -53,7 +55,7 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: var(--round);
+  margin-left: 8px;
   color: var(--ink);
 }
 .github svg {
@@ -67,11 +69,11 @@
   position: absolute;
   top: calc(100% + 4px);
   right: 0;
-  padding: 7px 12px;
-  border-radius: var(--round);
-  background: var(--solid);
-  color: var(--on-solid);
-  font-size: 0.875rem;
+  padding: 7px 14px 7px 12px;
+  border-radius: var(--shape-s);
+  background: var(--on-frame);
+  color: var(--on-bag);
+  font-size: 0.9375rem;
   line-height: 1.3;
   white-space: nowrap;
   pointer-events: none;
@@ -100,14 +102,14 @@
 .menu {
   display: none;
   position: relative;
-  margin-inline: 4px 10px;
+  margin-inline: 4px 6px;
 }
 .menu summary {
-  padding: 10px 16px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--round);
-  background: var(--raised);
-  font-weight: 540;
+  padding: 8px 18px 8px 15px;
+  border: 1px solid var(--on-frame-2);
+  border-radius: var(--shape-s);
+  font-weight: 600;
+  line-height: 1.4;
   cursor: pointer;
   list-style: none;
 }
@@ -115,14 +117,32 @@
   display: none;
 }
 .menu ul {
-  animation: enter var(--quick) var(--ease);
+  animation: hang var(--move) var(--ease);
+  transform-origin: top;
   position: absolute;
   inset: calc(100% + 8px) 0 auto auto;
-  width: 220px;
-  padding: 8px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--round-out);
-  background: var(--raised);
+  width: 230px;
+  padding: 8px 8px 18px;
+  border-radius: var(--shape-l);
+  background: var(--on-frame);
+  box-shadow: var(--shadow);
+}
+.menu li a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: var(--round);
+  color: var(--on-bag);
+  font-weight: 560;
+  text-decoration: none;
+}
+.menu li a[aria-current] {
+  background: var(--bag);
+}
+@keyframes hang {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) rotate(-1.2deg);
+  }
 }
 @media (max-width: 600px) {
   .links {
@@ -138,35 +158,33 @@
 .foot .wide {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 40px 48px;
-  align-items: center;
-  padding-block: 56px;
+  gap: 36px 48px;
+  align-items: end;
+  padding-block: clamp(56px, 7vw, 88px);
+}
+.foot img {
+  width: min(100%, 386px);
 }
 .foot a {
-  display: inline-block;
-  padding-block: 8px;
-  text-decoration-color: transparent;
-  transition: text-decoration-color var(--quick);
-}
-.foot a:hover {
-  text-decoration-color: currentColor;
+  justify-self: start;
+  font-weight: 560;
 }
 .foot p {
-  grid-column: 1 / -1;
-  font-size: 0.9375rem;
+  max-width: 42em;
+  font-size: 1rem;
   color: var(--ink-2);
 }
-@media (max-width: 1000px) {
+@media (max-width: 860px) {
   .foot .wide {
     grid-template-columns: 1fr;
   }
 }
 
-/* One of several: the line moves to the chosen one */
+/* One of several: the choices hang from a rail, and the chosen one is yellow */
 fieldset {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 28px;
+  gap: 4px;
 }
 legend {
   position: absolute;
@@ -189,31 +207,31 @@ fieldset input {
   opacity: 0;
   cursor: pointer;
 }
-fieldset label span {
-  position: relative;
+.choice fieldset {
+  padding-top: var(--gap);
+  border-top: var(--rail) solid var(--solid);
+}
+.choice label span {
   display: block;
-  padding-block: 10px 14px;
-  color: var(--ink-2);
-  transition: color var(--quick);
-}
-fieldset label span::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 4px;
-  background: var(--ink);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--move) var(--ease);
-}
-fieldset label:hover span,
-fieldset input:checked + span {
+  padding: 8px 20px 10px 14px;
+  border-radius: 4px 4px 18px 4px;
+  background: var(--active);
   color: var(--ink);
+  font-weight: 640;
+  line-height: 1.3;
+  transition:
+    background var(--quick),
+    padding var(--move) var(--ease);
 }
-fieldset input:checked + span::after {
-  transform: none;
+.choice label:hover span {
+  background: var(--line-strong);
 }
-fieldset input:focus-visible + span {
+.choice input:checked + span {
+  padding-top: 16px;
+  background: var(--bag);
+  color: var(--on-bag);
+}
+.choice input:focus-visible + span {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
@@ -226,26 +244,22 @@ fieldset input:focus-visible + span {
   grid-area: 1 / 1;
   visibility: hidden;
   opacity: 0;
-  transform: translateX(24px);
   transition:
     opacity var(--quick),
-    transform var(--move) var(--ease),
     visibility var(--quick);
 }
 .choice:has(label:nth-of-type(1) input:checked) .views > :nth-child(1),
 .choice:has(label:nth-of-type(2) input:checked) .views > :nth-child(2),
-.choice:has(label:nth-of-type(3) input:checked) .views > :nth-child(3),
-.choice:has(label:nth-of-type(4) input:checked) .views > :nth-child(4) {
+.choice:has(label:nth-of-type(3) input:checked) .views > :nth-child(3) {
   visibility: visible;
   opacity: 1;
-  transform: none;
 }
 
 /* Pictures of the applications */
 .shot img {
-  border: 1px solid var(--line-strong);
-  border-radius: var(--round-out);
-  background: var(--panel);
+  border-radius: 6px 6px 28px 6px;
+  background: var(--frame);
+  box-shadow: var(--page-shadow);
 }
 .shot.panel {
   max-width: 382px;
@@ -256,15 +270,14 @@ fieldset input:focus-visible + span {
     width: 100%;
     height: 460px;
     object-fit: cover;
-    object-position: 34% top;
+    object-position: 0 top;
   }
 }
 
 /* Commands */
 .command {
   overflow: hidden;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--round-out);
+  border-radius: 6px 6px 24px 6px;
   background: var(--panel);
 }
 .command pre {
@@ -284,38 +297,43 @@ fieldset input:focus-visible + span {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  padding: 7px 7px 7px 16px;
+  padding: 8px 8px 8px 18px;
+  background: var(--block);
+  color: var(--on-frame);
+}
+.run:last-child {
+  padding-right: 18px;
 }
 .run pre {
   padding-block: 6px;
 }
 .output {
-  padding: 14px 16px 18px;
-  border-top: 1px solid var(--line-strong);
+  padding: 15px 18px 20px;
 }
 .output samp {
   color: var(--ink-2);
 }
 .copy {
   flex: none;
-  min-width: 68px;
+  min-width: 72px;
   height: 34px;
-  padding: 0 10px;
+  padding: 1px 12px 0;
   border: 0;
-  border-radius: 5px;
+  border-radius: var(--shape-s);
   background: none;
-  color: var(--ink-2);
-  font: 500 0.875rem var(--sans);
+  color: var(--on-frame-2);
+  font: 600 0.9375rem var(--sans);
+  text-align: center;
   cursor: pointer;
-}
-.copy:hover {
-  background: var(--active);
-  color: var(--ink);
-}
-
-.copy {
   transition: background var(--quick);
 }
+.copy:is(:hover, :focus-visible) {
+  background: var(--on-frame);
+  color: var(--on-bag);
+}
 .copy:active {
-  background: var(--line-strong);
+  background: var(--on-frame-2);
+}
+.run :focus-visible {
+  outline-color: var(--on-frame);
 }

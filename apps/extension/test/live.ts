@@ -198,7 +198,7 @@ try {
     }
     console.log(`For ${sites.map((site) => site.name).join(", ")}, each in its own tab:
  1. Sign in, or stay signed out where the website allows it. Open a new chat.
- 2. Click the TokenLess icon. Open "Pack store", then "Preview": "Permission required".
+ 2. Click the Pannier icon. Open "Pack store", then "Preview": "Permission required".
  3. "Insert into Chat", choose the website, answer "Deny": nothing may be inserted.
  4. Again, answer "Allow": the text is in the message box and nothing was sent.
  5. Compare it with the preview. Write down what looks different.

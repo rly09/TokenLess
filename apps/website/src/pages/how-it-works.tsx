@@ -19,12 +19,12 @@ export function HowItWorks() {
     <Layout
       path="/how-it-works"
       title="How it works"
-      description="The complete TokenLess workflow with real commands and their output: import a conversation export, search it, build a context pack, and hand it to the next AI tool."
+      description="The complete Pannier workflow with real commands and their output: import a conversation export, search it, build a context pack, and hand it to the next AI tool."
     >
       <PageHead title="From an old chat to the next AI tool">
         <p>
           A made-up project, with real output, shortened.{" "}
-          <a href="/docs#install">Install TokenLess</a> to follow along.
+          <a href="/docs#install">Install Pannier</a> to follow along.
         </p>
       </PageHead>
 
@@ -36,7 +36,7 @@ export function HowItWorks() {
             Keep the ZIP as it is.
           </p>
           <Command
-            run="tokenless chats import chatgpt-export.zip"
+            run="pannier chats import chatgpt-export.zip"
             output={demo.import.split("\n")[0] ?? ""}
           />
           <p class="note">Tested with made-up files, not with real exports. Compare the counts.</p>
@@ -45,7 +45,7 @@ export function HowItWorks() {
         <Step id="search" name="Search">
           <p>Each result starts with its reference: conversation and message.</p>
           <Command
-            run={`tokenless chats search "${demo.question}"`}
+            run={`pannier chats search "${demo.question}"`}
             output={demo.search.split("\n").slice(0, 6).join("\n")}
           />
         </Step>
@@ -53,24 +53,24 @@ export function HowItWorks() {
         <Step id="organize" name="Organize">
           <p>Save the message as a quote.</p>
           <Command
-            run={`tokenless chats pack ${hand.reference} --save --title "Offline sync"`}
+            run={`pannier chats pack ${hand.reference} --save --title "Offline sync"`}
             output={hand.save.slice(hand.save.indexOf("Saved")).split("\n")[0] ?? ""}
           />
           <p>Add what you decided.</p>
           <Command
-            run={`tokenless pack add ${hand.id} --decision "Keep the records in SQLite, not in JSON files"`}
+            run={`pannier pack add ${hand.id} --decision "Keep the records in SQLite, not in JSON files"`}
             output={hand.add}
           />
           <p>Quote a PDF, with its pages.</p>
           <Command
-            run={`tokenless pack add ${hand.id} --pdf sync-protocol.pdf --question "device offline more than 30 days" --evidence-budget 420`}
+            run={`pannier pack add ${hand.id} --pdf sync-protocol.pdf --question "device offline more than 30 days" --evidence-budget 420`}
           />
           <h3>Without an export</h3>
           <p>
-            <code>tokenless pack form</code> prints a request for the AI. Save its answer, make a
-            pack from it, and check it: an AI can forget something.
+            <code>pannier pack form</code> prints a request for the AI. Save its answer, make a pack
+            from it, and check it: an AI can forget something.
           </p>
-          <Command run="tokenless pack create --form reply.md --platform chatgpt" />
+          <Command run="pannier pack create --form reply.md --platform chatgpt" />
         </Step>
 
         <Step id="transfer" name="Transfer">
@@ -90,17 +90,17 @@ export function HowItWorks() {
           <p>Allow the packs, then ask the agent to load one.</p>
           <Command
             run={
-              'claude mcp add tokenless -- "$(command -v tokenless-mcp)" --allow "$HOME/Documents" --packs default'
+              'claude mcp add pannier -- "$(command -v pannier-mcp)" --allow "$HOME/Documents" --packs default'
             }
           />
           <h3>Everywhere else</h3>
           <p>Print the text and paste it.</p>
-          <Command run={`tokenless pack render ${hand.id} --budget 4000`} output={hand.render} />
+          <Command run={`pannier pack render ${hand.id} --budget 4000`} output={hand.render} />
         </Step>
       </ol>
 
       <section class="wide split">
-        <h2>What TokenLess never does</h2>
+        <h2>What Pannier never does</h2>
         <ul class="rules">
           <li>Summarise your text</li>
           <li>Drop a goal, a requirement or a decision to fit a budget</li>

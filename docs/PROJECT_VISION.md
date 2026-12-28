@@ -4,7 +4,7 @@
 
 Make AI document consumption more efficient by placing a local, intelligent optimization layer between a user's documents and the AI tools they already use.
 
-A user should be able to work in their preferred AI product while TokenLess prepares document context with less noise, less repetition and better relevance.
+A user should be able to work in their preferred AI product while Pannier prepares document context with less noise, less repetition and better relevance.
 
 ## 2. Problem
 
@@ -55,7 +55,7 @@ Do not promise guaranteed cost reductions. Actual savings depend on host-platfor
 
 ## 6. Product positioning
 
-TokenLess is an **AI document optimization layer**, not:
+Pannier is an **AI document optimization layer**, not:
 - Merely a PDF converter.
 - A generic chatbot.
 - A new foundation model.

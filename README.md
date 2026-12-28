@@ -1,12 +1,15 @@
 <h1>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="brand/logo-on-dark.svg">
-  <img src="brand/logo-on-light.svg" alt="TokenLess" width="260">
+  <img src="brand/logo-on-light.svg" alt="Pannier" width="260">
 </picture>
 </h1>
 
-Local-first document optimization engine. It prepares PDFs for AI tools with less noise, keeps
-page references, and reports measured token counts.
+**Pack once. Clip onto any AI.** Pannier keeps goals, decisions and sources on your computer, and carries them from one AI
+tool to the next. Its engine prepares PDFs with less noise, keeps page references, and reports measured token counts.
+
+Pannier was called TokenLess until December 2026. The repository, the Python packages (`tokenless-*`) and the data folder `~/.tokenless` still have that
+name, and the old commands still work: ADR-037 in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 **Website:** [tokenless-eight.vercel.app](https://tokenless-eight.vercel.app)
 
@@ -46,11 +49,11 @@ Then download the tokenizer and the search model. The command shows source, lice
 document data is sent, and it is the only command that uses the network:
 
 ```bash
-tokenless setup
+pannier setup
 ```
 
 ```bash
-tokenless doctor
+pannier doctor
 ```
 
 `doctor` checks the installation and says how to repair it. Without `setup`, keyword search works, and token counts are estimates (`--estimate`).
@@ -58,7 +61,7 @@ tokenless doctor
 ## Convert a PDF to Markdown
 
 ```bash
-tokenless optimize paper.pdf --out paper.md --report paper.json
+pannier optimize paper.pdf --out paper.md --report paper.json
 ```
 
 The report has the token counts before and after, and every change with the text that was removed or inserted. The PDF is only read. An output that
@@ -148,7 +151,7 @@ To measure what the separate parser process costs, run `python -m isolation.run_
 ```
 
 ```bash
-.venv/bin/tokenless-desktop
+.venv/bin/pannier-desktop
 ```
 
 A library, reader, search and evidence workspace for your PDFs. Everything stays on this computer. It quotes passages with their
@@ -159,14 +162,14 @@ limits: [docs/DESKTOP_APP.md](docs/DESKTOP_APP.md).
 ## Ask a question about a PDF
 
 ```bash
-tokenless ask paper.pdf "What was the sample size?" --budget 2000
+pannier ask paper.pdf "What was the sample size?" --budget 2000
 ```
 
 It prints the selected passages with page marks, the token counts of the document and the prompt, and what
-was left out. The PDF is parsed only once. The index in `~/.tokenless` contains its text; `tokenless delete`
+was left out. The PDF is parsed only once. The index in `~/.tokenless` contains its text; `pannier delete`
 removes it. No question or document leaves the computer, and no AI model is called.
 
-`--method hybrid` also searches by meaning. It needs the extra `semantic` and the model of 134 MB from `tokenless setup`.
+`--method hybrid` also searches by meaning. It needs the extra `semantic` and the model of 134 MB from `pannier setup`.
 
 How it works: [docs/CONTEXT_ENGINE.md](docs/CONTEXT_ENGINE.md). How well:
 [docs/RETRIEVAL_EVALUATION.md](docs/RETRIEVAL_EVALUATION.md). Whether a model answers equally well from the shorter
@@ -177,7 +180,7 @@ context is not measured yet: [docs/ANSWER_QUALITY_EVALUATION.md](docs/ANSWER_QUA
 With the environment of the installation active:
 
 ```bash
-claude mcp add tokenless -- "$(command -v tokenless-mcp)" --allow "$HOME/Documents"
+claude mcp add pannier -- "$(command -v pannier-mcp)" --allow "$HOME/Documents"
 ```
 
 The client can then read PDFs in the allowed folder, search them and fetch passages with page numbers within a
@@ -191,15 +194,15 @@ A context pack holds goal, requirements, decisions, code and quotes with their p
 next one:
 
 ```bash
-tokenless pack form
+pannier pack form
 ```
 
 ```bash
-tokenless pack create --form reply.md
+pannier pack create --form reply.md
 ```
 
 ```bash
-tokenless pack render ID --budget 4000
+pannier pack render ID --budget 4000
 ```
 
 Everything stays on this computer. Commands, format and limits: [docs/CONTEXT_PACKS.md](docs/CONTEXT_PACKS.md). How well a real model continues from a pack has not been
@@ -210,14 +213,14 @@ tested.
 Import the export file that ChatGPT or Claude gives you, search it on this computer, and take messages into a context pack:
 
 ```bash
-tokenless chats import export.zip
+pannier chats import export.zip
 ```
 
 ```bash
-tokenless chats search "why did we choose SQLite"
+pannier chats search "why did we choose SQLite"
 ```
 
-TokenLess never reads the websites. Compatibility with real exports of ChatGPT and Claude is **not yet validated**; only made-up files were tested: [docs/CONVERSATIONS.md](docs/CONVERSATIONS.md).
+Pannier never reads the websites. Compatibility with real exports of ChatGPT and Claude is **not yet validated**; only made-up files were tested: [docs/CONVERSATIONS.md](docs/CONVERSATIONS.md).
 
 ## Website
 
@@ -244,7 +247,7 @@ The PDF is parsed in a separate process with limits on time, memory, pages and t
 
 ## License
 
-TokenLess is under the [MIT license](LICENSE). Its dependencies are permissive, except certifi (MPL-2.0). Each package has their
+Pannier is under the [MIT license](LICENSE). Its dependencies are permissive, except certifi (MPL-2.0). Each package has their
 notices in `THIRD_PARTY_NOTICES.txt`, for example [those of the core](packages/core/THIRD_PARTY_NOTICES.txt). PyMuPDF (AGPL-3.0 or commercial)
 is used for development comparisons only and must not be distributed. See ADR-008 in
 [docs/DECISIONS.md](docs/DECISIONS.md) and [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md).

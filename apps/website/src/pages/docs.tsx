@@ -60,7 +60,7 @@ export function Docs() {
     <Layout
       path="/docs"
       title="Documentation"
-      description="Install TokenLess and find its documentation: context packs, conversation import, browser extension, desktop application, MCP server, Python API and architecture."
+      description="Install Pannier and find its documentation: context packs, conversation import, browser extension, desktop application, MCP server, Python API and architecture."
     >
       <PageHead title="Documentation">
         <p>Install it here. Everything else is in the repository.</p>
@@ -81,22 +81,23 @@ export function Docs() {
           </li>
           <li>
             <h3>Install them in an environment of their own</h3>
-            <Command run="python3 -m venv tokenless-env && source tokenless-env/bin/activate" />
+            <Command run="python3 -m venv pannier-env && source pannier-env/bin/activate" />
             <Command run={'python -m pip install --find-links dist "tokenless-mcp[semantic]"'} />
             <p class="note">
-              On Windows, activate it with <code>tokenless-env\Scripts\activate</code>.
+              On Windows, activate it with <code>pannier-env\Scripts\activate</code>. The packages
+              and the repository still have the former name, TokenLess.
             </p>
           </li>
           <li>
             <h3>Download the tokenizer and the search model</h3>
-            <Command run="tokenless setup" />
+            <Command run="pannier setup" />
             <p>
               It asks first. Without it, search works by keywords and token counts are estimates.
             </p>
           </li>
           <li>
             <h3>Check the installation</h3>
-            <Command run="tokenless doctor" />
+            <Command run="pannier doctor" />
           </li>
           <li>
             <h3>Add the parts that you want</h3>

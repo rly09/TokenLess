@@ -48,10 +48,10 @@ export function workspaceView(root, app, { documents = null }) {
 
   function welcome() {
     const text = state.model
-      ? `TokenLess finds the passages that matter, and ${state.model} answers from them on this computer. Both are shown apart.`
-      : "TokenLess finds the passages that matter for a question and shows them with their pages. No language model is connected, so it quotes your documents and writes nothing itself.";
+      ? `Pannier finds the passages that matter, and ${state.model} answers from them on this computer. Both are shown apart.`
+      : "Pannier finds the passages that matter for a question and shows them with their pages. No language model is connected, so it quotes your documents and writes nothing itself.";
     thread.replaceChildren(h("div", { class: "empty" }, mark(), h("h2", {}, "Ask your documents"), h("p", {}, text),
-      state.documents.length ? null : button("Add PDFs", app.chooseFiles)));
+      state.documents.length ? null : button("Add PDFs", app.chooseFiles, { class: "button primary" })));
   }
 
   async function load() {
@@ -125,7 +125,7 @@ export function workspaceView(root, app, { documents = null }) {
 function turnNode(turn) {
   const missing = turn.evidence_found - turn.evidence.length;
   const cards = new Map();
-  const list = h("ol", { class: "evidence", style: { margin: "10px 0 0", padding: "0", "list-style": "none" } }, turn.evidence.map((item) => {
+  const list = h("ol", { class: "evidence" }, turn.evidence.map((item) => {
     const card = evidenceNode(item, () => {
       for (const other of cards.values()) other.removeAttribute("aria-current");
       card.setAttribute("aria-current", "true");
@@ -160,7 +160,7 @@ function evidenceNode(item, open) {
     toggle.textContent = all ? "Show excerpt" : "Show whole passage";
     toggle.setAttribute("aria-expanded", String(all));
   } }, "Show whole passage");
-  return h("li", { class: "source" }, h("span", { class: "no num" }, item.number), h("div", {},
+  return h("li", { class: "source" }, h("span", { class: "tag num" }, item.number), h("div", {},
     h("div", { class: "where" }, h("strong", { class: "clip" }, item.document_name), h("span", { class: "num" }, pageLabel(item.pages)),
       item.nearby ? h("span", { class: "faint" }, "next to a match") : null),
     item.heading ? h("div", { class: "section clip" }, item.heading) : null, text,

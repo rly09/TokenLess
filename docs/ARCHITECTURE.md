@@ -2,7 +2,7 @@
 
 ## 1. Architectural overview
 
-TokenLess uses a layered architecture:
+Pannier uses a layered architecture:
 
 1. Host adapters: browser extension, MCP, desktop UI and SDK.
 2. Local orchestration/API: job lifecycle and permissions.
@@ -109,13 +109,13 @@ intake         read once, size limit, type check, SHA-256
 
 Dependencies point one way. Tests enforce that each PDF library is imported by its own adapter only, only
 the tokenizer adapter imports tiktoken, and no core module imports a network library. Downloads are in a separate module,
-`tokenless_setup`, which only the command `tokenless setup` loads (ADR-025). The MCP server, the desktop application and the context packs import only
+`tokenless_setup`, which only the command `pannier setup` loads (ADR-025). The MCP server, the desktop application and the context packs import only
 `tokenless_core` and `tokenless_core.integration` (`PYTHON_API.md`).
 
 ### Context packs
 
 `packages/context` (`tokenless_context`) sits between the core and the hosts (ADR-027). It has the pack format, its storage and the text for AI tools. The command
-`tokenless pack` and the MCP server use it. It takes ranking, budgets and token counts from the core.
+`pannier pack` and the MCP server use it. It takes ranking, budgets and token counts from the core.
 
 `tokenless_context.conversations` imports, stores and searches exported conversations (ADR-035, `CONVERSATIONS.md`). Its importers for ChatGPT and Claude give one common model;
 storage, search and packs do not know the platforms. Ranking is the BM25 of the core, with terms that are kept in the store.
@@ -165,7 +165,7 @@ application                                  worker (one per document)
 
 Rules for applications:
 
-- A script must call TokenLess under `if __name__ == "__main__":`. Python imports the main module again in
+- A script must call Pannier under `if __name__ == "__main__":`. Python imports the main module again in
   every worker, so a main module that loads much makes each worker start later.
 - Do not call it from a `multiprocessing.Pool`, whose processes may not have children. Use threads.
 - A frozen Windows program (desktop packaging) must call `multiprocessing.freeze_support()` first. Not tested.

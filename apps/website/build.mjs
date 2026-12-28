@@ -1,5 +1,5 @@
 // Writes the website to dist/: one HTML file for each page, one style sheet, one small script.
-// The logo and the icons come from brand/. `--serve` also shows the result and builds again after changes.
+// The logo, the icons, the typeface and the colours come from brand/. `--serve` also shows the result and builds again after changes.
 import { createHash } from "node:crypto";
 import { watch } from "node:fs";
 import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
@@ -36,9 +36,7 @@ async function run() {
   const files = {};
   for (const name of await readdir(at("src/shots")))
     files[name] = await hashed(at(`src/shots/${name}`));
-  for (const name of ["logo-on-light.svg", "logo-on-dark.svg"]) {
-    files[name] = await hashed(at(`../../brand/${name}`));
-  }
+  files["logo-on-dark.svg"] = await hashed(at("../../brand/logo-on-dark.svg"));
   files["og.png"] = await hashed(at("src/og.png"));
   for (const [from, to] of [
     ["favicon.ico", "favicon.ico"],

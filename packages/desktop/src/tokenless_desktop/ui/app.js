@@ -1,5 +1,5 @@
 import { api } from "./api.js";
-import { ask, h, icon, iconButton, logo, mark, menu, plural, toast } from "./dom.js";
+import { ask, h, icon, logo, mark, menu, plural, toast } from "./dom.js";
 import { libraryView } from "./library.js";
 import * as reader from "./reader.js";
 import { searchView } from "./search.js";
@@ -8,7 +8,6 @@ import { act, onChange, refresh, state } from "./store.js";
 import { workspaceView } from "./workspace.js";
 
 const view = document.getElementById("view");
-const sidebar = document.getElementById("sidebar");
 const VIEWS = { library: libraryView, search: searchView, workspace: workspaceView, settings: settingsView };
 const app = { importFiles, chooseFiles, show, collection: null };
 const MAC = /Mac/.test(navigator.platform);
@@ -21,43 +20,34 @@ export function show(name, options = {}) {
   view.replaceChildren(node);
   current = { name, leave: VIEWS[name](node, app, options) || (() => {}) };
   if (document.body.classList.contains("wide")) reader.setWide(false);
-  drawSidebar();
+  drawLid();
 }
 
-function navigation(name, label, iconName, extra = {}) {
-  const here = current.name === name && (app.collection ?? null) === (extra.collection ?? null);
+// The lid is built once. Then only what changed is set, so the focus stays where it is.
+const count = h("span", { class: "num" });
+const entries = [
+  navigation("library", "Library", "library", {}, count),
+  navigation("search", "Search", "search", { key: "K" }),
+  navigation("workspace", "Workspace", "workspace"),
+  h("div", { class: "local", title: "Your documents stay on this computer." }, icon("lock", 15), h("span", {}, "Your documents stay on this computer")),
+  navigation("settings", "Settings", "settings"),
+];
+document.getElementById("lid").append(logo(), ...entries);
+
+function navigation(name, label, iconName, { key } = {}, more = null) {
   return h("button", {
-    class: "nav", type: "button", "data-key": `${name}:${extra.collection ?? ""}`,
-    "aria-keyshortcuts": extra.key ? `${MAC ? "Meta" : "Control"}+${extra.key}` : null, "aria-current": here ? "page" : null,
-    onclick: () => show(name, { collection: extra.collection }),
-  }, icon(iconName), h("span", { class: "clip" }, label),
-  extra.key ? h("kbd", { "aria-hidden": "true" }, `${MAC ? "⌘" : "Ctrl+"}${extra.key}`) : null,
-  extra.count === undefined ? null : h("span", { class: "num" }, extra.count));
+    class: "nav", type: "button", "data-key": name, "aria-keyshortcuts": key ? `${MAC ? "Meta" : "Control"}+${key}` : null,
+    onclick: () => show(name),
+  }, icon(iconName), h("span", {}, label), more,
+  key ? h("kbd", { "aria-hidden": "true" }, `${MAC ? "⌘" : "Ctrl+"}${key}`) : null);
 }
 
-let drawnSidebar = "";
-
-function drawSidebar() {
-  const text = JSON.stringify([current.name, app.collection, state.documents.length, state.collections]);
-  if (text === drawnSidebar) return; // keep the focus while something else changes
-  drawnSidebar = text;
-  const focused = sidebar.contains(document.activeElement) ? document.activeElement.dataset.key : null;
-  sidebar.replaceChildren(
-    h("div", { class: "brand" }, logo()),
-    navigation("library", "Library", "library", { count: state.documents.length }),
-    navigation("search", "Search", "search", { key: "K" }),
-    navigation("workspace", "Workspace", "workspace"),
-    h("div", { class: "group" }, h("span", {}, "Collections"), iconButton("plus", "New collection", newCollection, { "data-key": "new" })),
-    ...state.collections.map((item) => {
-      const entry = navigation("library", item.name, "folder", { collection: item.id, count: item.document_count });
-      entry.addEventListener("contextmenu", (event) => { event.preventDefault(); collectionMenu(entry, item); });
-      return entry;
-    }),
-    h("div", { class: "push" },
-      navigation("settings", "Settings and privacy", "settings"),
-      h("div", { class: "local" }, icon("lock", 14), h("span", {}, "Your documents stay on this computer."))),
-  );
-  if (focused) [...sidebar.querySelectorAll("[data-key]")].find((node) => node.dataset.key === focused)?.focus();
+function drawLid() {
+  count.textContent = state.documents.length || "";
+  for (const entry of entries) {
+    if (entry.dataset.key === current.name) entry.setAttribute("aria-current", "page");
+    else entry.removeAttribute("aria-current");
+  }
 }
 
 async function newCollection() {
@@ -80,7 +70,7 @@ export function collectionMenu(anchor, item) {
     } },
   ]);
 }
-app.collectionMenu = collectionMenu;
+Object.assign(app, { collectionMenu, newCollection });
 
 // Import
 
@@ -139,9 +129,9 @@ addEventListener("keydown", (event) => {
 onChange(() => {
   document.documentElement.dataset.theme = state.preferences.theme;
   if (app.collection && !state.collections.some((item) => item.id === app.collection)) show("library");
-  drawSidebar();
+  drawLid();
 });
 
 refresh().then(() => show("library")).catch((error) => {
-  view.replaceChildren(h("div", { class: "whole" }, h("div", { class: "empty" }, mark(), h("h2", {}, "TokenLess is not running"), h("p", {}, error.message))));
+  view.replaceChildren(h("div", { class: "whole" }, h("div", { class: "empty" }, mark(), h("h2", {}, "Pannier is not running"), h("p", {}, error.message))));
 });

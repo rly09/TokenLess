@@ -60,7 +60,7 @@ class Database:
             connection.execute(f"PRAGMA user_version = {self._version}")
         elif found != self._version:
             raise _unavailable(
-                f"The {self._content} were saved by a newer version of TokenLess. "
+                f"The {self._content} were saved by a newer version of Pannier. "
                 "Update this one. Nothing was changed."
             )
 

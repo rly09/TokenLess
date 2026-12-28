@@ -63,13 +63,13 @@ export async function showPack(app: App, name: string, itemKey: string | null): 
 
   await foot.update();
   return {
+    step: "Choose",
     view: [
       h(
         "header",
         { class: "head" },
-        h("button", { type: "button", class: "back", click: () => void app.library() }, "← Packs"),
         h("h1", {}, pack.title),
-        h("p", { class: "faint" }, `Revision ${number(pack.revision)} · ${day(pack.updated_at)}`),
+        h("p", { class: "faint" }, `Revision ${number(pack.revision)}, ${day(pack.updated_at)}`),
       ),
       ...groups,
       ...superseded(opened.superseded),
@@ -116,7 +116,7 @@ function content(item: Item): HTMLElement[] {
   const parts = [longText(item.text, item.style)];
   if (item.path) parts.unshift(h("div", { class: "faint" }, item.path));
   if (item.reason) parts.push(longText(`Reason: ${item.reason}`, "words quiet"));
-  if (item.notes.length > 0) parts.push(h("div", { class: "faint" }, item.notes.join(" · ")));
+  if (item.notes.length > 0) parts.push(h("div", { class: "faint" }, item.notes.join(", ")));
   return parts;
 }
 
@@ -142,6 +142,7 @@ function superseded(items: Item[]): HTMLElement[] {
 function footer(app: App, opened: PackView) {
   const size = h("p", { class: "size", role: "status" });
   const meter = h("i", {});
+  const bar = h("div", { class: "meter", "aria-hidden": "true" }, meter);
   const field = h("input", {
     type: "number",
     class: "field budget",
@@ -183,6 +184,7 @@ function footer(app: App, opened: PackView) {
       size.textContent = `What is always included needs ${needed}. Raise the budget.`;
     }
     meter.style.width = `${Math.min(100, (100 * found.budget_needed) / app.budget)}%`;
+    bar.classList.toggle("over", found.budget_needed > app.budget);
     next.disabled = found.status === "budget_insufficient";
   };
   const refresh = () => void update().catch((error) => app.failed(error, opened.pack.pack));
@@ -194,7 +196,7 @@ function footer(app: App, opened: PackView) {
     update,
     refresh,
     nodes: [
-      h("div", { class: "meter", "aria-hidden": "true" }, meter),
+      bar,
       size,
       h("div", { class: "actions" }, h("label", { for: "budget" }, "Budget"), field, next),
     ],

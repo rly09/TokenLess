@@ -31,7 +31,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Search by meaning. The model itself is installed with `tokenless setup`.
+# Search by meaning. The model itself is installed with `pannier setup`.
 semantic = ["tokenless-core[semantic]>=0.1.0,<0.2"]
 
 [project.urls]
@@ -39,6 +39,8 @@ Repository = "https://github.com/rly09/TokenLess"
 Issues = "https://github.com/rly09/TokenLess/issues"
 
 [project.scripts]
+pannier-mcp = "tokenless_mcp.cli:main"
+# `tokenless-mcp` is the same command under the name it had before the product was called Pannier.
 tokenless-mcp = "tokenless_mcp.cli:main"
 
 [tool.hatch.build.targets.wheel]

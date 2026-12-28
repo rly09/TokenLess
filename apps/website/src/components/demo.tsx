@@ -1,4 +1,4 @@
-/** Demonstrations with real data: capture/world.py lets TokenLess write src/data/demo.json. */
+/** Demonstrations with real data: capture/world.py lets Pannier write src/data/demo.json. */
 
 import demo from "../data/demo.json";
 

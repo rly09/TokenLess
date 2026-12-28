@@ -3,5 +3,7 @@
 *.pdf binary
 *.png binary
 *.ico binary
+*.webp binary
+*.woff2 binary
 # Frozen by checksum, with the line endings that the csv module wrote.
 research/answers/review/reference_review.csv -text

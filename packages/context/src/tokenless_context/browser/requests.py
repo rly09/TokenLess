@@ -69,7 +69,7 @@ class Requests:
                 return _error(
                     number,
                     "PROTOCOL_MISMATCH",
-                    "The extension and TokenLess have different versions. Update both.",
+                    "The extension and Pannier have different versions. Update both.",
                 )
             method, names = self._methods.get(request["method"], (None, None))
             if method is None or request["params"].keys() != names:

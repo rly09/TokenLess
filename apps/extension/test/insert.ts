@@ -1,4 +1,4 @@
-/** "Insert into Chat", in the real side panel of a real browser, with the installed TokenLess.
+/** "Insert into Chat", in the real side panel of a real browser, with the installed Pannier.
  *
  *    node test/insert.ts chrome chatgpt        also: brave; claude, gemini, perplexity
  *
@@ -95,7 +95,7 @@ async function begin(extension: string): Promise<void> {
   panel.setDefaultTimeout(7000);
 }
 async function preview(row: string): Promise<void> {
-  await press(panel, "TokenLess");
+  await press(panel, "Pannier");
   await panel.locator(`.row ::-p-text(${row})`).click();
   await press(panel, "Preview");
   await panel.waitForSelector(".preview");
@@ -115,7 +115,7 @@ const state = (text: string) =>
     });
 const content = () => chat.evaluate(() => (globalThis as unknown as Global).box?.read() ?? "");
 const isDisabled = () =>
-  panel.$eval("#foot .primary", (one) => (one as HTMLButtonElement).disabled);
+  panel.$eval("#foot :is(.primary, .carry)", (one) => (one as HTMLButtonElement).disabled);
 async function type(text: string): Promise<void> {
   await chat.evaluate(async (some) => {
     (globalThis as unknown as Global).box?.element.focus();
@@ -235,7 +235,7 @@ try {
     await state(`If this tab shows ${names[0]}, ${names[1]} or ${names[2]}, click Insert`);
     await visit("/");
     await state("Ready to insert");
-    await has(panel, `TokenLess may use ${site.name}.`);
+    await has(panel, `Pannier may use ${site.name}.`);
     await shot(panel, "insert-4-ready");
   });
 
@@ -561,7 +561,7 @@ try {
       await state("Website not supported. Open ChatGPT, Claude, Gemini or Perplexity");
       assert.equal(await isDisabled(), true);
       await shot(panel, "insert-9-unsupported");
-      await press(panel, "TokenLess");
+      await press(panel, "Pannier");
       await panel.evaluate(() => {
         const count = { looks: 0 };
         Object.assign(globalThis, { count });

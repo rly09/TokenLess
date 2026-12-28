@@ -12,21 +12,24 @@ export function Home() {
   return (
     <Layout
       path="/"
-      description="TokenLess is a local-first context layer for AI tools. It keeps goals, decisions and sources on your computer and carries them from one AI tool to the next."
+      description="Pannier is a local-first context layer for AI tools. It keeps goals, decisions and sources on your computer and carries them from one AI tool to the next."
     >
-      <section class="wide hero">
-        <div class="opening">
-          <h1>
-            <span>Your context.</span> <span>Across every AI.</span>
-          </h1>
-          <div class="intro">
-            <p class="lead">One pack on your computer, for every AI tool you use.</p>
+      <section class="hero frame">
+        <div class="wide">
+          <div class="opening">
+            <h1>
+              <span>Pack once.</span> <span>Clip onto any AI.</span>
+            </h1>
+            <p class="lead intro">
+              Your goals, decisions and sources stay on your computer. Pannier carries them from one
+              AI tool to the next.
+            </p>
           </div>
+          <Playground />
         </div>
-        <Playground />
       </section>
 
-      <section class="wide statement">
+      <section class="statement">
         <h2 data-ink>{words("ChatGPT knows why you chose SQLite. Claude does not.")}</h2>
       </section>
 
@@ -53,30 +56,24 @@ export function Home() {
           <h2>It stays on your computer</h2>
           <p>No account. No API key. No telemetry.</p>
         </div>
-        <div class="house">
-          <div class="walls">
-            <i class="top-wall" aria-hidden="true" />
-            <i class="left-wall" aria-hidden="true" />
-            <i class="bottom-wall" aria-hidden="true" />
-            <i class="right-wall" aria-hidden="true" />
-            <i class="right-wall low" aria-hidden="true" />
-            <ul>
-              <li>Conversations</li>
-              <li>Context packs</li>
-              <li>PDFs</li>
-              <li>Search</li>
-            </ul>
-          </div>
-          <p class="door">
+        <div class="hooks">
+          <i class="bar" aria-hidden="true" />
+          <ul>
+            <li>Conversations</li>
+            <li>Context packs</li>
+            <li>PDFs</li>
+            <li>Search</li>
+          </ul>
+          <p>
             <strong>What you hand over</strong> is all that leaves.
           </p>
         </div>
         <p class="note">
-          Only <code>tokenless setup</code> goes online, and it asks first. Files are not encrypted.
+          Only <code>pannier setup</code> goes online, and it asks first. Files are not encrypted.
         </p>
       </section>
 
-      <section class="band solid source">
+      <section class="source frame">
         <div class="wide">
           <div class="heading" data-reveal>
             <h2>Open source</h2>

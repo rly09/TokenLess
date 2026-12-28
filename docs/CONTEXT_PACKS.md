@@ -1,7 +1,7 @@
 # Context Packs
 
 A context pack is one file with the state of a task: goal, requirements, decisions, open questions, code, and quotes from PDFs with their pages.
-You make it where the work was done and use it in another AI tool. TokenLess creates, checks and shortens packs on your computer. It uses no
+You make it where the work was done and use it in another AI tool. Pannier creates, checks and shortens packs on your computer. It uses no
 network, API key or AI model.
 
 Status: first version (milestone M2 of `PRODUCT_ROADMAP.md`). Decisions: ADR-027 and ADR-028. One transfer from ChatGPT to
@@ -12,38 +12,38 @@ Claude was made on the live websites. **Not measured:** how well real models con
 1. Show the request and send it to the AI that you are working with:
 
    ```bash
-   tokenless pack form
+   pannier pack form
    ```
 
 2. Save its answer as `reply.md`, and make a pack. This uses tokens of your own chat, and the AI can forget something, so read the result.
 
    ```bash
-   tokenless pack create --form reply.md --platform chatgpt
+   pannier pack create --form reply.md --platform chatgpt
    ```
 
    ```bash
-   tokenless pack inspect ID
+   pannier pack inspect ID
    ```
 
 3. Get the text for the next tool and paste it there:
 
    ```bash
-   tokenless pack render ID --budget 4000 --out context.md
+   pannier pack render ID --budget 4000 --out context.md
    ```
 
-Copying from a website can lose the `#` of the headings. TokenLess then finds the sections by the names in the form, each alone on its line and starting with a capital letter,
+Copying from a website can lose the `#` of the headings. Pannier then finds the sections by the names in the form, each alone on its line and starting with a capital letter,
 if there are at least two different ones. If the structure is not clear, the text
 stays where it was, as notes or in the entry above. So check the result with `inspect`, above all if the reply was changed or translated.
 
 A heading that the form does not have, such as "For Windows" under Requirements, starts **notes**, because its list can also be the opposite of the section, such as "Rejected alternatives" under
-Decisions. A warning names these headings. Notes can be left out when the budget is small, so add what must stay with `tokenless pack add ID --requirement "..."`.
+Decisions. A warning names these headings. Notes can be left out when the budget is small, so add what must stay with `pannier pack add ID --requirement "..."`.
 
 A coding agent can load the pack itself (section 5). For another computer, use `export` and `import`.
 
 You can also write the entries yourself, and quote a PDF:
 
 ```bash
-tokenless pack create --title "Lease" --goal "End it by March" --pdf lease.pdf --question "What is the notice period?"
+pannier pack create --title "Lease" --goal "End it by March" --pdf lease.pdf --question "What is the notice period?"
 ```
 
 ## 2. Commands
@@ -76,7 +76,7 @@ Exit codes: 0 success, 1 error or failed check, 2 wrong options, 3 nothing found
   data. This reduces prompt injection. It does not prevent it.
 - The budget covers the complete text. Counts are estimates with a margin of 15 %, or exact with `--model` (ADR-011).
 
-Nothing is summarised by TokenLess. A pack gets shorter by selection only.
+Nothing is summarised by Pannier. A pack gets shorter by selection only.
 
 ## 4. Format, version 1.0
 
@@ -115,7 +115,7 @@ UTF-8 JSON, usually `NAME.tokenless.json`. JSON Schema: `packages/context/src/to
 |---|---|
 | `entries` | Statements. `kind`: `goal`, `requirement`, `decision`, `open_question`, `next_step`, `code`, `fact`, `note`. `status`: `active`, `done`, `superseded`. Code can have `language`, `path` (relative) and `commit` |
 | `origin` | `by` is `user` or `model`. A model's text is never presented as a quote |
-| `evidence` | Text quoted word for word. `page` is the page of the PDF, counted from 1; `block` is TokenLess's own address, or the website's ID of a message. A message of an AI is quoted with "AI" as its speaker in `section` |
+| `evidence` | Text quoted word for word. `page` is the page of the PDF, counted from 1; `block` is Pannier's own address, or the website's ID of a message. A message of an AI is quoted with "AI" as its speaker in `section` |
 | `sources` | File name without folder, and SHA-256 of the file. The PDF itself is not included |
 | `copied_from` | In the manifest of a copy: the ID of the original |
 
@@ -136,7 +136,7 @@ upwards. Error messages never repeat content of the file.
 Off by default. The user names the spaces that a client may use:
 
 ```bash
-tokenless-mcp --allow ~/papers --packs default
+pannier-mcp --allow ~/papers --packs default
 ```
 
 | Tool | |
@@ -181,8 +181,8 @@ Public are the names in `tokenless_context.__all__`. The rules for changes are t
 
 - Packs are stored in `context.sqlite3` in the data folder (`~/.tokenless`). Only its owner can read it; on Windows it has the permissions of its folder. **It is
   not encrypted, and neither are exported files.**
-- Unlike the index, this file cannot be rebuilt, so TokenLess never drops it. A file of a newer version is refused and not changed.
-- Before you hand a pack over, TokenLess warns about texts that look like keys or passwords, and about hidden characters. It knows common patterns only and can miss
+- Unlike the index, this file cannot be rebuilt, so Pannier never drops it. A file of a newer version is refused and not changed.
+- Before you hand a pack over, Pannier warns about texts that look like keys or passwords, and about hidden characters. It knows common patterns only and can miss
   some. Nothing is removed.
 - What you paste into an AI tool goes to its provider.
 - A pack from someone else is untrusted. It is checked, but what it says may be false or meant to mislead. Read it before you use it.

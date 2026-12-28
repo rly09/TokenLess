@@ -1,6 +1,6 @@
 """Reviewed local models, with fixed revisions and checksums.
 
-The files are fetched explicitly with `tokenless setup`. Nothing here downloads.
+The files are fetched explicitly with `pannier setup`. Nothing here downloads.
 """
 
 from __future__ import annotations
@@ -74,7 +74,7 @@ def load_embedding_model(name: str, models_dir: Path) -> EmbeddingProvider:
     spec = MODELS.get(name)
     if spec is None:
         raise unavailable("This embedding model is not in the list of reviewed models.")
-    install = f"tokenless setup --tokenizer none --embedding-model {spec.name}"
+    install = f"pannier setup --tokenizer none --embedding-model {spec.name}"
     files = {}
     for file_name, expected in spec.files.items():
         path = models_dir / spec.name / file_name

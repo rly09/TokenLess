@@ -1,6 +1,6 @@
 """The handoff form: the AI that a user already has open writes down the state of a task.
 
-TokenLess gives the user a request to send, and reads the reply. It calls no model itself. A reply
+Pannier gives the user a request to send, and reads the reply. It calls no model itself. A reply
 can be wrong or incomplete, so its entries are marked as written by a model. Whatever does not fit
 the form becomes a note: no text is dropped.
 

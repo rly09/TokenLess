@@ -2,14 +2,14 @@
 
 Revised on 2026-12-24 at commit `ddc6269`. Status on 2026-12-24 at `51d2da8`: M1 and M2 are
 **merged into `main`**. M2 is not closed: two trials with real AI tools are missing (section 6).
-**Status on 2026-12-26: M3 is complete in the scope that was built, for Chrome and Brave on macOS.** The panel is connected to the installed TokenLess. The branch `feature/m3-browser-extension` is pushed and not merged ([pull request 9](https://github.com/rly09/TokenLess/pull/9)). What was planned and not built is in section 6; it is not ready for a public release. Text can be inserted into ChatGPT and Claude after a click; checked by hand on both real websites with an account. Gemini and Perplexity work in the same way, also checked by hand with an account.
+**Status on 2026-12-26: M3 is complete in the scope that was built, for Chrome and Brave on macOS.** The panel is connected to the installed Pannier. The branch `feature/m3-browser-extension` is pushed and not merged ([pull request 9](https://github.com/rly09/TokenLess/pull/9)). What was planned and not built is in section 6; it is not ready for a public release. Text can be inserted into ChatGPT and Claude after a click; checked by hand on both real websites with an account. Gemini and Perplexity work in the same way, also checked by hand with an account.
 **Status on 2026-12-26: M4 is implemented and reviewed** as a first version for the terminal: import, search, packs from messages and deletion (section 6), on the same branch. 139 tests pass, all with made-up files. **Compatibility with real exports of ChatGPT and Claude: not yet validated.**
 The audit behind this plan, with evidence and blockers, is in `IMPLEMENTATION_ASSESSMENT.md`. This version replaces the one of the same day, which
 put agent plugins before context packs and the extension. `DEVELOPMENT_ROADMAP.md` stays as the record of what was done.
 
 ## 1. Direction
 
-TokenLess is a local context layer between the AI tools that a person already uses. It does three things:
+Pannier is a local context layer between the AI tools that a person already uses. It does three things:
 
 1. **Collect** context: PDFs, parts of conversations, decisions, code.
 2. **Reduce** it to what matters for the next task, within a token budget, with its origin visible.
@@ -54,7 +54,7 @@ Read on 2026-12-24; sources in section 12. Check again before building each adap
     |       |       |        |                      |        |         |              |                 |
     +-- insert adapters -----+                      +--- plugins: skill, optional hook +                 |
                 |                                                    |                                  |
-        apps/extension (TypeScript)                           tokenless-mcp                     tokenless pack ...
+        apps/extension (TypeScript)                           tokenless-mcp                     pannier pack ...
         side panel, service worker                                   |                                  |
                 |  native messaging, protocol v1                     |                                  |
         tokenless-browser-host -------------------+------------------+----------------------------------+
@@ -78,7 +78,7 @@ Dependencies point down only. Tests enforce it, as they do today.
 
 **No duplicated logic:** the extension asks the host even for a token count. One rule in one place, at the cost of needing the installed program.
 
-**No AI model in TokenLess.** Ranking works with keywords; the local search model stays optional. When a text must be condensed, the AI that the
+**No AI model in Pannier.** Ranking works with keywords; the local search model stays optional. When a text must be condensed, the AI that the
 user already has open does it by filling in a form, and the result is marked as written by a model.
 
 ### Changes in the core
@@ -99,7 +99,7 @@ Drafts, except 5.1 to 5.3 and the pack commands, which are built, and 5.4, which
 
 ### 5.1 Context pack, version 1.0
 
-One UTF-8 JSON file, `NAME.tokenless.json`. It is readable without TokenLess and can also be written as Markdown.
+One UTF-8 JSON file, `NAME.tokenless.json`. It is readable without Pannier and can also be written as Markdown.
 
 **Built. The format is described in `CONTEXT_PACKS.md`, section 4.** Changes from the draft that stood here:
 
@@ -132,8 +132,8 @@ How a running chat becomes a pack without reading the website:
 
 1. The panel offers a request to copy or insert: "Summarise this task in the following form…", with fixed headings for each `kind`.
 2. The user sends it. The AI answers in one code block.
-3. The user copies the answer back, or selects it and chooses "Save to TokenLess" from the context menu.
-4. TokenLess parses it, also if the copy lost the `#` of the headings (`CONTEXT_PACKS.md`, section 1). What does not fit the form becomes a `note`; nothing is dropped silently.
+3. The user copies the answer back, or selects it and chooses "Save to Pannier" from the context menu.
+4. Pannier parses it, also if the copy lost the `#` of the headings (`CONTEXT_PACKS.md`, section 1). What does not fit the form becomes a `note`; nothing is dropped silently.
 5. The user sees every entry, corrects or removes it, and saves.
 
 The request costs tokens in the user's own chat, and a model can forget something. The panel says both. Text can also be typed, pasted or selected without the form.
@@ -165,8 +165,8 @@ No method takes a file path. Every message from the host stays below 1 MB; longe
 ### 5.6 Command line and MCP
 
 ```text
-tokenless pack create | add | list | inspect | render | export | import | verify | form | delete      (built)
-tokenless browser install | status | uninstall                                                       (built, macOS)
+pannier pack create | add | list | inspect | render | export | import | verify | form | delete      (built)
+pannier browser install | status | uninstall                                                       (built, macOS)
 ```
 
 MCP tools, built: `save_context`, `list_contexts`, `load_context`. In M4: `search_conversations`. An agent sees packs only if the user starts the server with
@@ -204,7 +204,7 @@ M1 (merged) ─> M2 packs (merged) ─> M3 extension ──> M4 conversations �
 | 2.3 | Rendering with a budget and the list of omissions | Done |
 | 2.4 | Handoff form: request, tolerant parser, quote check | Done. The check compares quotes with the PDF. Statements from a chat cannot be checked, because the chat is not stored |
 | 2.5 | Document service and job limits move from the MCP package | **Moved to M3.** Only the browser host needs it |
-| 2.6 | `tokenless pack`, three MCP tools, warning for likely secrets, skill updated | Done |
+| 2.6 | `pannier pack`, three MCP tools, warning for likely secrets, skill updated | Done |
 
 | Accepted when | State on 2026-12-24 |
 |---|---|
@@ -244,10 +244,10 @@ The panel works beside **all four websites from the first version**, because cop
 | Step | Content |
 |---|---|
 | 3.0 | **Trials before building**: a message to the host and back on three systems; inserting text into all four sites by hand; the packaging question of section 10. Results written down |
-| 3.1 | C2 and C4 (C5 is done); document service moved from the MCP package (step 2.5). Host, protocol, `tokenless browser install` for Chrome and Edge |
+| 3.1 | C2 and C4 (C5 is done); document service moved from the MCP package (step 2.5). Host, protocol, `pannier browser install` for Chrome and Edge |
 | 3.2 | Panel: connection state, packs, handoff form, preview, budget, copy |
 | 3.3 | Panel: PDF, question, passages with pages, add to a pack |
-| 3.4 | "Save selection to TokenLess" in the context menu |
+| 3.4 | "Save selection to Pannier" in the context menu |
 | 3.5 | Insert adapter for ChatGPT, then Claude |
 
 Permissions: `sidePanel`, `nativeMessaging`, `contextMenus`, `storage` (settings only). `scripting` and access to a site only when the user first presses "Insert" there.
@@ -265,7 +265,7 @@ An adapter is one small file: `matches(url)`, `findComposer()`, `insert(text)`, 
 
 ### M4. Conversation import and management (M) - first version implemented and reviewed
 
-**State on 2026-12-26.** 139 tests pass, all with made-up files; results: `IMPLEMENTATION_ASSESSMENT.md`, section 15. Built: ChatGPT and Claude importers, own storage, `tokenless chats import, list, show, search, pack, delete`. Description: `CONVERSATIONS.md`; decision: ADR-035.
+**State on 2026-12-26.** 139 tests pass, all with made-up files; results: `IMPLEMENTATION_ASSESSMENT.md`, section 15. Built: ChatGPT and Claude importers, own storage, `pannier chats import, list, show, search, pack, delete`. Description: `CONVERSATIONS.md`; decision: ADR-035.
 Changed from the plan: a database of its own instead of a table beside the packs, no worker process, and all branches are stored instead of only counted. C1 and C3 were not needed.
 
 | Accepted when | State |
@@ -299,7 +299,7 @@ Each with its own reading of the terms, saved test page, live check and row in t
 Can start after M2 and run beside M3.
 
 - One source for skill, server entry and hook; generated plugins for Claude Code, Codex and Antigravity.
-- Plugin without hooks as the standard. Optional hook: at the start of a session it names the pack of this project; before a PDF is read it mentions TokenLess. It never blocks.
+- Plugin without hooks as the standard. Optional hook: at the start of a session it names the pack of this project; before a PDF is read it mentions Pannier. It never blocks.
 - `search_documents` across several PDFs, and `read_pages`.
 - Transcripts of agents are not read. Codex says that their format is not stable.
 

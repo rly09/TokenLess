@@ -35,7 +35,7 @@ _DEFAULT_PACK_BUDGET = 4000
 _INTERRUPTED = 130
 
 _INSTRUCTIONS = """\
-TokenLess reads local PDFs and returns only the passages that matter, with page numbers.
+Pannier reads local PDFs and returns only the passages that matter, with page numbers.
 1. Call ingest_document once with the path of a PDF. It returns a document_id for this session.
 2. Call retrieve_context with a specific question. Use search_document to find where something is.
 3. Cite pages as [p. N]. If evidence is missing, ask again with other words or a
@@ -168,7 +168,7 @@ def _create_mcp(server: Server) -> MCPServer[Any]:
     service, settings = server.service, server.service.settings
     mcp: MCPServer[Any] = MCPServer(
         "tokenless",
-        title="TokenLess",
+        title="Pannier",
         instructions=_INSTRUCTIONS + (_PACK_INSTRUCTIONS if server.packs else ""),
         version=_version(),
         log_level=None,  # `run_stdio` configures logging
@@ -282,7 +282,7 @@ def _create_mcp(server: Server) -> MCPServer[Any]:
         ),
     )
     async def delete_document(document_id: DocumentId) -> DeletionReply:
-        """Delete the text, search index and vectors that TokenLess stored for a PDF.
+        """Delete the text, search index and vectors that Pannier stored for a PDF.
 
         The PDF file itself is not touched.
         """

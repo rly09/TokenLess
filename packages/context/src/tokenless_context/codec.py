@@ -193,7 +193,7 @@ def from_dict(data: Mapping[str, Any]) -> Pack:
     if version.split(".")[0] != "1":
         raise PackError(
             PackErrorCode.PACK_VERSION_UNSUPPORTED,
-            "This pack has a newer format than this version of TokenLess can read. Update it.",
+            "This pack has a newer format than this version of Pannier can read. Update it.",
         )
     seal = top.child("digest")
     expected = seal.word("value", _SHA256)

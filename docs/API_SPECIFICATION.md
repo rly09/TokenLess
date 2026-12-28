@@ -63,7 +63,7 @@ Response:
 ```
 
 ### `DELETE /v1/documents/{document_id}`
-Deletes TokenLess-managed index/cache data. Does not delete original user files by default.
+Deletes Pannier-managed index/cache data. Does not delete original user files by default.
 
 ## 4. Error response
 

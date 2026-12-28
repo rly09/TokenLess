@@ -9,7 +9,7 @@
 
 ## 1. Purpose
 
-Expose the local TokenLess core engine to compatible AI agents through the Model Context Protocol (MCP).
+Expose the local Pannier core engine to compatible AI agents through the Model Context Protocol (MCP).
 
 MCP is an integration interface. It is not the optimizer itself.
 

@@ -2,7 +2,7 @@
 
     .venv/bin/python apps/website/capture/world.py FOLDER
 
-Writes PDFs, exports of conversations and context packs into FOLDER with the real TokenLess, and
+Writes PDFs, exports of conversations and context packs into FOLDER with the real Pannier, and
 the real output of its commands into src/data/demo.json. Nothing of the user is read: FOLDER is
 the home folder and the data folder of every command.
 """
@@ -298,7 +298,7 @@ def sync_pack(papers: Path, conversations: ConversationStore) -> PackBuilder:
     protocol = builder.add_source(
         "document", "sync-protocol.pdf", sha256=hashlib.sha256(file).hexdigest(), pages=3
     )
-    # `tokenless pack verify --pdf` finds both quotes on these pages: main() checks it.
+    # `pannier pack verify --pdf` finds both quotes on these pages: main() checks it.
     clocks = builder.add_evidence(
         protocol,
         [
@@ -384,7 +384,7 @@ def main(folder: Path) -> None:
     )
 
     env = {**os.environ, "HOME": str(folder), "TOKENLESS_HOME": str(data), "COLUMNS": "92"}
-    program = str(Path(sys.executable).parent / "tokenless")
+    program = str(Path(sys.executable).parent / "pannier")
 
     def run(*words: str) -> str:
         done = subprocess.run(  # noqa: S603 - our own program

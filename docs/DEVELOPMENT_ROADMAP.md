@@ -49,7 +49,7 @@ Phase 0 already provides the package, extraction, blocks, normalization, header/
 3. Done: the CI workflow passes on Linux, Windows and macOS (`PLATFORM_SUPPORT.md`).
 4. Done: parsing in a worker process with hard time and memory limits (ADR-013), tested on Linux, Windows and macOS.
 5. Built and passing CI, under review: columns, footnotes and captions (ADR-014, `LAYOUT_VALIDATION.md`). Still open: a test on real three-column papers, and the column step.
-6. **Next:** add the CLI: `tokenless optimize FILE --out FILE.md --report FILE.json`, refusing to overwrite the source.
+6. **Next:** add the CLI: `pannier optimize FILE --out FILE.md --report FILE.json`, refusing to overwrite the source.
 
 Before PDFs from untrusted senders are processed automatically, at the latest with the local service in Phase 3: sandbox the worker, so that it can neither read other files nor use the network. By then also limit simultaneous workers and their total memory (`issues/0002-concurrency-and-memory-budget.md`).
 

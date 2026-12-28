@@ -1,4 +1,4 @@
-"""`tokenless chats` as a user types it, from an export to a pack in another AI tool."""
+"""`pannier chats` as a user types it, from an export to a pack in another AI tool."""
 
 from __future__ import annotations
 

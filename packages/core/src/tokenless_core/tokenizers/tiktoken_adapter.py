@@ -2,7 +2,7 @@
 
 `tiktoken` downloads a vocabulary on first use and caches it in a temporary directory.
 That would break the offline guarantee, so this adapter requires a vocabulary that was
-fetched explicitly (`tokenless setup`) and verifies it before loading.
+fetched explicitly (`pannier setup`) and verifies it before loading.
 """
 
 from __future__ import annotations
@@ -76,7 +76,7 @@ class TiktokenCounter:
 
 def _verify(name: str, vocabulary: Vocabulary, directory: Path) -> None:
     path = directory / vocabulary.cache_name
-    install = f"tokenless setup --tokenizer {name} --embedding-model none"
+    install = f"pannier setup --tokenizer {name} --embedding-model none"
     if not path.is_file():
         raise _unavailable(f"Vocabulary not installed. Install it with: {install}")
     if hashlib.sha256(path.read_bytes()).hexdigest() != vocabulary.sha256:

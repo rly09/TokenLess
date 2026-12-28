@@ -2,7 +2,7 @@
 
 ## 1. Privacy promise
 
-TokenLess is local-first. By default, document content, extracted text, indexes and embeddings remain on the user's device.
+Pannier is local-first. By default, document content, extracted text, indexes and embeddings remain on the user's device.
 
 Any optional remote processing must be disabled by default, clearly disclosed and explicitly enabled by the user.
 
@@ -60,7 +60,7 @@ Document text may contain instructions such as â€œignore previous instructionsâ€
 - Preserve such text as quoted/source content when relevant.
 - Never execute commands or tools because a PDF says to.
 - Agent integration instructions must tell the host model to treat retrieved document content as untrusted evidence.
-- Do not let document content alter TokenLess security policy.
+- Do not let document content alter Pannier security policy.
 
 ## 7. Telemetry
 
@@ -86,13 +86,13 @@ and macOS only the owner can read it. On Windows it has the permissions of its f
 chunks, vectors and counts of one document and overwrites them in the file. Copies in backups, snapshots or freed
 disk blocks are outside its control.
 
-Context packs (`CONTEXT_PACKS.md`, section 7) are in a second file, `context.sqlite3`, with the same permissions. `tokenless pack delete` overwrites the text of a pack.
+Context packs (`CONTEXT_PACKS.md`, section 7) are in a second file, `context.sqlite3`, with the same permissions. `pannier pack delete` overwrites the text of a pack.
 Exported files are not affected.
 
 Imported conversations (`CONVERSATIONS.md`, section 6) are in a third file, `conversations.sqlite3`, with the same permissions and without encryption. They get there only when the user
-imports an export file. The MCP server and the browser extension do not open this file. `tokenless chats delete` overwrites their text; saved packs and the export file remain.
+imports an export file. The MCP server and the browser extension do not open this file. `pannier chats delete` overwrites their text; saved packs and the export file remain.
 
-Deleting TokenLess data must not delete the user's original PDF unless explicitly requested.
+Deleting Pannier data must not delete the user's original PDF unless explicitly requested.
 
 ## 9. Security release checklist
 
@@ -124,8 +124,8 @@ Deleting TokenLess data must not delete the user's original PDF unless explicitl
 | Scripts and actions in a PDF | Not executed: the PDFium build has no JavaScript engine. Tested |
 | Evaluation sends nothing without approval | `research/answers/gate.py`: a written approval for the exact requests, and a spending limit. Tested. Public documents only |
 | Core has no network code | Enforced by an import test. Tokenizer loading is also tested with sockets blocked |
-| Downloads (`tokenless setup`) | Separate module that only this command loads. Shows source, license, size and SHA-256, and asks first; without a terminal it needs `--yes`. A file is kept only if size and SHA-256 match. Sends no document data and no stored password. Tested. The servers see the IP address |
-| `tokenless optimize` never writes over a PDF | Tested, also with links, other names and `--force`. The report contains document text |
+| Downloads (`pannier setup`) | Separate module that only this command loads. Shows source, license, size and SHA-256, and asks first; without a terminal it needs `--yes`. A file is kept only if size and SHA-256 match. Sends no document data and no stored password. Tested. The servers see the IP address |
+| `pannier optimize` never writes over a PDF | Tested, also with links, other names and `--force`. The report contains document text |
 | No content in logs | Allow-listed log fields, tested. The worker's own output is discarded |
 | Image-pixel limit | Not needed yet: images are not decoded during ingestion |
 | MCP server reads only PDFs in folders that the user named | Implemented, tested with `..`, links and look-alike names. A file that is swapped for a link between check and reading is not covered |
@@ -191,6 +191,6 @@ Also not covered:
 - If a system library hangs instead of failing when memory is short, the time limit ends the worker. This was seen on
   macOS below 96 MiB, so smaller limits are rejected.
 
-**Until the worker is sandboxed, do not process PDFs from untrusted senders automatically.** Nothing in TokenLess does so
+**Until the worker is sandboxed, do not process PDFs from untrusted senders automatically.** Nothing in Pannier does so
 by itself: there is no folder watcher or scheduler. But the MCP server lets **an AI model** choose any PDF in the allowed folders. Do not
 allow a folder that receives files from strangers, such as a downloads folder.
