@@ -65,6 +65,7 @@ tokenless/
 ├── requirements-dev.lock      # exact development environment
 ├── docs/
 ├── apps/extension/            # side panel for Chrome, a prototype in TypeScript
+├── apps/website/              # the website, static pages made with TypeScript
 ├── packages/core/             # the installable engine (tokenless_core) and its downloads (tokenless_setup)
 ├── integrations/skills/       # instructions for AI agents
 ├── packages/mcp/              # the MCP server (tokenless_mcp), an adapter for the engine

@@ -8,7 +8,8 @@ version = "0.1.0"
 description = "Local PDF library, reader, search and evidence workspace on the TokenLess engine"
 readme = "README.md"
 requires-python = ">=3.11"
-# No license has been chosen for TokenLess itself yet: see docs/RELEASE_CHECKLIST.md.
+license = "MIT"
+# LICENSE of the repository is not in the package yet: see docs/RELEASE_CHECKLIST.md.
 license-files = ["THIRD_PARTY_NOTICES.txt"]
 keywords = ["pdf", "reader", "search", "local-first"]
 classifiers = [

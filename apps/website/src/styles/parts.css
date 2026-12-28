@@ -1,0 +1,321 @@
+/* Head and foot */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--ground);
+}
+.top .wide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+}
+.logo {
+  padding-block: 12px;
+}
+.top nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-end: -10px;
+}
+.links {
+  display: flex;
+  gap: 4px;
+}
+/* The line of the mark grows under a link, and stays under the page that is open. */
+.top li a {
+  position: relative;
+  white-space: nowrap;
+  display: block;
+  padding: 10px 14px;
+  border-radius: var(--round);
+  font-size: 1rem;
+  text-decoration: none;
+}
+.top li a::after {
+  content: "";
+  position: absolute;
+  inset: auto 14px 4px;
+  height: 4px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--move) var(--ease);
+}
+.top li a:is(:hover, [aria-current])::after {
+  transform: none;
+}
+.github {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--round);
+  color: var(--ink);
+}
+.github svg {
+  fill: currentColor;
+  transition: transform var(--move) var(--ease);
+}
+.github:active svg {
+  transform: scale(0.92);
+}
+.tip {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  padding: 7px 12px;
+  border-radius: var(--round);
+  background: var(--solid);
+  color: var(--on-solid);
+  font-size: 0.875rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity var(--quick),
+    transform var(--quick) var(--ease),
+    visibility var(--quick);
+}
+.github:focus-visible .tip {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+/* A finger does not hover: the tip would stay after a tap. */
+@media (hover: hover) {
+  .github:hover .tip {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Two links do not fit beside the logo on a phone. */
+.menu {
+  display: none;
+  position: relative;
+  margin-inline: 4px 10px;
+}
+.menu summary {
+  padding: 10px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--round);
+  background: var(--raised);
+  font-weight: 540;
+  cursor: pointer;
+  list-style: none;
+}
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+.menu ul {
+  animation: enter var(--quick) var(--ease);
+  position: absolute;
+  inset: calc(100% + 8px) 0 auto auto;
+  width: 220px;
+  padding: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--round-out);
+  background: var(--raised);
+}
+@media (max-width: 600px) {
+  .links {
+    display: none;
+  }
+  .menu {
+    display: block;
+  }
+}
+.foot {
+  margin-top: var(--space);
+}
+.foot .wide {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px 48px;
+  align-items: center;
+  padding-block: 56px;
+}
+.foot a {
+  display: inline-block;
+  padding-block: 8px;
+  text-decoration-color: transparent;
+  transition: text-decoration-color var(--quick);
+}
+.foot a:hover {
+  text-decoration-color: currentColor;
+}
+.foot p {
+  grid-column: 1 / -1;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+@media (max-width: 1000px) {
+  .foot .wide {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* One of several: the line moves to the chosen one */
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+fieldset label {
+  position: relative;
+  cursor: pointer;
+}
+fieldset input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+fieldset label span {
+  position: relative;
+  display: block;
+  padding-block: 10px 14px;
+  color: var(--ink-2);
+  transition: color var(--quick);
+}
+fieldset label span::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--move) var(--ease);
+}
+fieldset label:hover span,
+fieldset input:checked + span {
+  color: var(--ink);
+}
+fieldset input:checked + span::after {
+  transform: none;
+}
+fieldset input:focus-visible + span {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* All views lie on top of each other, so that nothing jumps. */
+.views {
+  display: grid;
+}
+.views > * {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(24px);
+  transition:
+    opacity var(--quick),
+    transform var(--move) var(--ease),
+    visibility var(--quick);
+}
+.choice:has(label:nth-of-type(1) input:checked) .views > :nth-child(1),
+.choice:has(label:nth-of-type(2) input:checked) .views > :nth-child(2),
+.choice:has(label:nth-of-type(3) input:checked) .views > :nth-child(3),
+.choice:has(label:nth-of-type(4) input:checked) .views > :nth-child(4) {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+/* Pictures of the applications */
+.shot img {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--round-out);
+  background: var(--panel);
+}
+.shot.panel {
+  max-width: 382px;
+}
+/* On a phone, the part that matters instead of a window that nobody can read. */
+@media (max-width: 640px) {
+  .shot.desktop img {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    object-position: 34% top;
+  }
+}
+
+/* Commands */
+.command {
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--round-out);
+  background: var(--panel);
+}
+.command pre {
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.command code span {
+  white-space: nowrap;
+}
+.command code {
+  font-size: inherit;
+}
+.run {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 7px 7px 16px;
+}
+.run pre {
+  padding-block: 6px;
+}
+.output {
+  padding: 14px 16px 18px;
+  border-top: 1px solid var(--line-strong);
+}
+.output samp {
+  color: var(--ink-2);
+}
+.copy {
+  flex: none;
+  min-width: 68px;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--ink-2);
+  font: 500 0.875rem var(--sans);
+  cursor: pointer;
+}
+.copy:hover {
+  background: var(--active);
+  color: var(--ink);
+}
+
+.copy {
+  transition: background var(--quick);
+}
+.copy:active {
+  background: var(--line-strong);
+}
