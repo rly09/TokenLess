@@ -19,7 +19,8 @@
 - [ ] Dependencies reviewed.
 
 ## Licenses
-- [ ] A license for TokenLess itself is chosen.
+- [x] A license for TokenLess itself is chosen: MIT (ADR-036).
+- [ ] Each package has a copy of `LICENSE` and names it in `license-files`.
 - [ ] `scripts/build_notices.py` rerun for the shipped versions, and the difference reviewed. It covers what each package installs. A test fails if something is missing.
 - [ ] License review and notices for the numpy wheels (extra `semantic`). They bundle libraries that differ by platform. Also for the embedding models, if they are shipped: bge-small-en-v1.5 (MIT), all-MiniLM-L6-v2 (Apache-2.0).
 - [ ] If an installer bundles the dependencies: notices of colorama, pywin32 and pywebview added, which differ by platform. certifi is MPL-2.0, so its source must be offered.

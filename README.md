@@ -26,7 +26,7 @@ Product overview: [docs/README.md](docs/README.md). Findings:
 
 ## Install
 
-Requires Python 3.11 or newer. The packages are not on PyPI, because no license has been chosen yet. Build them once, from the
+Requires Python 3.11 or newer. The packages are not on PyPI yet. Build them once, from the
 repository root:
 
 ```bash
@@ -217,6 +217,10 @@ tokenless chats search "why did we choose SQLite"
 
 TokenLess never reads the websites. Compatibility with real exports of ChatGPT and Claude is **not yet validated**; only made-up files were tested: [docs/CONVERSATIONS.md](docs/CONVERSATIONS.md).
 
+## Website
+
+The website is in [apps/website](apps/website/README.md). It does not depend on the desktop application or the extension.
+
 ## Using the engine
 
 ```python
@@ -238,7 +242,7 @@ The PDF is parsed in a separate process with limits on time, memory, pages and t
 
 ## License
 
-No license has been chosen for TokenLess itself. Its dependencies are permissive, except certifi (MPL-2.0). Each package has their
+TokenLess is under the [MIT license](LICENSE). Its dependencies are permissive, except certifi (MPL-2.0). Each package has their
 notices in `THIRD_PARTY_NOTICES.txt`, for example [those of the core](packages/core/THIRD_PARTY_NOTICES.txt). PyMuPDF (AGPL-3.0 or commercial)
 is used for development comparisons only and must not be distributed. See ADR-008 in
 [docs/DECISIONS.md](docs/DECISIONS.md) and [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md).

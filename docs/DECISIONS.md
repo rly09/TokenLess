@@ -492,6 +492,15 @@ Record important decisions here. Add new entries rather than silently changing p
 - Evidence: `tests/unit/test_conversation_import.py`, `test_conversation_store.py`, `test_conversation_cli.py` and `tests/integration/test_conversation_isolation.py`, 139 tests with made-up files; measurements in `IMPLEMENTATION_ASSESSMENT.md`, section 15. Real exports of ChatGPT and Claude: **not yet validated**.
 - Date: 2026-12-26
 
+## ADR-036: TokenLess is under the MIT license
+
+- Status: Accepted by the owner
+- Context: The repository had no license, so nobody else could use, change or share the code. The website presents TokenLess as open source.
+- Decision: MIT, in `LICENSE`, for everything in the repository that TokenLess wrote. Dependencies keep their own licenses.
+- Alternatives: Apache-2.0, which adds a patent grant. No license, with the website saying so.
+- Consequences: Others may also use TokenLess in closed products. Versions that are published under MIT stay under it, even if later ones get another license. Contributions need the consent of their authors for that.
+- Date: 2026-12-27
+
 ## Open questions
 
 Question 4 is answered for Phase 1 by ADR-011. A threshold for question 9 is proposed in `TOKEN_BENCHMARKING.md`, section 9.
