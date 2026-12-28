@@ -1,0 +1,123 @@
+/* Three features side by side: a title, one line, one picture. No frames. */
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 72px clamp(32px, 5vw, 80px);
+  margin-top: clamp(72px, 9vw, 128px);
+}
+.highlights h3 {
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+.highlights h3 + p {
+  margin: 6px 0 28px;
+  color: var(--ink-2);
+}
+@media (max-width: 960px) {
+  .highlights {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+}
+
+/* What fits is solid, what does not is open. */
+.budget {
+  display: grid;
+  gap: 20px;
+}
+.budget fieldset {
+  gap: 4px 24px;
+}
+.budget fieldset label span {
+  font-size: 1.5rem;
+  font-weight: 580;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.results {
+  display: grid;
+}
+.result {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 10px;
+  visibility: hidden;
+}
+.budget:has([value="300"]:checked) [data-budget="300"],
+.budget:has([value="450"]:checked) [data-budget="450"],
+.budget:has([value="700"]:checked) [data-budget="700"],
+.budget:has([value="900"]:checked) [data-budget="900"] {
+  visibility: visible;
+}
+.result svg {
+  width: 100%;
+  height: var(--bar);
+}
+.room {
+  fill: var(--active);
+}
+.used {
+  fill: var(--ink);
+}
+.result p {
+  font-variant-numeric: tabular-nums;
+}
+.parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.parts li {
+  flex: 1 0 auto;
+  padding: 9px 10px;
+  border: 1px solid var(--solid);
+  background: var(--solid);
+  color: var(--on-solid);
+  font-size: 0.875rem;
+  font-weight: 540;
+  line-height: 1.2;
+  transition:
+    background var(--move),
+    color var(--move),
+    border-color var(--move);
+}
+.budget:has([value="300"]:checked) .out-300,
+.budget:has([value="450"]:checked) .out-450,
+.budget:has([value="700"]:checked) .out-700,
+.budget:has([value="900"]:checked) .out-900 {
+  border-color: var(--line-strong);
+  background: var(--ground);
+  color: var(--ink-3);
+}
+
+/* A block, the line of the mark, and the other end */
+.claim {
+  padding: 22px 24px;
+  background: var(--solid);
+  color: var(--on-solid);
+  font-size: 1.125rem;
+  font-weight: 560;
+  line-height: 1.35;
+}
+.trace i {
+  display: block;
+  width: var(--bar);
+  height: 40px;
+  margin-left: 24px;
+  background: var(--ink);
+  transform-origin: top;
+}
+.trace :is(blockquote, .ends) {
+  padding: 14px 0 0 24px;
+}
+.trace blockquote p {
+  font-size: 1.0625rem;
+}
+.ends span {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 580;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
