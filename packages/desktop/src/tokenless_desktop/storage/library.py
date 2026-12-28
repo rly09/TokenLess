@@ -338,7 +338,7 @@ class LibraryStore:
         if version > len(_MIGRATIONS):
             raise AppError(
                 AppErrorCode.STORAGE_FAILED,
-                "This library was made by a newer version of TokenLess.",
+                "This library was made by a newer version of Pannier.",
             )
         for script in _MIGRATIONS[version:]:
             for statement in script.split(";"):

@@ -6,7 +6,7 @@ const PAUSE = 120; // milliseconds without a key before the search starts
 
 export async function showLibrary(app: App): Promise<View> {
   const packs = await app.service.packs();
-  if (packs.length === 0) return { view: [welcome(app)], foot: [] };
+  if (packs.length === 0) return { step: "Packs", view: [welcome(app)], foot: [] };
   const list = h("div", { id: "list" });
   const field = h("input", {
     type: "search",
@@ -34,6 +34,7 @@ export async function showLibrary(app: App): Promise<View> {
   field.addEventListener("input", () => void update(PAUSE).catch(app.failed));
   await update(0);
   return {
+    step: "Packs",
     view: [h("div", { class: "search" }, field), list],
     foot: [],
     after: () => field.focus(),
@@ -45,9 +46,9 @@ function welcome(app: App): HTMLElement {
     "section",
     { class: "welcome" },
     h("h1", {}, "No context packs yet"),
-    h("p", {}, "TokenLess is connected. Packs that you create appear here."),
+    h("p", {}, "Pannier is connected. Packs that you create appear here."),
     h("h2", {}, "Create one in a terminal"),
-    h("pre", {}, 'tokenless pack create --title "My task" --goal "What I want"'),
+    h("pre", {}, 'pannier pack create --title "My task" --goal "What I want"'),
     h("h2", {}, "Or look into a pack file"),
     h("p", {}, "It is not stored, and forgotten when the panel closes."),
     h("button", { type: "button", class: "button primary", click: app.chooseFiles }, "Open files"),
@@ -55,13 +56,16 @@ function welcome(app: App): HTMLElement {
 }
 
 function row(app: App, pack: PackSummary): HTMLElement {
-  const place = pack.space ?? "Opened file, not stored";
-  const parts = [place, `revision ${number(pack.revision)}`, day(pack.updated_at)];
   return h(
     "button",
     { type: "button", class: "row", click: () => void app.pack(pack.pack) },
     h("span", { class: "title" }, pack.title),
-    h("span", { class: "faint" }, parts.join(" · ")),
+    h(
+      "span",
+      { class: "meta" },
+      h("span", { class: "tag" }, pack.space ?? "Opened file, not stored"),
+      h("span", { class: "faint" }, `Revision ${number(pack.revision)}, ${day(pack.updated_at)}`),
+    ),
   );
 }
 
@@ -82,7 +86,12 @@ function result(app: App, match: Match, words: string): HTMLElement {
   return h(
     "button",
     { type: "button", class: "row", click: () => void app.pack(match.pack, target) },
-    h("span", { class: "faint" }, `${match.label}${match.superseded ? " · superseded" : ""}`),
+    h(
+      "span",
+      { class: "meta" },
+      h("span", { class: "tag" }, match.label),
+      match.superseded && h("span", { class: "faint" }, "superseded"),
+    ),
     h("span", { class: "snippet" }, ...marked(match.text, words)),
     inside && h("span", { class: "faint clip" }, match.pack_title),
   );

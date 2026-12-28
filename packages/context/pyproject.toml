@@ -32,7 +32,7 @@ dependencies = [
 Repository = "https://github.com/rly09/TokenLess"
 Issues = "https://github.com/rly09/TokenLess/issues"
 
-# `tokenless pack`, `tokenless chats` and `tokenless browser`: the core finds them by name and does not know the package.
+# `pannier pack`, `pannier chats` and `pannier browser`: the core finds them by name and does not know the package.
 [project.entry-points."tokenless.commands"]
 pack = "tokenless_context.cli:main"
 chats = "tokenless_context.conversations.cli:main"

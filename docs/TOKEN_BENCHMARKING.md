@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-Prove whether TokenLess reduces model input usage and whether the reduced context still supports correct answers.
+Prove whether Pannier reduces model input usage and whether the reduced context still supports correct answers.
 
 A smaller Markdown file is not sufficient evidence.
 
@@ -30,7 +30,7 @@ Compare:
 4. Structured Markdown.
 5. Lossless deduplication.
 6. Query-aware retrieval.
-7. Combined TokenLess pipeline.
+7. Combined Pannier pipeline.
 
 Do not compare incompatible measurement types.
 
@@ -120,7 +120,7 @@ margin of 5 points, because 92 questions cannot show the 2 points of section 9.
 Requires an API key, a budget and the owner's consent, because documents leave the device. Use only
 synthetic or public documents.
 
-1. Send the same question with (a) the PDF, (b) raw extracted text, (c) TokenLess Markdown.
+1. Send the same question with (a) the PDF, (b) raw extracted text, (c) Pannier Markdown.
 2. Record provider-reported input tokens, model ID, date, cache fields and image settings.
 3. Subtract a question-only request to isolate document cost.
 4. Repeat (a) and (b) with caching on, over a session of 10 questions.

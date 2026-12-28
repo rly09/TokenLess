@@ -1,4 +1,4 @@
-"""`tokenless-desktop`: start the application.
+"""`pannier-desktop`: start the application.
 
 Worker processes import this module when they start, so it loads the rest only when needed.
 """
@@ -62,7 +62,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
 
 
 def _serve(url: str, *, open_browser: bool) -> None:
-    sys.stdout.write(f"TokenLess is running. Its address for this session:\n{url}\n")
+    sys.stdout.write(f"Pannier is running. Its address for this session:\n{url}\n")
     sys.stdout.write("Keep it to yourself. Press Ctrl+C to stop.\n")
     sys.stdout.flush()
     if open_browser:
@@ -71,7 +71,7 @@ def _serve(url: str, *, open_browser: bool) -> None:
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="tokenless-desktop", description="Local PDF library, reader, search and workspace"
+        prog="pannier-desktop", description="Local PDF library, reader, search and workspace"
     )
     parser.add_argument(
         "--data-dir",

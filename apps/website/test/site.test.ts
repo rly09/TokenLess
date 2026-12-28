@@ -65,7 +65,7 @@ for (const [name, text] of html) {
   });
 }
 
-test("commands on the website are commands of TokenLess", () => {
+test("commands on the website are commands of Pannier", () => {
   const commands = [...html.values()]
     .flatMap((text) => all(text, /data-copy="([^"]*)"/g))
     .map(plain);
@@ -76,7 +76,7 @@ test("commands on the website are commands of TokenLess", () => {
     "docs/CONTEXT_PACKS.md",
   ].map((file) => read(join(root, file)));
   assert.ok(commands.length > 12);
-  for (const command of commands.filter((one) => one.startsWith("tokenless"))) {
+  for (const command of commands.filter((one) => one.startsWith("pannier"))) {
     const [program, first, second] = command.split(" ");
     const known =
       first === "chats" || first === "pack"
@@ -121,25 +121,11 @@ test("the license is the one of the repository", () => {
   assert.match(read(join(root, "LICENSE")), /^MIT License\n/);
 });
 
-test("the colours are those of the applications", () => {
-  const themes = (file: string) =>
-    [...read(file).matchAll(/\{([^{}]*--ground:[^{}]*)\}/g)].map((block) =>
-      Object.fromEntries(
-        [...(block[1] ?? "").matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})/g)].map((one) => [
-          one[1],
-          one[2],
-        ]),
-      ),
-    );
-  const ours = themes(at("../src/styles/base.css"));
-  const theirs = themes(join(root, "packages/desktop/src/tokenless_desktop/ui/app.css"));
-  assert.equal(ours.length, 2);
-  ours.forEach((theme, number) => {
-    for (const [name, colour] of Object.entries(theme)) {
-      assert.equal(colour, theirs[number]?.[name], name);
-    }
-  });
+test("colours, shapes and the typeface are those of the applications", () => {
   const styles = readdirSync(at("../src/styles")).map((name) => read(at(`../src/styles/${name}`)));
-  const outside = styles.join("").match(/#[0-9a-f]{3,8}\b/gi)?.length;
-  assert.equal(outside, ours.flatMap((theme) => Object.keys(theme)).length); // tokens only
+  assert.match(styles.join(""), /@import "[./]*brand\/tokens\.css"/);
+  assert.doesNotMatch(styles.join(""), /#[0-9a-f]{3,8}\b|@font-face/i); // tokens only
+  const frame = read(join(root, "brand/tokens.css")).match(/--frame: (#[0-9a-f]{6})/)?.[1];
+  for (const text of html.values())
+    assert.ok(text.includes(`<meta name="theme-color" content="${frame}"`));
 });

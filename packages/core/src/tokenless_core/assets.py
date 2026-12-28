@@ -1,4 +1,4 @@
-"""What `tokenless setup` can install, and whether it is there. Nothing here downloads."""
+"""What `pannier setup` can install, and whether it is there. Nothing here downloads."""
 
 from __future__ import annotations
 

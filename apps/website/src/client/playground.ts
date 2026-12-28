@@ -1,5 +1,5 @@
 /** Loose parts lean towards the pointer, can be picked up, thrown and clicked, and snap into the
- *  pack. What is in the pack travels through its open cell to the chosen tool.
+ *  bag. What is in the bag travels along the strap to the chosen tool.
  *
  *  Every part has its place in the page. Only its distance from there changes, as a transform, so
  *  nothing here costs layout. The loop stops when nothing moves. */
@@ -91,7 +91,7 @@ export function playground(root: HTMLElement, calm: boolean): void {
     const pack = place(cells);
     edge = { left: pack.x, right: pack.x + pack.w, top: pack.y, bottom: pack.y + pack.h };
     const cell = parts[0]?.cell ?? { w: 0, h: 0 };
-    open = { x: edge.right - cell.w / 2, y: edge.top + pack.h / 2 };
+    open = { x: edge.right, y: edge.top + pack.h / 2 };
     const free = place(field);
     narrow = place(tools).y > edge.top + pack.h / 2;
     const columns = Math.max(1, Math.floor(free.w / (cell.w * 1.04)));
@@ -113,7 +113,7 @@ export function playground(root: HTMLElement, calm: boolean): void {
     const label = place(chosen().parentElement as HTMLElement);
     const [box, outer] = [shape?.getBoundingClientRect(), root.getBoundingClientRect()];
     const left = (box?.left ?? 0) - outer.left;
-    return { x: narrow ? left + 46 : left - 8, y: label.y + label.h / 2 };
+    return { x: narrow ? left + 52 : left - 10, y: label.y + label.h / 2 };
   };
 
   /* Drawing */
@@ -164,8 +164,9 @@ export function playground(root: HTMLElement, calm: boolean): void {
       return;
     }
     const shape = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-    shape.setAttribute("width", "6");
-    shape.setAttribute("height", "6");
+    shape.setAttribute("width", "14");
+    shape.setAttribute("height", "14");
+    shape.setAttribute("rx", "3");
     shape.setAttribute("class", "packet");
     lines.append(shape);
     packets.push({ shape, way: -wait, part, tool });
@@ -267,8 +268,8 @@ export function playground(root: HTMLElement, calm: boolean): void {
       const gone = packet.tool !== chosen().value;
       if (packet.way < whole && !gone) {
         const { x, y } = route.getPointAtLength(Math.max(0, packet.way));
-        packet.shape.setAttribute("x", String(x - 3));
-        packet.shape.setAttribute("y", String(y - 3));
+        packet.shape.setAttribute("x", String(x - 7));
+        packet.shape.setAttribute("y", String(y - 7));
         packet.shape.classList.toggle("on", packet.way > 0);
         return true;
       }

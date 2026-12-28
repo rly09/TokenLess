@@ -17,13 +17,6 @@ export const SHOTS = {
 /** The lower half of these is empty, and is cut off on a phone. */
 const SHORT = new Set(["panel-packs", "panel-search"]);
 
-/** The mark in the colour of the text around it. brand/README.md: in multiples of 8 px. */
-export const Mark = ({ size }: { size: number }) => (
-  <svg class="mark" width={size} height={size} viewBox="0 0 16 16" aria-hidden="true">
-    <path d="M0 0L16 0L16 4L10 4L10 10L6 10L6 4L0 4zM0 6L4 6L4 12L16 12L16 16L0 16z" />
-  </svg>
-);
-
 type ShotProps = {
   name: keyof typeof SHOTS;
   alt: string;
@@ -80,9 +73,11 @@ export function Command({ run, output }: { run: string; output?: string }) {
 
 export function PageHead({ title, children }: { title: string; children: ComponentChildren }) {
   return (
-    <header class="wide page-head">
-      <h1>{title}</h1>
-      <div class="lead">{children}</div>
+    <header class="page-head frame">
+      <div class="wide">
+        <h1>{title}</h1>
+        <div class="lead">{children}</div>
+      </div>
     </header>
   );
 }

@@ -1,4 +1,4 @@
-"""`tokenless pack`: create, inspect, export, import and verify context packs."""
+"""`pannier pack`: create, inspect, export, import and verify context packs."""
 
 from __future__ import annotations
 
@@ -68,7 +68,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="tokenless pack",
+        prog="pannier pack",
         description="Context packs: carry the state of a task, with evidence, between AI tools",
     )
     commands = parser.add_subparsers(required=True, metavar="COMMAND")
@@ -102,7 +102,7 @@ def _parser() -> argparse.ArgumentParser:
         "--form",
         type=Path,
         metavar="FILE",
-        help="reply of an AI to the text of `tokenless pack form`; - reads standard input",
+        help="reply of an AI to the text of `pannier pack form`; - reads standard input",
     )
     content.add_argument("--platform", help="where the reply comes from, such as chatgpt")
     content.add_argument("--pdf", type=Path, metavar="FILE", help="quote passages from this PDF")
@@ -247,7 +247,7 @@ def _list(options: argparse.Namespace) -> int:
     for item in found:
         say(f"{item.id}  {item.updated_at}  {item.space}  r{item.revision}  {item.title}")
     if not found:
-        say("There are no packs. Create one with: tokenless pack create --title ...")
+        say("There are no packs. Create one with: pannier pack create --title ...")
     return 0
 
 

@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-Make TokenLess usable from coding agents and AI desktop applications through supported skills, MCP servers, plugins and lifecycle hooks.
+Make Pannier usable from coding agents and AI desktop applications through supported skills, MCP servers, plugins and lifecycle hooks.
 
 The MCP server exists (`MCP_SERVER.md`). Its section 6 lists the hosts that were tested and how. The skill is in
 `integrations/skills/tokenless`.
@@ -11,7 +11,7 @@ To continue a task in another agent, start the server with `--packs` (`CONTEXT_P
 
 ## 2. Shared principle
 
-All agent integrations must call the same local TokenLess engine. Skills explain workflow; MCP exposes operations; hooks automate supported events. None should duplicate parsing or optimization logic.
+All agent integrations must call the same local Pannier engine. Skills explain workflow; MCP exposes operations; hooks automate supported events. None should duplicate parsing or optimization logic.
 
 ## 3. Codex
 
@@ -22,7 +22,7 @@ Potential integration:
 
 Expected workflow:
 1. Agent sees that a task references a PDF.
-2. Agent checks whether TokenLess MCP tools are available.
+2. Agent checks whether Pannier MCP tools are available.
 3. Agent ingests the document or reuses an existing local index.
 4. Agent retrieves relevant context for the actual task.
 5. Agent cites source pages.
@@ -34,12 +34,12 @@ Do not assume Codex can automatically intercept all file attachments. Verify cur
 
 Potential integration:
 - MCP server.
-- Skill describing when and how to use TokenLess.
+- Skill describing when and how to use Pannier.
 - Hooks where supported to detect relevant tool/file lifecycle events.
 
 Expected workflow:
 1. User references a PDF or asks a question about one.
-2. Skill instructs the agent to use TokenLess.
+2. Skill instructs the agent to use Pannier.
 3. MCP tool ingests or retrieves relevant sections.
 4. Agent answers with source pages.
 5. Hook automation may assist where supported, but must not be the only correctness mechanism.
@@ -55,8 +55,8 @@ Verify current official documentation and actual installed environment before as
 
 ## 6. Skill design
 
-A TokenLess skill should instruct the agent:
-- Use TokenLess for large or repeatedly queried PDFs when available.
+A Pannier skill should instruct the agent:
+- Use Pannier for large or repeatedly queried PDFs when available.
 - Never claim to have reviewed the entire document if only retrieved chunks were provided.
 - Include page references.
 - Retrieve additional context when evidence is incomplete.

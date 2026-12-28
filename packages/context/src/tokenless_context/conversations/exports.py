@@ -36,7 +36,7 @@ _SPACE = re.compile(r"[ \t\r\n]+")
 _MARK = re.compile(r'["{}\[\],]')
 _FORMATS = (chatgpt, claude)
 _SUPPORTED = (
-    "TokenLess reads the official exports of ChatGPT and Claude: the ZIP, or conversations.json "
+    "Pannier reads the official exports of ChatGPT and Claude: the ZIP, or conversations.json "
     "from it."
 )
 

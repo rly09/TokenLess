@@ -66,7 +66,7 @@ function createReader(id) {
   const scroller = h("div", { class: "pages", tabindex: "0", role: "document", "aria-label": "Pages" });
   const bar = h("div", { class: "bar" });
   const findBar = h("div", { class: "sub-bar", hidden: true });
-  const passageBar = h("div", { class: "sub-bar", hidden: true });
+  const passageBar = h("div", { class: "sub-bar marked", hidden: true });
   const number = h("input", { class: "field num", id: "page-number", inputmode: "numeric", "aria-label": "Page", onfocus: () => number.select(), onchange: () => {
     const wanted = Math.round(Number(number.value));
     if (wanted >= 1 && wanted <= pages.length) goTo(wanted);

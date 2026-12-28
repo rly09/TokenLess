@@ -31,7 +31,7 @@ dependencies = [
     "fonttools>=4.69.1,<5",
     "pypdf>=7.4.2,<8",
     "pypdfium2>=5.16.0,<6",
-    # Used by `tokenless setup` only. tiktoken needs it anyway.
+    # Used by `pannier setup` only. tiktoken needs it anyway.
     "requests>=2.34.2,<3",
     # Narrow, because we rely on how it names its cache files. With other names it would download.
     "tiktoken>=0.14.0,<0.15",
@@ -42,6 +42,8 @@ Repository = "https://github.com/rly09/TokenLess"
 Issues = "https://github.com/rly09/TokenLess/issues"
 
 [project.scripts]
+pannier = "tokenless_core.cli:main"
+# `tokenless` is the same command under the name it had before the product was called Pannier.
 tokenless = "tokenless_core.cli:main"
 
 [project.optional-dependencies]

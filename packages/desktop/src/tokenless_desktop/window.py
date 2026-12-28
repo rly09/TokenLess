@@ -24,13 +24,13 @@ def show(url: str) -> bool:
     webview.settings["ALLOW_DOWNLOADS"] = False
     webview.settings["OPEN_EXTERNAL_LINKS_IN_BROWSER"] = False
     webview.create_window(
-        "TokenLess",
+        "Pannier",
         url,
         width=1320,
         height=860,
         min_size=(860, 560),
         text_select=True,
-        background_color="#101010",
+        background_color="#0e3b36",
     )
     try:
         webview.start(

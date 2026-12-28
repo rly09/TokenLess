@@ -501,6 +501,23 @@ Record important decisions here. Add new entries rather than silently changing p
 - Consequences: Others may also use TokenLess in closed products. Versions that are published under MIT stay under it, even if later ones get another license. Contributions need the consent of their authors for that.
 - Date: 2026-12-27
 
+## ADR-037: The product is called Pannier
+
+- Status: Accepted by the owner's request for a new brand. The name still needs a trademark review (question 10)
+- Context: The name TokenLess described one effect, fewer tokens. The product now carries goals, decisions and sources from one AI tool to another, and stays on the computer of the user. The old look was black and white, and said nothing about that.
+- Decision:
+  1. The product is called Pannier, with the line "Pack once. Clip onto any AI." Name, mark, colours, type and rules are in `brand/README.md`.
+  2. The three interfaces share one design system: `brand/tokens.css` and `brand/controls.css`.
+  3. The commands are `pannier`, `pannier-mcp` and `pannier-desktop`. `tokenless`, `tokenless-mcp` and `tokenless-desktop` stay and do the same, so existing configurations of AI tools keep working.
+  4. **Names that programs or stored data depend on stay:** the Python packages `tokenless-*` and modules `tokenless_*`, the entry point group `tokenless.commands`, the folder `~/.tokenless` and the variables `TOKENLESS_*`, the format `tokenless.context-pack` with its generator and schema ID, the native messaging host `com.tokenless.browser_host`, the ID of the extension, the name `tokenless` that the MCP server reports, and the skill `tokenless`.
+  5. Reports and earlier decisions keep the name that was right when they were written.
+- Alternatives:
+  - Rename the technical names too. That needs a migration of data folders, packs, registrations and configurations, and gives the user nothing.
+  - "Tiffin", a lunch box with stacked compartments. The name is taken on PyPI by a tool for developers.
+- Consequences: Two names exist side by side until a major version changes the technical ones. The text of a pack names Pannier instead of TokenLess, so its token count differs by a few. The typeface Anek Latin (OFL-1.1) is in the wheel of the desktop application, with its license.
+- Evidence: `tests/unit/test_brand.py`, `test_ui_colours.py`, `test_packaging.py`.
+- Date: 2026-12-28
+
 ## Open questions
 
 Question 4 is answered for Phase 1 by ADR-011. A threshold for question 9 is proposed in `TOKEN_BENCHMARKING.md`, section 9.
@@ -515,7 +532,7 @@ Question 4 is answered for Phase 1 by ADR-011. A threshold for question 9 is pro
 7. Is desktop packaging needed for the first public MVP?
 8. What local authentication mechanism will be used for browser-to-service communication? Proposed in ADR-032: native messaging with one extension ID, tried on macOS.
 9. What quality threshold is required before enabling balanced/compact profiles?
-10. Which name and domain will be used after trademark review?
+10. Does the name Pannier (ADR-037) pass a trademark review, and which domain and repository name will be used?
 
 ## Decision template
 

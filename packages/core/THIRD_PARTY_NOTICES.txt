@@ -4433,7 +4433,7 @@ All additions and alterations are licensed under the Apache 2.0 License.
 
 ================================================================================
 requests 2.34.2
-Downloads for `tokenless setup`. Needed by tiktoken.
+Downloads for `pannier setup`. Needed by tiktoken.
 ================================================================================
 
 --- requests: LICENSE ---

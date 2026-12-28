@@ -1,4 +1,4 @@
-"""`tokenless chats`: import, search and delete conversations, and take messages into a pack."""
+"""`pannier chats`: import, search and delete conversations, and take messages into a pack."""
 
 from __future__ import annotations
 
@@ -60,7 +60,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="tokenless chats",
+        prog="pannier chats",
         description="Your exported ChatGPT and Claude conversations: search them, and take "
         "messages into a context pack. Everything stays on this computer.",
     )
@@ -168,7 +168,7 @@ def _list(options: argparse.Namespace) -> int:
     for item in found:
         say(_line(item))
     if not found:
-        say("There are no conversations. Import an export with: tokenless chats import FILE")
+        say("There are no conversations. Import an export with: pannier chats import FILE")
     return 0
 
 
@@ -218,7 +218,7 @@ def _search(options: argparse.Namespace) -> int:
             say(f"  {hit.conversation.platform}, {_about(hit.message)}")
             say("  > " + hit.excerpt.replace("\n", "\n  > ") + "\n")
         if found.messages:
-            say(f"Take messages into a pack: tokenless chats pack {found.messages[0].reference}")
+            say(f"Take messages into a pack: pannier chats pack {found.messages[0].reference}")
     for phrase in found.missing_phrases:
         sys.stderr.write(f'No message has exactly "{safe(phrase)}".\n')
     if not found.messages and not found.titles:
@@ -253,7 +253,7 @@ def _pack(options: argparse.Namespace) -> int:
     else:
         packs.create(pack, options.space)
     say(f"\nSaved {pack.id}, revision {pack.revision}")
-    say(f"Text within a budget: tokenless pack render {pack.id[:8]} --budget 4000")
+    say(f"Text within a budget: pannier pack render {pack.id[:8]} --budget 4000")
     return 0
 
 

@@ -1,4 +1,4 @@
-"""Checks behind `tokenless doctor`. They use no network and change nothing."""
+"""Checks behind `pannier doctor`. They use no network and change nothing."""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ from tokenless_core.retrieval.embeddings import MODELS
 from tokenless_core.tokenizers.tiktoken_adapter import VOCABULARIES
 
 _REQUIRED = ("fonttools", "pypdf", "pypdfium2", "requests", "tiktoken")
-_SAMPLE = "TokenLess self test"
+_SAMPLE = "Pannier self test"
 
 
 class Level(StrEnum):
@@ -56,8 +56,8 @@ def run_checks(data_dir: Path) -> list[Check]:
         *_tokenizers(data_dir),
         _numpy(),
         *_models(data_dir),
-        _program("MCP server", "tokenless-mcp"),
-        _program("Desktop", "tokenless-desktop"),
+        _program("MCP server", "tokenless-mcp", "pannier-mcp"),
+        _program("Desktop", "tokenless-desktop", "pannier-desktop"),
     ]
 
 
@@ -120,7 +120,7 @@ def _tokenizers(data_dir: Path) -> list[Check]:
         "Tokenizer",
         [tokenizer_asset(name, folder) for name in VOCABULARIES],
         DEFAULT_TOKENIZER,
-        lambda name: f"tokenless setup --tokenizer {name} --embedding-model none",
+        lambda name: f"pannier setup --tokenizer {name} --embedding-model none",
         "token counts can only be estimated",
     )
 
@@ -131,7 +131,7 @@ def _models(data_dir: Path) -> list[Check]:
         "Search model",
         [model_asset(name, folder) for name in MODELS],
         DEFAULT_MODEL,
-        lambda name: f"tokenless setup --tokenizer none --embedding-model {name}",
+        lambda name: f"pannier setup --tokenizer none --embedding-model {name}",
         "search uses keywords only",
     )
 
@@ -164,11 +164,11 @@ def _numpy() -> Check:
     return Check("numpy", Level.OK, _installed("numpy") or "installed")
 
 
-def _program(title: str, package: str) -> Check:
+def _program(title: str, package: str, command: str) -> Check:
     found = _installed(package)
     if found is None:
         return Check(title, Level.OPTIONAL, "not installed", f"pip install {package}")
-    path = shutil.which(package, path=str(Path(sys.executable).parent)) or shutil.which(package)
+    path = shutil.which(command, path=str(Path(sys.executable).parent)) or shutil.which(command)
     return Check(title, Level.OK, f"{found} at {path}" if path else found)
 
 

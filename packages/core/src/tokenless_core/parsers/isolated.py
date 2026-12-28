@@ -201,7 +201,7 @@ def _failure(code: ErrorCode, limits: Limits, page: int | None = None) -> Tokenl
         f"{limits.max_text_chars} characters.",
         ErrorCode.WORKER_START_FAILED: "The process that reads PDFs could not be started. The "
         "folder for temporary files must be writable. A "
-        'script must call TokenLess under `if __name__ == "__main__":`, and not from a '
+        'script must call Pannier under `if __name__ == "__main__":`, and not from a '
         "multiprocessing pool.",
         ErrorCode.WORKER_CRASHED: "The process that reads PDFs ended unexpectedly. The file may "
         "be damaged, or it may need more memory than is allowed.",

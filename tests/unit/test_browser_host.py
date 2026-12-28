@@ -331,7 +331,7 @@ def test_an_unexpected_error_logs_no_content(
     output = io.BytesIO()
     assert serve(requests, io.BytesIO(framed(b"{}")), output) == 1
     assert output.getvalue() == b""
-    assert capsys.readouterr().err == "TokenLess: stopped by RuntimeError.\n"
+    assert capsys.readouterr().err == "Pannier: stopped by RuntimeError.\n"
 
 
 def test_a_packs_file_of_a_later_version_is_an_error_and_unchanged(tmp_path: Path) -> None:
@@ -429,7 +429,7 @@ def test_a_broken_registration_is_reported_and_repaired(
     assert tokenless(["browser", "status"]) == 1
     made.manifest.write_text("{", encoding="utf-8")
     assert tokenless(["browser", "status"]) == 1
-    assert "tokenless browser install" in capsys.readouterr().err
+    assert "pannier browser install" in capsys.readouterr().err
     assert tokenless(["browser", "install"]) == 0
     assert tokenless(["browser", "status"]) == 0
 

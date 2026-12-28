@@ -10,7 +10,7 @@ async function request(method, path, { body, headers, signal } = {}) {
     response = await fetch(path, { method, body, headers, signal });
   } catch (error) {
     if (error.name === "AbortError") throw error;
-    throw new ApiError("OFFLINE", "TokenLess has stopped. Start it again to continue.");
+    throw new ApiError("OFFLINE", "Pannier has stopped. Start it again to continue.");
   }
   const reply = await response.json().catch(() => ({}));
   if (!response.ok) throw new ApiError(reply.error?.code, reply.error?.message || "Something went wrong.");

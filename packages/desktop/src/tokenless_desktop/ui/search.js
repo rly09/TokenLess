@@ -41,6 +41,7 @@ export function searchView(root, app) {
   const methods = segments("How to search", METHODS, (id) => { memory.method = id; drawMethods(); run(); });
   const summary = h("p", { class: "summary", role: "status", hidden: true });
   const results = h("div", { class: "results" });
+  root.classList.add("searching");
   root.append(
     h("div", { class: "head" }, h("h1", {}, "Search")),
     h("div", { class: "body" }, h("div", { class: "column" },
@@ -63,7 +64,7 @@ export function searchView(root, app) {
       ? h("div", { class: "empty" }, h("h2", {}, "Find a passage"),
         h("p", {}, "Results quote your documents and open at the page. Move through them with the arrow keys."))
       : h("div", { class: "empty" }, h("h2", {}, "Nothing to search yet"),
-        h("p", {}, "Add a PDF, and its text can be searched here."), button("Add PDFs", app.chooseFiles)));
+        h("p", {}, "Add a PDF, and its text can be searched here."), button("Add PDFs", app.chooseFiles, { class: "button primary" })));
   }
 
   async function run() {
@@ -100,9 +101,10 @@ export function searchView(root, app) {
           node.setAttribute("aria-current", "true");
           reader.open(item.document_id, { spans: item.spans });
         } },
-        h("div", { class: "where" }, h("strong", { class: "clip" }, item.document_name), h("span", { class: "num" }, pageLabel(item.pages))),
-        item.heading ? h("div", { class: "section clip" }, item.heading) : null,
-        h("p", { class: "quote" }, item.excerpt.map(([text, match]) => (match ? h("mark", {}, text) : text))));
+        h("span", { class: "tag num" }, pageLabel(item.pages)),
+        h("div", {}, h("div", { class: "where" }, h("strong", { class: "clip" }, item.document_name)),
+          item.heading ? h("div", { class: "section clip" }, item.heading) : null,
+          h("p", { class: "quote" }, item.excerpt.map(([text, match]) => (match ? h("mark", {}, text) : text)))));
         return node;
       }));
   }

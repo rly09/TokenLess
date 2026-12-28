@@ -308,7 +308,7 @@ def test_check_shows_the_settings(tmp_path: Path, capsys: pytest.CaptureFixture[
     output = capsys.readouterr().out
     assert str(tmp_path.resolve()) in output
     assert "estimated" in output
-    assert "tokenless setup " in output
+    assert "pannier setup " in output
     assert f'--data-dir "{tmp_path / "data"}"' in output  # where this server looks
     assert main(["--check", *data]) == 1
     assert "--allow" in capsys.readouterr().err

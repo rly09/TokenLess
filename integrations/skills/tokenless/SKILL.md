@@ -1,11 +1,11 @@
 ---
 name: tokenless
-description: Answer questions about local PDF files with the TokenLess MCP tools, which return only the relevant passages with page numbers. Use when a task refers to a PDF on disk, especially a long one or one that is asked about repeatedly, or when the user wants to save, hand over or continue a task as a context pack.
+description: Answer questions about local PDF files with the Pannier MCP tools, which return only the relevant passages with page numbers. Use when a task refers to a PDF on disk, especially a long one or one that is asked about repeatedly, or when the user wants to save, hand over or continue a task as a context pack.
 ---
 
-# Reading PDFs with TokenLess
+# Reading PDFs with Pannier
 
-Use this if the tools `ingest_document` and `retrieve_context` of the server `tokenless` are available. If they are not,
+Use this if the tools `ingest_document` and `retrieve_context` of the server `pannier` (or `tokenless`, its former name) are available. If they are not,
 say so and read the PDF in the usual way.
 
 1. Call `ingest_document` with the path. Keep the `document_id`; it is valid for this session. If the call times out, repeat it:

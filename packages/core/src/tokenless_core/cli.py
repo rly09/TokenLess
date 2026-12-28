@@ -73,8 +73,8 @@ def _hint(error: TokenlessError, options: argparse.Namespace) -> str:
 
 
 def _parser(added: Mapping[str, EntryPoint]) -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="tokenless", description="Local PDF context engine")
-    parser.add_argument("--version", action="version", version=f"tokenless {__version__}")
+    parser = argparse.ArgumentParser(prog="pannier", description="Local PDF context engine")
+    parser.add_argument("--version", action="version", version=f"pannier {__version__}")
     commands = parser.add_subparsers(required=True, metavar="COMMAND")
 
     data = argparse.ArgumentParser(add_help=False)
@@ -150,7 +150,7 @@ def _parser(added: Mapping[str, EntryPoint]) -> argparse.ArgumentParser:
 
     for name, entry in sorted(added.items()):
         package = entry.dist.name if entry.dist else "another package"
-        commands.add_parser(name, help=f"from {package}: tokenless {name} --help")
+        commands.add_parser(name, help=f"from {package}: pannier {name} --help")
     return parser
 
 

@@ -2,7 +2,7 @@
 
 ## 1. Product summary
 
-TokenLess is a local-first document optimization product. It processes PDFs and later other document formats before their contents are provided to an AI assistant or coding agent.
+Pannier is a local-first document optimization product. It processes PDFs and later other document formats before their contents are provided to an AI assistant or coding agent.
 
 It aims to reduce unnecessary input context through extraction, cleanup, deduplication and query-aware retrieval, while retaining source references and answer quality.
 

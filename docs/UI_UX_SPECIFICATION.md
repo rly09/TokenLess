@@ -2,15 +2,18 @@
 
 ## 1. Design direction
 
-The interface should feel like a serious developer utility: minimal, calm, fast and transparent. Avoid noisy dashboards, excessive gradients, neon effects and artificial AI decoration.
+The interface should feel like good equipment: sturdy, calm, fast and transparent. No noisy dashboards, gradients, neon effects or artificial AI decoration.
 
-Use a restrained neutral palette, clear typography, compact data visualization and accessible contrast.
+The brand, its reasons and its rules: `brand/README.md`. Colours, type, shapes and motion are in `brand/tokens.css`, the controls in `brand/controls.css`. The desktop
+application, the side panel and the website share them, so change them there and run `scripts/build_brand.py`.
 
-The logo, its rules and its files: `brand/README.md`. Interfaces show it from `tokenless.svg` and never draw or type it again. Shared
-measures of the desktop application and the extension: controls are 32 px high; corners are 7 px (controls, rows), 5 px (inside a
-control) or 10 px (boxes); lines between rows end where the text ends.
-Both use the same colours, and `tests/unit/test_ui_colours.py` checks their contrast: 4.5:1 for text, also on a hovered or chosen row, and
-3:1 for the border of a field.
+- **The frame** is spruce in both themes. It holds the navigation, and the content lies in it as sheets.
+- **Yellow is what the user carries:** chosen, quoted, marked or handed over, and the place where they are. Nothing else is yellow, so it is easy to see what goes along.
+- **Red needs attention,** and always has words beside it.
+- **Quoted document text has a serif face.** The words of the application have a sans-serif one. Generated text is always labelled.
+- Interfaces show the logo from `pannier.svg` and never draw or type it again.
+
+`tests/unit/test_ui_colours.py` checks the contrast: 4.5:1 for text, also on a hovered or chosen row, and 3:1 for the border of a field.
 
 ## 2. Primary experience
 
@@ -23,8 +26,8 @@ Both use the same colours, and `tests/unit/test_ui_colours.py` checks their cont
 - Privacy and storage settings.
 
 The application in `packages/desktop` starts with library, reader, search and workspace (`DESKTOP_APP.md`). Token reports, integration
-status and the document detail below are not built. Its rules: monochrome, light and dark, quoted document text in a serif face and
-the words of the application in a sans-serif one, generated text always labelled.
+status and the document detail below are not built. The navigation is in the bar at the top. The library shows documents with their first page, and collections in a shelf beside them.
+A document opens beside the list, the search or the workspace.
 
 ### Document detail
 - File name and page count.
@@ -39,7 +42,7 @@ the words of the application in a sans-serif one, generated text always labelled
 - Preview of optimized Markdown.
 
 ### Browser extension: side panel
-Built (`BROWSER_EXTENSION.md`): packs and search, choosing with a budget, preview, copy, insertion with its states. Same rules and colours as the desktop application.
+Built (`BROWSER_EXTENSION.md`): packs and search, choosing with a budget, preview, copy, insertion with its states. Three steps lead through it: Packs, Choose, Preview. The bar below shows how full the budget is.
 
 ### Agent integration
 Keep it mostly invisible during normal use. Provide concise status and source references rather than a large UI.

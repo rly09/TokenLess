@@ -292,7 +292,9 @@ def test_layers() -> None:
 
 def test_the_interface_loads_nothing_from_elsewhere() -> None:
     allowed = {"http://www.w3.org/2000/svg"}  # a name, not an address that is opened
-    for path in (SOURCE / "ui").iterdir():
+    # The license of the typeface names websites. No file of the interface refers to it.
+    files = [path for path in (SOURCE / "ui").rglob("*") if path.is_file()]
+    for path in (path for path in files if path.name != "OFL.txt"):
         text = path.read_bytes().decode("utf-8", errors="replace")  # the icons are not text
         assert set(re.findall(r"https?://[^\s\"'`)]+", text)) <= allowed, path
         assert "innerHTML" not in text, path  # document text is never markup

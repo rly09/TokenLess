@@ -1,4 +1,4 @@
-"""TokenLess core engine: local PDF extraction, search and context within a token budget.
+"""Pannier core engine: local PDF extraction, search and context within a token budget.
 
 Everything in `__all__` is the public interface for applications. `tokenless_core.integration` has
 the building blocks for programs that need more control. Every other module is internal and can

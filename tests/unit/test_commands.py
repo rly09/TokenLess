@@ -1,4 +1,4 @@
-"""`tokenless setup`, `doctor` and `optimize`."""
+"""`pannier setup`, `doctor` and `optimize`."""
 
 from __future__ import annotations
 
@@ -193,7 +193,7 @@ def test_missing_downloads_name_the_command_that_installs_them(
     shared = ["ask", str(pdf), "When is the tax due?", "--data-dir", str(tmp_path / "data")]
     assert main(shared) == 1
     shown = capsys.readouterr().err
-    assert "tokenless setup --tokenizer o200k_base" in shown
+    assert "pannier setup --tokenizer o200k_base" in shown
     assert "--estimate" in shown
     assert f'--data-dir "{tmp_path / "data"}"' in shown
     assert main([*shared, "--estimate", "--method", "hybrid"]) == 1
@@ -214,7 +214,7 @@ def test_doctor_on_a_fresh_computer(tmp_path: Path, capsys: pytest.CaptureFixtur
     assert result["healthy"] is True
     assert checks["PDF reading"]["level"] == "ok"
     assert checks["Tokenizer"]["level"] == "optional"
-    assert checks["Tokenizer"]["fix"].startswith("tokenless setup ")
+    assert checks["Tokenizer"]["fix"].startswith("pannier setup ")
     assert not (tmp_path / "not").exists()
 
 
@@ -303,7 +303,7 @@ def test_optimize_without_a_tokenizer_writes_nothing(
     out, report = tmp_path / "out.md", tmp_path / "out.json"
     arguments = ["--out", str(out), "--report", str(report), "--data-dir", str(tmp_path / "data")]
     assert main(["optimize", str(source), *arguments]) == 1
-    assert "tokenless setup" in capsys.readouterr().err
+    assert "pannier setup" in capsys.readouterr().err
     assert not out.exists()
     assert not report.exists()
 

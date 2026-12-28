@@ -117,7 +117,7 @@ remove it.
 ## 8. Use
 
 ```bash
-tokenless ask FILE "question" --budget 2000 --method hybrid --model gpt-5
+pannier ask FILE "question" --budget 2000 --method hybrid --model gpt-5
 ```
 
 Methods: `bm25` (default), `semantic`, `hybrid`. Hybrid with bge-small-en-v1.5 gave the best results. Other options:

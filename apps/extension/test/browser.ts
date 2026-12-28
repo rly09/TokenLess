@@ -1,4 +1,4 @@
-/** Uses the built extension and the installed TokenLess in a real browser.
+/** Uses the built extension and the installed Pannier in a real browser.
  *
  *    npm run test:browser                      Chrome and Brave, if they are installed
  *    SHOTS=/some/folder npm run test:browser   also saves pictures
@@ -60,7 +60,7 @@ const preview = (page: Page) => page.$eval(".preview", (element) => element.text
 try {
   browser = await launch([at("../dist"), stranger]);
   const extensions = [...(await browser.extensions()).values()];
-  const extension = extensions.find((one) => one.name === "TokenLess");
+  const extension = extensions.find((one) => one.name === "Pannier");
   assert.ok(extension, "The extension was not loaded.");
   const url = `chrome-extension://${ID}/panel.html`;
   const page = await browser.newPage();
@@ -81,8 +81,8 @@ try {
 
   await step("without a registration, the panel says how to connect", async () => {
     await page.goto(url);
-    await has(page, "Connect TokenLess");
-    await has(page, "tokenless browser install");
+    await has(page, "Connect Pannier");
+    await has(page, "pannier browser install");
     await shot(page, "1-connect");
   });
 
@@ -94,7 +94,7 @@ try {
     await page.waitForSelector("#list .row", { timeout: 25_000 });
     console.log(`      first connection: ${Date.now() - start} ms`);
     await has(page, "Pack store – Überblick");
-    await has(page, "work · revision 1");
+    await has(page, "Revision 1, ");
     assert.equal((await page.$$(".row")).length, 7);
     await shot(page, "2-packs");
   });
@@ -114,7 +114,7 @@ try {
   });
 
   await step("shows a pack, with fixed and free entries", async () => {
-    await press(page, "TokenLess");
+    await press(page, "Pannier");
     await page.locator(".row ::-p-text(Pack store)").click();
     await has(page, "Always included");
     await has(page, "contract.pdf, p. 4");
@@ -144,7 +144,7 @@ try {
   });
 
   await step("leaves out what was deselected, as the Python package does", async () => {
-    await press(page, "← Selection");
+    await press(page, "Choose");
     await page.locator("[id='text-entry:e8']").click();
     await press(page, "Preview");
     await has(page, "Left out by the user: 1 note.");
@@ -152,18 +152,18 @@ try {
   });
 
   await step("keeps to the budget, and says what does not fit", async () => {
-    await press(page, "← Selection");
+    await press(page, "Choose");
     await page.locator("#budget").fill("360");
     await has(page, "will be left out");
     await shot(page, "6-budget");
     await press(page, "Preview");
     await has(page, "did not fit into the budget");
     assert.equal(await preview(page), expected.small);
-    await press(page, "← Selection");
+    await press(page, "Choose");
     await page.locator("#budget").fill("150");
     await has(page, "What is always included needs");
     assert.equal(
-      await page.$eval("#foot .primary", (b) => (b as HTMLButtonElement).disabled),
+      await page.$eval("#foot :is(.primary, .carry)", (b) => (b as HTMLButtonElement).disabled),
       true,
     );
     await page.locator("#budget").fill("5");
@@ -173,7 +173,7 @@ try {
   });
 
   await step("warns about likely secrets, and only about chosen ones", async () => {
-    await press(page, "TokenLess");
+    await press(page, "Pannier");
     await page.locator(".row ::-p-text(Secrets)").click();
     await press(page, "Preview");
     await has(page, "Check before you hand it over");
@@ -202,7 +202,7 @@ try {
   });
 
   await step("a pack that changed must be looked at again", async () => {
-    await press(page, "TokenLess");
+    await press(page, "Pannier");
     await page.locator(".row ::-p-text(Task: bug)").click();
     await has(page, "Needs about");
     const listed = JSON.parse(tokenless("pack", "list", "--json", "--data-dir", data));
@@ -264,13 +264,13 @@ try {
   };
 
   await step("a program that was stopped is started again by the next click", async () => {
-    await press(page, "TokenLess");
+    await press(page, "Pannier");
     await has(page, "Opened file, not stored");
     stop();
     await page.locator(".row ::-p-text(Task: study)").click();
     await has(page, "Always included");
     assert.equal(processes().length, 1);
-    await press(page, "← Packs");
+    await press(page, "Packs");
     await page.waitForFunction(() => document.querySelectorAll(".row").length === 7); // no files
   });
 
@@ -278,8 +278,8 @@ try {
     writeFileSync(join(data, "browser-host"), "#!/bin/sh\nexit 3\n");
     stop();
     await page.locator(".row ::-p-text(Task: study)").click();
-    await has(page, "No connection to TokenLess");
-    await has(page, "tokenless browser status");
+    await has(page, "No connection to Pannier");
+    await has(page, "pannier browser status");
     await shot(page, "7-stopped");
     assert.throws(() => tokenless("browser", "status"), /does not answer/);
     tokenless("browser", "install", "--data-dir", data);
@@ -290,7 +290,7 @@ try {
   await step("works with the keyboard, narrow and in dark colours", async () => {
     await page.keyboard.press("Tab");
     await page.keyboard.press("Enter");
-    await has(page, "← Packs");
+    await has(page, "Packs");
     await page.setViewport({ width: 280, height: 700, deviceScaleFactor: 2 });
     await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: "dark" }]);
     const wide = await page.evaluate(() => document.documentElement.scrollWidth);
@@ -406,7 +406,7 @@ try {
   await step("after `tokenless browser uninstall` there is no connection", async () => {
     tokenless("browser", "uninstall");
     await page.goto(url);
-    await has(page, "Connect TokenLess");
+    await has(page, "Connect Pannier");
   });
   console.log(`${name}: ${await browser.version()}`);
 } finally {

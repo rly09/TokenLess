@@ -15,15 +15,15 @@ export function showConnection(app: App, error: ServiceError): View {
       h(
         "section",
         { class: "welcome", role: "alert" },
-        h("h1", {}, missing ? "Connect TokenLess" : "No connection to TokenLess"),
+        h("h1", {}, missing ? "Connect Pannier" : "No connection to Pannier"),
         h("p", {}, error.message),
         h("h2", {}, missing ? "Connect it once, in a terminal" : "Check it in a terminal"),
-        h("pre", {}, missing ? "tokenless browser install" : "tokenless browser status"),
+        h("pre", {}, missing ? "pannier browser install" : "pannier browser status"),
         h(
           "p",
           { class: "faint" },
           missing
-            ? "The panel then starts TokenLess by itself. Everything stays on this computer."
+            ? "The panel then starts Pannier by itself. Everything stays on this computer."
             : "Your stored packs are not affected. Files that were open must be opened again.",
         ),
         again,

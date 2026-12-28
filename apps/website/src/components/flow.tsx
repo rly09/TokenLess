@@ -1,8 +1,8 @@
-/** Import, search, organize, transfer: four scenes with what TokenLess really stored and found. */
+/** Import, search, organize, transfer: four scenes with what Pannier really stored and found. */
 
 import type { ComponentChildren } from "preact";
 import { demo, Hits } from "./demo.tsx";
-import { Mark, Shot } from "./parts.tsx";
+import { Shot } from "./parts.tsx";
 
 const found = demo.searches[0]?.messages.slice(0, 3) ?? [];
 const decision = demo.entries.find((one) => one.id === "e5")?.text;
@@ -55,7 +55,6 @@ export function Flow() {
           <footer>ChatGPT, message 6</footer>
         </blockquote>
         <div class="made">
-          <Mark size={40} />
           <p>
             <span class="kind">Decision</span> {decision}
           </p>

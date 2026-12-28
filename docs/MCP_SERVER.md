@@ -1,6 +1,6 @@
 # MCP Server
 
-`tokenless-mcp` gives an AI client tools to read local PDFs. The client gets the passages that matter for a question,
+`pannier-mcp` gives an AI client tools to read local PDFs. The client gets the passages that matter for a question,
 with page numbers and within a token budget, instead of the whole file. The server runs on your computer, opens no
 port, needs no API key and calls no AI model.
 
@@ -14,24 +14,24 @@ Follow "Install" in the main `README.md`. It needs the built packages, not the r
 Check the settings. `--allow` names a folder whose PDFs may be read; nothing else is readable.
 
 ```bash
-tokenless-mcp --check --allow ~/Documents/papers
+pannier-mcp --check --allow ~/Documents/papers
 ```
 
 Keyword search works at once. For search by meaning as well, which found more of the evidence in our tests, install the
 extra `semantic` and the local model once (134 MB). It shows source, license and size, and asks first:
 
 ```bash
-tokenless setup
+pannier setup
 ```
 
-`tokenless doctor` shows the full path of `tokenless-mcp`, which the clients need.
+`pannier doctor` shows the full path of `pannier-mcp`, which the clients need. Clients that were set up with `tokenless-mcp` keep working: it is the same program.
 
 ## 2. Connect a client
 
 Every client needs the same command, with **absolute paths**:
 
 ```text
-/path/to/tokenless-mcp --allow /path/to/papers
+/path/to/pannier-mcp --allow /path/to/papers
 ```
 
 The syntax below is from the official documentation of each client or of the MCP SDK, read on 2026-12-24.
@@ -39,20 +39,20 @@ The syntax below is from the official documentation of each client or of the MCP
 **Claude Code**
 
 ```bash
-claude mcp add tokenless -- /path/to/tokenless-mcp --allow /path/to/papers
+claude mcp add pannier -- /path/to/pannier-mcp --allow /path/to/papers
 ```
 
 **Codex**
 
 ```bash
-codex mcp add tokenless -- /path/to/tokenless-mcp --allow /path/to/papers
+codex mcp add pannier -- /path/to/pannier-mcp --allow /path/to/papers
 ```
 
 Codex stops a tool after 60 seconds by default. For long PDFs, set `tool_timeout_sec` in `~/.codex/config.toml`:
 
 ```toml
-[mcp_servers.tokenless]
-command = "/path/to/tokenless-mcp"
+[mcp_servers.pannier]
+command = "/path/to/pannier-mcp"
 args = ["--allow", "/path/to/papers"]
 tool_timeout_sec = 300
 ```
@@ -63,7 +63,7 @@ For `codex exec`, where nobody can approve calls, add `default_tools_approval_mo
 **Antigravity**
 
 ```bash
-agy mcp add tokenless -- /path/to/tokenless-mcp --allow /path/to/papers
+agy mcp add pannier -- /path/to/pannier-mcp --allow /path/to/papers
 ```
 
 **Claude Desktop** (`claude_desktop_config.json`) **and Cursor** (`.cursor/mcp.json`)
@@ -71,8 +71,8 @@ agy mcp add tokenless -- /path/to/tokenless-mcp --allow /path/to/papers
 ```json
 {
   "mcpServers": {
-    "tokenless": {
-      "command": "/path/to/tokenless-mcp",
+    "pannier": {
+      "command": "/path/to/pannier-mcp",
       "args": ["--allow", "/path/to/papers"]
     }
   }
@@ -81,7 +81,7 @@ agy mcp add tokenless -- /path/to/tokenless-mcp --allow /path/to/papers
 
 **VS Code** (`.vscode/mcp.json`): the same entry under `servers` instead of `mcpServers`, with `"type": "stdio"`.
 
-Then ask, for example: *"Use tokenless to read contract.pdf. What is the notice period? Cite the page."*
+Then ask, for example: *"Use pannier to read contract.pdf. What is the notice period? Cite the page."*
 
 **Skill.** `integrations/skills/tokenless` tells an agent when to use the tools, how to react to each status and what not to claim.
 For Claude Code, copy it into your project:
@@ -144,9 +144,9 @@ answers equally well from the excerpts has not been measured.
 | Option | Default | |
 |---|---|---|
 | `--allow FOLDER` | none, required | Can be repeated. Includes subfolders |
-| `--data-dir FOLDER` | `~/.tokenless` or `TOKENLESS_HOME` | Shared with the `tokenless` command. Use the option: many clients do not pass on environment variables |
+| `--data-dir FOLDER` | `~/.tokenless` or `TOKENLESS_HOME` | Shared with the `pannier` command. Use the option: many clients do not pass on environment variables |
 | `--default-budget`, `--max-budget` | 2000, 20000 | |
-| `--model NAME` | estimate | Exact counts; needs `tokenless setup` |
+| `--model NAME` | estimate | Exact counts; needs `pannier setup` |
 | `--embedding-model NAME` | `bge-small-en-v1.5` | `none` turns semantic search off |
 | `--embed-limit N` | 200 | Longest document, in passages, that is prepared for hybrid search unasked |
 | `--packs SPACE` | no access | Context packs of this space. Can be repeated; new packs go to the first |
@@ -211,4 +211,4 @@ client that was not restarted.
 .venv/bin/python packages/mcp/examples/ask_pdf.py tests/fixtures/phase0/clean_report.pdf "What does the report say about costs?" 800
 ```
 
-Without MCP, use the `tokenless` command or `ContextEngine` (`CONTEXT_ENGINE.md`).
+Without MCP, use the `pannier` command or `ContextEngine` (`CONTEXT_ENGINE.md`).

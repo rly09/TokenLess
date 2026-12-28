@@ -1,4 +1,4 @@
-"""`tokenless pack` as a user types it, and a task that moves to another computer and AI tool."""
+"""`pannier pack` as a user types it, and a task that moves to another computer and AI tool."""
 
 from __future__ import annotations
 
@@ -200,7 +200,7 @@ def test_delete_and_unknown_packs(run: Run, tmp_path: Path) -> None:
 def test_the_program_lists_the_command(capsys: pytest.CaptureFixture[str]) -> None:
     with pytest.raises(SystemExit):
         main(["--help"])
-    assert "tokenless pack --help" in capsys.readouterr().out
+    assert "pannier pack --help" in capsys.readouterr().out
 
 
 @pytest.mark.parametrize("task", TASKS)

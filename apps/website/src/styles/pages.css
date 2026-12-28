@@ -2,26 +2,19 @@ main > section,
 main > ol {
   margin-top: var(--space);
 }
-main > .hero {
-  margin-top: 0;
-}
 .heading {
   display: grid;
-  gap: 20px;
+  gap: 14px;
   max-width: 760px;
-  margin-bottom: 56px;
+  margin-bottom: 48px;
 }
 .heading p,
 .prose p {
   color: var(--ink-2);
 }
 .heading p:not(.note) {
-  font-size: 1.1875rem;
-  line-height: 1.5;
-}
-.heading a,
-.prose a {
-  color: var(--ink);
+  font-size: 1.25rem;
+  line-height: 1.45;
 }
 
 /* A title on the left and what belongs to it on the right */
@@ -31,42 +24,15 @@ main > .hero {
   gap: 32px clamp(32px, 6vw, 96px);
   align-items: start;
 }
-.prose {
-  display: grid;
-  gap: 20px;
-}
-.split > .prose > p {
-  font-size: 1.1875rem;
-  line-height: 1.5;
-}
 .after {
-  margin-top: 18px;
+  margin-top: 16px;
   max-width: 44ch;
   color: var(--ink-2);
-}
-.after a {
-  color: var(--ink);
 }
 @media (max-width: 860px) {
   .split {
     grid-template-columns: 1fr;
   }
-}
-
-.band {
-  padding-block: clamp(72px, 9vw, 120px);
-  background: var(--panel);
-}
-.solid {
-  --ink: var(--on-solid);
-  --ink-2: var(--on-solid);
-  --edge: var(--on-solid);
-  background: var(--solid);
-  color: var(--on-solid);
-}
-.solid + .foot,
-main:has(> .solid:last-child) + .foot {
-  margin-top: 0;
 }
 
 .pair {
@@ -79,24 +45,30 @@ main:has(> .solid:last-child) + .foot {
     grid-template-columns: 1fr;
   }
   .pair .shot.short img {
-    aspect-ratio: 380 / 330;
+    aspect-ratio: 380 / 360;
     object-fit: cover;
     object-position: top;
   }
 }
 
-/* Other pages */
+/* The head of the other pages, with the corner of the bag */
 .page-head {
-  padding-top: clamp(56px, 8vw, 112px);
+  padding-block: clamp(48px, 7vw, 104px) clamp(56px, 7vw, 96px);
+  border-radius: 0 0 clamp(56px, 9vw, 128px) 0;
 }
 .page-head h1 {
-  font-size: clamp(2.5rem, 5.6vw, 5rem);
   max-width: 14em;
+  font-size: clamp(2.625rem, 6vw, 5.25rem);
 }
 .page-head .lead {
-  margin-top: 28px;
+  margin-top: 22px;
   max-width: 36em;
+  color: var(--ink-2);
 }
+.page-head .lead a {
+  color: var(--ink);
+}
+
 /* The workflow */
 .walk {
   counter-reset: step;
@@ -106,19 +78,29 @@ main:has(> .solid:last-child) + .foot {
   display: grid;
   grid-template-columns: 5fr 11fr;
   gap: 24px clamp(32px, 5vw, 80px);
-  padding-block: 0 clamp(80px, 9vw, 128px);
+  padding-block: 0 clamp(72px, 8vw, 112px);
 }
 .step h2 {
   display: flex;
-  gap: 0.55em;
+  align-items: center;
+  gap: 0.42em;
   align-self: start;
 }
 .step h2::before {
   content: counter(step);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.4em;
+  height: 1.3em;
+  border-radius: 5px 5px 0.5em 5px;
+  background: var(--bag);
+  color: var(--on-bag);
+  font-size: 0.8em;
 }
 .step-body {
   display: grid;
-  gap: 20px;
+  gap: 18px;
   max-width: 780px;
 }
 .step-body > p {
@@ -126,7 +108,7 @@ main:has(> .solid:last-child) + .foot {
 }
 .step-body h3 {
   margin-top: 20px;
-  font-size: 1.25rem;
+  font-size: 1.375rem;
 }
 @media (min-width: 861px) {
   .step h2 {
@@ -142,20 +124,27 @@ main:has(> .solid:last-child) + .foot {
 
 /* Lists */
 .rules {
-  display: grid;
-  gap: 20px;
-  font-size: 1.1875rem;
-  line-height: 1.5;
+  font-size: 1.3125rem;
+  font-weight: 540;
+  line-height: 1.35;
+}
+.rules li {
+  padding-block: 16px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.rules li:first-child {
+  padding-top: 8px;
 }
 .index li {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) 1fr;
   gap: 2px 28px;
-  padding-block: 10px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
 }
 .index a {
   justify-self: start;
-  font-weight: 560;
+  font-weight: 620;
 }
 .index span {
   color: var(--ink-2);

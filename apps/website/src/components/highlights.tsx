@@ -21,7 +21,7 @@ function Budget() {
       .map((one) => `out-${one.budget}`)
       .join(" ");
   return (
-    <div class="budget">
+    <div class="budget choice">
       <fieldset>
         <legend>Token budget</legend>
         {demo.renders.map(({ budget }) => (

@@ -1,0 +1,137 @@
+/* The design system of Pannier: colour, type, shape and motion (brand/README.md).
+   The desktop application, the side panel and the website all use this file. Change it here, then
+   run scripts/build_brand.py. tests/unit/test_ui_colours.py checks the contrast. */
+
+@font-face {
+  font-family: "Anek Latin";
+  src: url("fonts/anek-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Sheets: what lies in the frame */
+  --desk: #dbe4e1;
+  --panel: #edf2f0;
+  --ground: #f8faf9;
+  --raised: #ffffff;
+  --hover: #e9f0ed;
+  --active: #dce6e2;
+  --line: #d9e2df;
+  --line-strong: #b7c6c1;
+  --edge: #738a83; /* around a field: 3:1 against its ground */
+
+  /* Words */
+  --ink: #0d2420;
+  --ink-2: #41594f;
+  --ink-3: #50675e;
+
+  /* The frame: the bar of an application, the main action */
+  --frame: #0e3b36;
+  --frame-2: #1c4e48;
+  --on-frame: #eaf3f0;
+  --on-frame-2: #a5c5bd;
+  --solid: #0e3b36;
+  --solid-2: #1c4e48;
+  --on-solid: #ffffff;
+
+  /* The bag: what you carry. Chosen, quoted, marked or handed over, and nothing else */
+  --bag: #ffbe1a;
+  --bag-2: #f2ac00;
+  --bag-soft: #ffe9ad;
+  --bag-line: #a87500; /* where yellow alone would be too weak on a sheet */
+  --on-bag: #0d2420;
+
+  /* The reflector: something needs attention */
+  --reflector: #b5341c;
+  --reflector-soft: #fbe6e0;
+
+  --shadow: 0 1px 2px rgb(13 36 32 / 10%), 0 14px 36px rgb(13 36 32 / 18%);
+  --page-shadow: 0 0 0 1px rgb(13 36 32 / 10%), 0 3px 10px rgb(13 36 32 / 10%);
+
+  /* The shape of the bag: tight corners, and one that is cut away */
+  --control: 34px; /* height of buttons, fields and choices */
+  --round: 4px;
+  --shape-s: 4px 4px 11px 4px;
+  --shape-m: 4px 4px 20px 4px;
+  --shape-l: 6px 6px 36px 6px;
+
+  --ease: cubic-bezier(0.2, 0.75, 0.15, 1);
+  --quick: 0.14s;
+  --move: 0.4s;
+
+  /* The words of the application, the words of a document, and code */
+  --sans: "Anek Latin", "Segoe UI", system-ui, "Noto Sans", sans-serif;
+  --serif: ui-serif, "New York", "Iowan Old Style", Charter, Cambria, Georgia, serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+}
+
+/* The website and the side panel follow the system. The desktop application can also choose, so the
+   dark colours are written twice. A test compares both. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --desk: #071512;
+    --panel: #0c1e1a;
+    --ground: #112622;
+    --raised: #18312c;
+    --hover: #1b352f;
+    --active: #24423b;
+    --line: #22403a;
+    --line-strong: #3b5c54;
+    --edge: #6d8d84;
+    --ink: #eaf3f0;
+    --ink-2: #b2c9c2;
+    --ink-3: #98b2aa;
+    --frame: #0e3b36;
+    --frame-2: #1c4e48;
+    --on-frame: #eaf3f0;
+    --on-frame-2: #a5c5bd;
+    --solid: #eaf3f0;
+    --solid-2: #cfe0da;
+    --on-solid: #0d2420;
+    --bag: #ffbe1a;
+    --bag-2: #ffcd4d;
+    --bag-soft: #574414;
+    --bag-line: #ffbe1a;
+    --on-bag: #0d2420;
+    --reflector: #ff9b84;
+    --reflector-soft: #45251d;
+    --shadow: 0 0 0 1px rgb(0 0 0 / 30%), 0 16px 40px rgb(0 0 0 / 50%);
+    --page-shadow: 0 0 0 1px rgb(0 0 0 / 60%);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --desk: #071512;
+  --panel: #0c1e1a;
+  --ground: #112622;
+  --raised: #18312c;
+  --hover: #1b352f;
+  --active: #24423b;
+  --line: #22403a;
+  --line-strong: #3b5c54;
+  --edge: #6d8d84;
+  --ink: #eaf3f0;
+  --ink-2: #b2c9c2;
+  --ink-3: #98b2aa;
+  --frame: #0e3b36;
+  --frame-2: #1c4e48;
+  --on-frame: #eaf3f0;
+  --on-frame-2: #a5c5bd;
+  --solid: #eaf3f0;
+  --solid-2: #cfe0da;
+  --on-solid: #0d2420;
+  --bag: #ffbe1a;
+  --bag-2: #ffcd4d;
+  --bag-soft: #574414;
+  --bag-line: #ffbe1a;
+  --on-bag: #0d2420;
+  --reflector: #ff9b84;
+  --reflector-soft: #45251d;
+  --shadow: 0 0 0 1px rgb(0 0 0 / 30%), 0 16px 40px rgb(0 0 0 / 50%);
+  --page-shadow: 0 0 0 1px rgb(0 0 0 / 60%);
+}

@@ -1,6 +1,6 @@
 """For work on this repository: fetch the tokenizer vocabulary into .cache.
 
-Installed copies use `tokenless setup`, which this script shares its code with. It downloads a
+Installed copies use `pannier setup`, which this script shares its code with. It downloads a
 public vocabulary file, verifies its SHA-256, and sends no document data.
 """
 

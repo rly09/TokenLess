@@ -1,56 +1,41 @@
 /* Marked words. The colour is drawn as a picture, so that it can grow from the left. */
 mark {
-  background: linear-gradient(var(--active), var(--active)) no-repeat 0 / 100% 100%;
+  padding-inline: 2px;
+  margin-inline: -2px;
+  background: linear-gradient(var(--bag-soft), var(--bag-soft)) no-repeat 0 / 100% 100%;
   color: inherit;
-}
-.mark {
-  display: block;
-  flex: none;
-  fill: currentColor;
 }
 .kind {
   display: block;
-  font-size: 0.875rem;
-  opacity: 0.72;
+  font-size: 0.9375rem;
+  font-weight: 640;
 }
 
-/* Hero */
-.hero {
-  padding-top: clamp(40px, 5vw, 72px);
-}
-.opening {
-  display: grid;
-  grid-template-columns: 1fr 340px;
-  gap: 28px 48px;
-  align-items: end;
+/* The top of the page is the mark, in pieces: the frame, and the bag that hangs from it. */
+main > .hero {
+  margin-top: 0;
+  padding-block: clamp(28px, 4vw, 56px) clamp(56px, 6vw, 88px);
 }
 .opening h1 span {
   display: block;
 }
 .intro {
-  display: grid;
-  gap: 24px;
-  padding-bottom: 8px;
-}
-@media (max-width: 1160px) {
-  .opening {
-    grid-template-columns: 1fr;
-  }
-  .intro .lead {
-    max-width: 30em;
-  }
+  max-width: 31em;
+  margin-top: clamp(20px, 2.4vw, 32px);
+  color: var(--ink-2);
 }
 
-/* The playground: free field, pack, tools. The pack has the cells of the mark. */
+/* The playground: free field, rack with the bag, tools */
 .play {
-  --cell-w: 156px;
-  --cell-h: 118px;
+  --cell-w: 178px;
+  --cell-h: 92px;
+  --stem: 32px;
+  --bar: 24px;
   position: relative;
   display: grid;
   grid-template-columns: 1fr auto auto;
   align-items: center;
-  min-height: 460px;
-  margin-top: clamp(32px, 4vw, 56px);
+  margin-top: clamp(36px, 4vw, 60px);
 }
 .field {
   align-self: stretch;
@@ -58,75 +43,98 @@ mark {
   align-items: end;
   justify-content: space-between;
   gap: 16px;
-  margin-right: 40px;
+  margin-right: 32px;
 }
 .field [role="status"] {
-  font-size: 1.0625rem;
   color: var(--ink-2);
 }
 .again {
   position: relative;
   z-index: 4;
-  padding: 8px 0;
-  border: 0;
+  flex: none;
+  padding: 7px 20px 8px 16px;
+  border: 1px solid var(--on-frame-2);
+  border-radius: var(--shape-s);
   background: none;
   color: var(--ink);
-  font: 560 1.0625rem var(--sans);
+  font: 600 1.0625rem / 1.3 var(--sans);
   cursor: pointer;
+  transition: background var(--quick);
 }
-.again::after {
+.again:hover {
+  background: var(--frame-2);
+}
+.rack {
+  position: relative;
+  padding: calc(var(--bar) + 8px) 0 40px calc(var(--stem) + 8px);
+}
+.rack::before,
+.rack::after {
   content: "";
   position: absolute;
-  inset: auto 0 2px;
-  height: 4px;
-  background: currentColor;
-  transform-origin: left;
-  transition: transform var(--move) var(--ease);
+  top: 0;
+  left: 0;
+  background: var(--on-frame);
 }
-.again:hover::after {
-  transform: scaleX(0.4);
+.rack::before {
+  bottom: 0;
+  width: var(--stem);
+}
+.rack::after {
+  right: 0;
+  height: var(--bar);
+  border-top-right-radius: var(--bar);
 }
 .cells {
   display: grid;
-  grid-template-columns: repeat(3, var(--cell-w));
+  grid-template-columns: repeat(2, var(--cell-w));
   grid-auto-rows: var(--cell-h);
   gap: 6px;
+  padding: 12px;
+  border-radius: 0 0 92px 14px;
+  background: var(--bag);
 }
 .cells li {
-  background: var(--panel);
+  border-radius: 4px;
+  background: var(--bag-2);
 }
-/* The open cell is the sixth: the path of the context leads through it. */
-.cells li:nth-child(n + 6) {
-  grid-row: 3;
+.cells li:last-child {
+  --corner: 4px 4px 80px 4px;
+  border-radius: var(--corner);
 }
 .piece {
   position: relative;
   z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
   width: 100%;
   height: 100%;
-  padding: 12px 14px;
-  border: 2px solid var(--ink);
-  background: var(--ground);
-  color: var(--ink);
-  font: 0.875rem / 1.32 var(--sans);
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 4px 4px 18px 4px;
+  background: var(--on-frame);
+  color: var(--on-bag);
+  font: 0.9375rem / 1.25 var(--sans);
   text-align: start;
   cursor: grab;
   transition:
     background var(--quick),
-    color var(--quick);
+    border-radius var(--move) var(--ease);
 }
 .piece strong {
-  font-weight: 640;
+  font-weight: 680;
 }
 .piece.in {
-  background: var(--ink);
-  color: var(--ground);
+  border-radius: var(--corner, 4px);
+  background: color-mix(in srgb, var(--bag) 38%, white);
 }
 .piece:is(:hover, :focus-visible) {
   z-index: 3;
+}
+.cells .piece:focus-visible {
+  outline: 3px solid var(--on-bag);
+  outline-offset: -5px;
 }
 .piece.held {
   z-index: 5;
@@ -143,9 +151,9 @@ mark {
 }
 .lines path {
   fill: none;
-  stroke: var(--ink);
-  stroke-width: var(--bar);
-  stroke-linejoin: miter;
+  stroke: var(--frame-2);
+  stroke-width: 10px;
+  stroke-linejoin: round;
 }
 .reach {
   opacity: 0;
@@ -155,7 +163,7 @@ mark {
   opacity: 1;
 }
 .packet {
-  fill: var(--ground);
+  fill: var(--bag);
   opacity: 0;
 }
 .packet.on {
@@ -163,78 +171,105 @@ mark {
 }
 .tools {
   flex-direction: column;
-  gap: 8px;
-  margin-left: 88px;
+  gap: 6px;
+  margin-left: 84px;
 }
-.tools input:checked ~ span {
-  color: var(--ink);
-}
-fieldset.tools label {
+.tools label {
   display: flex;
   align-items: center;
   gap: 16px;
-  min-height: 56px;
+  min-height: 60px;
 }
-fieldset.tools label span {
+.tools label span {
   white-space: nowrap;
-  padding: 4px 0;
-  font-size: 1.375rem;
-  font-weight: 560;
-  letter-spacing: -0.015em;
+  color: var(--ink-2);
+  font-size: 1.5rem;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+  transition: color var(--quick);
 }
-fieldset.tools label span::after {
-  display: none;
+.tools label:hover span,
+.tools input:checked ~ span {
+  color: var(--ink);
+}
+.tools input:focus-visible ~ span {
+  outline: 2px solid var(--ink);
+  outline-offset: 5px;
+}
+.copy-of-pack {
+  flex: none;
+  overflow: hidden;
+  border-radius: 4px 4px 18px 6px;
 }
 .copy-of-pack rect {
-  fill: var(--active);
+  fill: var(--frame-2);
   transition: fill var(--quick);
 }
 .copy-of-pack rect.in {
-  fill: var(--ink);
+  fill: var(--bag);
 }
-@media (max-width: 1240px) {
+@media (max-width: 1300px) {
   .play {
-    --cell-w: 132px;
-    --cell-h: 124px;
+    --cell-w: 156px;
+    --cell-h: 96px;
+  }
+  .tools {
+    margin-left: 60px;
   }
   .piece {
-    padding: 10px 11px;
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
   }
 }
-@media (max-width: 1080px) {
+@media (max-width: 1140px) {
   .play {
-    --cell-w: min(156px, (100vw - 2 * var(--gutter) - 40px) / 3);
-    --cell-h: 112px;
+    --stem: 24px;
+    --bar: 20px;
+    --cell-w: min(200px, (100vw - 2 * var(--gutter) - 104px) / 2);
+    --cell-h: 88px;
     grid-template-columns: 1fr;
     gap: 28px;
-    max-width: 560px;
+    max-width: 480px;
   }
   .field {
-    height: 420px;
+    height: 460px;
     margin: 0;
+  }
+  .rack {
+    justify-self: start;
+    padding-bottom: 24px;
   }
   .tools {
     margin: 0 40px 0 0;
     gap: 0;
   }
-  fieldset.tools label {
+  .tools label {
     justify-content: space-between;
     flex-direction: row-reverse;
   }
 }
+/* On a phone, a part shows its kind. Its text is still there for screen readers. */
 @media (max-width: 560px) {
   .play {
-    --cell-h: 62px;
+    --stem: 18px;
+    --bar: 15px;
+    --cell-w: calc((100vw - 2 * var(--gutter) - 92px) / 2);
+    --cell-h: 50px;
+  }
+  .cells {
+    padding: 8px;
+    border-bottom-right-radius: 44px;
+  }
+  .cells li:last-child {
+    --corner: 4px 4px 36px 4px;
   }
   .field {
-    height: 284px;
+    height: 300px;
   }
   .piece {
     justify-content: center;
     padding: 6px 9px;
-    font-size: 0.875rem;
-    line-height: 1.15;
+    font-size: 0.9375rem;
+    line-height: 1.1;
   }
   .piece span {
     position: absolute;
@@ -247,24 +282,21 @@ fieldset.tools label span::after {
 
 @media (max-width: 360px) {
   .piece {
-    padding: 6px 4px;
-    font-size: 0.6875rem;
+    padding: 6px;
+    font-size: 0.8125rem;
   }
 }
 
 /* The first seconds. Without a script, or if it fails, everything appears by itself. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .opening h1 span {
-    animation: rise 0.9s var(--ease) backwards;
+    animation: rise 0.8s var(--ease) backwards;
   }
   .opening h1 span + span {
     animation-delay: 0.12s;
   }
-  .intro > * {
-    animation: enter 0.7s var(--ease) 0.4s backwards;
-  }
-  .intro > * + * {
-    animation-delay: 0.5s;
+  .intro {
+    animation: appear 0.6s 0.4s backwards;
   }
   .play {
     animation: appear var(--slow) 0.5s backwards;
@@ -276,17 +308,11 @@ fieldset.tools label span::after {
 @keyframes rise {
   from {
     clip-path: inset(0 -5% 100%);
-    transform: translateY(0.5em);
+    transform: translateY(0.4em);
   }
   to {
     clip-path: inset(-10% -5% -25%);
     transform: none;
-  }
-}
-@keyframes enter {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
   }
 }
 @keyframes appear {
@@ -295,41 +321,55 @@ fieldset.tools label span::after {
   }
 }
 
-/* The problem, in one sentence that fills with ink */
+/* The problem, on a bag as wide as the page. It hangs from the frame above, beside its stem. */
+main > .statement {
+  --stem: clamp(20px, 8vw, 128px);
+  position: relative;
+  margin: 0;
+  padding: clamp(8px, 1.1vw, 16px) 0 clamp(20px, 4vw, 64px)
+    calc(var(--stem) + clamp(8px, 1.1vw, 16px));
+}
+.statement::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--stem);
+  background: var(--frame);
+}
 .statement h2 {
-  max-width: 13em;
-  font-size: clamp(2.25rem, 7vw, 5.75rem);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  padding: clamp(48px, 9vw, 150px) clamp(20px, 6vw, 96px) clamp(80px, 11vw, 180px);
+  border-radius: 0 0 clamp(84px, 20vw, 320px) clamp(8px, 1.6vw, 24px);
+  background: var(--bag);
+  color: var(--on-bag);
+  font-size: clamp(2.375rem, 7.4vw, 6.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
 }
 .statement h2 span {
   transition: color var(--move);
 }
 .statement h2.dry span:not(.wet) {
-  color: var(--line-strong);
+  color: color-mix(in srgb, var(--on-bag) 26%, var(--bag));
 }
+
 /* Four scenes */
-.flow {
-  background: var(--panel);
-  padding-block: var(--space);
-}
 .flow-steps {
   display: grid;
-  gap: 104px;
+  gap: 96px;
 }
 .flow-steps > li {
   display: grid;
-  gap: 32px;
+  gap: 28px;
 }
 .flow-steps h2 {
-  font-size: clamp(2.25rem, 4.4vw, 3.75rem);
+  font-size: clamp(2.375rem, 4.4vw, 4rem);
 }
 .flow-steps h2 a {
   text-decoration: none;
 }
 .step-text p {
-  margin-top: 8px;
-  font-size: 1.125rem;
+  margin-top: 4px;
+  font-size: 1.1875rem;
   color: var(--ink-2);
 }
 .scene {
@@ -338,10 +378,10 @@ fieldset.tools label span::after {
   align-content: center;
   gap: 32px;
 }
-/* A line between the two halves of a picture */
+/* A strap between the two halves of a picture */
 .scene:is(.import, .organize) {
   grid-template-columns: 1fr 1.25fr;
-  gap: 88px;
+  gap: 80px;
 }
 .scene:is(.import, .organize) > :last-child {
   position: relative;
@@ -349,49 +389,63 @@ fieldset.tools label span::after {
 .scene:is(.import, .organize) > :last-child::before {
   content: "";
   position: absolute;
-  top: calc(50% - var(--bar) / 2);
+  top: calc(50% - var(--strap) / 2);
   right: 100%;
-  width: 88px;
-  height: var(--bar);
-  background: var(--ink);
+  width: 80px;
+  height: var(--strap);
+  background: var(--solid);
   transform-origin: left;
 }
 .files {
   display: grid;
-  gap: 12px;
-  border-right: var(--bar) solid var(--ink);
+  gap: 8px;
 }
 .files li {
-  padding: 28px 18px;
-  border: 2px solid var(--ink);
-  background: var(--ground);
+  padding: 26px 18px;
+  border-radius: var(--shape-m);
+  background: var(--active);
   font: 0.875rem / 1.4 var(--mono);
   overflow-wrap: anywhere;
 }
-.stored,
-.made {
+.stored {
   display: grid;
-  gap: 28px;
-  padding: 36px;
-  background: var(--solid);
-  color: var(--on-solid);
+  gap: 24px;
+  padding: 34px 36px 44px;
+  border-radius: 6px 6px 60px 6px;
+  background: var(--block);
+  color: var(--on-frame);
 }
 .stored strong {
   display: block;
-  font-size: 1.125rem;
-  font-weight: 560;
-  line-height: 1.35;
+  font-size: 1.25rem;
+  font-weight: 640;
+  line-height: 1.3;
 }
 .stored span {
-  font-size: 0.875rem;
-  opacity: 0.72;
+  font-size: 1rem;
+  color: var(--on-frame-2);
+}
+/* A pack is a bag on its rack. */
+.made {
+  display: grid;
+  gap: 22px;
+  padding: 40px 40px 60px 34px;
+  border-radius: 0 0 76px 10px;
+  background: var(--bag);
+  color: var(--on-bag);
+}
+.made::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--rail) - var(--gap)) 0 auto;
+  height: var(--rail);
+  border-top-right-radius: var(--rail);
+  background: var(--solid);
 }
 .made p {
-  font-size: 1.1875rem;
-  line-height: 1.4;
-}
-.scene blockquote {
-  padding-right: 24px;
+  font-size: 1.3125rem;
+  font-weight: 560;
+  line-height: 1.3;
 }
 blockquote p {
   font: 1.25rem / 1.5 var(--serif);
@@ -399,27 +453,30 @@ blockquote p {
 blockquote footer,
 .hits span {
   margin-top: 8px;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   color: var(--ink-2);
 }
 .asked {
-  padding-bottom: 16px;
-  border-bottom: var(--bar) solid var(--ink);
-  font-size: clamp(1.5rem, 3vw, 2.5rem);
-  font-weight: 560;
-  letter-spacing: -0.025em;
+  padding: 18px 26px 19px;
+  border: 2px solid var(--solid);
+  border-radius: 6px 6px 30px 6px;
+  background: var(--raised);
+  font-size: clamp(1.375rem, 2.8vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.012em;
   line-height: 1.2;
 }
 .hits {
   display: grid;
-  gap: 28px;
+  gap: 26px;
+  padding-inline: 28px 0;
 }
 .hits p {
   font: 1.1875rem / 1.5 var(--serif);
 }
 .hits span {
   display: block;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 /* The same panel before and after the click */
 .scene.transfer > * {
@@ -441,27 +498,40 @@ blockquote footer,
     grid-template-columns: 1fr;
     gap: 40px;
   }
+  .scene.organize {
+    gap: 60px;
+  }
   .scene:is(.import, .organize) > :last-child::before {
     inset: auto auto 100% 28px;
-    width: var(--bar);
+    width: var(--strap);
     height: 40px;
     transform-origin: top;
   }
+  .scene.organize > :last-child::before {
+    bottom: calc(100% + var(--rail) + var(--gap));
+  }
   .files {
     grid-template-columns: 1fr 1fr;
-    border: solid var(--ink);
-    border-width: 0 0 var(--bar);
   }
   .files li {
     padding: 14px 12px;
     font-size: 0.75rem;
+  }
+  .stored,
+  .made {
+    padding: 28px 26px 44px;
+  }
+  .hits {
+    padding-inline: 0;
   }
 }
 
 /* With enough room, the scenes stay in place and scrolling goes through them. */
 .flow.pinned {
   height: 440vh;
-  padding: 0;
+}
+main > .flow.pinned {
+  margin-top: 0;
 }
 .pinned > .wide {
   position: sticky;
@@ -475,18 +545,19 @@ blockquote footer,
   position: relative;
   grid-template-columns: 4fr 8fr;
   grid-template-rows: repeat(4, 1fr);
-  gap: 0 80px;
+  gap: 0 72px;
 }
+/* The stem of the rack, filled as far as the reader has come */
 .pinned .flow-steps::before,
 .pinned .flow-steps::after {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
-  width: var(--bar);
+  width: var(--rail);
   background: var(--active);
 }
 .pinned .flow-steps::after {
-  background: var(--ink);
+  background: var(--solid);
   transform: scaleY(var(--done, 0));
   transform-origin: top;
 }
@@ -496,15 +567,20 @@ blockquote footer,
 .pinned .step-text {
   grid-column: 1;
   align-self: center;
-  padding-left: 48px;
+  padding: 16px 20px 18px 26px;
+  margin-left: calc(var(--rail) + var(--gap));
+  border-radius: 0 6px 34px 6px;
   color: var(--ink-3);
-  transition: color var(--move);
+  transition:
+    background var(--quick),
+    color var(--quick);
 }
 .pinned .step-text p {
   color: inherit;
 }
 .pinned .on .step-text {
-  color: var(--ink);
+  background: var(--bag);
+  color: var(--on-bag);
 }
 .pinned .scene {
   grid-area: 1 / 2 / 5 / 3;
@@ -522,9 +598,6 @@ blockquote footer,
   opacity: 1;
   transform: none;
   transition-delay: 0.12s;
-}
-.pinned .on ~ li .scene {
-  transform: translateY(32px);
 }
 .pinned > .wide li:has(~ .on) .scene {
   transform: translateY(-32px);
@@ -552,16 +625,18 @@ blockquote footer,
   clip-path: inset(0 -1% -20% 0);
   transition: clip-path var(--slow) steps(24);
 }
+/* A block swings in under its rail. */
 .live :is(.stored, .made) {
-  transition: clip-path var(--move) 0.35s var(--ease);
-  clip-path: inset(0 0 0 -88px);
+  transform-origin: 0 0;
+  transition:
+    opacity var(--quick) 0.4s,
+    transform 0.6s 0.4s var(--ease);
 }
 .live li:nth-child(2),
 .live .made > :nth-child(2) {
   --turn: 1;
 }
-.live li:nth-child(3),
-.live .made > :nth-child(3) {
+.live li:nth-child(3) {
   --turn: 2;
 }
 .live .on :is(.stored li, .hits li, .made > *) {
@@ -592,7 +667,8 @@ blockquote footer,
   transform: scale(0, 1);
 }
 .live > li:not(.on) :is(.stored, .made) {
-  clip-path: inset(0 100% 0 -88px);
+  opacity: 0;
+  transform: rotate(3deg);
 }
 .live > li:not(.on) .asked span {
   clip-path: inset(0 100% -20% 0);
@@ -601,51 +677,26 @@ blockquote footer,
   background-size: 0 100%;
 }
 @media (max-width: 640px) {
-  .live :is(.stored, .made) {
-    clip-path: inset(-40px 0 0);
-  }
-  .live > li:not(.on) :is(.stored, .made) {
-    clip-path: inset(-40px 0 100%);
-  }
   .live > li:not(.on) .scene > ::before {
     transform: scale(1, 0);
   }
 }
 
 .tested {
-  margin-top: 72px;
+  margin-top: 64px;
 }
 
 /* Three windows. Each place is a transform, so that changing it costs no layout. */
-.showcase fieldset {
-  gap: 8px clamp(20px, 3.4vw, 48px);
+.showcase {
+  container-type: inline-size;
 }
 .showcase fieldset label span {
-  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
-  font-weight: 580;
-  font-stretch: 108%;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-.showcase fieldset label:not(:hover) input:not(:checked) + span {
-  color: var(--ink-3);
-}
-/* What lies behind steps back. */
-.deck > * {
-  border-radius: var(--round-out);
-  background: var(--ground);
-}
-.deck picture {
-  display: block;
-  opacity: 0.4;
-  transition: opacity var(--move);
-}
-.deck > :hover picture {
-  opacity: 0.7;
+  padding-inline: 18px 30px;
+  font-size: clamp(1.1875rem, 1.9vw, 1.5rem);
 }
 .captions {
-  margin-block: 14px 40px;
-  font-size: 1.0625rem;
+  margin-block: 18px 36px;
+  font-size: 1.1875rem;
   color: var(--ink-2);
 }
 .captions a {
@@ -659,18 +710,26 @@ blockquote footer,
 #features .heading {
   margin-bottom: 28px;
 }
-.showcase {
-  container-type: inline-size;
-}
+/* What lies behind steps back. */
 .deck > * {
   position: absolute;
   top: 0;
   left: 0;
   z-index: 1;
   width: 74cqw;
+  border-radius: 6px 6px 28px 6px;
+  background: var(--ground);
   transform-origin: 0 50%;
   transition: transform var(--slow) var(--ease);
   cursor: pointer;
+}
+.deck picture {
+  display: block;
+  opacity: 0.45;
+  transition: opacity var(--move);
+}
+.deck > :hover picture {
+  opacity: 0.75;
 }
 .deck > :not([data-front="desktop"]) {
   width: 27cqw;
@@ -718,8 +777,9 @@ blockquote footer,
   transform: translate(76cqw, 2cqw) scale(0.86);
 }
 @media (max-width: 760px) {
-  .showcase fieldset {
-    gap: 4px 20px;
+  .showcase fieldset label span {
+    padding-inline: 12px 18px;
+    font-size: 1.0625rem;
   }
   .deck {
     height: auto;
@@ -754,127 +814,105 @@ blockquote footer,
   }
 }
 
-/* A house with one open door, as the mark has one open cell */
-.house {
-  display: grid;
-  grid-template-columns: 1.7fr 1fr;
-  align-items: center;
-}
-.walls {
+/* Four bags on the rail at home, and the one that you take along */
+.hooks {
   position: relative;
-  padding: clamp(36px, 6vw, 88px);
+  display: grid;
+  grid-template-columns: 4fr 1.15fr;
+  gap: 0 clamp(40px, 7vw, 104px);
+  padding-top: calc(var(--rail) + var(--gap));
 }
-.walls i {
+.hooks .bar {
   position: absolute;
-  background: var(--ink);
+  inset: 0 0 auto;
+  height: var(--rail);
+  border-top-right-radius: var(--rail);
+  background: var(--solid);
   transform-origin: 0 0;
 }
-.top-wall,
-.bottom-wall {
-  inset-inline: 0;
-  height: var(--bar);
-}
-.top-wall,
-.left-wall {
-  top: 0;
-}
-.bottom-wall {
-  bottom: 0;
-}
-.left-wall {
-  bottom: 0;
-  left: 0;
-  width: var(--bar);
-}
-.right-wall {
-  top: 0;
-  right: 0;
-  width: var(--bar);
-  height: calc(50% - 56px);
-}
-.right-wall.low {
-  top: auto;
-  bottom: 0;
-}
-.walls li {
-  font-size: clamp(1.75rem, 4.6vw, 3.75rem);
-  font-weight: 580;
-  font-stretch: 108%;
-  letter-spacing: -0.03em;
-  line-height: 1.16;
-}
-.door {
+.hooks ul {
   position: relative;
-  padding-left: clamp(88px, 12vw, 160px);
-  font-size: 1.1875rem;
-  line-height: 1.45;
-  color: var(--ink-2);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
 }
-.door strong {
-  display: block;
-  font-weight: 620;
-  color: var(--ink);
-}
-.door::before {
+/* The edge of the computer */
+.hooks ul::after {
   content: "";
   position: absolute;
-  top: calc(50% - 2px);
-  left: -64px;
-  width: calc(clamp(88px, 12vw, 160px) + 40px);
-  height: 4px;
-  background: var(--ink);
-  transform-origin: left;
+  inset: 14px calc(clamp(40px, 7vw, 104px) / -2) 0 auto;
+  border-right: 2px dashed var(--edge);
+}
+.hooks :is(li, p) {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  min-height: clamp(180px, 21vw, 280px);
+  padding: 24px 24px 26px 20px;
+  border-radius: 0 0 56px 8px;
+  background: var(--block);
+  color: var(--on-frame);
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 660;
+  line-height: 1.1;
+}
+.hooks li:nth-child(2) {
+  min-height: clamp(220px, 26vw, 348px);
+}
+.hooks li:nth-child(3) {
+  min-height: clamp(150px, 16vw, 216px);
+}
+.hooks li {
+  align-self: start;
+}
+.hooks p {
+  align-self: start;
+  background: var(--bag);
+  color: var(--on-bag);
+  font-size: 1.1875rem;
+  font-weight: 460;
+  line-height: 1.3;
+}
+.hooks strong {
+  display: block;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 680;
+  line-height: 1.1;
 }
 .local > .note {
   margin-top: 32px;
   max-width: 62ch;
 }
-@media (max-width: 760px) {
-  .house {
+@media (max-width: 860px) {
+  .hooks {
     grid-template-columns: 1fr;
+    gap: 40px;
   }
-  .right-wall {
-    height: auto;
-    bottom: 0;
+  .hooks ul {
+    grid-template-columns: 1fr 1fr;
   }
-  .walls .right-wall.low {
-    display: none;
+  .hooks ul::after {
+    inset: auto 0 -21px;
+    border: 0;
+    border-bottom: 2px dashed var(--edge);
   }
-  .bottom-wall {
-    right: calc(100% - 40px);
+  .hooks :is(li, li:nth-child(n)) {
+    min-height: 124px;
   }
-  .bottom-wall::after {
-    content: "";
-    position: absolute;
-    left: 104px;
-    width: calc(100vw - 2 * var(--gutter) - 104px);
-    height: 100%;
-    background: var(--ink);
-  }
-  .door {
-    padding: 56px 0 0 40px;
-  }
-  .door::before {
-    top: -36px;
-    left: 70px;
-    width: 4px;
-    height: 84px;
-    transform-origin: top;
+  .hooks p {
+    min-height: 124px;
   }
 }
 
-.source .heading {
-  margin-bottom: 40px;
+.source {
+  padding-block: clamp(72px, 9vw, 120px) clamp(32px, 4vw, 48px);
 }
 .source .command {
-  max-width: 640px;
-  border-color: var(--edge);
-  background: none;
+  max-width: 680px;
 }
-.source .copy {
-  color: inherit;
+.source .run {
+  background: var(--frame-2);
 }
-.source .copy:is(:hover, :active) {
-  background: var(--on-solid);
-  color: var(--solid);
+main:has(> .source:last-child) + .foot {
+  margin-top: 0;
 }

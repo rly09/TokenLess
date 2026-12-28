@@ -410,7 +410,7 @@ def _lock(folder: Path) -> FolderLock:
     except BlockingIOError as error:
         raise AppError(
             AppErrorCode.ALREADY_RUNNING,
-            "TokenLess is already running with this library. Use its open window, or close it.",
+            "Pannier is already running with this library. Use its open window, or close it.",
         ) from error
     except OSError as error:
         raise _storage_failed() from error

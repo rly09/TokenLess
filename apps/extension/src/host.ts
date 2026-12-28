@@ -1,4 +1,4 @@
-/** The connection to the installed TokenLess: a process that the browser starts for this extension
+/** The connection to the installed Pannier: a process that the browser starts for this extension
  *  only, and ends with the panel. No port, no address, no network (docs/BROWSER_EXTENSION.md). */
 
 import {
@@ -120,7 +120,7 @@ export class HostService implements ContextService {
     });
     const hello = await this.#send<Hello>("hello", {});
     if (hello.protocol !== PROTOCOL) {
-      throw new ServiceError("PROTOCOL_MISMATCH", "Update the extension and TokenLess.");
+      throw new ServiceError("PROTOCOL_MISMATCH", "Update the extension and Pannier.");
     }
     return hello;
   }
@@ -129,17 +129,17 @@ export class HostService implements ContextService {
     const id = ++this.#last;
     return new Promise<Result>((resolve, reject) => {
       const timer = setTimeout(
-        () => this.#close(broken("TokenLess did not answer in time.")),
+        () => this.#close(broken("Pannier did not answer in time.")),
         this.#wait,
       );
       this.#waiting.set(id, { parts: [], resolve: resolve as Waiting["resolve"], reject, timer });
       try {
-        if (!this.#port) throw broken("The connection to TokenLess was closed.");
+        if (!this.#port) throw broken("The connection to Pannier was closed.");
         this.#port.postMessage({ v: PROTOCOL, id, method, params });
       } catch (error) {
         clearTimeout(timer);
         this.#waiting.delete(id);
-        reject(error instanceof ServiceError ? error : broken("TokenLess could not be reached."));
+        reject(error instanceof ServiceError ? error : broken("Pannier could not be reached."));
       }
     });
   }
@@ -180,15 +180,15 @@ const broken = (message: string) => new ServiceError("CONNECTION", message);
 /** The browser gives its reason as an English sentence only. An unknown one gets a general answer. */
 function disconnected(reason: string): ServiceError {
   if (reason.includes("not found")) {
-    return new ServiceError("NOT_INSTALLED", "TokenLess is not connected to this browser.");
+    return new ServiceError("NOT_INSTALLED", "Pannier is not connected to this browser.");
   }
   if (reason.includes("forbidden")) {
     return broken("The connection was made for another version of this extension.");
   }
-  return broken("TokenLess stopped, or could not be started.");
+  return broken("Pannier stopped, or could not be started.");
 }
 
-export function installedTokenLess(): HostService {
+export function installedPannier(): HostService {
   return new HostService(
     () => chrome.runtime.connectNative(HOST),
     () => chrome.runtime.lastError?.message ?? "",

@@ -13,6 +13,7 @@ Adopted in Phase 0: Python 3.11+, pypdfium2 5.16.0, tiktoken 0.14.0, pytest, Hyp
 | Core engine | Python | Strong PDF/OCR/ML ecosystem |
 | Local API for other clients | FastAPI | Planned. The desktop application has its own private service |
 | PDF extraction | pypdfium2 5.16.0, with pypdf 7.4.2 and fontTools 4.69.1 for glyph names | Permissive licenses; notices must be shipped. See ADR-008 |
+| Typeface | Anek Latin, variable, Latin letters only | SIL Open Font License 1.1; its text is shipped with it. `brand/README.md` |
 | Parser comparison | PyMuPDF 1.28.2 | Development only, never shipped: AGPL or commercial license |
 | Layout parsing | Docling, evaluated behind adapter | Use where layout fidelity is needed |
 | OCR | Tesseract initially; evaluate PaddleOCR | OCR quality and local resource use matter |

@@ -1,4 +1,4 @@
-/** What the panel asks TokenLess. The rules of packs, the search, the text and the counts are in the
+/** What the panel asks Pannier. The rules of packs, the search, the text and the counts are in the
  *  Python package (tokenless_context.browser.requests). The panel only shows them. */
 
 export interface PackSummary {
@@ -85,7 +85,7 @@ export interface ContextService {
   openFile(file: File): Promise<Opened>;
   get(pack: string): Promise<PackView>;
   find(question: string): Promise<Matches>;
-  /** `withText` only for the preview: the text does not leave TokenLess before. */
+  /** `withText` only for the preview: the text does not leave Pannier before. */
   prepare(selection: Selection, withText: boolean): Promise<Prepared>;
 }
 

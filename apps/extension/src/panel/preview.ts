@@ -22,15 +22,12 @@ export async function showPreview(app: App, opened: PackView): Promise<View> {
   });
   const missing = `${plural(prepared.left_out, "part")} of your selection did not fit into the budget. The text names what is missing.`;
   return {
+    step: "Preview",
+    opened: pack,
     view: [
       h(
         "header",
         { class: "head" },
-        h(
-          "button",
-          { type: "button", class: "back", click: () => void app.pack(pack) },
-          "← Selection",
-        ),
         h("h1", {}, "Preview"),
         h("p", { class: "faint" }, "Exactly this text is inserted or copied."),
       ),

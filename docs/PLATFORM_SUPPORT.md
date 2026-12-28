@@ -73,7 +73,7 @@ The PDF is a small generated report, and the MCP client is a script, not an AI a
 
 | Part | Linux x64 | Linux arm64 | Windows x64 | macOS arm64 |
 |---|---|---|---|---|
-| Format, storage, text within a budget, form, `tokenless pack`, MCP tools | CI | CI | CI, except the test of file permissions | CI |
+| Format, storage, text within a budget, form, `pannier pack`, MCP tools | CI | CI | CI, except the test of file permissions | CI |
 | Installed from wheels: create, export, import, verify, render, load through MCP | CI | Not run | CI | CI |
 | Five sample tasks through three MCP sessions, and through files, **played by a script** | CI | CI | CI | CI |
 | The same five tasks with a real model in two agents | **Not done** | **Not done** | **Not done** | **Not done** |
@@ -122,7 +122,7 @@ and is not exact there (`SECURITY_PRIVACY.md`, section 11). The test now stays f
 | Part | Result |
 |---|---|
 | Side panel | Passed in Chrome 159 and Brave on macOS arm64, 2026-12-25, by an automatic test that is not in CI. Windows, Linux and Edge: not run |
-| Connection to the installed TokenLess | Passed in the same test with Chrome 159 and Brave on macOS arm64. **Windows and Linux: `tokenless browser install` refuses, because it was not tried there.** Edge: not run |
+| Connection to the installed Pannier | Passed in the same test with Chrome 159 and Brave on macOS arm64. **Windows and Linux: `pannier browser install` refuses, because it was not tried there.** Edge: not run |
 | Insertion on ChatGPT without an account | Passed on the real website in Chrome 159 and Brave, macOS arm64, 2026-12-25 |
 | Insertion on ChatGPT and on Claude with an account | Passed on the real websites in Chrome 159, macOS arm64, 2026-12-25, **by hand**. In Brave on test pages only |
 | Insertion on Gemini and Perplexity without an account | Passed on the real websites in Chrome 159 and Brave, macOS arm64, 2026-12-25. Very long texts are cut off by Gemini and refused by Perplexity |

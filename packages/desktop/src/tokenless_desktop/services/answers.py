@@ -1,4 +1,4 @@
-"""The place where a local language model can be connected. TokenLess ships none (ADR-024)."""
+"""The place where a local language model can be connected. Pannier ships none (ADR-024)."""
 
 from __future__ import annotations
 

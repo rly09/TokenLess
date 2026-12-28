@@ -1,7 +1,7 @@
 """Run a small BERT sentence encoder on the CPU with numpy.
 
 A general runtime such as ONNX Runtime would be faster, but has no build for every Python version
-that TokenLess supports. The weights are read from safetensors, a format that cannot contain code.
+that Pannier supports. The weights are read from safetensors, a format that cannot contain code.
 """
 
 from __future__ import annotations

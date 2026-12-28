@@ -1,20 +1,17 @@
 import type { ComponentChildren } from "preact";
-import { address, asset, LICENSE, REPOSITORY, source, TITLE } from "../site.ts";
+import { address, asset, LICENSE, REPOSITORY, SLOGAN, source, TITLE } from "../site.ts";
 
-const LOGO_RATIO = 103.79 / 16;
+const LOGO_RATIO = 77.23 / 16;
 
 function Logo({ height }: { height: number }) {
-  // From 24 px high, brand/README.md asks for the primary logo, one file for each ground.
+  // Head and foot are spruce in both themes, so the logo is always the one for dark grounds.
   return (
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset={asset("logo-on-dark.svg")} />
-      <img
-        src={asset("logo-on-light.svg")}
-        alt="TokenLess"
-        height={height}
-        width={Math.round(height * LOGO_RATIO)}
-      />
-    </picture>
+    <img
+      src={asset("logo-on-dark.svg")}
+      alt="Pannier"
+      height={height}
+      width={Math.round(height * LOGO_RATIO)}
+    />
   );
 }
 
@@ -44,10 +41,10 @@ const GitHub = () => (
 
 function Header({ path }: { path: string }) {
   return (
-    <header class="top">
+    <header class="top frame">
       <div class="wide">
         <a class="logo" href="/" aria-current={path === "/" ? "page" : undefined}>
-          <Logo height={24} />
+          <Logo height={28} />
         </a>
         <nav aria-label="Main">
           <ul class="links">
@@ -68,9 +65,9 @@ function Header({ path }: { path: string }) {
 
 function Footer() {
   return (
-    <footer class="foot">
+    <footer class="foot frame">
       <div class="wide">
-        <Logo height={32} />
+        <Logo height={80} />
         <a href={source("LICENSE")}>{LICENSE} license</a>
         <p>
           An independent project, not endorsed by the makers of the AI tools it names. No cookies,
@@ -91,7 +88,7 @@ type Props = {
 };
 
 export function Layout({ title, description, path, hidden, children }: Props) {
-  const name = title ? `${title} – ${TITLE}` : `${TITLE} – Your context. Across every AI.`;
+  const name = title ? `${title} – ${TITLE}` : `${TITLE} – ${SLOGAN}`;
   const data = {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
@@ -114,8 +111,7 @@ export function Layout({ title, description, path, hidden, children }: Props) {
           <link rel="canonical" href={address(path)} />
         )}
         <meta name="color-scheme" content="light dark" />
-        <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-        <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content="#0e3b36" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={TITLE} />
         <meta property="og:title" content={name} />
@@ -124,7 +120,7 @@ export function Layout({ title, description, path, hidden, children }: Props) {
         <meta property="og:image" content={address(asset("og.png"))} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="TokenLess. Your context. Across every AI." />
+        <meta property="og:image:alt" content={`${TITLE}. ${SLOGAN}`} />
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />

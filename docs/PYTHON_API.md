@@ -73,10 +73,10 @@ if __name__ == "__main__":
         print(result.prompt)  # passages with page marks and the question
 ```
 
-`EstimatedCounter` is an approximation, and its results say so. For exact counts of OpenAI models, run `tokenless setup` once and use
+`EstimatedCounter` is an approximation, and its results say so. For exact counts of OpenAI models, run `pannier setup` once and use
 `TiktokenCounter("gpt-5", default_data_dir() / "tokenizers")`.
 
-Search by meaning needs the extra `semantic` and a model that `tokenless setup` installs:
+Search by meaning needs the extra `semantic` and a model that `pannier setup` installs:
 
 ```python
 from tokenless_core import ContextEngine, IndexStore, default_data_dir, load_embedding_model
@@ -104,7 +104,7 @@ engine = ContextEngine(
 | `TokenReport`, `build_token_report` | Counts before and after `optimize` |
 | `load_embedding_model` | An installed and verified local model |
 | `EngineConfig`, `Limits`, `FurnitureOptions`, `ChunkingOptions`, `RetrievalOptions`, `SelectionOptions`, `load_config` | Settings, also from a TOML file |
-| `default_data_dir` | The folder shared by all TokenLess programs: `TOKENLESS_HOME` or `~/.tokenless` |
+| `default_data_dir` | The folder shared by all Pannier programs: `TOKENLESS_HOME` or `~/.tokenless` |
 | `TokenlessError`, `ErrorCode` | Every expected failure. Messages never contain document text |
 | `__version__` | |
 
@@ -128,11 +128,11 @@ engine = ContextEngine(
 
 | Command | |
 |---|---|
-| `tokenless setup` | Shows source, license, size and SHA-256 of each download, asks, downloads and verifies. `--yes` agrees without asking, `--dry-run` only shows |
-| `tokenless doctor` | Checks the installation without network. Exit code 1 if something is broken. `--json` |
-| `tokenless optimize FILE --out FILE.md --report FILE.json` | A whole PDF as Markdown, with token counts and every change. Never overwrites a PDF; replaces another file only with `--force` |
-| `tokenless index`, `ask`, `delete` | Index, question, deletion (`CONTEXT_ENGINE.md`) |
-| `tokenless pack` | Context packs (`CONTEXT_PACKS.md`), if `tokenless-context` is installed |
+| `pannier setup` | Shows source, license, size and SHA-256 of each download, asks, downloads and verifies. `--yes` agrees without asking, `--dry-run` only shows |
+| `pannier doctor` | Checks the installation without network. Exit code 1 if something is broken. `--json` |
+| `pannier optimize FILE --out FILE.md --report FILE.json` | A whole PDF as Markdown, with token counts and every change. Never overwrites a PDF; replaces another file only with `--force` |
+| `pannier index`, `ask`, `delete` | Index, question, deletion (`CONTEXT_ENGINE.md`) |
+| `pannier pack` | Context packs (`CONTEXT_PACKS.md`), if `tokenless-context` is installed |
 
 Another package can add a command with an entry point in the group `tokenless.commands`. The function gets the remaining arguments and returns the exit code. It cannot
 replace a command of the engine.

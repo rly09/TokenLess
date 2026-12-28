@@ -1,18 +1,18 @@
 <h1>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../brand/logo-on-dark.svg">
-  <img src="../brand/logo-on-light.svg" alt="TokenLess" width="260">
+  <img src="../brand/logo-on-light.svg" alt="Pannier" width="260">
 </picture>
 </h1>
 
-**Working name:** TokenLess  
+**Name:** Pannier, until December 2026 TokenLess (ADR-037)  
 **Product category:** Local-first AI document optimization infrastructure  
 **Status:** the engine, command line, MCP server and desktop application work and are tested. The packages can be installed and are not
 published. Next steps: `PRODUCT_ROADMAP.md`
 
-TokenLess is a local-first optimization layer that prepares documents—starting with PDFs—for use with AI assistants and coding agents. Its purpose is to reduce unnecessary model input while preserving the information required to answer the user's question correctly.
+Pannier is a local-first optimization layer that prepares documents—starting with PDFs—for use with AI assistants and coding agents. Its purpose is to reduce unnecessary model input while preserving the information required to answer the user's question correctly.
 
-TokenLess is not merely a PDF-to-Markdown converter. It combines document extraction, structural cleanup, deduplication, indexing, query-aware retrieval, token measurement, and platform-specific integrations.
+Pannier is not merely a PDF-to-Markdown converter. It combines document extraction, structural cleanup, deduplication, indexing, query-aware retrieval, token measurement, and platform-specific integrations.
 
 ## Core promise
 
@@ -116,4 +116,4 @@ These measurements must not be conflated.
 
 ## Naming
 
-TokenLess is a working name only. Check trademarks, domains and package availability before public launch.
+Pannier is a working name only. Check trademarks, domains and package availability before public launch.

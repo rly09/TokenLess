@@ -1,5 +1,6 @@
 import { api } from "./api.js";
 import { ask, button, fileSize, h, icon, iconButton, mark, menu, plural } from "./dom.js";
+import { cover } from "./covers.js";
 import * as reader from "./reader.js";
 import { act, documentById, onChange, state } from "./store.js";
 
@@ -26,14 +27,36 @@ export function libraryView(root, app, { collection = null }) {
       h("th", { class: "c-size end" }, "Size"), h("th", { class: "c-status" }, "Status"), h("th", { class: "c-more" }))),
     body));
   const empty = h("div", { class: "whole" });
-  root.append(h("div", { class: "head" }, heading, collection ? more : null,
-    button([icon("plus"), "Add PDFs"], app.chooseFiles, { class: "button primary" })), tools, table, empty);
+  const shelf = h("nav", { class: "shelf", "aria-label": "Collections" });
+  root.append(h("div", { class: "library" }, shelf, h("div", { class: "documents" },
+    h("div", { class: "head" }, heading, collection ? more : null,
+      button([icon("plus"), "Add PDFs"], app.chooseFiles, { class: "button primary" })), tools, table, empty)));
 
   const group = () => state.collections.find((item) => item.id === collection);
   const inScope = () => state.documents.filter((item) => !collection || item.collections.includes(collection));
   const visible = () => inScope().filter((item) => item.name.toLowerCase().includes(filter));
 
+  let drawnShelf = "";
+  function drawShelf() {
+    const text = JSON.stringify([state.documents.length, state.collections]);
+    if (text === drawnShelf) return; // keep the focus while something else changes
+    drawnShelf = text;
+    const focused = shelf.contains(document.activeElement) ? document.activeElement.dataset.key : null;
+    const entry = (id, name, count, iconName) => h("button", {
+      type: "button", "data-key": id ?? "all", "aria-current": id === collection ? "page" : null, onclick: () => app.show("library", { collection: id }),
+    }, icon(iconName), h("span", { class: "clip" }, name), h("span", { class: "num" }, count));
+    shelf.replaceChildren(entry(null, "All documents", state.documents.length, "library"),
+      ...state.collections.map((item) => {
+        const node = entry(item.id, item.name, item.document_count, "folder");
+        node.addEventListener("contextmenu", (event) => { event.preventDefault(); app.collectionMenu(node, item); });
+        return node;
+      }),
+      h("button", { type: "button", class: "add", "data-key": "new", onclick: app.newCollection }, icon("plus"), h("span", { class: "clip" }, "New collection")));
+    if (focused) [...shelf.children].find((node) => node.dataset.key === focused)?.focus();
+  }
+
   function draw() {
+    drawShelf();
     const scope = inScope();
     const shown = visible();
     for (const id of [...selected]) if (!scope.some((item) => item.id === id)) selected.delete(id);
@@ -53,17 +76,18 @@ export function libraryView(root, app, { collection = null }) {
       h("p", {}, `Nothing in this list contains “${field.value.trim()}”.`),
       button("Clear filter", () => { field.value = filter = ""; draw(); field.focus(); }));
     return h("div", { class: "empty" }, collection ? null : mark(),
-      h("h2", {}, collection ? "This collection is empty" : "Add your first PDF"),
+      h("h2", {}, collection ? "This collection is empty" : "Start with a PDF"),
       h("p", {}, collection
         ? "Drop PDFs here, or add documents from the library with their ⋯ menu."
-        : "Drop files anywhere in this window. TokenLess keeps a private copy, reads it here and makes every page searchable. The original is not changed."),
-      button("Choose PDFs", app.chooseFiles));
+        : "Drop files anywhere in this window. Pannier keeps a private copy, reads it here and makes every page searchable. The original is not changed."),
+      button("Choose PDFs", app.chooseFiles, { class: "button primary" }));
   }
 
   function drawTools(total) {
     const mode = selected.size ? `selected ${selected.size}` : `all ${total}`;
     if (tools.dataset.mode === mode) return;
     tools.dataset.mode = mode;
+    tools.classList.toggle("selected", selected.size > 0);
     if (!selected.size) {
       const focused = document.activeElement === field;
       tools.replaceChildren(field, h("span", { class: "faint num" }, plural(total, "document")));
@@ -72,7 +96,7 @@ export function libraryView(root, app, { collection = null }) {
     }
     const ids = [...selected];
     tools.replaceChildren(h("strong", { class: "num" }, `${selected.size} selected`), h("span", { class: "grow" }),
-      button("Ask about these", () => app.show("workspace", { documents: ids })),
+      button("Ask about these", () => app.show("workspace", { documents: ids }), { class: "button primary" }),
       button("Collections", (event) => collectionsMenu(event.currentTarget, ids)),
       button("Delete…", () => remove(ids)));
   }
@@ -103,8 +127,8 @@ export function libraryView(root, app, { collection = null }) {
         type: "checkbox", checked: selected.has(item.id), "aria-label": `Select ${item.name}`, "data-part": "check",
         onchange: (event) => { event.target.checked ? selected.add(item.id) : selected.delete(item.id); draw(); },
       })),
-      h("td", {}, h("button", { class: "title clip", type: "button", title: item.name, "data-part": "name", onclick: () => reader.open(item.id) }, item.name),
-        names.length ? h("div", { class: "sub clip" }, names.join(", ")) : null),
+      h("td", {}, h("div", { class: "document" }, cover(item), h("div", {}, h("button", { class: "title clip", type: "button", title: item.name, "data-part": "name", onclick: () => reader.open(item.id) }, item.name),
+        names.length ? h("div", { class: "sub clip" }, names.join(", ")) : null))),
       h("td", { class: "c-pages end num" }, item.page_count?.toLocaleString() ?? "–"),
       h("td", { class: "c-size end num quiet" }, fileSize(item.size_bytes)),
       h("td", { class: "c-status" }, status(item)),
@@ -156,7 +180,7 @@ export function libraryView(root, app, { collection = null }) {
 
   async function remove(ids) {
     const title = ids.length === 1 ? `Delete “${documentById(ids[0])?.name}”?` : `Delete ${ids.length} documents?`;
-    const text = "This removes TokenLess’s copy, its index, and the evidence and answers that came from it. Your original file is not touched.";
+    const text = "This removes Pannier’s copy, its index, and the evidence and answers that came from it. Your original file is not touched.";
     if (!await ask({ title, text, action: "Delete" })) return;
     if (ids.includes(reader.openId())) reader.close();
     await act(async () => { for (const id of ids) await api.delete(`/api/documents/${id}`); });
