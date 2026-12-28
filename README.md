@@ -8,6 +8,8 @@
 Local-first document optimization engine. It prepares PDFs for AI tools with less noise, keeps
 page references, and reports measured token counts.
 
+**Website:** [tokenless-eight.vercel.app](https://tokenless-eight.vercel.app)
+
 **Status:** working local prototype: it indexes a PDF and selects the passages for a question within a
 token budget, on the command line, as a local MCP server for AI clients, or in a desktop application.
 It also carries the state of a task between AI tools in a context pack.
@@ -219,7 +221,7 @@ TokenLess never reads the websites. Compatibility with real exports of ChatGPT a
 
 ## Website
 
-The website is in [apps/website](apps/website/README.md). It does not depend on the desktop application or the extension.
+The website, <https://tokenless-eight.vercel.app>, is in [apps/website](apps/website/README.md). It does not depend on the desktop application or the extension.
 
 ## Using the engine
 
