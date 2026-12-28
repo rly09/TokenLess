@@ -41,7 +41,7 @@ for (const [name, text] of html) {
   });
 
   test(`${name}: title, description, one h1, headings in order, pictures described`, () => {
-    assert.match(text, /<title>[^<]{10,70}<\/title>/);
+    assert.match(text, /<title>Pannier<\/title>/);
     assert.match(text, /<meta name="description" content="[^"]{20,180}"/);
     assert.equal(all(text, /<(h1)[ >]/g).length, 1);
     const levels = all(text, /<h([1-6])[ >]/g).map(Number);

@@ -128,7 +128,6 @@ function lines(figure: HTMLElement, parts: HTMLElement[], step: number): void {
   );
 }
 for (const hooks of all(".hooks")) lines(hooks, all(".bar", hooks), 0);
-for (const row of all(".trace")) lines(row, all("i", row), 0);
 
 /** A sentence that fills with ink, word by word, as it moves up. */
 for (const text of all("[data-ink]")) {

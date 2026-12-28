@@ -79,6 +79,7 @@ function Footer() {
 }
 
 type Props = {
+  /** For links that are shared. The tab of the browser always says only the name of the product. */
   title?: string;
   description: string;
   path: string;
@@ -88,7 +89,6 @@ type Props = {
 };
 
 export function Layout({ title, description, path, hidden, children }: Props) {
-  const name = title ? `${title} – ${TITLE}` : `${TITLE} – ${SLOGAN}`;
   const data = {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
@@ -103,7 +103,7 @@ export function Layout({ title, description, path, hidden, children }: Props) {
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>{name}</title>
+        <title>{TITLE}</title>
         <meta name="description" content={description} />
         {hidden ? (
           <meta name="robots" content="noindex" />
@@ -114,7 +114,7 @@ export function Layout({ title, description, path, hidden, children }: Props) {
         <meta name="theme-color" content="#0e3b36" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={TITLE} />
-        <meta property="og:title" content={name} />
+        <meta property="og:title" content={title ?? TITLE} />
         <meta property="og:description" content={description} />
         <meta property="og:url" content={address(path)} />
         <meta property="og:image" content={address(asset("og.png"))} />
@@ -122,9 +122,9 @@ export function Layout({ title, description, path, hidden, children }: Props) {
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content={`${TITLE}. ${SLOGAN}`} />
         <meta name="twitter:card" content="summary_large_image" />
-        <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
-        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/icon-512.png" />
+        <link rel="icon" href={asset("favicon.ico")} sizes="16x16 32x32 48x48" />
+        <link rel="icon" href={asset("icon.svg")} type="image/svg+xml" />
+        <link rel="apple-touch-icon" href={asset("icon-512.png")} />
         <link rel="preload" href={asset("font")} as="font" type="font/woff2" crossorigin="" />
         <link rel="stylesheet" href={asset("site.css")} />
         <script type="module" src={asset("page.js")} />

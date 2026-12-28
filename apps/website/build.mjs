@@ -38,12 +38,11 @@ async function run() {
     files[name] = await hashed(at(`src/shots/${name}`));
   files["logo-on-dark.svg"] = await hashed(at("../../brand/logo-on-dark.svg"));
   files["og.png"] = await hashed(at("src/og.png"));
-  for (const [from, to] of [
-    ["favicon.ico", "favicon.ico"],
-    ["icon.svg", "icon.svg"],
-    ["icon-512.png", "icon-512.png"],
-  ]) {
-    await cp(at(`../../brand/${from}`), join(dist, to));
+  // Browsers keep an icon for a long time, so a new icon needs a new address. The plain addresses
+  // stay for programs that ask for them without reading the page.
+  for (const name of ["favicon.ico", "icon.svg", "icon-512.png"]) {
+    files[name] = await hashed(at(`../../brand/${name}`));
+    await cp(at(`../../brand/${name}`), join(dist, name));
   }
 
   const { metafile } = await build({
