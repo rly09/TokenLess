@@ -19,7 +19,7 @@ export function insertion(text: string) {
   const label = h("strong", {});
   const detail = h("span", {});
   const status = h("p", { class: "site", role: "status" }, dot, h("span", {}, label, " ", detail));
-  const button = h("button", { type: "button", class: "button carry" }, "Insert into Chat");
+  const button = h("button", { type: "button", class: "button primary" }, "Insert into Chat");
   const choices = h("div", { class: "actions choices" });
   const access = h("p", { class: "access" });
   let seen: Seen = { kind: "other" };

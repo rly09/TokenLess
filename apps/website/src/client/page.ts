@@ -1,23 +1,35 @@
-/** Everything works without this script. It adds buttons that copy commands, closes the menu, adds
- *  the playground, and loads the animations for those who want them. */
+/** Everything works without this script. It adds buttons that copy commands, and closes the menu. */
 
-import { playground } from "./playground.ts";
+export {};
+
+/** Shows another word on a button. The first one leaves before the next one arrives. */
+function say(word: HTMLElement, text: string): void {
+  word.className = "leaves";
+  setTimeout(() => {
+    word.textContent = text;
+    word.className = "";
+  }, 150);
+}
 
 for (const block of document.querySelectorAll<HTMLElement>("[data-copy]")) {
   const button = document.createElement("button");
+  const word = document.createElement("span");
+  let back: ReturnType<typeof setTimeout>;
   button.type = "button";
   button.className = "copy";
-  button.textContent = "Copy";
   button.setAttribute("aria-label", "Copy command");
+  word.textContent = "Copy";
+  button.append(word);
   button.addEventListener("click", async () => {
+    clearTimeout(back);
     const done = await navigator.clipboard.writeText(block.dataset.copy ?? "").then(
       () => "Copied",
       () => "Not copied",
     );
-    button.textContent = done;
+    say(word, done);
     button.setAttribute("aria-label", done);
-    setTimeout(() => {
-      button.textContent = "Copy";
+    back = setTimeout(() => {
+      say(word, "Copy");
       button.setAttribute("aria-label", "Copy command");
     }, 1600);
   });
@@ -35,14 +47,3 @@ const closeMenu = (event: Event) => {
 };
 document.addEventListener("keydown", closeMenu);
 document.addEventListener("click", closeMenu);
-
-// A window behind the others comes forward with a click. The same as the choice above it.
-document.querySelector(".deck")?.addEventListener("click", (event) => {
-  const name = (event.target as Element).closest<HTMLElement>("[data-front]")?.dataset.front;
-  document.querySelector<HTMLInputElement>(`.showcase [value="${name}"]`)?.click();
-});
-
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const play = document.querySelector<HTMLElement>(".play");
-if (play) playground(play, calm);
-if (!calm) import("./motion.ts");

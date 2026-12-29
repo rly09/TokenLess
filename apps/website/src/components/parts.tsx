@@ -14,21 +14,13 @@ export const SHOTS = {
   "desktop-workspace": WINDOW,
 };
 
-/** The lower half of these is empty, and is cut off on a phone. */
-const SHORT = new Set(["panel-packs", "panel-search"]);
-
-type ShotProps = {
-  name: keyof typeof SHOTS;
-  alt: string;
-  /** Visible without scrolling, so it is loaded at once. */
-  first?: boolean;
-};
+type ShotProps = { name: keyof typeof SHOTS; alt: string };
 
 /** A picture of the real application, in the theme of the reader. `npm run capture` makes them. */
-export function Shot({ name, alt, first }: ShotProps) {
+export function Shot({ name, alt }: ShotProps) {
   const size = SHOTS[name];
   return (
-    <figure class={`shot ${name.split("-")[0]}${SHORT.has(name) ? " short" : ""}`}>
+    <figure class={`shot ${name.split("-")[0]}`}>
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset={asset(`${name}-dark.webp`)} />
         <img
@@ -36,7 +28,7 @@ export function Shot({ name, alt, first }: ShotProps) {
           alt={alt}
           width={size.width}
           height={size.height}
-          loading={first ? "eager" : "lazy"}
+          loading="lazy"
           decoding="async"
         />
       </picture>
@@ -71,13 +63,32 @@ export function Command({ run, output }: { run: string; output?: string }) {
   );
 }
 
-export function PageHead({ title, children }: { title: string; children: ComponentChildren }) {
+type SectionProps = {
+  id?: string;
+  title: string;
+  /** One short sentence. What needs more words belongs into the documentation. */
+  line?: string;
+  /** The content is below the title and not beside it. */
+  wide?: boolean;
+  children: ComponentChildren;
+};
+
+/** A title on the left, and what it is about on the right. */
+export const Section = ({ id, title, line, wide, children }: SectionProps) => (
+  <section class={`wide part${wide ? " below" : ""}`} id={id}>
+    <div class="heading">
+      <h2>{title}</h2>
+      {line ? <p>{line}</p> : null}
+    </div>
+    <div class="body">{children}</div>
+  </section>
+);
+
+export function PageHead({ title, children }: { title: string; children?: ComponentChildren }) {
   return (
-    <header class="page-head frame">
-      <div class="wide">
-        <h1>{title}</h1>
-        <div class="lead">{children}</div>
-      </div>
+    <header class="wide page-head">
+      <h1>{title}</h1>
+      {children ? <div class="lead">{children}</div> : null}
     </header>
   );
 }

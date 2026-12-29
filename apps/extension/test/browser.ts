@@ -163,7 +163,7 @@ try {
     await page.locator("#budget").fill("150");
     await has(page, "What is always included needs");
     assert.equal(
-      await page.$eval("#foot :is(.primary, .carry)", (b) => (b as HTMLButtonElement).disabled),
+      await page.$eval("#foot .primary", (b) => (b as HTMLButtonElement).disabled),
       true,
     );
     await page.locator("#budget").fill("5");

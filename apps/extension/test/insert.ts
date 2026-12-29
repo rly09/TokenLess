@@ -59,9 +59,10 @@ type Global = {
   open(how: string, what: string): void;
   others(): string[];
 };
-/** The steps with dialogs are runs of their own: the browser without a window has a time limit. */
+/** Some steps are runs of their own: a browser without a window closes the panel after less than half
+ *  a minute. */
 const part = process.argv[4] ?? "";
-const parts = ["dialogs: ", "fields: "];
+const parts = ["tabs: ", "dialogs: ", "fields: "];
 const step = async (title: string, steps: () => Promise<void>) => {
   const of = parts.find((one) => title.startsWith(one)) ?? ": ";
   if (of === `${part}: `) await run(title, steps);
@@ -115,7 +116,7 @@ const state = (text: string) =>
     });
 const content = () => chat.evaluate(() => (globalThis as unknown as Global).box?.read() ?? "");
 const isDisabled = () =>
-  panel.$eval("#foot :is(.primary, .carry)", (one) => (one as HTMLButtonElement).disabled);
+  panel.$eval("#foot .primary", (one) => (one as HTMLButtonElement).disabled);
 async function type(text: string): Promise<void> {
   await chat.evaluate(async (some) => {
     (globalThis as unknown as Global).box?.element.focus();
@@ -544,8 +545,9 @@ try {
     await nothingSent();
   });
 
+  if (part === "tabs") await permit("add", site.origin);
   await step(
-    "the panel follows the tab, and does not look when the preview is closed",
+    "tabs: the panel follows the tab, and does not look when the preview is closed",
     async () => {
       await preview("Pack store");
       await visit("/", other);
@@ -580,7 +582,7 @@ try {
     },
   );
 
-  await step("access that is taken away in the browser is gone at once", async () => {
+  await step("tabs: access that is taken away in the browser is gone at once", async () => {
     await preview("Pack store");
     await state("Ready to insert");
     // This copy has the permission from its manifest, and the browser does not let it go by itself.

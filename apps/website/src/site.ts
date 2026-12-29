@@ -3,7 +3,8 @@
 export const REPOSITORY = "https://github.com/rly09/TokenLess";
 export const LICENSE = "MIT";
 export const TITLE = "Pannier";
-export const SLOGAN = "Pack once. Clip onto any AI.";
+/** What Pannier is for, in one sentence. The start page and the picture for links use it. */
+export const PURPOSE = "Bring your project with you when you change AI tools";
 
 /** A file or folder of the repository on GitHub. A test checks that each one exists. */
 export const source = (path: string) =>

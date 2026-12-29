@@ -13,23 +13,23 @@
 :root {
   color-scheme: light;
 
-  /* Sheets: what lies in the frame */
-  --desk: #dbe4e1;
-  --panel: #edf2f0;
-  --ground: #f8faf9;
+  /* Sheets: paper, and the plain grey of the things around it */
+  --desk: #e4e7e4;
+  --panel: #f4f5f3;
+  --ground: #ffffff;
   --raised: #ffffff;
-  --hover: #e9f0ed;
-  --active: #dce6e2;
-  --line: #d9e2df;
-  --line-strong: #b7c6c1;
-  --edge: #738a83; /* around a field: 3:1 against its ground */
+  --hover: #eef0ed;
+  --active: #e3e6e2;
+  --line: #e2e5e1;
+  --line-strong: #c6ccc7;
+  --edge: #7b857f; /* around a field: 3:1 against its ground */
 
   /* Words */
-  --ink: #0d2420;
-  --ink-2: #41594f;
-  --ink-3: #50675e;
+  --ink: #1b201d;
+  --ink-2: #4c5550;
+  --ink-3: #5b655f;
 
-  /* The frame: the bar of an application, the main action */
+  /* Spruce: the logo, and the main action */
   --frame: #0e3b36;
   --frame-2: #1c4e48;
   --on-frame: #eaf3f0;
@@ -38,10 +38,10 @@
   --solid-2: #1c4e48;
   --on-solid: #ffffff;
 
-  /* The bag: what you carry. Chosen, quoted, marked or handed over, and nothing else */
+  /* The marker: yellow lies on words that matter, as a pen on paper, and on nothing else */
   --bag: #ffbe1a;
   --bag-2: #f2ac00;
-  --bag-soft: #ffe9ad;
+  --bag-soft: #ffe797;
   --bag-line: #a87500; /* where yellow alone would be too weak on a sheet */
   --on-bag: #0d2420;
 
@@ -49,19 +49,18 @@
   --reflector: #b5341c;
   --reflector-soft: #fbe6e0;
 
-  --shadow: 0 1px 2px rgb(13 36 32 / 10%), 0 14px 36px rgb(13 36 32 / 18%);
-  --page-shadow: 0 0 0 1px rgb(13 36 32 / 10%), 0 3px 10px rgb(13 36 32 / 10%);
+  --shadow: 0 0 0 1px rgb(27 32 29 / 10%), 0 8px 28px rgb(27 32 29 / 16%);
+  --page-shadow: 0 0 0 1px rgb(27 32 29 / 14%);
 
-  /* The shape of the bag: tight corners, and one that is cut away */
-  --control: 34px; /* height of buttons, fields and choices */
-  --round: 4px;
-  --shape-s: 4px 4px 11px 4px;
-  --shape-m: 4px 4px 20px 4px;
-  --shape-l: 6px 6px 36px 6px;
+  /* Corners: small on what you press, larger on what floats, none on lists and pages. The cut-away
+     corner belongs to the logo alone. */
+  --control: 32px; /* height of buttons, fields and choices */
+  --round: 5px;
+  --round-l: 9px;
 
   --ease: cubic-bezier(0.2, 0.75, 0.15, 1);
   --quick: 0.14s;
-  --move: 0.4s;
+  --move: 0.22s;
 
   /* The words of the application, the words of a document, and code */
   --sans: "Anek Latin", "Segoe UI", system-ui, "Noto Sans", sans-serif;
@@ -74,64 +73,64 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --desk: #071512;
-    --panel: #0c1e1a;
-    --ground: #112622;
-    --raised: #18312c;
-    --hover: #1b352f;
-    --active: #24423b;
-    --line: #22403a;
-    --line-strong: #3b5c54;
-    --edge: #6d8d84;
-    --ink: #eaf3f0;
-    --ink-2: #b2c9c2;
-    --ink-3: #98b2aa;
+    --desk: #111312;
+    --panel: #191b1a;
+    --ground: #1f2221;
+    --raised: #282c2a;
+    --hover: #292d2b;
+    --active: #363b38;
+    --line: #333836;
+    --line-strong: #4d5450;
+    --edge: #7e8882;
+    --ink: #eceeec;
+    --ink-2: #c0c6c2;
+    --ink-3: #a9b0ac;
     --frame: #0e3b36;
     --frame-2: #1c4e48;
     --on-frame: #eaf3f0;
     --on-frame-2: #a5c5bd;
-    --solid: #eaf3f0;
-    --solid-2: #cfe0da;
-    --on-solid: #0d2420;
+    --solid: #e4ebe7;
+    --solid-2: #cbd6d0;
+    --on-solid: #17211d;
     --bag: #ffbe1a;
     --bag-2: #ffcd4d;
-    --bag-soft: #574414;
+    --bag-soft: #5c4a12;
     --bag-line: #ffbe1a;
     --on-bag: #0d2420;
     --reflector: #ff9b84;
     --reflector-soft: #45251d;
-    --shadow: 0 0 0 1px rgb(0 0 0 / 30%), 0 16px 40px rgb(0 0 0 / 50%);
+    --shadow: 0 0 0 1px rgb(255 255 255 / 9%), 0 10px 32px rgb(0 0 0 / 45%);
     --page-shadow: 0 0 0 1px rgb(0 0 0 / 60%);
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --desk: #071512;
-  --panel: #0c1e1a;
-  --ground: #112622;
-  --raised: #18312c;
-  --hover: #1b352f;
-  --active: #24423b;
-  --line: #22403a;
-  --line-strong: #3b5c54;
-  --edge: #6d8d84;
-  --ink: #eaf3f0;
-  --ink-2: #b2c9c2;
-  --ink-3: #98b2aa;
+  --desk: #111312;
+  --panel: #191b1a;
+  --ground: #1f2221;
+  --raised: #282c2a;
+  --hover: #292d2b;
+  --active: #363b38;
+  --line: #333836;
+  --line-strong: #4d5450;
+  --edge: #7e8882;
+  --ink: #eceeec;
+  --ink-2: #c0c6c2;
+  --ink-3: #a9b0ac;
   --frame: #0e3b36;
   --frame-2: #1c4e48;
   --on-frame: #eaf3f0;
   --on-frame-2: #a5c5bd;
-  --solid: #eaf3f0;
-  --solid-2: #cfe0da;
-  --on-solid: #0d2420;
+  --solid: #e4ebe7;
+  --solid-2: #cbd6d0;
+  --on-solid: #17211d;
   --bag: #ffbe1a;
   --bag-2: #ffcd4d;
-  --bag-soft: #574414;
+  --bag-soft: #5c4a12;
   --bag-line: #ffbe1a;
   --on-bag: #0d2420;
   --reflector: #ff9b84;
   --reflector-soft: #45251d;
-  --shadow: 0 0 0 1px rgb(0 0 0 / 30%), 0 16px 40px rgb(0 0 0 / 50%);
+  --shadow: 0 0 0 1px rgb(255 255 255 / 9%), 0 10px 32px rgb(0 0 0 / 45%);
   --page-shadow: 0 0 0 1px rgb(0 0 0 / 60%);
 }

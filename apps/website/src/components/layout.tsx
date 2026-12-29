@@ -1,19 +1,14 @@
 import type { ComponentChildren } from "preact";
-import { address, asset, LICENSE, REPOSITORY, SLOGAN, source, TITLE } from "../site.ts";
+import { address, asset, LICENSE, PURPOSE, REPOSITORY, source, TITLE } from "../site.ts";
 
-const LOGO_RATIO = 77.23 / 16;
+const LOGO = { width: 116, height: 24 };
 
-function Logo({ height }: { height: number }) {
-  // Head and foot are spruce in both themes, so the logo is always the one for dark grounds.
-  return (
-    <img
-      src={asset("logo-on-dark.svg")}
-      alt="Pannier"
-      height={height}
-      width={Math.round(height * LOGO_RATIO)}
-    />
-  );
-}
+const Logo = () => (
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset={asset("logo-on-dark.svg")} />
+    <img src={asset("logo-on-light.svg")} alt="Pannier" {...LOGO} />
+  </picture>
+);
 
 const PAGES = [
   { path: "/how-it-works", name: "How it works" },
@@ -32,7 +27,7 @@ const Links = ({ path }: { path: string }) =>
 /** GitHub's own mark: "mark-github" of Octicons, MIT, github.com/primer/octicons. Do not redraw it. */
 const GitHub = () => (
   <a class="github" href={REPOSITORY} aria-label="View GitHub repository">
-    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
       <path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943" />
     </svg>
     <span class="tip">View GitHub repository</span>
@@ -41,10 +36,10 @@ const GitHub = () => (
 
 function Header({ path }: { path: string }) {
   return (
-    <header class="top frame">
+    <header class="top">
       <div class="wide">
         <a class="logo" href="/" aria-current={path === "/" ? "page" : undefined}>
-          <Logo height={28} />
+          <Logo />
         </a>
         <nav aria-label="Main">
           <ul class="links">
@@ -65,14 +60,12 @@ function Header({ path }: { path: string }) {
 
 function Footer() {
   return (
-    <footer class="foot frame">
+    <footer class="foot">
       <div class="wide">
-        <Logo height={80} />
-        <a href={source("LICENSE")}>{LICENSE} license</a>
         <p>
-          An independent project, not endorsed by the makers of the AI tools it names. No cookies,
-          no tracking.
+          Independent and open source, <a href={source("LICENSE")}>{LICENSE} license</a>
         </p>
+        <p>Not endorsed by the AI tools named here</p>
       </div>
     </footer>
   );
@@ -111,7 +104,8 @@ export function Layout({ title, description, path, hidden, children }: Props) {
           <link rel="canonical" href={address(path)} />
         )}
         <meta name="color-scheme" content="light dark" />
-        <meta name="theme-color" content="#0e3b36" />
+        <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#1f2221" media="(prefers-color-scheme: dark)" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={TITLE} />
         <meta property="og:title" content={title ?? TITLE} />
@@ -120,7 +114,7 @@ export function Layout({ title, description, path, hidden, children }: Props) {
         <meta property="og:image" content={address(asset("og.png"))} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content={`${TITLE}. ${SLOGAN}`} />
+        <meta property="og:image:alt" content={`${TITLE}. ${PURPOSE}.`} />
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="icon" href={asset("favicon.ico")} sizes="16x16 32x32 48x48" />
         <link rel="icon" href={asset("icon.svg")} type="image/svg+xml" />

@@ -41,7 +41,6 @@ export function searchView(root, app) {
   const methods = segments("How to search", METHODS, (id) => { memory.method = id; drawMethods(); run(); });
   const summary = h("p", { class: "summary", role: "status", hidden: true });
   const results = h("div", { class: "results" });
-  root.classList.add("searching");
   root.append(
     h("div", { class: "head" }, h("h1", {}, "Search")),
     h("div", { class: "body" }, h("div", { class: "column" },

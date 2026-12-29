@@ -100,14 +100,29 @@ async function use(): Promise<void> {
   assert.equal(await page.evaluate(() => document.activeElement?.className), "skip");
   await page.keyboard.press("Enter");
   assert.equal(await page.evaluate(() => document.activeElement?.id), "content");
-  // With less motion, the playground still works, at once and with the keyboard.
-  await page.focus(".piece");
-  await page.keyboard.press("Enter");
-  assert.equal(await page.$eval(".piece", (one) => one.getAttribute("aria-pressed")), "false");
-  assert.match(await page.$eval(".play [role=status]", (one) => one.textContent ?? ""), /^One/);
-  await page.keyboard.press("Enter");
-  assert.match(await page.$eval(".play [role=status]", (one) => one.textContent ?? ""), /^All/);
-  // A command is copied as it is written.
+  // The playground, with the keyboard: a part stays behind, and another tool is chosen.
+  const struck = () =>
+    page.$eval('[value="code"] + span', (one) => getComputedStyle(one).textDecorationColor);
+  const way = () =>
+    page.$$eval(".ways p", (all) =>
+      all
+        .filter((one) => one.checkVisibility({ visibilityProperty: true }))
+        .map((one) => one.textContent),
+    );
+  const before = await struck();
+  assert.equal(await page.$$eval(".pack [type=checkbox]", (all) => all.length), 4);
+  await page.focus('.pack [value="code"]');
+  await page.keyboard.press("Space");
+  assert.notEqual(await struck(), before);
+  await page.keyboard.press("Space");
+  assert.equal(await struck(), before);
+  assert.match((await way()).join(), /^The side panel .* Claude\.$/);
+  await page.focus('.pack [value="Claude"]');
+  await page.keyboard.press("ArrowLeft");
+  assert.deepEqual(await way(), ["Claude Code loads it through the local MCP server."]);
+  // The button leads to the installation, where a command is copied as it is written.
+  await Promise.all([page.waitForNavigation(), page.click(".hero .button")]);
+  assert.equal(new URL(page.url()).pathname, "/docs");
   await browser
     .defaultBrowserContext()
     .overridePermissions(`http://localhost:${PORT}`, [
@@ -116,13 +131,13 @@ async function use(): Promise<void> {
       "clipboard-sanitized-write",
     ]);
   await page.bringToFront();
-  await page.click(".source .copy");
+  await page.click("#install .copy");
   await page.waitForFunction(
-    () => document.querySelector(".source .copy")?.textContent === "Copied",
+    () => document.querySelector("#install .copy")?.textContent === "Copied",
   );
   assert.equal(
     await page.evaluate(() => navigator.clipboard.readText()),
-    "git clone https://github.com/rly09/TokenLess.git",
+    "git clone https://github.com/rly09/TokenLess.git && cd TokenLess",
   );
   // The navigation leads to both pages and marks the open one.
   for (const path of ["/how-it-works", "/docs"]) {
@@ -141,18 +156,6 @@ async function use(): Promise<void> {
   assert.equal(await page.evaluate(() => document.activeElement?.className), "github");
   assert.equal(await (await page.$(".tip"))?.isVisible(), true);
   await page.goto(`http://localhost:${PORT}/`);
-  // The budget works with the keyboard, and shows one result.
-  await page.focus('.budget [value="450"]');
-  await page.keyboard.press("ArrowLeft");
-  const visible = () =>
-    page.$$eval(".result", (all) =>
-      all
-        .filter((one) => one.checkVisibility({ visibilityProperty: true }))
-        .map((one) => one.textContent),
-    );
-  assert.deepEqual(await visible(), ["Too small: the rules need 424"]);
-  await page.click('.budget [value="900"]');
-  assert.deepEqual(await visible(), ["622 of 900 tokens, estimated"]);
   await page.close();
 
   const phone = await open("/", 320);
@@ -167,109 +170,30 @@ async function use(): Promise<void> {
   const plain = await browser.newPage();
   await plain.setJavaScriptEnabled(false);
   await plain.goto(`http://localhost:${PORT}/`);
-  assert.ok(await (await plain.$(".piece"))?.isVisible());
-  await plain.click('.budget [value="700"]');
-  assert.ok(await (await plain.$('[data-budget="700"]'))?.isVisible());
+  await plain.click('.pack [value="Gemini"]');
+  assert.ok(await (await plain.$(".ways :nth-child(3)"))?.isVisible());
   await plain.close();
-  console.log("ok    keyboard, budget, copying, navigation, menu, no script");
+  console.log("ok    keyboard, playground, copying, navigation, menu, no script");
 }
 
-/** The animations: they finish, follow the reader, and leave nothing hidden. */
+/** The one animation: the marker is drawn when the page opens, and then it rests. */
 async function move(width: number): Promise<void> {
   const page = await open("/", width, true);
-  page.setDefaultTimeout(9000);
-  const seen = (query: string) =>
+  const stroke = (part: string, length: RegExp) =>
     page.waitForFunction(
-      (name) =>
-        [...document.querySelectorAll(name)].every(
-          (one) =>
-            one.checkVisibility({ opacityProperty: true }) && getComputedStyle(one).opacity === "1",
+      (query, source) =>
+        [...document.querySelectorAll(query)].every((one) =>
+          new RegExp(source).test(getComputedStyle(one).backgroundSize),
         ),
       {},
-      query,
+      `${part} mark`,
+      length.source,
     );
-  await page.waitForSelector(".play.live");
-  await page.$eval(".cells", (one) => one.scrollIntoView({ block: "center" }));
-  const inside = (count: number) =>
-    page.waitForFunction((n) => document.querySelectorAll(".piece.in").length === n, {}, count);
-  const copied = (tool: string) =>
-    page.waitForFunction(
-      (name) =>
-        document.querySelectorAll(`label:has([value="${name}"]) rect.in`).length ===
-        document.querySelectorAll(".piece.in").length,
-      {},
-      tool,
-    );
-  // Five parts find their place. A click brings the next one, and all of it goes to each tool.
-  await inside(5);
-  const middle = (query: string) =>
-    page.$eval(query, (one) => {
-      const box = one.getBoundingClientRect();
-      return [box.x + box.width / 2, box.y + box.height / 2] as const;
-    });
-  const loose = '.piece[aria-pressed="false"]';
-  await page.$eval(loose, (one) => (one as HTMLElement).click());
-  await inside(6);
-  if (width > 1000) {
-    // Carried by the mouse, first beside the pack and then into it.
-    const [x, y] = await middle(loose);
-    await page.mouse.move(x, y);
-    await page.mouse.down();
-    await page.mouse.move(x + 60, y + 20, { steps: 4 });
-    await page.mouse.up();
-    await inside(6);
-    const [from, down] = await middle(loose);
-    const [to, across] = await middle(".cells");
-    await page.mouse.move(from, down);
-    await page.mouse.down();
-    await page.mouse.move(to, across, { steps: 6 });
-    await page.mouse.up();
-  } else await page.$eval(loose, (one) => (one as HTMLElement).click());
-  await inside(7);
-  await copied("Claude");
-  await page.click('.tools [value="Gemini"]');
-  await copied("Gemini");
-  await page.click(".again");
-  await inside(0);
-  await page.click(".again");
-  await inside(8);
-  await copied("Gemini");
-  // Then it rests: no packet, and every part exactly in its cell.
-  await page.waitForFunction(
-    () =>
-      !document.querySelector(".packet") &&
-      [...document.querySelectorAll<HTMLElement>(".piece")].every((one) => !one.style.transform),
-  );
-
-  const pinned = await page.$(".flow.pinned");
-  assert.equal(pinned !== null, width > 1000);
-  for (const [n, name] of ["import", "search", "organize", "transfer"].entries()) {
-    if (pinned) await page.click(`#${name} h2 a`);
-    else await page.$eval(`#${name} .scene`, (one) => one.scrollIntoView({ block: "center" }));
-    await page.waitForSelector(`.flow-steps > .on:nth-child(${n + 1})`);
-    await seen(`#${name} :is(.stored li, .hits li, .made > *, blockquote, .shot)`);
-  }
-
-  // The way of a reader through the whole page. After it, nothing may still be hidden.
-  const height = await page.evaluate(() => document.documentElement.scrollHeight);
-  for (let top = 0; top < height; top += 500) {
-    await page.evaluate((y) => scrollTo(0, y), top);
-    await new Promise((done) => setTimeout(done, 90));
-  }
-  await seen("[data-reveal], .highlights > li, .statement h2 span");
-  assert.equal(await page.$(".dry > :not(.wet)"), null);
-
-  await page.click('.showcase [value="packs"]');
-  await page.waitForFunction(
-    () =>
-      getComputedStyle(document.querySelector('[data-front="packs"]') as Element).zIndex === "3",
-  );
-  await page.click('.budget [value="900"]');
-  await page.waitForFunction(
-    () => document.querySelector('[data-budget="900"] .used')?.getAttribute("width") === "622",
-  );
+  await stroke(".example", /^100% /);
+  await page.click('.pack [value="chat"]');
+  await stroke('.pack [value="chat"] + span', /^0(px|%) /);
   await page.close();
-  console.log(`ok    animations at ${width}`);
+  console.log(`ok    animation at ${width}`);
 }
 
 try {

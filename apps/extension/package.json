@@ -14,7 +14,7 @@
     "types": "tsc",
     "test": "node --test \"test/*.test.ts\"",
     "test:browser": "node build.mjs && node test/browser.ts chrome && node test/browser.ts brave",
-    "test:insert": "node build.mjs && for b in chrome brave; do for s in chatgpt claude gemini perplexity; do for p in '' dialogs fields; do node test/insert.ts $b $s $p || exit 1; done; done; done",
+    "test:insert": "node build.mjs && for b in chrome brave; do for s in chatgpt claude gemini perplexity; do for p in '' tabs dialogs fields; do node test/insert.ts $b $s $p || exit 1; done; done; done",
     "live": "node build.mjs && node test/live.ts chrome",
     "check": "npm run lint && npm run types && npm test && npm run build"
   },

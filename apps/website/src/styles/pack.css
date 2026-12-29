@@ -1,0 +1,243 @@
+/* The opening: what Pannier is for, and one decision with the message that it rests on */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(32px, 4vw, 56px) clamp(40px, 8vw, 120px);
+  align-items: start;
+  padding-top: clamp(24px, 4vw, 56px);
+}
+.hero h1 {
+  grid-column: 1 / -1;
+  max-width: 15.5em;
+  font-size: clamp(2.25rem, 6vw, 5rem);
+  line-height: 1.06;
+  letter-spacing: -0.018em;
+}
+.opening .small {
+  margin-top: 12px;
+}
+.opening .button {
+  margin-top: 26px;
+}
+.example {
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--panel);
+  font-size: clamp(1.25rem, 1.75vw, 1.5rem);
+  line-height: 1.45;
+}
+.example blockquote {
+  margin: 0;
+  padding: 26px 30px 0;
+  font-family: var(--serif);
+}
+.example .from {
+  margin-top: 10px;
+  font-size: 1rem;
+  color: var(--ink-2);
+}
+.example > .from {
+  padding: 0 30px 24px;
+}
+.kept {
+  padding: 24px 30px 26px;
+  border-top: 1px solid var(--line-strong);
+  background: var(--raised);
+}
+.kept p:first-child {
+  font-weight: 560;
+}
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .example blockquote,
+  .kept {
+    padding-inline: 20px;
+  }
+  .example > .from {
+    padding-inline: 20px;
+  }
+}
+
+.pack {
+  --label: 100px;
+  --source: 132px;
+  counter-reset: parts 3; /* the goal and the decisions always go along */
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--raised);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.pack .title {
+  padding: 26px 28px 14px;
+  font-size: 1.375rem;
+}
+.group {
+  display: grid;
+  grid-template-columns: var(--label) minmax(0, 1fr);
+  gap: 0 34px;
+  padding: 11px 28px;
+}
+.group h4 {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.group li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--source);
+  gap: 0 20px;
+}
+.group li + li {
+  margin-top: 8px;
+}
+.group small {
+  grid-column: 2;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  padding-top: 2px;
+  color: var(--ink-2);
+}
+.group q {
+  font-family: var(--serif);
+  font-size: 0.9688rem;
+}
+.group label {
+  position: relative;
+  cursor: pointer;
+}
+.group input {
+  position: absolute;
+  left: -24px;
+  top: 4px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--solid);
+  cursor: pointer;
+}
+/* The target of a finger is larger than the box. */
+.group input::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+.group input:checked {
+  counter-increment: parts;
+}
+.group label span {
+  text-decoration: line-through transparent;
+  transition:
+    color var(--move),
+    text-decoration-color var(--move);
+}
+.group input:not(:checked) + span {
+  color: var(--ink-3);
+  text-decoration-color: currentColor;
+}
+.group input:not(:checked) + span mark {
+  background-size: 0 100%;
+}
+.group mark {
+  transition: background-size var(--move) var(--ease);
+}
+.pack figcaption {
+  margin-top: 16px;
+  padding: 16px 28px 20px;
+  border-top: 1px solid var(--line-strong);
+  background: var(--panel);
+}
+.count {
+  color: var(--ink-2);
+}
+.count span {
+  color: var(--ink);
+  font-weight: 560;
+}
+.count span::before {
+  content: counter(parts) " ";
+}
+.pack fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 12px;
+}
+.pack legend {
+  float: left;
+  padding: 0;
+  line-height: 28px;
+}
+.pack fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 28px;
+  cursor: pointer;
+}
+.pack fieldset input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--solid);
+}
+/* All sentences lie on top of each other, so that nothing jumps. */
+.ways {
+  display: grid;
+  margin-top: 6px;
+  color: var(--ink-2);
+}
+.ways p {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.pack:has([value="Claude"]:checked) .ways :nth-child(1),
+.pack:has([value="ChatGPT"]:checked) .ways :nth-child(2),
+.pack:has([value="Gemini"]:checked) .ways :nth-child(3),
+.pack:has([value="Perplexity"]:checked) .ways :nth-child(4),
+.pack:has([value="Claude Code"]:checked) .ways :nth-child(5) {
+  visibility: visible;
+}
+@media (max-width: 620px) {
+  .group,
+  .group li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .group small {
+    grid-column: 1;
+  }
+  .group label + small {
+    padding-left: 26px;
+  }
+  .pack .title {
+    padding: 20px 20px 10px;
+  }
+  .group,
+  .pack figcaption {
+    padding-inline: 20px;
+  }
+  .group label {
+    display: block;
+    padding-left: 26px;
+  }
+  .group input {
+    left: 0;
+  }
+}
+
+/* The marker is drawn once, when the page opens: first over the message, then over the decision.
+   It is the only movement that nobody asked for. */
+@keyframes stroke {
+  from {
+    background-size: 0 100%;
+  }
+}
+.example mark {
+  animation: stroke 0.5s 0.4s var(--ease) backwards;
+}
+.kept mark {
+  animation-delay: 0.7s;
+}
