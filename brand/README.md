@@ -2,7 +2,7 @@
 
 <img src="icon.svg" alt="The Pannier icon" width="96">
 
-**Pannier.** Pack once. Clip onto any AI.
+**Pannier.** Bring your project with you when you change AI tools.
 
 A pannier is the bag that hangs at the side of a bicycle. You pack it at home, clip it onto whichever bike you ride today, and take it off
 again when you arrive. Here the AI tool is the bike and your context is the bag: it is packed on your computer, it hangs beside the
@@ -18,6 +18,9 @@ changed and which technical names stay.
 
 - Say what happens: "Insert into Chat", "Inserted. Review it in Claude and send it yourself."
 - The things keep plain names: context pack, library, search, workspace. The bag is a picture and not a vocabulary: nobody "loads a pannier".
+- Write whole sentences with something concrete in them: "ChatGPT knows why you chose SQLite. Claude has never heard of it." No slogans, no rows of three short
+  claims, no heading of one word where a sentence says more.
+- What a reader should know before relying on something stands beside it, not at the end.
 - No promise without a measurement, and no claim about a platform that nobody has tested.
 
 ## The mark
@@ -27,27 +30,34 @@ away, as real panniers have, so that the heel of the rider does not touch it. Th
 
 ## The design system
 
-`tokens.css` holds colours, shapes, type and motion. `controls.css` holds buttons, fields and choices. The desktop application and the side panel
-use both, and the website uses the tokens. **Two rules carry the design:**
+`tokens.css` holds colours, corners, type and motion. `controls.css` holds buttons, fields and choices. The desktop application and the side panel
+use both, and the website uses the tokens. **The picture behind it is a working document with marks in it.** Four rules follow:
 
-1. **Spruce is the frame, and yellow is what you carry.** Yellow marks only what is chosen, quoted, marked or handed over, and the place
-   where you are. It is never decoration. Reflector red says that something needs attention, always with words beside it.
-2. **Things hang.** Menus, tabs, dialogs and bags hang from a bar, with their large cut-away corner at the lower right.
+1. **Yellow is a marker pen.** It lies on words: a match, a quoted passage, the words that connect a decision with its source. It is never a
+   button, a tab, a background or a decoration.
+2. **Spruce is the logo and the main action.** A view has one main action. In the dark theme the action is light, because spruce would vanish.
+   Where you are and what is chosen is shown with plain grey and weight.
+3. **The cut-away corner belongs to the logo.** Everything else is a rectangle: 5 px on what you press, 9 px on what floats, none on lists and pages.
+4. **The applications look like software for the desktop,** not like a website: a sidebar, lists with lines between them, controls of 32 px.
+
+Reflector red says that something needs attention or deletes something, always with words beside it.
 
 | | Light | Dark | Use |
 |---|---|---|---|
-| Spruce `--frame` | `#0e3b36` | `#0e3b36` | The bar of every application, the rack |
-| Bag `--bag` | `#ffbe1a` | `#ffbe1a` | What you carry |
-| Sheet `--ground` | `#f8faf9` | `#112622` | The ground of the content |
-| Ink `--ink` | `#0d2420` | `#eaf3f0` | Text |
+| Spruce `--frame`, `--solid` | `#0e3b36` | `#e4ebe7` for the action | The logo, the main action |
+| Marker `--bag-soft` | `#ffe797` | `#5c4a12` | Behind words |
+| Marker `--bag` | `#ffbe1a` | `#ffbe1a` | The logo, and the match that is open |
+| Page `--ground` | `#ffffff` | `#1f2221` | The ground of the content |
+| Side `--panel` | `#f4f5f3` | `#191b1a` | Sidebar, code, the foot of a sheet |
+| Ink `--ink` | `#1b201d` | `#eceeec` | Text |
 | Reflector `--reflector` | `#b5341c` | `#ff9b84` | Warnings, errors, deletion |
 
 **Type.** [Anek Latin](https://github.com/EkType/Anek) for the words of the application: a sturdy grotesque with a variable width, under the SIL Open Font License 1.1
-(`fonts/OFL.txt`). The text of documents stays in the serif face of the system, so that a quote never looks like a word of the
+(`fonts/OFL.txt`). Weights from 400 to 620, in normal width. The text of documents stays in the serif face of the system, so that a quote never looks like a word of the
 application. Code uses the monospaced face of the system.
 
-**Motion.** Something that opens swings in from its bar, once and in less than half a second. What moves shows where a thing comes from or goes to.
-Nothing moves for people who ask for less motion.
+**Motion.** Nothing moves by itself, except the marker on the website: it is drawn once when the page opens. Everything else answers a click, in less than
+a quarter of a second. Nothing moves for people who ask for less motion.
 
 ## Files
 

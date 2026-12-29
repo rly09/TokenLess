@@ -105,7 +105,7 @@ test("the navigation and the footer hold only what they should", () => {
   }
   // One way into the documentation, and one to the repository.
   const home = all(html.get("index.html") ?? "", /<a [^>]*href="([^"]*)"/g);
-  assert.equal(home.filter((link) => link.startsWith("/docs")).length, 2); // top bar and phone menu
+  assert.equal(home.filter((link) => link.startsWith("/docs")).length, 3); // top bar, phone menu and the button
   assert.equal(home.filter((link) => link === "https://github.com/rly09/TokenLess").length, 1);
 });
 
@@ -125,7 +125,13 @@ test("colours, shapes and the typeface are those of the applications", () => {
   const styles = readdirSync(at("../src/styles")).map((name) => read(at(`../src/styles/${name}`)));
   assert.match(styles.join(""), /@import "[./]*brand\/tokens\.css"/);
   assert.doesNotMatch(styles.join(""), /#[0-9a-f]{3,8}\b|@font-face/i); // tokens only
-  const frame = read(join(root, "brand/tokens.css")).match(/--frame: (#[0-9a-f]{6})/)?.[1];
+  const ground = [...read(join(root, "brand/tokens.css")).matchAll(/--ground: (#[0-9a-f]{6})/g)];
+  assert.equal(ground.length, 3); // light, dark by the system, dark by choice
   for (const text of html.values())
-    assert.ok(text.includes(`<meta name="theme-color" content="${frame}"`));
+    for (const [n, theme] of ["light", "dark"].entries())
+      assert.ok(
+        text.includes(
+          `<meta name="theme-color" content="${ground[n]?.[1]}" media="(prefers-color-scheme: ${theme})"`,
+        ),
+      );
 });

@@ -5,7 +5,7 @@
 </picture>
 </h1>
 
-**Pack once. Clip onto any AI.** Pannier keeps goals, decisions and sources on your computer, and carries them from one AI
+**Bring your project with you when you change AI tools.** Pannier keeps goals, decisions and sources on your computer, and carries them from one AI
 tool to the next. Its engine prepares PDFs with less noise, keeps page references, and reports measured token counts.
 
 Pannier was called TokenLess until December 2026. The repository, the Python packages (`tokenless-*`) and the data folder `~/.tokenless` still have that

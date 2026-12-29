@@ -36,7 +36,8 @@ async function run() {
   const files = {};
   for (const name of await readdir(at("src/shots")))
     files[name] = await hashed(at(`src/shots/${name}`));
-  files["logo-on-dark.svg"] = await hashed(at("../../brand/logo-on-dark.svg"));
+  for (const name of ["logo-on-light.svg", "logo-on-dark.svg"])
+    files[name] = await hashed(at(`../../brand/${name}`));
   files["og.png"] = await hashed(at("src/og.png"));
   // Browsers keep an icon for a long time, so a new icon needs a new address. The plain addresses
   // stay for programs that ask for them without reading the page.
@@ -49,8 +50,6 @@ async function run() {
     entryPoints: { site: at("src/styles/site.css"), page: at("src/client/page.ts") },
     outdir: join(dist, "assets"),
     entryNames: "[name]-[hash]",
-    chunkNames: "[name]-[hash]",
-    splitting: true, // the animations are a file of their own, loaded only where they are wanted
     assetNames: "[name]-[hash]",
     loader: { ".woff2": "file" },
     bundle: true,

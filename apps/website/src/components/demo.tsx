@@ -28,12 +28,3 @@ export function Hits({ question, messages }: { question: string; messages: Messa
     </ol>
   );
 }
-
-export const KINDS: Record<string, string> = {
-  goal: "Goal",
-  requirement: "Requirement",
-  decision: "Decision",
-  open_question: "Open question",
-  next_step: "Next step",
-  code: "Code",
-};

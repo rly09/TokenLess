@@ -1,6 +1,4 @@
 @import "../../../../brand/tokens.css";
 @import "./base.css";
 @import "./parts.css";
-@import "./pages.css";
-@import "./home.css";
-@import "./highlights.css";
+@import "./pack.css";

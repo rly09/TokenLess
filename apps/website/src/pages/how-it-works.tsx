@@ -1,18 +1,9 @@
-import type { ComponentChildren } from "preact";
 import { demo } from "../components/demo.tsx";
 import { Layout } from "../components/layout.tsx";
-import { Command, PageHead, Shot } from "../components/parts.tsx";
+import { Command, PageHead, Section, Shot } from "../components/parts.tsx";
 
 const { by_hand: hand } = demo;
-
-function Step({ id, name, children }: { id: string; name: string; children: ComponentChildren }) {
-  return (
-    <li id={id} class="step">
-      <h2>{name}</h2>
-      <div class="step-body">{children}</div>
-    </li>
-  );
-}
+const text = hand.render.slice(hand.render.indexOf("# Offline")).split("\n").slice(0, 8).join("\n");
 
 export function HowItWorks() {
   return (
@@ -21,94 +12,64 @@ export function HowItWorks() {
       title="How it works"
       description="The complete Pannier workflow with real commands and their output: import a conversation export, search it, build a context pack, and hand it to the next AI tool."
     >
-      <PageHead title="From an old chat to the next AI tool">
+      <PageHead title="From an old chat to the next one">
         <p>
-          A made-up project, with real output, shortened.{" "}
-          <a href="/docs#install">Install Pannier</a> to follow along.
+          <a href="/docs#install">Install Pannier</a>, then follow four steps.
         </p>
       </PageHead>
 
-      <ol class="wide walk">
-        <Step id="import" name="Import">
-          <p>
-            Ask <a href="https://help.openai.com/en/articles/7260999">ChatGPT</a> or{" "}
-            <a href="https://support.claude.com/en/articles/9450526">Claude</a> for your export.
-            Keep the ZIP as it is.
-          </p>
-          <Command
-            run="pannier chats import chatgpt-export.zip"
-            output={demo.import.split("\n")[0] ?? ""}
-          />
-          <p class="note">Tested with made-up files, not with real exports. Compare the counts.</p>
-        </Step>
+      <Section id="import" title="1. Import" line="Your data export, as it is.">
+        <Command
+          run="pannier chats import chatgpt-export.zip"
+          output={demo.import.split("\n")[0] ?? ""}
+        />
+        <p class="small">
+          How to get it from <a href="https://help.openai.com/en/articles/7260999">ChatGPT</a> and{" "}
+          <a href="https://support.claude.com/en/articles/9450526">Claude</a>. Tested with made-up
+          exports only.
+        </p>
+      </Section>
 
-        <Step id="search" name="Search">
-          <p>Each result starts with its reference: conversation and message.</p>
-          <Command
-            run={`pannier chats search "${demo.question}"`}
-            output={demo.search.split("\n").slice(0, 6).join("\n")}
-          />
-        </Step>
+      <Section id="search" title="2. Search" line="In your own words.">
+        <Command
+          run={`pannier chats search "${demo.question}"`}
+          output={demo.search.split("\n").slice(0, 3).join("\n")}
+        />
+      </Section>
 
-        <Step id="organize" name="Organize">
-          <p>Save the message as a quote.</p>
-          <Command
-            run={`pannier chats pack ${hand.reference} --save --title "Offline sync"`}
-            output={hand.save.slice(hand.save.indexOf("Saved")).split("\n")[0] ?? ""}
-          />
-          <p>Add what you decided.</p>
-          <Command
-            run={`pannier pack add ${hand.id} --decision "Keep the records in SQLite, not in JSON files"`}
-            output={hand.add}
-          />
-          <p>Quote a PDF, with its pages.</p>
-          <Command
-            run={`pannier pack add ${hand.id} --pdf sync-protocol.pdf --question "device offline more than 30 days" --evidence-budget 420`}
-          />
-          <h3>Without an export</h3>
-          <p>
-            <code>pannier pack form</code> prints a request for the AI. Save its answer, make a pack
-            from it, and check it: an AI can forget something.
-          </p>
-          <Command run="pannier pack create --form reply.md --platform chatgpt" />
-        </Step>
+      <Section id="organize" title="3. Make a pack" line="A quote, a decision, a page of a PDF.">
+        <Command
+          run={`pannier chats pack ${hand.reference} --save --title "Offline sync"`}
+          output={hand.save.slice(hand.save.indexOf("Saved")).split("\n")[0] ?? ""}
+        />
+        <Command
+          run={`pannier pack add ${hand.id} --decision "Keep the records in SQLite, not in JSON files"`}
+        />
+        <Command
+          run={`pannier pack add ${hand.id} --pdf sync-protocol.pdf --question "device offline more than 30 days" --evidence-budget 420`}
+        />
+      </Section>
 
-        <Step id="transfer" name="Transfer">
-          <h3>In the browser</h3>
-          <p>Choose the pack, read the preview, click “Insert into Chat”. You send it.</p>
-          <div class="pair">
-            <Shot
-              name="panel-packs"
-              alt="Side panel with a list of three context packs and a search field."
-            />
-            <Shot
-              name="panel-inserted"
-              alt="Side panel after inserting: “Inserted. Review it in Claude and send it yourself.”"
-            />
-          </div>
-          <h3>In a coding agent</h3>
-          <p>Allow the packs, then ask the agent to load one.</p>
-          <Command
-            run={
-              'claude mcp add pannier -- "$(command -v pannier-mcp)" --allow "$HOME/Documents" --packs default'
-            }
+      <Section id="transfer" title="4. Hand it over" line="In the browser, you only click.">
+        <div class="row">
+          <Shot
+            name="panel-packs"
+            alt="Side panel with a list of three context packs and a search field."
           />
-          <h3>Everywhere else</h3>
-          <p>Print the text and paste it.</p>
-          <Command run={`pannier pack render ${hand.id} --budget 4000`} output={hand.render} />
-        </Step>
-      </ol>
-
-      <section class="wide split">
-        <h2>What Pannier never does</h2>
-        <ul class="rules">
-          <li>Summarise your text</li>
-          <li>Drop a goal, a requirement or a decision to fit a budget</li>
-          <li>Turn the answer of an AI into a fact</li>
-          <li>Change your files</li>
-          <li>Send a message for you</li>
-        </ul>
-      </section>
+          <Shot
+            name="panel-pack"
+            alt="A pack in the side panel, with check boxes for the parts that can be left out."
+          />
+        </div>
+        <h3>In a coding agent</h3>
+        <Command
+          run={
+            'claude mcp add pannier -- "$(command -v pannier-mcp)" --allow "$HOME/Documents" --packs default'
+          }
+        />
+        <h3>Everywhere else</h3>
+        <Command run={`pannier pack render ${hand.id} --budget 4000`} output={text} />
+      </Section>
     </Layout>
   );
 }

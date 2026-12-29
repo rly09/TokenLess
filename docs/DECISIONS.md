@@ -518,6 +518,22 @@ Record important decisions here. Add new entries rather than silently changing p
 - Evidence: `tests/unit/test_brand.py`, `test_ui_colours.py`, `test_packaging.py`.
 - Date: 2026-12-28
 
+## ADR-038: The interfaces look like a marked-up document
+
+- Status: Accepted by the owner's request. Changes the look and the line of ADR-037, not the name, the logo or the technical names
+- Context: The owner found that the first design of Pannier looked generated: one cut-away corner on every control, yellow and dark green as decoration, slogans of three words, drawings of boxes, and movement on every part of the website.
+- Decision:
+  1. Yellow only marks words. Spruce is the logo and the main action. The cut-away corner belongs to the logo. The rules are in `brand/README.md`.
+  2. The desktop application has a sidebar and lists. The side panel has the same lists, and its three steps are words.
+  3. The website opens with one decision and the message that it rests on. The pack follows, with its sources. Whole sentences replace the slogan "Pack once. Clip onto any AI." A first version explained each section in paragraphs; the owner found it too much text. Each section now has a title, one short line and an example. Details and limits are in the documentation.
+  4. The Context Playground stays, as that pack: parts can be left out and the next tool chosen. It has no dragging any more, and works without a script. The package `motion` is removed.
+- Alternatives:
+  - Another typeface and palette. The complaint was about habits and not about these two, and the logo depends on them.
+  - Keeping the old playground beside the pack: it said the same thing twice, with 500 lines of script.
+- Consequences: The website loads one script, for copying and the phone menu. Functions, routes, stored data and protocols did not change.
+- Evidence: `tests/unit/test_ui_colours.py`, `apps/extension/test/browser.ts`, `apps/website/test`.
+- Date: 2026-12-29
+
 ## Open questions
 
 Question 4 is answered for Phase 1 by ADR-011. A threshold for question 9 is proposed in `TOKEN_BENCHMARKING.md`, section 9.

@@ -1,18 +1,16 @@
 // Small helpers to build the interface. Text is always set as text, never as markup.
 
 const ICONS = {
-  library: "M1.8 2.8h12.4M3.6 2.8v9.7h3.2V2.8M9.2 2.8v9.7h1.2a2.4 2.4 0 0 0 2.4-2.4V2.8",
+  library: "M3 2.5h3v11H3zM6 2.5h3v11H6zM9.6 3.6l2.7-.7 2 9.9-2.7.6z",
   search: "M7 2.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9M10.3 10.3l3.4 3.4",
-  workspace: "M2.3 2.8h11.4v5.6a3 3 0 0 1-3 3H7l-2.9 2.5v-2.5H2.3z",
-  folder: "M2.5 3.2h11M3.4 6h9.2v3.6a3.4 3.4 0 0 1-3.4 3.4H3.4z",
-  file: "M3.7 2.3h5.6l3 3v5.4a3 3 0 0 1-3 3H3.7zM9.3 2.3v3h3",
+  workspace: "M2.5 3h11v8H7l-3 2.7V11H2.5z",
+  file: "M3.7 2.3h5.6l3 3v8.4H3.7zM9.3 2.3v3h3",
   settings: "M2.5 5h6M11.5 5h2M10 3.5v3M2.5 11h2M7.5 11h6M6 9.5v3",
   plus: "M8 3v10M3 8h10",
   minus: "M3 8h10",
   more: "M3.5 8h.01M8 8h.01M12.5 8h.01",
   close: "M4 4l8 8M12 4l-8 8",
   check: "M3.5 8.5l3 3 6-7",
-  lock: "M4 7.5h8v5.5H4zM5.8 7.5V5.2a2.2 2.2 0 0 1 4.4 0v2.3",
   up: "M4 10l4-4 4 4",
   down: "M4 6l4 4 4-4",
   expand: "M9.5 2.5h4v4M13.5 2.5L9 7M6.5 13.5h-4v-4M2.5 13.5L7 9",
@@ -41,7 +39,7 @@ export function icon(name, size = 16) {
   const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
   for (const [key, value] of Object.entries({
     viewBox: "0 0 16 16", width: size, height: size, fill: "none", stroke: "currentColor",
-    "stroke-width": name === "more" ? 2.4 : 1.6, "stroke-linecap": "square", "stroke-linejoin": "miter", "aria-hidden": "true",
+    "stroke-width": name === "more" ? 2 : 1.3, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true",
   })) svg.setAttribute(key, value);
   path.setAttribute("d", ICONS[name]);
   svg.append(path);
@@ -59,8 +57,7 @@ function brand(name, width, height, props) {
 }
 
 const LOGO = 77.23 / 16; // its width for each pixel of height
-export const logo = (height = 22) => brand("logo", height * LOGO, height, { role: "img", "aria-label": "Pannier" });
-export const mark = () => brand("mark", 80, 80, { "aria-hidden": "true" });
+export const logo = (height = 18) => brand("logo", height * LOGO, height, { role: "img", "aria-label": "Pannier" });
 
 export const iconButton = (name, label, onclick, props = {}) =>
   h("button", { class: "icon", type: "button", "aria-label": label, title: label, onclick, ...props }, icon(name));
@@ -164,7 +161,7 @@ export function ask({ title, text, action, value }) {
     }, h("h2", {}, title), text ? h("p", {}, text) : null, field,
     h("div", { class: "row" },
       button("Cancel", () => dialog.close()),
-      h("button", { class: "button primary", type: "submit" }, action)));
+      h("button", { class: `button ${/^Delete/.test(action) ? "danger" : "primary"}`, type: "submit" }, action)));
     const dialog = h("dialog", { "aria-label": title, onclose: () => { dialog.remove(); resolve(result); } }, form);
     document.body.append(dialog);
     dialog.showModal();

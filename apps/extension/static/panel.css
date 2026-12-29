@@ -1,25 +1,20 @@
 /* The side panel. Colours: tokens.css. Buttons, fields, meters: controls.css, both from brand/.
-   The panel is a frame. The step you are at hangs from its lid, and the sheet lies in it. */
+   Three parts from top to bottom: where you are, the list, and what you can do with it. */
 body {
   display: flex;
   flex-direction: column;
-  padding: 0 4px 4px;
   overflow-wrap: anywhere;
 }
 
-/* The lid */
-#lid {
+#top {
   flex: none;
-  color: var(--on-frame);
+  padding: 10px 16px 0;
+  border-bottom: 1px solid var(--line-strong);
 }
-#lid :focus-visible {
-  outline-color: var(--on-frame);
-}
-.top {
+.bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 8px 10px 12px;
 }
 #home {
   display: flex;
@@ -27,47 +22,40 @@ body {
   flex: none;
   height: var(--control);
 }
-#open {
-  border-color: var(--on-frame-2);
-  background: none;
-}
-#open:hover {
-  background: var(--frame-2);
-}
+/* The way so far: Packs / Choose / Preview */
 #steps {
   display: flex;
-  align-items: flex-start;
-  height: 38px;
-  padding-inline: 4px;
-  border-top: 1px solid var(--frame-2);
-}
-#steps > * {
+  align-items: center;
   height: 32px;
-  padding: 0 14px;
-  border-radius: 0 0 13px 4px;
-  color: var(--on-frame-2);
-  font-weight: 560;
-  line-height: 32px;
+  color: var(--ink-3);
+}
+#top:has(#steps[hidden]) {
+  padding-bottom: 10px;
+}
+#steps > * + *::before {
+  content: "/" / ""; /* seen, not read aloud */
+  display: inline-block;
+  padding-inline: 8px;
+  color: var(--ink-3);
 }
 #steps button {
-  color: var(--on-frame);
+  color: var(--ink-2);
 }
 #steps button:hover {
-  background: var(--frame-2);
+  color: var(--ink);
 }
 #steps [aria-current] {
-  background: var(--bag);
-  color: var(--on-bag);
-  font-weight: 660;
+  color: var(--ink);
+  font-weight: 560;
+}
+#steps [aria-current]::before {
+  font-weight: 400;
 }
 
-/* The sheet */
 .message {
-  margin-bottom: 4px;
-  padding: 10px 12px;
-  border-radius: var(--round);
-  background: var(--frame-2);
-  color: var(--on-frame);
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--panel);
   white-space: pre-line;
   max-height: 30vh;
   overflow-y: auto;
@@ -75,19 +63,12 @@ body {
 #view {
   flex: 1;
   overflow-y: auto;
-  padding: 0 14px 24px;
-  border-radius: 6px 6px 0 0;
-  background: var(--ground);
-}
-#view:has(+ #foot[hidden]) {
-  border-radius: 6px 6px 26px 6px;
+  padding: 0 16px 24px;
 }
 #foot {
   flex: none;
-  padding: 0 14px 14px;
-  border-radius: 0 0 26px 6px;
-  background: var(--raised);
-  box-shadow: 0 -1px var(--line);
+  padding: 0 16px 14px;
+  border-top: 1px solid var(--line-strong);
 }
 #loading {
   padding: 32px 0;
@@ -100,12 +81,12 @@ body {
   }
 }
 h1 {
-  font-size: 23px;
+  font-size: 19px;
 }
 h2 {
-  font-size: 17px;
-  line-height: 1.3;
-  font-weight: 660;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 620;
 }
 .faint,
 .quiet {
@@ -116,23 +97,20 @@ h2 {
 }
 
 .welcome {
-  padding: 28px 0;
-}
-.welcome h1 {
-  font-size: 27px;
+  padding: 20px 0;
 }
 .welcome p {
-  margin: 8px 0 18px;
+  margin: 5px 0 14px;
   color: var(--ink-2);
 }
 .welcome h2 {
-  margin: 30px 0 8px;
+  margin: 24px 0 6px;
 }
 .welcome pre {
-  padding: 13px 14px;
-  border-radius: var(--shape-m);
-  background: var(--frame);
-  color: var(--on-frame);
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--round);
+  background: var(--panel);
   font: 12px / 1.7 var(--mono);
   white-space: pre-wrap;
 }
@@ -150,9 +128,7 @@ h2 {
   background: var(--ground);
 }
 .search .field {
-  height: 42px;
-  border-radius: var(--shape-s);
-  font-size: 16px;
+  height: 36px;
 }
 .count {
   padding: 4px 0 8px;
@@ -162,13 +138,13 @@ h2 {
 .row {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  width: calc(100% + 20px);
-  margin-inline: -10px;
-  padding: 13px 10px;
+  gap: 1px;
+  width: calc(100% + 32px);
+  margin-inline: -16px;
+  padding: 10px 16px 11px;
   border-bottom: 1px solid var(--line);
   content-visibility: auto;
-  contain-intrinsic-size: auto 70px;
+  contain-intrinsic-size: auto 62px;
 }
 .row:hover {
   background: var(--hover);
@@ -177,23 +153,18 @@ h2 {
   outline-offset: -2px;
 }
 .title {
-  font-size: 16px;
-  font-weight: 640;
-  line-height: 1.3;
+  font-weight: 560;
+  line-height: 1.35;
 }
 .meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 9px;
+  gap: 0 10px;
 }
 .tag {
-  padding: 1px 9px 1px 7px;
-  border-radius: 3px 3px 8px 3px;
-  background: var(--active);
   color: var(--ink-2);
-  font-size: 13.5px;
-  font-weight: 560;
+  font-size: 14px;
 }
 .snippet {
   display: -webkit-box;
@@ -202,12 +173,12 @@ h2 {
   overflow: hidden;
 }
 
-/* A pack: what is ticked goes along */
+/* A pack */
 .head {
-  padding: 18px 0 2px;
+  padding: 14px 0 0;
 }
 .head h1 {
-  margin-bottom: 4px;
+  margin-bottom: 1px;
 }
 .group {
   position: sticky;
@@ -217,22 +188,18 @@ h2 {
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 14px;
-  padding: 8px 0 7px;
+  margin-top: 12px;
+  padding: 7px 0 6px;
+  border-bottom: 1px solid var(--line);
   background: var(--ground);
 }
 .item {
   display: flex;
-  gap: 11px;
-  margin-bottom: 3px;
-  padding: 11px 12px;
-  border-radius: var(--round);
-  background: var(--panel);
+  gap: 10px;
+  margin-inline: -16px;
+  padding: 7px 16px;
   content-visibility: auto;
-  contain-intrinsic-size: auto 48px;
-}
-.item:last-child {
-  border-end-end-radius: 18px;
+  contain-intrinsic-size: auto 36px;
 }
 .item:hover {
   background: var(--hover);
@@ -245,7 +212,7 @@ h2 {
   margin-top: 2px;
 }
 .item input:disabled {
-  opacity: 1;
+  opacity: 0.55;
 }
 .item .text {
   flex: 1;
@@ -281,16 +248,15 @@ summary {
   color: var(--ink-2);
 }
 
-/* The foot: how full the bag is, and where it goes */
+/* The foot: how much of the budget is used, and where the text goes */
 #foot .meter {
   margin-top: 14px;
-  height: 10px;
 }
 .meter.over i {
   background: var(--reflector);
 }
 .size {
-  padding: 9px 0 11px;
+  padding: 8px 0 10px;
   font-size: 14px;
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
@@ -300,15 +266,15 @@ summary {
   align-items: center;
   gap: 9px;
 }
-.actions :is(.primary, .carry) {
+.actions .primary {
   flex: 1;
 }
 .actions .button {
-  height: 38px;
+  height: 34px;
 }
 .budget {
   flex: 0 1 104px;
-  height: 38px;
+  height: 34px;
   padding: 0 0 0 10px;
   font-variant-numeric: tabular-nums;
 }
@@ -322,21 +288,21 @@ summary {
   color: var(--ink-2);
 }
 .site strong {
-  font-weight: 640;
+  font-weight: 560;
   color: var(--ink);
 }
 .dot {
   flex: none;
-  width: 11px;
-  height: 11px;
-  margin-top: 4px;
+  width: 9px;
+  height: 9px;
+  margin-top: 5px;
   border: 1.5px solid var(--ink-3);
-  border-radius: 2px 2px 5px 2px;
+  border-radius: 50%;
 }
 .dot.ready,
 .dot.done {
-  border-color: var(--bag-line);
-  background: var(--bag);
+  border-color: var(--solid);
+  background: var(--solid);
 }
 .dot.failed {
   border-color: var(--reflector);
@@ -345,13 +311,13 @@ summary {
 }
 .choices {
   flex-wrap: wrap;
-  padding: 10px 0 0 21px;
+  padding: 10px 0 0 19px;
 }
 .choices .button {
   height: var(--control);
 }
 .access {
-  padding: 7px 0 0 21px;
+  padding: 5px 0 0 19px;
   font-size: 14px;
   color: var(--ink-3);
 }
@@ -362,8 +328,8 @@ summary {
 
 .warning {
   margin-top: 14px;
-  padding: 13px 15px;
-  border-radius: var(--shape-m);
+  padding: 10px 13px;
+  border-radius: var(--round);
   background: var(--reflector-soft);
 }
 .warning .faint {
@@ -378,11 +344,9 @@ summary {
   font-size: inherit;
 }
 .preview {
-  margin-top: 14px;
-  padding: 15px 16px 20px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--shape-m);
-  background: var(--raised);
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
   font: 12px / 1.6 var(--mono);
   white-space: pre-wrap;
 }

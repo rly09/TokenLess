@@ -1,5 +1,5 @@
 import { api } from "./api.js";
-import { ask, h, icon, logo, mark, menu, plural, toast } from "./dom.js";
+import { ask, h, icon, logo, menu, plural, toast } from "./dom.js";
 import { libraryView } from "./library.js";
 import * as reader from "./reader.js";
 import { searchView } from "./search.js";
@@ -20,19 +20,21 @@ export function show(name, options = {}) {
   view.replaceChildren(node);
   current = { name, leave: VIEWS[name](node, app, options) || (() => {}) };
   if (document.body.classList.contains("wide")) reader.setWide(false);
-  drawLid();
+  drawSide();
 }
 
-// The lid is built once. Then only what changed is set, so the focus stays where it is.
+// The sidebar is built once. Then only what changed is set, so the focus stays where it is.
 const count = h("span", { class: "num" });
+const shelf = h("div", { class: "shelf", role: "group", "aria-label": "Collections" });
 const entries = [
   navigation("library", "Library", "library", {}, count),
+  shelf,
   navigation("search", "Search", "search", { key: "K" }),
   navigation("workspace", "Workspace", "workspace"),
-  h("div", { class: "local", title: "Your documents stay on this computer." }, icon("lock", 15), h("span", {}, "Your documents stay on this computer")),
+  h("p", { class: "local" }, "Your documents stay on this computer."),
   navigation("settings", "Settings", "settings"),
 ];
-document.getElementById("lid").append(logo(), ...entries);
+document.getElementById("side").append(logo(), ...entries);
 
 function navigation(name, label, iconName, { key } = {}, more = null) {
   return h("button", {
@@ -42,10 +44,27 @@ function navigation(name, label, iconName, { key } = {}, more = null) {
   key ? h("kbd", { "aria-hidden": "true" }, `${MAC ? "⌘" : "Ctrl+"}${key}`) : null);
 }
 
-function drawLid() {
+let drawnShelf = "";
+function drawShelf() {
+  const text = JSON.stringify(state.collections);
+  if (text === drawnShelf) return; // keep the focus while something else changes
+  drawnShelf = text;
+  const focused = shelf.contains(document.activeElement) ? document.activeElement.dataset.key : null;
+  shelf.replaceChildren(...state.collections.map((item) => {
+    const node = h("button", { type: "button", "data-key": item.id, onclick: () => show("library", { collection: item.id }) },
+      h("span", { class: "clip" }, item.name), h("span", { class: "num" }, item.document_count));
+    node.addEventListener("contextmenu", (event) => { event.preventDefault(); collectionMenu(node, item); });
+    return node;
+  }), h("button", { type: "button", class: "add", "data-key": "new", onclick: newCollection }, h("span", { class: "clip" }, "New collection…")));
+  if (focused) [...shelf.children].find((node) => node.dataset.key === focused)?.focus();
+}
+
+function drawSide() {
+  drawShelf();
   count.textContent = state.documents.length || "";
-  for (const entry of entries) {
-    if (entry.dataset.key === current.name) entry.setAttribute("aria-current", "page");
+  const here = app.collection ?? current.name;
+  for (const entry of [...entries, ...shelf.children]) {
+    if (entry.dataset.key === here) entry.setAttribute("aria-current", "page");
     else entry.removeAttribute("aria-current");
   }
 }
@@ -70,7 +89,7 @@ export function collectionMenu(anchor, item) {
     } },
   ]);
 }
-Object.assign(app, { collectionMenu, newCollection });
+app.collectionMenu = collectionMenu;
 
 // Import
 
@@ -129,9 +148,9 @@ addEventListener("keydown", (event) => {
 onChange(() => {
   document.documentElement.dataset.theme = state.preferences.theme;
   if (app.collection && !state.collections.some((item) => item.id === app.collection)) show("library");
-  drawLid();
+  drawSide();
 });
 
 refresh().then(() => show("library")).catch((error) => {
-  view.replaceChildren(h("div", { class: "whole" }, h("div", { class: "empty" }, mark(), h("h2", {}, "Pannier is not running"), h("p", {}, error.message))));
+  view.replaceChildren(h("div", { class: "whole" }, h("div", { class: "empty" }, h("h2", {}, "Pannier is not running"), h("p", {}, error.message))));
 });

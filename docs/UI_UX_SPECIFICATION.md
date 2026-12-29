@@ -7,8 +7,9 @@ The interface should feel like good equipment: sturdy, calm, fast and transparen
 The brand, its reasons and its rules: `brand/README.md`. Colours, type, shapes and motion are in `brand/tokens.css`, the controls in `brand/controls.css`. The desktop
 application, the side panel and the website share them, so change them there and run `scripts/build_brand.py`.
 
-- **The frame** is spruce in both themes. It holds the navigation, and the content lies in it as sheets.
-- **Yellow is what the user carries:** chosen, quoted, marked or handed over, and the place where they are. Nothing else is yellow, so it is easy to see what goes along.
+- **A plain document with marks in it.** The ground is white, or graphite in the dark theme. Lists are lines and not cards.
+- **Yellow is a marker pen:** it lies on words that were found, quoted or connected with a source, and on nothing else.
+- **Spruce is the logo and the one main action of a view.** The open place and the chosen row are grey, and the open place is also bold. Deleting is red.
 - **Red needs attention,** and always has words beside it.
 - **Quoted document text has a serif face.** The words of the application have a sans-serif one. Generated text is always labelled.
 - Interfaces show the logo from `pannier.svg` and never draw or type it again.
@@ -26,7 +27,7 @@ application, the side panel and the website share them, so change them there and
 - Privacy and storage settings.
 
 The application in `packages/desktop` starts with library, reader, search and workspace (`DESKTOP_APP.md`). Token reports, integration
-status and the document detail below are not built. The navigation is in the bar at the top. The library shows documents with their first page, and collections in a shelf beside them.
+status and the document detail below are not built. The navigation is in a sidebar, with the collections under the library. In a window of 960 px or less it becomes a row at the top. The library lists documents with their first page.
 A document opens beside the list, the search or the workspace.
 
 ### Document detail

@@ -1,87 +1,54 @@
-import { Flow } from "../components/flow.tsx";
-import { Highlights } from "../components/highlights.tsx";
+import { demo, Hits } from "../components/demo.tsx";
 import { Layout } from "../components/layout.tsx";
-import { Command } from "../components/parts.tsx";
-import { Playground } from "../components/playground.tsx";
-import { Showcase } from "../components/showcase.tsx";
-import { LICENSE, REPOSITORY, source } from "../site.ts";
-
-const words = (text: string) => text.split(" ").map((word) => <span key={word}>{word} </span>);
+import { Example, Pack } from "../components/pack.tsx";
+import { Section, Shot } from "../components/parts.tsx";
+import { PURPOSE } from "../site.ts";
 
 export function Home() {
   return (
     <Layout
       path="/"
-      description="Pannier is a local-first context layer for AI tools. It keeps goals, decisions and sources on your computer and carries them from one AI tool to the next."
+      description="Pannier keeps the goals, decisions and sources of a project on your computer and puts them into the next chat when you change AI tools. Free and open source."
     >
-      <section class="hero frame">
-        <div class="wide">
-          <div class="opening">
-            <h1>
-              <span>Pack once.</span> <span>Clip onto any AI.</span>
-            </h1>
-            <p class="lead intro">
-              Your goals, decisions and sources stay on your computer. Pannier carries them from one
-              AI tool to the next.
-            </p>
-          </div>
-          <Playground />
-        </div>
-      </section>
-
-      <section class="statement">
-        <h2 data-ink>{words("ChatGPT knows why you chose SQLite. Claude does not.")}</h2>
-      </section>
-
-      <section class="flow" aria-label="From an old chat to a new one">
-        <div class="wide">
-          <Flow />
-        </div>
-      </section>
-
-      <section class="wide" id="features">
-        <div class="heading" data-reveal>
-          <h2>Features</h2>
-        </div>
-        <Showcase />
-        <Highlights />
-        <p class="note tested">
-          The desktop app and the extension were used on macOS only.{" "}
-          <a href={source("docs/PLATFORM_SUPPORT.md")}>What was tested</a>
-        </p>
-      </section>
-
-      <section class="wide local">
-        <div class="heading" data-reveal>
-          <h2>It stays on your computer</h2>
-          <p>No account. No API key. No telemetry.</p>
-        </div>
-        <div class="hooks">
-          <i class="bar" aria-hidden="true" />
-          <ul>
-            <li>Conversations</li>
-            <li>Context packs</li>
-            <li>PDFs</li>
-            <li>Search</li>
-          </ul>
-          <p>
-            <strong>What you hand over</strong> is all that leaves.
+      <section class="wide hero">
+        <h1>{PURPOSE}</h1>
+        <div class="opening">
+          <p class="lead">
+            Pannier keeps your decisions, and the messages behind them, on your computer.
           </p>
+          <a class="button" href="/docs#install">
+            Install Pannier
+          </a>
+          <p class="small">Free. The apps run on macOS.</p>
         </div>
-        <p class="note">
-          Only <code>pannier setup</code> goes online, and it asks first. Files are not encrypted.
-        </p>
+        <Example />
       </section>
 
-      <section class="source frame">
-        <div class="wide">
-          <div class="heading" data-reveal>
-            <h2>Open source</h2>
-            <p>{LICENSE} license, early version</p>
-          </div>
-          <Command run={`git clone ${REPOSITORY}.git`} />
-        </div>
-      </section>
+      <Section
+        title="Choose what goes along"
+        line="Untick what the next tool does not need. Try it with this made-up project."
+      >
+        <Pack />
+      </Section>
+
+      <Section title="Search your old chats" line="Import them from ChatGPT or Claude.">
+        <p class="asked">{demo.question}</p>
+        <Hits question={demo.question} messages={demo.searches[0]?.messages.slice(0, 2) ?? []} />
+      </Section>
+
+      <Section title="Insert it with one click" line="You read it first, and you press send.">
+        <Shot
+          name="panel-inserted"
+          alt="The side panel after the click: “Inserted. Review it in Claude and send it yourself.”"
+        />
+      </Section>
+
+      <Section title="Ask your PDFs" line="Every passage opens at its page." wide>
+        <Shot
+          name="desktop-workspace"
+          alt="Desktop application: a question, numbered passages from two PDFs, and the page of the second passage with the passage marked."
+        />
+      </Section>
     </Layout>
   );
 }
