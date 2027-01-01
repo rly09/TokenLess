@@ -109,11 +109,20 @@ async function use(): Promise<void> {
         .filter((one) => one.checkVisibility({ visibilityProperty: true }))
         .map((one) => one.textContent),
     );
+  /** The number is written by the style sheet. The accessibility tree has it as people hear it. */
+  const line = await page.$(".count");
+  assert.ok(line);
+  const count = async () =>
+    JSON.stringify(await page.accessibility.snapshot({ interestingOnly: false, root: line })).match(
+      /"name":"(\d+) ?"/,
+    )?.[1];
   const before = await struck();
+  assert.equal(await count(), "7");
   assert.equal(await page.$$eval(".pack [type=checkbox]", (all) => all.length), 4);
   await page.focus('.pack [value="code"]');
   await page.keyboard.press("Space");
   assert.notEqual(await struck(), before);
+  assert.equal(await count(), "6");
   await page.keyboard.press("Space");
   assert.equal(await struck(), before);
   assert.match((await way()).join(), /^The side panel .* Claude\.$/);

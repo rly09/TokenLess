@@ -33,6 +33,15 @@
 .links a[aria-current] {
   font-weight: 600;
 }
+/* Keeps the width of the bold name free, so that the links stay in place from page to page. */
+.links a::after {
+  content: attr(data-name);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  font-weight: 600;
+  visibility: hidden;
+}
 .github {
   position: relative;
   display: grid;
@@ -45,14 +54,14 @@
 }
 .tip {
   position: absolute;
-  top: calc(100% + 2px);
+  top: calc(100% + 4px);
   right: 0;
   z-index: 2;
-  padding: 4px 10px;
+  padding: 4px 8px;
   border-radius: var(--round);
   background: var(--solid);
   color: var(--on-solid);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   white-space: nowrap;
   pointer-events: none;
   visibility: hidden;
@@ -92,10 +101,10 @@
 }
 .menu ul {
   position: absolute;
-  inset: calc(100% + 6px) 0 auto auto;
+  inset: calc(100% + 8px) 0 auto auto;
   z-index: 3;
   width: 220px;
-  padding: 6px;
+  padding: 4px;
   border-radius: var(--round-l);
   background: var(--raised);
   box-shadow: var(--shadow);
@@ -110,7 +119,7 @@
 }
 .menu li a {
   display: block;
-  padding: 9px 12px;
+  padding: 8px 12px;
   border-radius: var(--round);
   text-decoration: none;
 }
@@ -124,7 +133,7 @@
   }
   .top nav {
     margin: 0;
-    gap: 10px;
+    gap: 8px;
   }
   .menu {
     display: block;
@@ -158,20 +167,23 @@
   max-width: 62ch;
 }
 
-/* A title on the left, and what it is about on the right */
 .part {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-  gap: 24px clamp(40px, 6vw, 88px);
+  grid-template-columns: var(--columns);
+  gap: 24px var(--between);
   align-items: start;
-  margin-top: clamp(88px, 11vw, 160px);
+  margin-top: clamp(72px, 8vw, 112px);
+}
+/* The steps of one task stand closer together than the subjects of the start page. */
+.page-head ~ .part {
+  margin-top: clamp(56px, 5.5vw, 80px);
 }
 .part.below {
   grid-template-columns: minmax(0, 1fr);
   gap: 32px;
 }
 .heading p {
-  margin-top: 6px;
+  margin-top: 8px;
   max-width: 32ch;
   color: var(--ink-2);
 }
@@ -179,10 +191,10 @@
   max-width: none;
 }
 .body > * + * {
-  margin-top: 14px;
+  margin-top: 16px;
 }
 .body > * + h3 {
-  margin-top: 44px;
+  margin-top: 48px;
 }
 .small {
   font-size: 1rem;
@@ -198,7 +210,7 @@
 .row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
-  gap: 32px 28px;
+  gap: 32px 24px;
 }
 .shot img {
   border-radius: var(--round-l);
@@ -207,52 +219,64 @@
 .shot.panel {
   max-width: 380px;
 }
-/* On the start page, the end of the panel: the click and what it says */
-.body > .shot.panel {
-  max-width: 560px;
-}
+/* On the start page, the end of the panel in its real size, from the heading "Goal" on: the text,
+   the click and what it says */
 .body > .shot.panel img {
   width: 100%;
-  aspect-ratio: 380 / 236;
+  aspect-ratio: 380 / 340;
   object-fit: cover;
   object-position: bottom;
 }
 /* On a phone, the part that matters instead of a window that nobody can read. */
 @media (max-width: 640px) {
+  /* The question and the passages: 450 of the 1280 px, from 222 px on, and the upper 664 px */
+  .shot.desktop picture {
+    display: block;
+    overflow: hidden;
+    max-width: 450px;
+    aspect-ratio: 450 / 664;
+    border-radius: var(--round-l);
+    box-shadow: var(--page-shadow);
+  }
   .shot.desktop img {
-    width: 100%;
-    height: 460px;
-    object-fit: cover;
-    object-position: 0 top;
+    width: calc(100% * 1280 / 450);
+    max-width: none;
+    margin-left: calc(-100% * 222 / 450);
+    border-radius: 0;
+    box-shadow: none;
   }
 }
 
 /* Messages that a search found */
 .asked {
-  padding: 9px 14px;
+  padding: 8px 16px;
   border: 1px solid var(--edge);
   border-radius: var(--round);
 }
 .hits li {
-  padding-block: 18px;
-  border-bottom: 1px solid var(--line);
+  padding-block: 20px;
+}
+.hits li + li {
+  border-top: 1px solid var(--line);
 }
 .hits p {
   font-family: var(--serif);
-  font-size: 1.0625rem;
   line-height: 1.55;
 }
 .hits span {
-  font-size: 1rem;
+  display: block;
+  margin-top: 4px;
+  font-size: 0.875rem;
   color: var(--ink-2);
 }
 .button {
   display: inline-block;
-  padding: 9px 18px;
+  padding: 8px 20px;
   border-radius: var(--round);
   background: var(--solid);
   color: var(--on-solid);
   font-weight: 560;
+  line-height: 28px;
   text-decoration: none;
   transition:
     background var(--quick),
@@ -273,8 +297,8 @@
   background: var(--panel);
 }
 .command pre {
-  font-size: 0.8125rem;
-  line-height: 1.65;
+  font-size: 0.875rem;
+  line-height: 24px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -289,13 +313,13 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  padding: 5px 5px 5px 16px;
+  padding: 4px 4px 4px 16px;
 }
 .run pre {
-  padding-block: 6px;
+  padding-block: 4px;
 }
 .output {
-  padding: 11px 16px 13px;
+  padding: 12px 16px;
   border-top: 1px solid var(--line-strong);
   background: var(--ground);
 }
@@ -305,12 +329,12 @@
 .copy {
   flex: none;
   min-width: 68px;
-  height: 33px;
+  height: var(--control);
   border: 0;
-  border-radius: 3px;
+  border-radius: var(--round);
   background: none;
   color: var(--ink-2);
-  font: 560 0.9375rem var(--sans);
+  font: 560 0.875rem var(--sans);
   cursor: pointer;
   transition:
     background var(--quick),
@@ -344,12 +368,12 @@
 .body > .install {
   counter-reset: step;
   display: grid;
-  gap: 36px;
+  gap: 32px;
 }
 .install li {
   counter-increment: step;
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 .install h3::before {
   content: counter(step) ". ";

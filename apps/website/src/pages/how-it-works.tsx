@@ -18,7 +18,11 @@ export function HowItWorks() {
         </p>
       </PageHead>
 
-      <Section id="import" title="1. Import" line="Your data export, as it is.">
+      <Section
+        id="import"
+        title="1. Import"
+        line="Pannier reads the data export of ChatGPT or Claude."
+      >
         <Command
           run="pannier chats import chatgpt-export.zip"
           output={demo.import.split("\n")[0] ?? ""}
@@ -30,14 +34,18 @@ export function HowItWorks() {
         </p>
       </Section>
 
-      <Section id="search" title="2. Search" line="In your own words.">
+      <Section id="search" title="2. Search" line="Type a question in your own words.">
         <Command
           run={`pannier chats search "${demo.question}"`}
           output={demo.search.split("\n").slice(0, 3).join("\n")}
         />
       </Section>
 
-      <Section id="organize" title="3. Make a pack" line="A quote, a decision, a page of a PDF.">
+      <Section
+        id="organize"
+        title="3. Make a pack"
+        line="Start with a message, then add a decision and a PDF."
+      >
         <Command
           run={`pannier chats pack ${hand.reference} --save --title "Offline sync"`}
           output={hand.save.slice(hand.save.indexOf("Saved")).split("\n")[0] ?? ""}
@@ -50,15 +58,19 @@ export function HowItWorks() {
         />
       </Section>
 
-      <Section id="transfer" title="4. Hand it over" line="In the browser, you only click.">
+      <Section
+        id="transfer"
+        title="4. Hand it over"
+        line="In the browser, you choose the parts and read the text before you insert it."
+      >
         <div class="row">
-          <Shot
-            name="panel-packs"
-            alt="Side panel with a list of three context packs and a search field."
-          />
           <Shot
             name="panel-pack"
             alt="A pack in the side panel, with check boxes for the parts that can be left out."
+          />
+          <Shot
+            name="panel-preview"
+            alt="The next view: the exact text of the pack, its size, and the button “Insert into Chat”."
           />
         </div>
         <h3>In a coding agent</h3>

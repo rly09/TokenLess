@@ -93,7 +93,7 @@ export function Docs() {
         </ol>
       </Section>
 
-      <Section title="Read more" line="In the repository.">
+      <Section title="Read more" line="These pages are on GitHub.">
         <div class="index">
           {GROUPS.map((group) => (
             <div key={group.name}>

@@ -1,7 +1,11 @@
 /* Colours, corners and the typeface come from brand/tokens.css, as in the applications. A test
    forbids other colours here. The marker (yellow) lies only on words. */
+/* Text has the sizes 14, 16, 18, 20, 24 and 30 px, and the titles of pages. Distances are multiples of 4 px. */
 :root {
   --gutter: clamp(20px, 4.5vw, 48px);
+  /* A title on the left, and what it is about on the right: the same two columns in every section */
+  --columns: minmax(0, 4fr) minmax(0, 7fr);
+  --between: clamp(40px, 6vw, 88px);
 }
 *,
 *::before,
@@ -84,7 +88,7 @@ samp {
   font-family: var(--mono);
 }
 code {
-  font-size: 0.84em;
+  font-size: 0.875em;
   overflow-wrap: anywhere;
 }
 /* A gradient, so that the stroke can be drawn. */
@@ -111,8 +115,8 @@ main:focus {
   padding-inline: var(--gutter);
 }
 .lead {
-  font-size: clamp(1.1875rem, 1.6vw, 1.3125rem);
-  line-height: 1.55;
+  font-size: 1.25rem;
+  line-height: 1.6;
   color: var(--ink-2);
 }
 .lead a {
@@ -123,7 +127,7 @@ main:focus {
   left: var(--gutter);
   top: -80px;
   z-index: 11;
-  padding: 8px 14px;
+  padding: 8px 16px;
   border-radius: var(--round);
   background: var(--solid);
   color: var(--on-solid);

@@ -18,7 +18,11 @@ const PAGES = [
 const Links = ({ path }: { path: string }) =>
   PAGES.map((page) => (
     <li key={page.path}>
-      <a href={page.path} aria-current={page.path === path ? "page" : undefined}>
+      <a
+        href={page.path}
+        data-name={page.name}
+        aria-current={page.path === path ? "page" : undefined}
+      >
         {page.name}
       </a>
     </li>
